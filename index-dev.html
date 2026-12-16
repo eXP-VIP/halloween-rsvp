@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="MIDNIGHT 2027 – New Year’s Eve at Steigenberger Hotel München. Thursday 31 December 2026, 21:00–05:00. Gala Chic. Join the guest list.">
+    <meta name="description" content="THE GRAND COUNTDOWN 2027 – New Year’s Eve at Steigenberger Hotel München. Music by Florian Sagner. Thursday 31 December 2026, 21:00–05:00. Gala Chic.">
 
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sign-up.partybag.com/" />
-    <meta property="og:title" content="MIDNIGHT 2027 | New Year’s Eve in Munich" />
-    <meta property="og:description" content="Welcome 2027 in style at Steigenberger Hotel München. New Year’s Eve in Schwabing, 21:00–05:00. Gala Chic. Join the guest list." />
+    <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
+    <meta property="og:description" content="Celebrate New Year’s Eve at Steigenberger Hotel München with music by Florian Sagner. 31 December 2026, 21:00–05:00. Gala Chic." />
     <meta property="og:image" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:secure_url" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1689" />
     <meta property="og:image:height" content="1399" />
 
-    <title>MIDNIGHT 2027 | RSVP &amp; Staff Tools (DEV)</title>
+    <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools (DEV)</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -92,6 +92,37 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* NEW YEAR'S EVE DEV CREATIVE: premium hotel setting with a high-energy evening identity. */
+        :root { --gold: #e4c16f; --gold-light: #ffe8b5; --obsidian: #070711; }
+        .halloween-bg {
+            background-image:
+                linear-gradient(180deg, rgba(5, 5, 14, .58) 0%, rgba(7, 7, 17, .72) 48%, rgba(5, 5, 12, .88) 100%),
+                radial-gradient(ellipse at 50% 12%, rgba(116, 55, 190, .34), transparent 58%),
+                url('https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=');
+            background-size: cover; background-position: center 38%; background-repeat: no-repeat; background-attachment: fixed;
+        }
+        .glass-panel { background: rgba(8, 8, 17, .78); border-color: rgba(228, 193, 111, .32); box-shadow: 0 18px 55px rgba(0,0,0,.28); }
+        .gold-border { border-color: rgba(228,193,111,.42); box-shadow: 0 0 28px rgba(129,74,190,.12); }
+        .gold-border-glow { border-color: rgba(228,193,111,.62); box-shadow: 0 0 36px rgba(129,74,190,.2); }
+        .gold-btn, .calendar-option-btn { background: linear-gradient(110deg,#f7dfa0 0%,#d7ad52 58%,#b78ad9 100%); box-shadow: 0 8px 26px rgba(130,77,183,.18); }
+        .hero-copy::before { background: radial-gradient(ellipse at center,rgba(5,5,12,.82) 0%,rgba(5,5,12,.56) 58%,rgba(5,5,12,.08) 100%); }
+        .hero-title { font-size: clamp(2.55rem,8vw,5.25rem); letter-spacing: .045em; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,.98),0 0 34px rgba(121,71,186,.42); }
+        .hero-kicker, .hero-host { color: #f5dba0 !important; }
+        .venue-shot { border-color: rgba(228,193,111,.4); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
+        .artist-feature {
+            display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:0; overflow:hidden;
+            border:1px solid rgba(228,193,111,.46); border-radius:15px;
+            background:linear-gradient(120deg,rgba(31,20,45,.92),rgba(8,8,17,.94));
+            box-shadow:0 16px 42px rgba(0,0,0,.28); margin:0 0 1.75rem;
+        }
+        .artist-feature img { width:100%; height:100%; min-height:260px; object-fit:cover; object-position:center 38%; filter:saturate(.88) contrast(1.05); }
+        .artist-feature-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(1.2rem,3vw,2rem); }
+        .artist-feature-kicker { color:#e4c16f; font-size:.68rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+        .artist-feature-name { margin:.45rem 0 .65rem; color:#fff7e6; font-family:'Cinzel',serif; font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.12; letter-spacing:.055em; }
+        .artist-feature-copy p { color:#e7e1ed; font-size:.88rem; line-height:1.7; }
+        .artist-feature-link { display:inline-flex; align-items:center; gap:.45rem; width:fit-content; margin-top:1rem; color:#f1d58f; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px; }
+        @media (max-width:640px) { .halloween-bg{background-attachment:scroll;} .artist-feature{grid-template-columns:1fr;} .artist-feature img{min-height:220px;max-height:300px;} }
+
         /* Strong contrast over the bright orange Halloween artwork */
         .hero-copy {
             position: relative;
@@ -642,11 +673,11 @@
     <main class="relative z-10 flex-1 container mx-auto px-4 pt-8 pb-3 sm:pt-12 sm:pb-5 max-w-4xl">
         <!-- Event identity, date and primary navigation into registration. -->
         <header class="hero-copy text-center mb-8 sm:mb-10">
-            <p class="font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">THE NIGHT WE WELCOME WHAT’S NEXT</p>
-            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">MIDNIGHT 2027</h1>
+            <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">NEW YEAR’S EVE · MUNICH</p>
+            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN</h1>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
-            <p class="hero-time text-sm mt-2">21:00 – 05:00 <span class="text-gold">·</span> New Year’s Eve countdown</p>
+            <p class="hero-time text-sm mt-2">21:00 – 05:00 <span class="text-gold">·</span> MUSIC BY FLORIAN SAGNER</p>
             <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
             <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
@@ -655,10 +686,20 @@
         </header>
 
 <section class="glass-panel rounded-2xl p-5 sm:p-9 mb-7 sm:mb-9 gold-border">
-            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">A NEW YEAR. A NEW CHAPTER.</p>
-            <h2 class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider mb-4">Make the last night of the year count</h2>
-            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-3 font-light">An elegant setting in Schwabing, great company and a fresh start to the year. Join us for a New Year’s Eve gathering designed to bring people together.</p>
-            <p class="text-gray-200 text-sm leading-relaxed mb-6">Expect a top DJ, electric beats and a lively international crowd. Dance into the countdown, raise a glass and welcome 2027 together.</p>
+            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">A NEW YEAR’S EVE TO REMEMBER</p>
+            <h2 class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider mb-4">An exceptional setting. A night in full swing.</h2>
+            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-3 font-light">Welcome 2027 at the Steigenberger Hotel München. A sophisticated hotel setting, an international crowd and a dance floor ready for the final hours of the year.</p>
+            <p class="text-gray-200 text-sm leading-relaxed mb-6">From the first set to the midnight countdown and beyond, the evening brings together great music, great company and a celebration that carries on until 05:00.</p>
+
+            <div class="artist-feature" aria-label="Featured DJ Florian Sagner">
+                <img src="https://le-cdn.website-editor.net/s/86a20fcabcfb44e8ac5c019e93f83f25/dms3rep/multi/opt/Flo%2BKongas%2B1-1920w.JPG?Expires=1799437882&amp;Key-Pair-Id=K2NXBXLF010TJW&amp;Signature=ao72wVYJK~VU2AbUJRdUfdCJ4O9DwS0K9dN-nxxHx9iXr3CVS3ZPrrTeBQK7~TPIO4q5dRuVfm~DShGP-vc-EmMwWT96I1yArgtGTE3yT46wbt9VT8lzlIiGIL7GntzFYUwwklfp~GXvjtnZGpDB55m8fWlG-WEQ2cm-MxbRKruqZyN8B5mdhHfPvvlj44fRXFB9WaRONsGmOKpf1TFcdO6THeK2w3RzaPipco5oFE0FHwiCCBz-1d9WGY8X5MKyTHcjRdE5sBjPf6NF3LdotGk1JYTjCC-8tfVtnMdg3Ht6hKXH3C8O2cElVx~oyv~77t1WmGLpG9beQxsAjy-WTg__" alt="Florian Sagner performing live with percussion" loading="lazy" decoding="async">
+                <div class="artist-feature-copy">
+                    <span class="artist-feature-kicker">Music for the night</span>
+                    <h3 class="artist-feature-name">Florian Sagner</h3>
+                    <p><strong class="text-white">DJ set by Florian Sagner.</strong> Known for bringing electronic music together with the energy of live musicianship, Florian brings a distinctive musical identity to the countdown.</p>
+                    <a class="artist-feature-link" href="https://www.florian-sagner.de/en/music-for-events" target="_blank" rel="noopener noreferrer">Discover the artist <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
 
             <div class="venue-gallery mb-7" aria-label="Steigenberger Hotel München and New Year’s Eve celebration atmosphere">
                 <figure class="venue-shot room">
@@ -670,12 +711,12 @@
                     <figcaption>The Hotel’s Lounge Atmosphere</figcaption>
                 </figure>
                 <figure class="venue-shot lobby">
-                    <img src="https://www.internations.org/image/250_250/2026/12/15/ea2afa46e0d8e69252ce36f6e4a869215ee02b1c153fe8833505d4853d672761.jpeg" alt="Guests celebrating together at the New Year’s Eve event" loading="lazy" decoding="async">
-                    <figcaption>The Countdown Begins</figcaption>
+                    <img src="https://assets.hrewards.com/assets/jpg.xxlarge_Visual_Firmenfeier_Website_6aa8d15aad.jpg?optimize=" alt="Guests celebrating at an elegant hotel event" loading="lazy" decoding="async">
+                    <figcaption>The Celebration</figcaption>
                 </figure>
                 <figure class="venue-shot concept">
-                    <img src="https://assets.hrewards.com/assets/jpg.xxlarge_Visual_Firmenfeier_Website_6aa8d15aad.jpg?optimize=" alt="Guests celebrating at an elegant hotel event" loading="lazy" decoding="async">
-                    <figcaption>A Night to Remember</figcaption>
+                    <img src="https://le-cdn.website-editor.net/s/86a20fcabcfb44e8ac5c019e93f83f25/dms3rep/multi/opt/Florian%2BSagner%2BWiehl%2BJazzfestival-1920w.jpg?Expires=1799437882&amp;Key-Pair-Id=K2NXBXLF010TJW&amp;Signature=f-NYig~l9aBNj8-N7jCw2cZpSM1WnL5zVO72ztmN12UZ-L5khykga8Z2pfZNFAfXlksnKCwgYN1SbMZGFcutvT8MYo1ni1SS0Tl0Zqo9IrZlwErGzogMrxOV~paPT1U942WR8rPmuTd9wakRbbuyvipWxuyt8ju9hkxvM8qIvSsCVC62AEr8g48AOPRapCfPMNUVIJE2u0ISsX~gcqisIPzGr~c6wcQmfZO1Fuzu6A2CGHprMXyNhRWvFLFA3I4Yae67rY2DLjySKP8yWCbGkwOEqGW7hQf~bFQy-L8mJ1IjB~F0PuQKUgHzXen6c5dEoBZ3XnjprNp5BZmKX73CYw__" alt="Florian Sagner performing at a jazz festival" loading="lazy" decoding="async">
+                    <figcaption>Florian Sagner · Live Performance</figcaption>
                 </figure>
             </div>
 
@@ -686,7 +727,7 @@
                 </div>
                 <div class="bg-black/35 p-4 rounded-xl border border-gold/20">
                     <p class="text-xs uppercase text-gold font-serif font-bold tracking-wider mb-2"><i class="fa-solid fa-music mr-2"></i>The Celebration</p>
-                    <p class="text-sm text-gray-200 leading-relaxed">A top DJ, international company and a countdown to welcome 2027.</p>
+                    <p class="text-sm text-gray-200 leading-relaxed">Music by Florian Sagner, an international crowd and a countdown to welcome 2027.</p>
                 </div>
             </div>
         </section>
@@ -722,7 +763,7 @@
             <div id="rsvpIntro" class="text-center mb-7">
                 <p class="font-serif text-xs tracking-[0.2em] text-gold uppercase mb-2">Your place starts here</p>
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Join the guest list for MIDNIGHT 2027 at Steigenberger Hotel München. Register your name in advance. Event details will be shared with registered guests.</p>
+                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Join the guest list for THE GRAND COUNTDOWN 2027 at Steigenberger Hotel München. Music by Florian Sagner. Register your name in advance.</p>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
@@ -752,7 +793,7 @@
                         <p class="text-sm text-gray-100 leading-relaxed">Join the private Exclusive Parties (eXP) WhatsApp group for a reminder a few days before the party and invitations to future events. Leave anytime. Admin-only announcements, maximum 2 posts per month, no chat and a hidden members list. No WhatsApp? Add a calendar reminder instead.</p>
                         <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mt-5">
                             <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group</a>
-                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MIDNIGHT%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn"><i class="fa-brands fa-google"></i> Add Calendar Reminder</a>
+                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn"><i class="fa-brands fa-google"></i> Add Calendar Reminder</a>
                             <button type="button" id="calendarDownloadBtn" class="calendar-option-btn"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
                         </div>
                         <p class="text-xs text-emerald-100 leading-relaxed mt-4">The calendar file includes the venue, event details and a reminder three days before the party.</p>
@@ -1172,7 +1213,7 @@
         <div id="whatsapp-contact" class="text-center mb-6 px-2">
             <a href="https://wa.me/4917681117359" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> Questions? Chat with Ari on WhatsApp</a>
         </div>
-        <p class="font-serif tracking-wider">MIDNIGHT 2027</p>
+        <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
         <p class="mt-1">Steigenberger Hotel München</p>
         <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 05:00</p>
@@ -2616,11 +2657,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function downloadCalendarFile() {
             const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
             const location = escapeIcsText('Steigenberger Hotel München, Berliner Straße 85, 80805 München, Germany');
-            const description = escapeIcsText('MIDNIGHT 2027 – New Year’s Eve celebration. Thursday 31 December 2026, 21:00 to Friday 1 January 2027, 05:00. Dress code: Gala Chic. Event details and guest list: https://sign-up.partybag.com/index-dev.html');
+            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, 21:00 to Friday 1 January 2027, 05:00. Dress code: Gala Chic. Event details and guest list: https://sign-up.partybag.com/index-dev.html');
             const lines = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//eXP-VIP//MIDNIGHT 2027//EN',
+                'PRODID:-//eXP-VIP//THE GRAND COUNTDOWN 2027//EN',
                 'CALSCALE:GREGORIAN',
                 'METHOD:PUBLISH',
                 'BEGIN:VTIMEZONE',
@@ -2646,14 +2687,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 'DTSTAMP:' + timestamp,
                 'DTSTART;TZID=Europe/Berlin:20261231T210000',
                 'DTEND;TZID=Europe/Berlin:20270101T050000',
-                'SUMMARY:MIDNIGHT 2027 - New Year’s Eve',
+                'SUMMARY:THE GRAND COUNTDOWN 2027 - New Year’s Eve',
                 'LOCATION:' + location,
                 'DESCRIPTION:' + description,
                 'URL:https://sign-up.partybag.com/index-dev.html',
                 'STATUS:CONFIRMED',
                 'BEGIN:VALARM',
                 'ACTION:DISPLAY',
-                'DESCRIPTION:MIDNIGHT 2027 is in three days.',
+                'DESCRIPTION:THE GRAND COUNTDOWN 2027 is in three days.',
                 'TRIGGER:-P3D',
                 'END:VALARM',
                 'END:VEVENT',
@@ -4969,7 +5010,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const makePage = (items, mode, config) =>
                 '<section class="print-page ' + mode + '">' +
                     '<header class="page-header">' +
-                        '<h1>MIDNIGHT 2027 - Guest List</h1>' +
+                        '<h1>THE GRAND COUNTDOWN 2027 - Guest List</h1>' +
                     '</header>' +
                     rowsToColumnHtml(items, config, mode) +
                 '</section>';
@@ -4991,7 +5032,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             const printDocument = '<!doctype html><html><head><meta charset="utf-8">' +
-                '<title>MIDNIGHT 2027 - Guest List</title>' +
+                '<title>THE GRAND COUNTDOWN 2027 - Guest List</title>' +
                 '<style>' +
                 '@page{size:A4 ' + selected.orientation + ';margin:' + pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm}' +
                 '*{box-sizing:border-box}' +
