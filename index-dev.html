@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="THE GRAND COUNTDOWN 2027 – high-energy New Year’s Eve in Munich. Reserve the €25 early-bird entrance price and pay at the door. Walk-ins €35, subject to availability.">
+    <meta name="description" content="THE GRAND COUNTDOWN 2027 – high-energy New Year’s Eve in Munich. Join the invitation-only VIP list and reserve the €25 entrance rate. Pay at the door. Walk-ins €35, subject to availability.">
 
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sign-up.partybag.com/" />
     <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
-    <meta property="og:description" content="High-energy New Year’s Eve in Munich. Reserve the €25 early-bird entrance price and pay at the door. Walk-ins €35, subject to availability." />
+    <meta property="og:description" content="High-energy New Year’s Eve in Munich. Join the invitation-only VIP list and reserve the €25 entrance rate. Pay at the door. Walk-ins €35, subject to availability." />
     <meta property="og:image" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:secure_url" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -113,7 +113,7 @@
         /* High-energy countdown treatment */
         .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
         .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
-        .price-number { display:inline-block; white-space:nowrap; font-size:clamp(1.8rem,5vw,2.65rem); line-height:1.05; font-weight:800; letter-spacing:-.035em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
+        .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-divider { border-color:rgba(255,255,255,.16); }
         .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
@@ -707,11 +707,11 @@
         </section>
 
         <!-- Price reservation: no online payment; early-bird price is paid at the entrance. -->
-        <section class="price-lockup rounded-2xl p-5 sm:p-7 mb-7" aria-label="Early bird reserved entrance price 25 euros, payable at the entrance. Walk-in admission without reservation 35 euros, subject to availability.">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 items-center text-center">
-                <div><p class="text-xs uppercase tracking-[.16em] text-amber-200 font-bold mb-2">INVITATION-ONLY · VIP ACCESS</p><p class="price-number">€25</p><p class="price-note mt-3"><strong class="text-white">Your VIP invitation secures this exclusive entrance price.</strong><br>Pay at the entrance on arrival. No advance payment.</p></div>
-                <div class="hidden sm:block border-l price-divider h-28"></div><div class="sm:hidden border-t price-divider"></div>
-                <div><p class="text-xs uppercase tracking-[.2em] text-gray-300 font-bold mb-2">WITHOUT RESERVATION</p><p class="price-number">€35</p><p class="price-note mt-3"><strong class="text-white">Walk-in admission</strong><br>For guests arriving without a reservation, subject to availability.</p></div>
+        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" aria-label="Invitation-only VIP list rate 25 euros, reserved by registration and payable at the entrance. Walk-in admission 35 euros, subject to availability.">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center text-center">
+                <div><p class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">VIP LIST · INVITATION ONLY</p><p class="price-number">€25</p><p class="price-note mt-2"><strong class="text-white">Reserve your VIP rate now.</strong><br>Registration secures €25. Pay at the entrance.</p></div>
+                <div class="hidden sm:block border-l price-divider h-20"></div><div class="sm:hidden border-t price-divider"></div>
+                <div><p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">WALK-IN · NO RESERVATION</p><p class="price-number">€35</p><p class="price-note mt-2"><strong class="text-white">Standard door admission</strong><br>Subject to availability.</p></div>
             </div>
         </section>
 
@@ -719,7 +719,7 @@
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             <div id="rsvpIntro" class="text-center mb-7">
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the VIP List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Request your invitation to the VIP list. Your place and exclusive entrance rate are confirmed with your registration QR code. Payment is collected at the door.</p>
+                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register now to secure the €25 VIP list rate. Your registration QR code confirms your place and the price to be paid at the entrance.</p>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
@@ -1175,7 +1175,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.002</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.003</p>
         </div>
     </footer>
 
