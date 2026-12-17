@@ -113,7 +113,7 @@
         /* High-energy countdown treatment */
         .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
         .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
-        .price-number { font-size:clamp(2.5rem,7vw,3.8rem); line-height:1; font-weight:900; letter-spacing:-.05em; color:#ffe4a0; text-shadow:0 0 22px rgba(255,196,76,.22); }
+        .price-number { display:inline-block; white-space:nowrap; font-size:clamp(1.8rem,5vw,2.65rem); line-height:1.05; font-weight:800; letter-spacing:-.035em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-divider { border-color:rgba(255,255,255,.16); }
         .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
@@ -699,7 +699,7 @@
             </div>
             <div class="border-t border-gold/25 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                    <h3 class="font-serif text-lg text-gold uppercase tracking-wider">Early Bird · €25</h3>
+                    <h3 class="font-serif text-lg text-gold uppercase tracking-wider">VIP Invitation Includes</h3>
                     <p class="text-gray-200 text-sm leading-relaxed">Welcome drink · Self-service cloakroom · Snacks</p>
                 </div>
                 <span class="text-xs uppercase tracking-wider text-gray-300">Gala Chic</span>
@@ -709,7 +709,7 @@
         <!-- Price reservation: no online payment; early-bird price is paid at the entrance. -->
         <section class="price-lockup rounded-2xl p-5 sm:p-7 mb-7" aria-label="Early bird reserved entrance price 25 euros, payable at the entrance. Walk-in admission without reservation 35 euros, subject to availability.">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 items-center text-center">
-                <div><p class="text-xs uppercase tracking-[.2em] text-amber-200 font-bold mb-2">EARLY BIRD · RESERVED PRICE</p><p class="price-number">€25</p><p class="price-note mt-3"><strong class="text-white">Register now to secure this price.</strong><br>Pay €25 at the entrance when you arrive. No advance payment.</p></div>
+                <div><p class="text-xs uppercase tracking-[.16em] text-amber-200 font-bold mb-2">INVITATION-ONLY · VIP ACCESS</p><p class="price-number">€25</p><p class="price-note mt-3"><strong class="text-white">Your VIP invitation secures this exclusive entrance price.</strong><br>Pay at the entrance on arrival. No advance payment.</p></div>
                 <div class="hidden sm:block border-l price-divider h-28"></div><div class="sm:hidden border-t price-divider"></div>
                 <div><p class="text-xs uppercase tracking-[.2em] text-gray-300 font-bold mb-2">WITHOUT RESERVATION</p><p class="price-number">€35</p><p class="price-note mt-3"><strong class="text-white">Walk-in admission</strong><br>For guests arriving without a reservation, subject to availability.</p></div>
             </div>
@@ -719,7 +719,7 @@
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             <div id="rsvpIntro" class="text-center mb-7">
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the VIP List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register to reserve the €25 early-bird entrance price. Pay at the door with your registration QR code. No online payment is required.</p>
+                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Request your invitation to the VIP list. Your place and exclusive entrance rate are confirmed with your registration QR code. Payment is collected at the door.</p>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
@@ -730,7 +730,7 @@
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
-                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Reserve €25 Early Bird</button>
+                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Request VIP Invitation</button>
                 <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
@@ -1175,7 +1175,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.001</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.002</p>
         </div>
     </footer>
 
