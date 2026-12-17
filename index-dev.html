@@ -1199,7 +1199,7 @@
 
     <footer class="relative z-10 text-center px-4 py-7 border-t border-gold/20 bg-black/45 text-xs text-gray-300">
         <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
-            <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> Questions? Contact your event organiser on WhatsApp</a>
+            <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> <span id="whatsapp-contact-label">Questions? Contact your event organiser on WhatsApp</span></a>
         </div>
         <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
         <p class="mt-1">Steigenberger Hotel München</p>
@@ -1207,7 +1207,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.012</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.013</p>
         </div>
     </footer>
 
@@ -2760,7 +2760,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Personal VIP links can also route to the referring organiser.
         // Add names here only when that organiser should receive direct guest questions.
         const VIP_REFERRAL_CONTACTS = {
-            ARI: '4917681117359'
+            ARI: { name: 'Ari', whatsapp: '4917681117359' }
         };
         const invitationCodeConfig = INVITATION_CODE_CONFIG[invitationCode] || null;
         const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
@@ -2770,12 +2770,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Show a generic WhatsApp contact action only when the invitation identifies
         // an organiser. Standard visitors without a valid code/referral see no contact number.
         const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
-        const referralWhatsapp = VIP_REFERRAL_CONTACTS[referralContactKey] || '';
-        const organiserWhatsapp = invitationCodeConfig?.whatsapp || referralWhatsapp;
+        const referralContact = VIP_REFERRAL_CONTACTS[referralContactKey] || null;
+        const organiserContact = referralContact || invitationCodeConfig || null;
+        const organiserWhatsapp = organiserContact?.whatsapp || '';
         if (hasValidInvitationOffer && organiserWhatsapp) {
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
+            const contactLabel = document.getElementById('whatsapp-contact-label');
             contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+            if (organiserContact.name) {
+                contactLabel.textContent = 'Questions? Contact ' + organiserContact.name + ', your event organiser, on WhatsApp';
+            }
             contactSection.classList.remove('hidden');
         }
 
