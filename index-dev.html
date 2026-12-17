@@ -697,12 +697,36 @@
                     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85" alt="DJ performing to a crowd in a dramatic club setting" loading="lazy" decoding="async">
                 </figure>
             </div>
-            <div class="border-t border-gold/25 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div>
-                    <h3 class="font-serif text-lg text-gold uppercase tracking-wider">Included with every admission</h3>
-                    <p class="text-gray-200 text-sm leading-relaxed">Welcome drink · Self-service cloakroom · Snacks</p>
+            <div class="border-t border-gold/25 pt-5 mt-1">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold mb-1">THE NIGHT, TAKEN CARE OF</p>
+                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">More than a midnight countdown</h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5 w-fit">Dress code · Gala Chic</span>
                 </div>
-                <span class="text-xs uppercase tracking-wider text-gray-300">Gala Chic</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Welcome drink</p>
+                        <p class="text-gray-400 text-xs mt-1">Start the night in style</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Curated snacks</p>
+                        <p class="text-gray-400 text-xs mt-1">Bites throughout the evening</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Cloakroom</p>
+                        <p class="text-gray-400 text-xs mt-1">Self-service wardrobe</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-hotel" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Hotel setting</p>
+                        <p class="text-gray-400 text-xs mt-1">An upscale Munich venue</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -726,7 +750,7 @@
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             <div id="rsvpIntro" class="text-center mb-7">
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register in advance to secure your place at €35. Payment is due at the entrance.</p>
+                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register in advance to secure your place on the private guest list. Payment is due at the entrance.</p>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
@@ -1183,7 +1207,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.009</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.010</p>
         </div>
     </footer>
 
@@ -2739,7 +2763,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         } else {
             const rsvpIntro = document.getElementById('rsvpIntro');
             rsvpIntro.querySelector('h2').textContent = 'Reserve Your Admission';
-            rsvpIntro.querySelector('p').textContent = 'Register now to secure your admission at €35. Pay at the entrance.';
+            rsvpIntro.querySelector('p').textContent = 'Register in advance to secure your place on the private guest list. Payment is due at the entrance.';
         }
 
         if (hasValidInvitationOffer) {
