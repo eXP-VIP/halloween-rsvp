@@ -85,9 +85,63 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // Accept only one of the explicitly recognized public RSVP payload shapes.
+    // Validate the current RSVP schema, including the immutable referral and ticket-price snapshot.
+    function isCurrentPublicRsvpCreate() {
+      return request.resource.data.keys().hasAll([
+          'name', 'firstName', 'lastName', 'invitedBy', 'referralText',
+          'invitationCode', 'registrationChannel', 'officialInterNationsEvent',
+          'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
+          'discountedPriceAtRegistration', 'pricePhase', 'priceType',
+          'checkedIn', 'checkedInAt', 'paid', 'paidAt',
+          'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'name', 'firstName', 'lastName', 'invitedBy', 'referralText',
+          'invitationCode', 'registrationChannel', 'officialInterNationsEvent',
+          'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
+          'discountedPriceAtRegistration', 'pricePhase', 'priceType',
+          'checkedIn', 'checkedInAt', 'paid', 'paidAt',
+          'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.firstName is string
+        && request.resource.data.firstName.size() >= 1
+        && request.resource.data.firstName.size() <= 80
+        && request.resource.data.lastName is string
+        && request.resource.data.lastName.size() <= 120
+        && request.resource.data.invitedBy is string
+        && request.resource.data.invitedBy.size() <= 120
+        && request.resource.data.referralText is string
+        && request.resource.data.referralText.size() <= 120
+        && request.resource.data.invitationCode is string
+        && request.resource.data.invitationCode.size() <= 20
+        && request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code', 'website']
+        && request.resource.data.officialInterNationsEvent is bool
+        && request.resource.data.registrationPrice is number
+        && request.resource.data.registrationPrice >= 0
+        && request.resource.data.amountDue == request.resource.data.registrationPrice
+        && request.resource.data.fullPriceAtRegistration is number
+        && request.resource.data.fullPriceAtRegistration >= 0
+        && request.resource.data.discountedPriceAtRegistration is number
+        && request.resource.data.discountedPriceAtRegistration >= 0
+        && request.resource.data.pricePhase is string
+        && request.resource.data.pricePhase.size() <= 60
+        && request.resource.data.priceType in ['full', 'discounted']
+        && request.resource.data.checkedIn == false
+        && request.resource.data.checkedInAt == null
+        && request.resource.data.paid == false
+        && request.resource.data.paidAt == null
+        && request.resource.data.welcomeDrinkChipIssued == false
+        && request.resource.data.guestType in ['friend', 'rsvp']
+        && request.resource.data.source == 'website'
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // Accept explicitly recognized legacy and current public RSVP payload shapes.
     function isPublicRsvpCreate() {
-      return isLegacyPublicRsvpCreate() || isFullPublicRsvpCreate();
+      return isLegacyPublicRsvpCreate() || isFullPublicRsvpCreate() || isCurrentPublicRsvpCreate();
     }
 
     // Restrict hotel staff updates to check-in-related fields; do not add payment or admin fields here.
@@ -251,7 +305,7 @@ service cloud.firestore {
     // Registration availability is public; all other event settings remain staff-only.
     match /event_settings/{settingId} {
       // Public entry-page copy is readable by visitors; all other settings remain staff-only.
-      allow get: if isActiveStaff() || settingId in ['registration', 'public_page'];
+      allow get: if isActiveStaff() || settingId in ['registration', 'public_page', 'pricing'];
       allow list: if isActiveStaff();
       allow create: if isAdmin() || (settingId == 'registration' && publicRegistrationCounterCreate());
       allow update: if isAdmin() || (settingId == 'registration' && publicRegistrationCounterUpdate());
