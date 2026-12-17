@@ -1289,7 +1289,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.007</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.008</p>
         </div>
     </footer>
 
@@ -3021,7 +3021,50 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             else { qr.textContent = 'QR code unavailable. Refresh this page to retry.'; qr.className = 'text-red-700 text-xs p-4'; }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
-        document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', () => window.print());
+        /** Print only the ticket in a dedicated A4 document; keep the ticket to roughly one-third page height. */
+        function printGuestTicket() {
+            const ticket = document.getElementById('guestTicketCard');
+            if (!ticket) return;
+            const printWindow = window.open('', '_blank', 'width=900,height=700');
+            if (!printWindow) {
+                alert('Please allow pop-ups to save your ticket as a PDF.');
+                return;
+            }
+            const ticketMarkup = ticket.outerHTML;
+            printWindow.document.open();
+            printWindow.document.write(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>THE GRAND COUNTDOWN 2027 - Ticket</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 210mm; min-height: 297mm; font-family: Arial, Helvetica, sans-serif; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ticket-sheet { width: 190mm; height: 95mm; margin: 0; padding: 7mm 9mm; overflow: hidden; color: #fff; background: linear-gradient(145deg,#10101b 0%,#171329 58%,#101b2a 100%); border: 1px solid #c9a85d; }
+#guestTicketCard { width: 190mm; height: 95mm; margin: 0; padding: 7mm 9mm; border: 1px solid rgba(228,193,111,.8); border-radius: 3mm; background: linear-gradient(145deg,#10101b 0%,#171329 58%,#101b2a 100%); color: #fff; overflow: hidden; }
+#guestTicketCard > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid rgba(228,193,111,.3); padding-bottom:3mm; }
+#guestTicketCard > div:first-child p { margin:0 0 1mm; color:#e8cf91; font-size:8pt; letter-spacing:2px; text-transform:uppercase; }
+#guestTicketCard h3 { margin:0; color:#fff0c4; font-family:Georgia,serif; font-size:17pt; }
+#guestTicketCard > div:nth-child(2) { padding:3mm 0; }
+#ticketGuestName { margin:0; font-family:Georgia,serif; font-size:21pt; }
+#guestTicketCard .grid { display:grid; grid-template-columns:1fr 1fr; gap:2mm 5mm; border-top:1px solid rgba(228,193,111,.25); border-bottom:1px solid rgba(228,193,111,.25); padding:3mm 0; }
+#guestTicketCard .col-span-2 { grid-column:1 / -1; }
+#guestTicketCard .ticket-detail-label { margin:0; color:#c6bda9; font-size:7pt; letter-spacing:1.4px; text-transform:uppercase; }
+#guestTicketCard .ticket-detail-value { margin:1mm 0 0; color:#fff; font-size:10pt; }
+#guestTicketCard > div:nth-child(4) { display:flex; justify-content:space-between; align-items:flex-end; padding:3mm 0; }
+#ticketAmountDue { margin:1mm 0 0; color:#f0d48a; font-family:Georgia,serif; font-size:20pt; }
+#guestTicketQr { display:flex; justify-content:center; align-items:center; min-width:30mm; }
+#guestTicketQr img, #guestTicketQr canvas { display:block; width:27mm !important; height:27mm !important; }
+#guestTicketCard > div:nth-child(5) { display:flex; justify-content:flex-end; align-items:center; gap:5mm; background:#fff; border-radius:2mm; padding:2mm 4mm; color:#222; }
+#guestTicketCard > div:nth-child(5) p { margin:0; color:#333; font-size:7pt; }
+@media screen { body { background:#eee; } #guestTicketCard { margin:0; } }
+</style></head><body>${ticketMarkup}</body></html>`);
+            printWindow.document.close();
+            printWindow.onload = () => {
+                printWindow.focus();
+                printWindow.print();
+            };
+        }
+        document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', printGuestTicket);
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
         function showSubmittedGuest(guest, documentId) {
