@@ -735,7 +735,7 @@
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
                 <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
-                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE · INVITATION ONLY</p>
+                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE</p>
                     <p class="price-number">€25</p>
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
@@ -1207,7 +1207,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.023</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.024</p>
         </div>
     </footer>
 
@@ -2792,8 +2792,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             document.getElementById('rsvpIntro').querySelector('h2').textContent = 'Join the VIP List';
             document.getElementById('submitBtn').textContent = 'Join the VIP List';
             document.getElementById('vipPriceLabel').textContent = referralInviter
-                ? 'PHASE 1 VIP EARLY BIRD'
-                : 'PHASE 1 VIP CODE · INVITATION ONLY';
+                ? 'PHASE 1 VIP'
+                : 'PHASE 1 VIP CODE';
             document.getElementById('priceOptions').classList.remove('grid-cols-1');
             document.getElementById('priceOptions').classList.add('grid-cols-2');
             document.getElementById('walkInPrice').classList.remove('max-w-sm', 'mx-auto');
