@@ -1012,6 +1012,20 @@
                     <!-- Destructive admin utility: restore replaces the supported event collections and must remain admin-only and confirmation-gated. -->
                     
 
+                    <section id="referralPerformancePanel" class="staff-panel mb-4">
+                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance</h4><span class="staff-panel__meta">Registrations attributed to each inviter</span></div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralTotalCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Referred guests</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralInviterCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Inviters</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookingValue" class="text-xl font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Booking value</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralPaidRevenue" class="text-xl font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Revenue collected</p></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
+                        <div class="overflow-x-auto"><table class="w-full min-w-[620px] text-xs text-gray-200">
+                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th></tr></thead>
+                            <tbody id="referralPerformanceRows"><tr><td colspan="5" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
+                        </table></div>
+                    </section>
                     <p id="guestlistError" class="text-red-300 text-sm hidden mb-3">Could not load the guest list. Check the database connection and access rules.</p>
                     <section id="hotelCheckInPanel" class="staff-panel">
                     <div class="staff-panel__header">
@@ -3624,6 +3638,55 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
+        /** Aggregate referral registrations by inviter from persisted records, independently of temporary test-mode overrides. */
+        function renderReferralPerformanceReport(snapshot) {
+            const panel = document.getElementById('referralPerformancePanel');
+            if (!panel) return;
+            panel.classList.toggle('hidden', currentStaffRole !== 'admin');
+            if (currentStaffRole !== 'admin' || !snapshot) return;
+            const referredGuests = new Map();
+            snapshot.docs.forEach((doc) => {
+                const data = doc.data() || {};
+                if (isImportedMemberRecord(data)) return;
+                const inviter = String(data.invitedBy || '').trim();
+                const guestKey = normalizeGuestName(data.name) || doc.id;
+                const inviterKey = normalizeGuestName(inviter);
+                if (!inviterKey || !guestKey || inviterKey === guestKey) return;
+                const rawPrice = data.amountDue != null ? data.amountDue : data.registrationPrice != null ? data.registrationPrice : data.fullPriceAtRegistration != null ? data.fullPriceAtRegistration : 0;
+                const parsedPrice = Number(rawPrice);
+                const bookingValue = Number.isFinite(parsedPrice) ? parsedPrice : 0;
+                const paid = data.paid === true;
+                const parsedPaid = Number(data.amountPaid);
+                const paidValue = paid ? (data.amountPaid != null && Number.isFinite(parsedPaid) ? parsedPaid : bookingValue) : 0;
+                const existing = referredGuests.get(guestKey);
+                if (!existing || !existing.inviterKey) referredGuests.set(guestKey, { inviter, inviterKey, bookingValue, paid, paidValue });
+            });
+            const inviters = new Map();
+            referredGuests.forEach((guest) => {
+                let item = inviters.get(guest.inviterKey);
+                if (!item) { item = { name: guest.inviter, referrals: 0, paid: 0, bookingValue: 0, paidValue: 0 }; inviters.set(guest.inviterKey, item); }
+                item.referrals++; if (guest.paid) item.paid++;
+                item.bookingValue += guest.bookingValue; item.paidValue += guest.paidValue;
+            });
+            const rows = Array.from(inviters.values()).sort((a,b) => b.bookingValue-a.bookingValue || b.referrals-a.referrals || a.name.localeCompare(b.name));
+            const totalBooking = rows.reduce((sum,item) => sum+item.bookingValue,0);
+            const totalPaid = rows.reduce((sum,item) => sum+item.paidValue,0);
+            const setText = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+            setText('referralTotalCount',referredGuests.size.toLocaleString('de-DE'));
+            setText('referralInviterCount',rows.length.toLocaleString('de-DE'));
+            setText('referralBookingValue',formatEuro(totalBooking));
+            setText('referralPaidRevenue',formatEuro(totalPaid));
+            const body=document.getElementById('referralPerformanceRows'); if(!body) return;
+            body.replaceChildren();
+            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=5; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
+            rows.forEach((item) => {
+                const tr=document.createElement('tr'); tr.className='border-b border-white/5';
+                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue)];
+                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
+                body.appendChild(tr);
+            });
+        }
+
         /** Subscribe to workflow settings, pricing settings and guest changes, caching snapshots for consistent renders. */
         // Live subscriptions retain unsubscribe handles so they can be stopped when a staff session ends.
         function loadLiveGuestlist() {
@@ -3702,6 +3765,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             guestlistSnapshotHandler = (snapshot) => {
                 try {
                 cachedGuestSnapshot = snapshot;
+                renderReferralPerformanceReport(snapshot);
                 const effectiveGuestDocs = snapshot.docs.map(makeEffectiveGuestDoc);
                 cachedGuestDocs = effectiveGuestDocs;
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
