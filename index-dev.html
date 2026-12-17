@@ -1608,7 +1608,7 @@
             const raw = value || {};
             const amount = (candidate, fallback) => {
                 const n = Number(candidate);
-                return Number.isFinite(n) && n >= 0 ? Math.round(n) : fallback;
+                return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
             };
             const normalizeRule = (tier) => {
                 const fallback = DEFAULT_PRICING.drinkRules[tier];
@@ -1739,8 +1739,11 @@
         /** Calculate the amount due from the guest tier, configured drink rules and earned-drink status. */
         function calculateGuestCharge(data, welcomeDrinkEarned) {
             const tier = getGuestTier(data);
-            const basePrice = Number(pricingSettings.basePrices[tier] || 0);
-            const drinkRule = pricingSettings.drinkRules[tier] || { mode: 'not_allowed', price: 0 };
+            const hasLockedRegistrationPrice = data && Number.isFinite(Number(data.registrationPrice));
+            const basePrice = hasLockedRegistrationPrice ? Number(data.registrationPrice) : Number(pricingSettings.basePrices[tier] || 0);
+            const drinkRule = pricingSettings.officialInterNationsEvent
+                ? (pricingSettings.drinkRules[tier] || { mode: 'not_allowed', price: 0 })
+                : { mode: 'not_allowed', price: 0 };
             const upgradeSelected = Boolean(data && data.welcomeDrinkUpgradeSelected);
             const upgradeCharge = drinkRule.mode === 'upgrade' && upgradeSelected && !welcomeDrinkEarned
                 ? Number(drinkRule.price || 0) : 0;
@@ -1969,7 +1972,7 @@
                     const amount = (id, label) => {
                         const n = Number(document.getElementById(id).value);
                         if (!Number.isFinite(n) || n < 0) throw new Error(label + ' must be zero or a positive amount.');
-                        return Math.round(n);
+                        return Math.round(n * 100) / 100;
                     };
                     const whole = (id, label) => {
                         const n = Number(document.getElementById(id).value);
