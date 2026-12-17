@@ -2768,8 +2768,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const hasValidInvitationCode = Boolean(invitationCodeConfig);
         const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
 
-        // Show a generic WhatsApp contact action only when the invitation identifies
-        // an organiser. Standard visitors without a valid code/referral see no contact number.
+        // Show WhatsApp contact only when this page resolves to a real contact number.
+        // Name the contact only when that exact page links directly to the named organiser.
         const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
         const referralContact = VIP_REFERRAL_CONTACTS[referralContactKey] || null;
         const organiserContact = referralContact || invitationCodeConfig || null;
@@ -2806,7 +2806,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const invitationDisplay = document.getElementById('referralInviterDisplay');
             invitationDisplay.textContent = referralInviter
                 ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
-                : 'Your ' + invitationCodeLabel + ' offer is recognised.';
+                : 'Your ' + invitationCodeLabel + ' code is valid.';
             invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
             invitationDisplay.classList.remove('hidden');
         }
