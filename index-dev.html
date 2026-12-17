@@ -706,11 +706,19 @@
             </div>
         </section>
 
-        <!-- Price reservation: no online payment; early-bird price is paid at the entrance. -->
-        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" aria-label="Invitation-only VIP list rate 25 euros, reserved by registration and payable at the entrance. Walk-in admission 35 euros, subject to availability.">
-            <div class="grid grid-cols-2 gap-3 sm:gap-6 items-stretch text-center">
-                <div class="min-w-0 flex flex-col justify-center px-1 sm:px-4"><p class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">VIP LIST · INVITATION ONLY</p><p class="price-number">€25</p><p class="price-note mt-2"><strong class="text-white">Reserve your VIP rate now.</strong><br>Registration secures €25. Pay at the entrance.</p></div>
-                <div class="min-w-0 flex flex-col justify-center border-l price-divider pl-3 sm:pl-6 pr-1 sm:pr-4"><p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">WALK-IN · NO RESERVATION</p><p class="price-number">€35</p><p class="price-note mt-2"><strong class="text-white">Standard door admission</strong><br>Subject to availability.</p></div>
+        <!-- Pricing is invitation-aware: only a valid VIP invitation or InterNations code unlocks the €25 reservation offer. -->
+        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Standard walk-in admission 35 euros. Valid VIP invitations and InterNations codes unlock the 25 euro reserved rate.">
+            <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
+                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
+                    <p class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">VIP LIST · INVITATION ONLY</p>
+                    <p class="price-number">€25</p>
+                    <p class="price-note mt-2"><strong class="text-white">Reserve your VIP rate now.</strong><br>Registration reserves your €25 rate. Pay at the entrance.</p>
+                </div>
+                <div id="walkInPrice" class="min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
+                    <p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">WALK-IN · NO RESERVATION</p>
+                    <p class="price-number">€35</p>
+                    <p class="price-note mt-2"><strong class="text-white">Standard door admission</strong><br>Subject to availability.</p>
+                </div>
             </div>
         </section>
 
@@ -1175,7 +1183,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.006</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.007</p>
         </div>
     </footer>
 
@@ -2719,7 +2727,22 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const invitationContext = getInvitationContext();
         const referralInviter = invitationContext.vip;
         const invitationCode = invitationContext.code;
-        if (referralInviter || invitationCode === 'IN') {
+        const hasValidInvitationOffer = Boolean(referralInviter) || invitationCode === 'IN';
+
+        // Show the €25 reserved rate only for a personal VIP invitation or recognised InterNations code.
+        // Standard visitors see the €35 walk-in price alone.
+        if (hasValidInvitationOffer) {
+            document.getElementById('vipPriceOffer').classList.remove('hidden');
+            document.getElementById('priceOptions').classList.remove('grid-cols-1');
+            document.getElementById('priceOptions').classList.add('grid-cols-2');
+            document.getElementById('walkInPrice').classList.remove('max-w-sm', 'mx-auto');
+        } else {
+            const rsvpIntro = document.getElementById('rsvpIntro');
+            rsvpIntro.querySelector('h2').textContent = 'Reserve Your Admission';
+            rsvpIntro.querySelector('p').textContent = 'Register in advance and pay €35 at the entrance. Walk-in admission is subject to availability.';
+        }
+
+        if (hasValidInvitationOffer) {
             // Do not ask invited guests to enter an inviter manually. Store the invitation
             // source silently and present the appropriate guest-facing explanation.
             document.getElementById('guestInviterField').remove();
