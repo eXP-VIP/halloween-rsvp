@@ -1108,7 +1108,24 @@
                         </div>
                         <p id="internationsImportStatus" role="status" aria-live="polite" class="text-xs text-gray-200 mt-3"></p>
                     </section>
-                        <section id="databaseBackupPanel" class="staff-panel hidden" aria-labelledby="databaseBackupHeading">
+                        <section id="bulkGuestDeletePanel" class="staff-panel mb-4" aria-labelledby="bulkGuestDeleteHeading">
+                        <div class="staff-panel__header">
+                            <h4 id="bulkGuestDeleteHeading" class="staff-panel__title">Bulk guest removal</h4>
+                            <span id="bulkGuestDeleteTotal" class="staff-panel__meta">0 records</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mb-3">Select individual records or search and select all matching results. This includes RSVP and imported member records, regardless of check-in or payment status. Deletion is permanent. Download a database backup first if you may need these records again.</p>
+                        <input id="bulkGuestSearch" type="search" class="form-field text-sm mb-3" placeholder="Search by guest name, email or country..." aria-label="Search guest records for bulk deletion">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <label class="flex items-center gap-2 text-xs text-gray-100"><input id="bulkGuestSelectAll" type="checkbox" class="accent-amber-300"> Select all matching records</label>
+                            <span id="bulkGuestSelectedCount" class="text-xs text-amber-100" aria-live="polite">0 selected</span>
+                        </div>
+                        <div id="bulkGuestDeleteList" class="space-y-2 max-h-80 overflow-y-auto pr-1 rounded-lg border border-gold/15 bg-black/20 p-2"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+                            <p id="bulkGuestDeleteStatus" class="text-xs text-gray-300" role="status" aria-live="polite">Select records to remove.</p>
+                            <button type="button" id="bulkGuestDeleteButton" class="rounded border border-red-500/50 bg-red-950/60 px-4 py-2 text-xs font-semibold tracking-wider text-red-100 hover:bg-red-900/70" disabled>DELETE SELECTED</button>
+                        </div>
+                    </section>
+                    <section id="databaseBackupPanel" class="staff-panel hidden" aria-labelledby="databaseBackupHeading">
                         <div class="staff-panel__header">
                             <h4 id="databaseBackupHeading" class="staff-panel__title">Database Backup & Restore</h4>
                         </div>
@@ -1207,7 +1224,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.024</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.025</p>
         </div>
     </footer>
 
@@ -4363,6 +4380,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.getElementById('noInternationsReferralPending').classList.toggle('hidden', referralPendingGuests.length > 0);
                 document.getElementById('noInternationsPaid').classList.toggle('hidden', paidGuests.length > 0);
                 renderInternationsImportPreview();
+                renderBulkGuestManager();
                 applyGuestSorts();
                 filterHotelGuests();
                 filterPaymentGuests();
@@ -4563,6 +4581,105 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
             }
         }
+
+        // Admin bulk deletion operates on exact Firestore document IDs; search selection is limited to matching rows.
+        const bulkGuestSelectedIds = new Set();
+        function getBulkGuestMatches() {
+            const query = (document.getElementById('bulkGuestSearch')?.value || '').trim().toLocaleLowerCase();
+            return cachedGuestDocs.filter((doc) => {
+                const data = doc.data() || {};
+                const haystack = [data.name, data.email, data.country, data.invitedBy, data.memberId]
+                    .map(value => String(value || '').toLocaleLowerCase()).join(' ');
+                return !query || haystack.includes(query);
+            });
+        }
+        function renderBulkGuestManager() {
+            const list = document.getElementById('bulkGuestDeleteList');
+            if (!list) return;
+            const matches = getBulkGuestMatches();
+            const validIds = new Set(cachedGuestDocs.map(doc => doc.id));
+            Array.from(bulkGuestSelectedIds).forEach(id => { if (!validIds.has(id)) bulkGuestSelectedIds.delete(id); });
+            list.replaceChildren();
+            matches.forEach((doc) => {
+                const data = doc.data() || {};
+                const row = document.createElement('label');
+                row.className = 'flex items-center gap-3 rounded border border-gold/10 bg-black/20 px-3 py-2 text-xs text-gray-100 cursor-pointer';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'accent-amber-300 shrink-0';
+                checkbox.checked = bulkGuestSelectedIds.has(doc.id);
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) bulkGuestSelectedIds.add(doc.id);
+                    else bulkGuestSelectedIds.delete(doc.id);
+                    renderBulkGuestManager();
+                });
+                const name = document.createElement('span');
+                name.className = 'min-w-0 flex-1 truncate';
+                name.textContent = sanitizeGuestDisplayName(data.name) || '(Unnamed guest)';
+                const meta = document.createElement('span');
+                meta.className = 'text-[10px] text-gray-400 shrink-0';
+                meta.textContent = isImportedMemberRecord(data) ? 'Imported member' : 'RSVP';
+                row.append(checkbox, name, meta);
+                list.appendChild(row);
+            });
+            const selectedCount = bulkGuestSelectedIds.size;
+            const selectedCountNode = document.getElementById('bulkGuestSelectedCount');
+            const totalNode = document.getElementById('bulkGuestDeleteTotal');
+            const selectAll = document.getElementById('bulkGuestSelectAll');
+            const deleteButton = document.getElementById('bulkGuestDeleteButton');
+            if (selectedCountNode) selectedCountNode.textContent = selectedCount + ' selected';
+            if (totalNode) totalNode.textContent = cachedGuestDocs.length + ' records';
+            if (selectAll) {
+                selectAll.checked = matches.length > 0 && matches.every(doc => bulkGuestSelectedIds.has(doc.id));
+                selectAll.indeterminate = matches.some(doc => bulkGuestSelectedIds.has(doc.id)) && !selectAll.checked;
+                selectAll.disabled = matches.length === 0;
+            }
+            if (deleteButton) deleteButton.disabled = selectedCount === 0;
+            if (!matches.length) list.textContent = 'No matching guest records.';
+        }
+        async function deleteSelectedGuests() {
+            if (currentStaffRole !== 'admin') return;
+            if (!db) {
+                setAdminStatus('bulkGuestDeleteStatus', 'The guest database is not connected.', true);
+                return;
+            }
+            if (!eventCheckInActive) {
+                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is disabled in DEV/test mode. It will be available only when the live event check-in mode is active.', true);
+                return;
+            }
+            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!targets.length) return;
+            const confirmed = window.confirm(
+                'PERMANENTLY DELETE ' + targets.length + ' selected guest record(s)? This includes RSVP and imported member records, including paid or checked-in guests. This cannot be undone.\n\nDownload a database backup first if you may need these records.'
+            );
+            if (!confirmed) return;
+            const button = document.getElementById('bulkGuestDeleteButton');
+            if (button) button.disabled = true;
+            setAdminStatus('bulkGuestDeleteStatus', 'Deleting ' + targets.length + ' selected records…', false);
+            try {
+                for (let start = 0; start < targets.length; start += 400) {
+                    const batch = db.batch();
+                    targets.slice(start, start + 400).forEach(doc => batch.delete(db.collection('halloween_guests').doc(doc.id)));
+                    await batch.commit();
+                }
+                targets.forEach(doc => bulkGuestSelectedIds.delete(doc.id));
+                setAdminStatus('bulkGuestDeleteStatus', targets.length + ' record(s) deleted.', false);
+            } catch (error) {
+                console.error('Bulk guest deletion failed:', error);
+                setAdminStatus('bulkGuestDeleteStatus', 'Deletion failed. Check Firestore permissions. Some earlier batches may already have completed.', true);
+            } finally {
+                renderBulkGuestManager();
+            }
+        }
+        document.getElementById('bulkGuestSearch')?.addEventListener('input', renderBulkGuestManager);
+        document.getElementById('bulkGuestSelectAll')?.addEventListener('change', (event) => {
+            getBulkGuestMatches().forEach(doc => {
+                if (event.target.checked) bulkGuestSelectedIds.add(doc.id);
+                else bulkGuestSelectedIds.delete(doc.id);
+            });
+            renderBulkGuestManager();
+        });
+        document.getElementById('bulkGuestDeleteButton')?.addEventListener('click', deleteSelectedGuests);
 
         let guestSortBy = 'firstName';
         let paymentSortBy = 'timeOrder';
