@@ -1207,7 +1207,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.010</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.011</p>
         </div>
     </footer>
 
@@ -2709,8 +2709,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const errorMessage = document.getElementById('errorMessage');
         let lastSubmittedGuest = null;
 
-        // Invitation links support ?vip=Name for personal VIP passes and ?code=IN
-        // for the InterNations promotional offer. Hash variants survive query-string stripping.
+        // Invitation links support ?vip=Name for personal VIP passes and recognised ?code= values.
+        // Add future promotional codes to INVITATION_CODE_LABELS below. Hash variants remain supported.
         // Legacy ref/invitedBy links remain supported for previously distributed invitations.
         function decodeInvitationValue(value) {
             try { return decodeURIComponent(String(value || '').replace(/\\+/g, ' ')); }
@@ -2751,10 +2751,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const invitationContext = getInvitationContext();
         const referralInviter = invitationContext.vip;
         const invitationCode = invitationContext.code;
-        const hasValidInvitationOffer = Boolean(referralInviter) || invitationCode === 'IN';
+        // Keys are case-insensitive because getInvitationContext() normalises codes to uppercase.
+        // Add future codes here with the label guests should see on the page.
+        const INVITATION_CODE_LABELS = {
+            IN: 'InterNations',
+            INTERNATIONS: 'InterNations'
+        };
+        const invitationCodeLabel = INVITATION_CODE_LABELS[invitationCode] || '';
+        const hasValidInvitationCode = Boolean(invitationCodeLabel);
+        const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
 
-        // Show the €25 reserved rate only for a personal VIP invitation or recognised InterNations code.
-        // Standard visitors see the €35 walk-in price alone.
+        // Show the €25 reserved rate only for a personal VIP invitation or a recognised promotional code.
+        // Standard visitors see the €35 general guest-list price alone.
         if (hasValidInvitationOffer) {
             document.getElementById('vipPriceOffer').classList.remove('hidden');
             document.getElementById('priceOptions').classList.remove('grid-cols-1');
@@ -2773,7 +2781,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const invitationDisplay = document.getElementById('referralInviterDisplay');
             invitationDisplay.textContent = referralInviter
                 ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed. Register below to reserve your €25 rate.'
-                : 'Your InterNations offer is recognised. Register below to reserve your €25 rate.';
+                : 'Your ' + invitationCodeLabel + ' offer is recognised. Register below to reserve your €25 rate.';
             invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
             invitationDisplay.classList.remove('hidden');
         }
@@ -2804,7 +2812,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 lastName: nameParts.join(' '),
                 invitedBy: referralInviter || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
                 invitationCode: invitationCode || '',
-                registrationChannel: referralInviter ? 'personal_vip_invitation' : invitationCode === 'IN' ? 'internations_code' : 'website',
+                registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
                 checkedInAt: null,
                 paid: false,
