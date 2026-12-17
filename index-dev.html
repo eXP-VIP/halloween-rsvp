@@ -282,8 +282,10 @@
 
 
         #guestTicketCard { background:linear-gradient(145deg,#10101b 0%,#171329 58%,#101b2a 100%); border:1px solid rgba(228,193,111,.65); }
-        #guestTicketQr { display:flex; justify-content:center; align-items:center; min-height:170px; }
+        #guestTicketQr { display:flex; justify-content:center; align-items:center; }
         #guestTicketQr img, #guestTicketQr canvas { max-width:100%; height:auto; }
+        #guestTicketCard .ticket-detail-label { font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:#aaa6a0; }
+        #guestTicketCard .ticket-detail-value { font-size:11px; color:#fff; margin-top:2px; }
         @media print {
             @page { size: 90mm 150mm; margin: 5mm; }
             body * { visibility:hidden !important; }
@@ -777,26 +779,20 @@
                 <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
-                <p id="statusText" class="text-sm sm:text-base text-amber-100 leading-relaxed"></p>
-                <div id="guestSummary" class="hidden text-left mt-5 p-4 rounded-lg bg-black/30 border border-gold/20">
-                    <h3 class="font-serif text-xs uppercase tracking-[0.16em] text-gold mb-3">Details submitted</h3>
-                    <section id="guestTicketCard" class="mt-5 rounded-xl p-5 text-white">
-                        <div class="flex items-start justify-between gap-3 border-b border-amber-200/25 pb-3"><div><p class="text-[9px] uppercase tracking-[.24em] text-amber-200">New Year's Eve · Munich</p><h3 class="font-serif text-lg leading-tight text-amber-100 mt-1">THE GRAND COUNTDOWN 2027</h3></div><span class="text-[9px] uppercase tracking-widest text-amber-100 border border-amber-200/40 rounded px-2 py-1">Guest ticket</span></div>
-                        <div class="py-4"><p class="text-[9px] uppercase tracking-[.2em] text-gray-400">Admit one · Registered guest</p><p id="ticketGuestName" class="font-serif text-xl text-white mt-1 break-words"></p></div>
-                        <div class="grid grid-cols-2 gap-3 border-y border-amber-200/20 py-3 text-xs">
-                            <div><p class="text-[9px] uppercase tracking-widest text-gray-400">Date</p><p class="text-white mt-1">31 Dec 2026</p></div><div><p class="text-[9px] uppercase tracking-widest text-gray-400">Time</p><p class="text-white mt-1">21:00 – 04:00</p></div>
-                            <div class="col-span-2"><p class="text-[9px] uppercase tracking-widest text-gray-400">Venue</p><p class="text-white mt-1">Steigenberger Hotel München</p><p class="text-gray-300 text-[10px]">Berliner Straße 85 · 80805 München</p></div>
+                <p id="statusText" class="hidden"></p>
+                <div id="guestSummary" class="hidden text-left mt-2">
+                    <section id="guestTicketCard" class="rounded-xl p-3 sm:p-4 text-white">
+                        <div class="flex items-center justify-between gap-2 border-b border-amber-200/25 pb-2"><div><p class="text-[8px] uppercase tracking-[.2em] text-amber-200">New Year's Eve · Munich</p><h3 class="font-serif text-base leading-tight text-amber-100">THE GRAND COUNTDOWN 2027</h3></div><span class="text-[8px] uppercase tracking-widest text-amber-100 border border-amber-200/40 rounded px-2 py-1">Ticket</span></div>
+                        <div class="py-2"><p id="ticketGuestName" class="font-serif text-xl text-white break-words"></p></div>
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 border-y border-amber-200/20 py-2">
+                            <div><p class="ticket-detail-label">Date</p><p class="ticket-detail-value">31 Dec 2026</p></div><div><p class="ticket-detail-label">Time</p><p class="ticket-detail-value">21:00 – 04:00</p></div>
+                            <div class="col-span-2"><p class="ticket-detail-label">Venue</p><p class="ticket-detail-value">Steigenberger Hotel München · Berliner Straße 85, 80805 München</p></div>
                         </div>
-                        <div class="flex items-end justify-between gap-3 py-4"><div><p class="text-[9px] uppercase tracking-widest text-gray-400">Pay at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200 mt-1">€0</p><p id="ticketPricePhase" class="text-[9px] text-gray-400 mt-1"></p></div><div class="text-right"><p class="text-[9px] uppercase tracking-widest text-gray-400">Dress code</p><p class="text-xs text-white mt-1">Gala Chic</p></div></div>
-                        <div class="rounded-lg bg-white p-3 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[9px] font-semibold tracking-widest text-gray-800 mt-2">PRESENT THIS CODE AT CHECK-IN</p></div>
-                        <p class="text-[9px] text-gray-400 text-center mt-3">The QR code contains your registered name only. Bring this ticket on your phone or as a printout. Payment is due at the entrance.</p><p id="ticketReference" class="text-[8px] text-gray-500 text-center mt-2"></p>
+                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
+                        <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="flex flex-col sm:flex-row gap-2 mt-3"><button type="button" id="downloadGuestTicketBtn" class="gold-btn flex-1 rounded-lg py-3 text-[10px] uppercase tracking-widest"><i class="fa-solid fa-file-pdf mr-2"></i>Save ticket as PDF</button></div>
-                    <p class="text-[10px] text-gray-400 mt-2">Native Apple Wallet and Google Wallet passes require issuer configuration; PDF ticket saving is available now.</p>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-sm">
-                        <div><dt class="text-xs text-gray-400">Full name</dt><dd id="summaryName" class="text-white break-words"></dd></div>
-                        <div><dt class="text-xs text-gray-400">Invited by</dt><dd id="summaryInvitedBy" class="text-white break-words"></dd></div>
-                    </dl>
+
                 </div>
                 <div class="flex flex-col items-center gap-4 mt-6">
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border-2 border-emerald-500/50 bg-emerald-950/40 p-5 sm:p-6 text-center shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
@@ -1293,7 +1289,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.006</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.007</p>
         </div>
     </footer>
 
@@ -3019,8 +3015,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const amount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
             document.getElementById('ticketGuestName').textContent = name;
             document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2});
-            document.getElementById('ticketPricePhase').textContent = String(guest.pricePhase || 'Current admission rate');
-            document.getElementById('ticketReference').textContent = documentId ? 'Registration reference · ' + documentId : 'Guest-list registration';
             qr.innerHTML = '';
             qr.className = '';
             if (typeof QRCode === 'function' && name) new QRCode(qr, {text:name,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
@@ -3031,9 +3025,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
         function showSubmittedGuest(guest, documentId) {
-            document.getElementById('summaryName').textContent = guest.name;
             renderGuestTicket(guest, documentId);
-            document.getElementById('summaryInvitedBy').textContent = guest.invitedBy || 'Not specified';
             document.getElementById('guestSummary').classList.remove('hidden');
             configureGroupInviteButton();
         }
@@ -3094,7 +3086,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 });
                 lastSubmittedGuest = guest;
                 showSubmittedGuest(guest, registrationRef.id);
-                statusText.textContent = 'Thank you — your registration has been saved to the guest list. Please use the same full name when you arrive so the hotel can find you.';
+                statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
                 document.body.classList.add('confirmation-mode');
