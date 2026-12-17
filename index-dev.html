@@ -1944,6 +1944,8 @@
                     else el.value = String(value);
                 }
             });
+            const legacyPricingGrid = document.getElementById('adminPricingGrid');
+            if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
                 const mode = document.getElementById('drinkMode' + tier);
                 const price = document.getElementById('drinkPrice' + tier);
@@ -2088,7 +2090,8 @@
                 }
             }
         }
-        ['basePriceBasics','basePricePaidMembers','basePriceFriends',
+        ['officialInterNationsEvent','ticketDiscountedPrice','ticketFullPrice','ticketPhaseName',
+         'basePriceBasics','basePricePaidMembers','basePriceFriends',
          'drinkModeBasics','drinkModePaidMembers','drinkModeFriends',
          'drinkPriceBasics','drinkPricePaidMembers','drinkPriceFriends',
          'referralEligibleBasics','referralEligiblePaidMembers','referralEligibleFriends',
