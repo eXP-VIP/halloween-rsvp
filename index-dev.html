@@ -1152,7 +1152,7 @@
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="30"></div>
+                                <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
                                 <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
                                 <div><label for="ticketPhaseName" class="form-label">Phase name</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird"></div>
                             </div>
@@ -1586,7 +1586,7 @@
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
             officialInterNationsEvent: false,
-            ticketPricing: { discountedPrice: 30, fullPrice: 35, phaseName: 'Phase 1 Early Bird' },
+            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: 'Phase 1 Early Bird' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
             drinkRules: {
@@ -1630,8 +1630,8 @@
             return {
                 officialInterNationsEvent: raw.officialInterNationsEvent === true,
                 ticketPricing: {
-                    discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 30),
-                    fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 35),
+                    discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
+                    fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
                     phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || 'Phase 1 Early Bird').trim().slice(0, 60) || 'Current phase'
                 },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
@@ -2868,6 +2868,34 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
             invitationDisplay.classList.remove('hidden');
         }
+
+        // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
+        (async function loadPublicTicketPricing() {
+            if (!db) return;
+            try {
+                const snapshot = await db.collection('event_settings').doc('pricing').get();
+                const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                const vipPrice = document.querySelector('#vipPriceOffer .price-number');
+                const publicPrice = document.querySelector('#walkInPrice .price-number');
+                const phaseLabel = document.querySelector('#walkInPrice p');
+                const vipPhaseLabel = document.getElementById('vipPriceLabel');
+                if (vipPrice) vipPrice.textContent = '€' + settings.ticketPricing.discountedPrice.toLocaleString('de-DE');
+                if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
+                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase();
+                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase() + (referralInviter ? ' VIP' : ' VIP CODE');
+                const priceLockup = document.getElementById('priceLockup');
+                if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + settings.ticketPricing.discountedPrice + ' with a valid VIP invitation or code.');
+            } catch (error) {
+                console.error('Public ticket pricing could not be loaded:', error);
+                const errorMessage = document.getElementById('errorMessage');
+                if (errorMessage) {
+                    errorMessage.textContent = 'Ticket pricing could not be loaded. Please refresh the page before registering.';
+                    errorMessage.classList.remove('hidden');
+                }
+                const submit = document.getElementById('submitBtn');
+                if (submit) submit.disabled = true;
+            }
+        })();
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
         function showSubmittedGuest(guest) {
