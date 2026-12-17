@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="THE GRAND COUNTDOWN 2027. New Year’s Eve in Munich, 31 December 2026, 21:00–04:00. Gala Chic.">
+    <meta name="description" content="THE GRAND COUNTDOWN 2027 – high-energy New Year’s Eve in Munich. Reserve the €25 early-bird entrance price and pay at the door. Walk-ins €35, subject to availability.">
 
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sign-up.partybag.com/" />
     <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
-    <meta property="og:description" content="New Year’s Eve in Munich. 31 December 2026, 21:00–04:00. Gala Chic." />
+    <meta property="og:description" content="High-energy New Year’s Eve in Munich. Reserve the €25 early-bird entrance price and pay at the door. Walk-ins €35, subject to availability." />
     <meta property="og:image" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:secure_url" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -109,6 +109,15 @@
         .hero-title { font-size: clamp(2.55rem,8vw,5.25rem); letter-spacing: .045em; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,.98),0 0 34px rgba(121,71,186,.42); }
         .hero-kicker, .hero-host { color: #f5dba0 !important; }
         .venue-shot { border-color: rgba(228,193,111,.4); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
+
+        /* High-energy countdown treatment */
+        .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
+        .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
+        .price-number { font-size:clamp(2.5rem,7vw,3.8rem); line-height:1; font-weight:900; letter-spacing:-.05em; color:#ffe4a0; text-shadow:0 0 22px rgba(255,196,76,.22); }
+        .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
+        .price-divider { border-color:rgba(255,255,255,.16); }
+        .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
+
 
         /* Strong contrast over the bright orange Halloween artwork */
         .hero-copy {
@@ -660,11 +669,12 @@
     <main class="relative z-10 flex-1 container mx-auto px-4 pt-8 pb-3 sm:pt-12 sm:pb-5 max-w-4xl">
         <!-- Event identity, date and primary navigation into registration. -->
         <header class="hero-copy text-center mb-8 sm:mb-10">
-            <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">NEW YEAR’S EVE · MUNICH</p>
+            <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN</h1>
+            <p class="party-pulse text-xs sm:text-sm mt-4">BIG SOUND. BRIGHT LIGHTS. ZERO HOLDING BACK.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
-            <p class="hero-time text-sm mt-2">21:00 – 04:00</p>
+            <p class="hero-time text-sm mt-2">21:00 – 04:00 <span class="text-gold">·</span> THE NIGHT GOES ALL THE WAY</p>
             <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
             <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
@@ -696,11 +706,20 @@
             </div>
         </section>
 
+        <!-- Price reservation: no online payment; early-bird price is paid at the entrance. -->
+        <section class="price-lockup rounded-2xl p-5 sm:p-7 mb-7" aria-label="Early bird reserved entrance price 25 euros, payable at the entrance. Walk-in admission without reservation 35 euros, subject to availability.">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 items-center text-center">
+                <div><p class="text-xs uppercase tracking-[.2em] text-amber-200 font-bold mb-2">EARLY BIRD · RESERVED PRICE</p><p class="price-number">€25</p><p class="price-note mt-3"><strong class="text-white">Register now to secure this price.</strong><br>Pay €25 at the entrance when you arrive. No advance payment.</p></div>
+                <div class="hidden sm:block border-l price-divider h-28"></div><div class="sm:hidden border-t price-divider"></div>
+                <div><p class="text-xs uppercase tracking-[.2em] text-gray-300 font-bold mb-2">WITHOUT RESERVATION</p><p class="price-number">€35</p><p class="price-note mt-3"><strong class="text-white">Walk-in admission</strong><br>For guests arriving without a reservation, subject to availability.</p></div>
+            </div>
+        </section>
+
         <!-- Public RSVP form and in-place confirmation state. Keep the form to name plus optional inviter. -->
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             <div id="rsvpIntro" class="text-center mb-7">
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the VIP List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register below. Pay at the entrance with your registration QR code.</p>
+                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">Register to reserve the €25 early-bird entrance price. Pay at the door with your registration QR code. No online payment is required.</p>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
@@ -711,7 +730,7 @@
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
-                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Join the VIP List</button>
+                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Reserve €25 Early Bird</button>
                 <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
@@ -1156,7 +1175,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.16.001</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.001</p>
         </div>
     </footer>
 
