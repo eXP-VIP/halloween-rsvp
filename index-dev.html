@@ -1110,6 +1110,22 @@
 
 
                     <div id="guestManagementPage" class="hidden">
+                        <section id="devSessionGuestPanel" class="staff-panel" aria-labelledby="devSessionGuestHeading">
+                            <div class="staff-panel__header">
+                                <h4 id="devSessionGuestHeading" class="staff-panel__title">DEV session guest manager</h4>
+                                <span class="staff-panel__meta">Temporary · browser session only</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mb-3">Add test guests here. Edit, delete, check-in, payment and drink actions are simulated in this DEV page. No guest record is written to or deleted from Firestore. Changes reset on reload or sign-out.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div><label class="form-label" for="devGuestName">Guest name *</label><input id="devGuestName" class="form-field" maxlength="100" placeholder="Test guest"></div>
+                                <div><label class="form-label" for="devGuestEmail">Email</label><input id="devGuestEmail" type="email" class="form-field" maxlength="160" placeholder="guest@example.com"></div>
+                                <div><label class="form-label" for="devGuestCountry">Country</label><input id="devGuestCountry" class="form-field" maxlength="80" placeholder="Germany"></div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 mt-3">
+                                <button type="button" id="devAddGuestButton" class="gold-btn px-4 py-2 rounded text-xs uppercase tracking-wider">Add test guest</button>
+                                <p id="devGuestStatus" class="text-xs text-gray-300" role="status" aria-live="polite">No changes made.</p>
+                            </div>
+                        </section>
                         <section id="internationsImportPanel" class="staff-panel">
                         <div class="staff-panel__header">
                             <h4 class="staff-panel__title">Import InterNations guest list</h4>
@@ -1253,7 +1269,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.003</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.004</p>
         </div>
     </footer>
 
@@ -1438,11 +1454,68 @@
         let operationalStateBaselineVersion = null;
         // Test operational states live only in this page session's memory; reload/sign-out clears them.
         let sessionGuestOverrides = {};
+        // DEV-only guest CRUD simulation. These maps never write to Firestore and are cleared on sign-out/reload.
+        let devSessionAddedGuests = new Map();
+        let devSessionDeletedGuestIds = new Set();
+        let devSessionGuestSequence = 0;
         let singleTeamCombinedMode = false;
         let cachedUnaccountedReferrals = [];
         /** Test changes are memory-only and disappear on reload, sign-out or mode change. */
         function clearSessionGuestOverrides() {
             sessionGuestOverrides = {};
+            devSessionAddedGuests.clear();
+            devSessionDeletedGuestIds.clear();
+            devSessionGuestSequence = 0;
+        }
+        /** Build the DEV guest list from the latest real snapshot plus ephemeral additions, edits and removals. */
+        function getDevSessionGuestDocs(realDocs) {
+            if (!IS_DEVELOPMENT_BUILD) return realDocs.map(makeEffectiveGuestDoc);
+            const visible = realDocs
+                .filter(doc => !devSessionDeletedGuestIds.has(doc.id))
+                .map(makeEffectiveGuestDoc);
+            devSessionAddedGuests.forEach((data, id) => {
+                visible.push({ id, ref: null, data: () => ({ ...data, ...(sessionGuestOverrides[id] || {}) }) });
+            });
+            return visible;
+        }
+        function addDevSessionGuest() {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+            const name = sanitizeGuestDisplayName(document.getElementById('devGuestName')?.value || '');
+            const email = String(document.getElementById('devGuestEmail')?.value || '').trim();
+            const country = sanitizeGuestDisplayName(document.getElementById('devGuestCountry')?.value || '');
+            if (!name) { setAdminStatus('devGuestStatus', 'Enter a guest name.', true); return; }
+            const id = 'dev-session-' + (++devSessionGuestSequence);
+            const now = new Date().toISOString();
+            devSessionAddedGuests.set(id, {
+                name, email, country, guestType: 'rsvp', guestCategory: 'standard',
+                registrationChannel: 'dev-test', createdAt: now, registeredAt: now,
+                checkedIn: false, checkedInAt: null, paid: false, paidAt: null, amountPaid: null,
+                welcomeDrinkChipIssued: false, welcomeDrinkChipIssuedAt: null,
+                welcomeDrinkUpgradeSelected: false, welcomeDrinkUpgradePrice: null,
+                invitedBy: '', referralText: '', amountDue: Number(pricingSettings.fullPrice || 0),
+                registrationPrice: Number(pricingSettings.fullPrice || 0), priceType: 'full'
+            });
+            ['devGuestName','devGuestEmail','devGuestCountry'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+            setAdminStatus('devGuestStatus', name + ' added to this DEV session only.', false);
+            refreshGuestlistView();
+        }
+        function editDevSessionGuest(id) {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+            const doc = cachedGuestDocs.find(item => item.id === id);
+            if (!doc) return;
+            const data = doc.data() || {};
+            const name = window.prompt('Guest name:', data.name || '');
+            if (name === null) return;
+            const cleanName = sanitizeGuestDisplayName(name);
+            if (!cleanName) { window.alert('Guest name cannot be empty.'); return; }
+            const email = window.prompt('Email address:', data.email || '');
+            if (email === null) return;
+            const country = window.prompt('Country:', data.country || '');
+            if (country === null) return;
+            const changes = { name: cleanName, email: String(email).trim(), country: sanitizeGuestDisplayName(country) };
+            if (devSessionAddedGuests.has(id)) devSessionAddedGuests.set(id, { ...devSessionAddedGuests.get(id), ...changes });
+            else sessionGuestOverrides[id] = { ...(sessionGuestOverrides[id] || {}), ...changes };
+            refreshGuestlistView();
         }
         /** Return operational status for live mode, or a clean, non-persistent test baseline while inactive. */
         function getEffectiveGuestData(guestDoc) {
@@ -3083,6 +3156,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function applyStaffRole(role) {
             if (!STAFF_ROLES.includes(role)) throw new Error('The account does not have a valid staff role.');
             currentStaffRole = role;
+            const devManager = document.getElementById('devSessionGuestPanel');
+            if (devManager) devManager.classList.toggle('hidden', !(IS_DEVELOPMENT_BUILD && role === 'admin'));
             const portalDescription = document.getElementById('adminPortalDescription');
             if (portalDescription) portalDescription.textContent = role === 'admin'
                 ? 'Guest list, check-in, payment and event administration'
@@ -3766,7 +3841,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 try {
                 cachedGuestSnapshot = snapshot;
                 renderReferralPerformanceReport(snapshot);
-                const effectiveGuestDocs = snapshot.docs.map(makeEffectiveGuestDoc);
+                const effectiveGuestDocs = getDevSessionGuestDocs(snapshot.docs);
                 cachedGuestDocs = effectiveGuestDocs;
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
                 cachedImportedMemberByNameKey = new Map();
@@ -4289,6 +4364,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         actions.appendChild(checkInButton);
                     };
                     const appendDeleteAction = () => {
+                        if (IS_DEVELOPMENT_BUILD && currentStaffRole === 'admin') {
+                            const editButton = document.createElement('button');
+                            editButton.type = 'button';
+                            editButton.className = 'shrink-0 rounded border border-sky-400/40 bg-sky-950/40 px-3 py-2 text-xs text-sky-100 hover:bg-sky-900/60 transition-colors';
+                            editButton.textContent = 'EDIT';
+                            editButton.setAttribute('aria-label', 'Edit guest ' + sanitizeGuestDisplayName(data.name));
+                            editButton.addEventListener('click', () => editDevSessionGuest(doc.id));
+                            actions.appendChild(editButton);
+                        }
                         const deleteButton = document.createElement('button');
                         deleteButton.type = 'button';
                         deleteButton.className = 'shrink-0 rounded border border-red-500/40 bg-red-950/50 px-3 py-2 text-xs text-red-200 hover:bg-red-900/70 transition-colors';
@@ -4699,9 +4783,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             if (!eventCheckInActive) {
-                const listError = document.getElementById('guestlistError');
-                listError.textContent = 'Guest deletion is disabled in test mode so the real sign-up list cannot be changed.';
-                listError.classList.remove('hidden');
+                if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+                const displayGuestName = sanitizeGuestDisplayName(guestName) || 'this guest';
+                if (!window.confirm('Remove ' + displayGuestName + ' from this DEV session? The real database record will remain untouched.')) return;
+                if (devSessionAddedGuests.has(id)) devSessionAddedGuests.delete(id);
+                else { devSessionDeletedGuestIds.add(id); delete sessionGuestOverrides[id]; }
+                bulkGuestSelectedIds.delete(id);
+                refreshGuestlistView();
+                setAdminStatus('bulkGuestDeleteStatus', displayGuestName + ' removed from this DEV session.', false);
                 return;
             }
             const selected = cachedGuestDocs.find((doc) => doc.id === id);
@@ -4789,11 +4878,24 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 setAdminStatus('bulkGuestDeleteStatus', 'The guest database is not connected.', true);
                 return;
             }
-            if (!eventCheckInActive) {
-                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is disabled in DEV/test mode. It will be available only when the live event check-in mode is active.', true);
+            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!eventCheckInActive && !IS_DEVELOPMENT_BUILD) {
+                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is unavailable while event check-in is inactive.', true);
                 return;
             }
-            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!eventCheckInActive && IS_DEVELOPMENT_BUILD) {
+                if (!targets.length) return;
+                if (!window.confirm('Remove ' + targets.length + ' selected record(s) from this DEV session only? Firestore records will remain untouched.')) return;
+                targets.forEach(doc => {
+                    if (devSessionAddedGuests.has(doc.id)) devSessionAddedGuests.delete(doc.id);
+                    else { devSessionDeletedGuestIds.add(doc.id); delete sessionGuestOverrides[doc.id]; }
+                    bulkGuestSelectedIds.delete(doc.id);
+                });
+                setAdminStatus('bulkGuestDeleteStatus', targets.length + ' record(s) removed from this DEV session. Database unchanged.', false);
+                refreshGuestlistView();
+                renderBulkGuestManager();
+                return;
+            }
             if (!targets.length) return;
             const confirmed = window.confirm(
                 'PERMANENTLY DELETE ' + targets.length + ' selected guest record(s)? This includes RSVP and imported member records, including paid or checked-in guests. This cannot be undone.\n\nDownload a database backup first if you may need these records.'
@@ -4817,6 +4919,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 renderBulkGuestManager();
             }
         }
+        document.getElementById('devAddGuestButton')?.addEventListener('click', addDevSessionGuest);
         document.getElementById('bulkGuestSearch')?.addEventListener('input', renderBulkGuestManager);
         document.getElementById('bulkGuestSelectAll')?.addEventListener('change', (event) => {
             getBulkGuestMatches().forEach(doc => {
