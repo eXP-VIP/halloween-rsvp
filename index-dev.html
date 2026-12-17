@@ -1269,7 +1269,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.004</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.005</p>
         </div>
     </footer>
 
@@ -3713,28 +3713,38 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
-        /** Aggregate referral registrations by inviter from persisted records, independently of temporary test-mode overrides. */
-        function renderReferralPerformanceReport(snapshot) {
+        /** Aggregate referrals from the effective guest view so DEV edits and payment toggles recalculate immediately. */
+        function renderReferralPerformanceReport(guestDocs) {
             const panel = document.getElementById('referralPerformancePanel');
             if (!panel) return;
             panel.classList.toggle('hidden', currentStaffRole !== 'admin');
-            if (currentStaffRole !== 'admin' || !snapshot) return;
+            if (currentStaffRole !== 'admin' || !guestDocs) return;
             const referredGuests = new Map();
-            snapshot.docs.forEach((doc) => {
+            guestDocs.forEach((doc) => {
                 const data = doc.data() || {};
                 if (isImportedMemberRecord(data)) return;
-                const inviter = String(data.invitedBy || '').trim();
+                let inviter = String(data.invitedBy || '').trim();
+                if (!inviter) {
+                    const referral = String(data.referralText || '').trim();
+                    const match = referral.match(/^(?:VIP|INVITED BY)\s*:\s*(.+)$/i);
+                    if (match) inviter = match[1].trim();
+                }
                 const guestKey = normalizeGuestName(data.name) || doc.id;
                 const inviterKey = normalizeGuestName(inviter);
                 if (!inviterKey || !guestKey || inviterKey === guestKey) return;
-                const rawPrice = data.amountDue != null ? data.amountDue : data.registrationPrice != null ? data.registrationPrice : data.fullPriceAtRegistration != null ? data.fullPriceAtRegistration : 0;
-                const parsedPrice = Number(rawPrice);
-                const bookingValue = Number.isFinite(parsedPrice) ? parsedPrice : 0;
+                const priceFields = [data.amountDue, data.registrationPrice, data.fullPriceAtRegistration, data.discountedPriceAtRegistration];
+                const rawPrice = priceFields.find(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)));
+                const bookingValue = rawPrice !== undefined ? Number(rawPrice) : Number(pricingSettings.basePrices[getGuestTier(data)] || 0);
                 const paid = data.paid === true;
                 const parsedPaid = Number(data.amountPaid);
-                const paidValue = paid ? (data.amountPaid != null && Number.isFinite(parsedPaid) ? parsedPaid : bookingValue) : 0;
+                const paidValue = paid ? (data.amountPaid != null && data.amountPaid !== '' && Number.isFinite(parsedPaid) ? parsedPaid : bookingValue) : 0;
                 const existing = referredGuests.get(guestKey);
-                if (!existing || !existing.inviterKey) referredGuests.set(guestKey, { inviter, inviterKey, bookingValue, paid, paidValue });
+                if (!existing || (!existing.inviterKey && inviterKey)) referredGuests.set(guestKey, { inviter, inviterKey, bookingValue, paid, paidValue });
+                else if (existing.inviterKey === inviterKey) {
+                    existing.bookingValue = Math.max(existing.bookingValue, bookingValue);
+                    existing.paid = existing.paid || paid;
+                    existing.paidValue = Math.max(existing.paidValue, paidValue);
+                }
             });
             const inviters = new Map();
             referredGuests.forEach((guest) => {
@@ -3840,9 +3850,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             guestlistSnapshotHandler = (snapshot) => {
                 try {
                 cachedGuestSnapshot = snapshot;
-                renderReferralPerformanceReport(snapshot);
                 const effectiveGuestDocs = getDevSessionGuestDocs(snapshot.docs);
                 cachedGuestDocs = effectiveGuestDocs;
+                renderReferralPerformanceReport(effectiveGuestDocs);
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
                 cachedImportedMemberByNameKey = new Map();
                 effectiveGuestDocs.forEach((guestDoc) => {
@@ -4136,6 +4146,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
                     if (!Boolean(data.paid)) return false;
+                    // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
+                    // workflows remain independently testable, but must not block payment reversal/movement.
+                    if (IS_DEVELOPMENT_BUILD) return true;
                     // Admin may close an unresolved referral reward for this payment only.
                     if (isReferralRewardResolvedForCurrentPayment(data)) return true;
                     const key = normalizeGuestName(data.name);
@@ -4158,6 +4171,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 /** Paid guests with a qualifying referral opportunity remain here until the chip is claimed, upgraded or administratively closed. */
                 function isReferralPendingPayment(item) {
                     const data = item.data || {};
+                    if (IS_DEVELOPMENT_BUILD) return false;
                     if (!Boolean(data.paid) || isReferralRewardResolvedForCurrentPayment(data) || isGuestDrinkChipIssued(data)) return false;
                     const key = normalizeGuestName(data.name);
                     const identity = guestByNameKey.get(key)?.data || data;
@@ -4737,12 +4751,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         /** Record or undo payment and refresh dependent admission, referral reward and chip state. */
         async function toggleGuestPayment(id, guestName, currentlyPaid, data, welcomeDrinkEarned) {
             // A separately paid upgrade is its own transaction; never reverse base admission here.
-            if (currentlyPaid && Boolean(data.welcomeDrinkUpgradePaidSeparately) &&
+            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && Boolean(data.welcomeDrinkUpgradePaidSeparately) &&
                 Boolean(data.welcomeDrinkUpgradeSelected)) {
                 await toggleGuestDrinkUpgrade(id, data, welcomeDrinkEarned);
                 return;
             }
-            if (currentlyPaid && isGuestDrinkChipIssued(data)) {
+            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Undo the issued drink chip before marking the admission unpaid.';
                 listError.classList.remove('hidden');
@@ -4763,6 +4777,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     amountPaid: nextPaid ? charge.total : null,
                     paymentStatusUpdatedAt: guestActionTimestamp()
                 };
+                if (IS_DEVELOPMENT_BUILD && !nextPaid) {
+                    update.referralRewardResolved = false;
+                    update.referralRewardResolvedForPaidAt = null;
+                }
                 // Issue chip is a separate staff action. Payment alone does not complete
                 // the workflow while a required welcome-drink chip remains outstanding.
                 await applyGuestStateUpdate(id, update);
