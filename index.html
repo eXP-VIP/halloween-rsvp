@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-build-target" content="production">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="A private, guest-list-only Halloween soirée at The Dean Munich, Autograph Collection by Marriott. A hidden event space, two rooms, twin DJ setups and a dedicated bar. Saturday, 31 October 2026, from 20:00, open end; music winds down at 01:00.">
+    <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sign-up.partybag.com/" />
-    <meta property="og:title" content="The Dean After Dark | Private Halloween Soirée" />
-    <meta property="og:description" content="A private, guest-list-only Halloween soirée at The Dean Munich, Autograph Collection by Marriott. Saturday, 31 October 2026, from 20:00; music winds down at 01:00." />
-    <meta property="og:image" content="https://sign-up.partybag.com/Halloween4WhatsApp2.jpg" />
-    <meta property="og:image:secure_url" content="https://sign-up.partybag.com/Halloween4WhatsApp2.jpg" />
+    <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
+    <meta property="og:description" content="A private New Year’s Eve celebration at Steigenberger Hotel München. Join the guest list in advance. Limited places." />
+    <meta property="og:image" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
+    <meta property="og:image:secure_url" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1689" />
     <meta property="og:image:height" content="1399" />
 
-    <title>The Dean After Dark | RSVP &amp; Staff Tools</title>
+    <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -35,7 +36,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -64,7 +64,7 @@
                     rgba(8, 8, 10, 0.56) 0%,
                     rgba(8, 8, 10, 0.38) 36%,
                     rgba(8, 8, 10, 0.46) 100%),
-                url('https://thumbs.dreamstime.com/b/happy-halloween-banner-template-pumpkin-elements-theme-background-website-spooky-card-design-293255121.jpg');
+                url('https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=');
             background-size: cover;
             background-position: center 35%;
             background-repeat: no-repeat;
@@ -92,6 +92,34 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* NEW YEAR'S EVE DEV CREATIVE: premium hotel setting with a high-energy evening identity. */
+        :root { --gold: #e4c16f; --gold-light: #ffe8b5; --obsidian: #070711; }
+        .halloween-bg {
+            background-image:
+                linear-gradient(180deg, rgba(5, 5, 14, .58) 0%, rgba(7, 7, 17, .72) 48%, rgba(5, 5, 12, .88) 100%),
+                radial-gradient(ellipse at 50% 12%, rgba(116, 55, 190, .34), transparent 58%),
+                url('https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=');
+            background-size: cover; background-position: center 38%; background-repeat: no-repeat; background-attachment: fixed;
+        }
+        .glass-panel { background: rgba(8, 8, 17, .78); border-color: rgba(228, 193, 111, .32); box-shadow: 0 18px 55px rgba(0,0,0,.28); }
+        .gold-border { border-color: rgba(228,193,111,.42); box-shadow: 0 0 28px rgba(129,74,190,.12); }
+        .gold-border-glow { border-color: rgba(228,193,111,.62); box-shadow: 0 0 36px rgba(129,74,190,.2); }
+        .gold-btn, .calendar-option-btn { background: linear-gradient(110deg,#f7dfa0 0%,#d7ad52 58%,#b78ad9 100%); box-shadow: 0 8px 26px rgba(130,77,183,.18); }
+        .hero-copy::before { background: radial-gradient(ellipse at center,rgba(5,5,12,.82) 0%,rgba(5,5,12,.56) 58%,rgba(5,5,12,.08) 100%); }
+        .hero-title { font-size: clamp(2.55rem,8vw,5.25rem); letter-spacing: .045em; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,.98),0 0 34px rgba(121,71,186,.42); }
+        .hero-kicker, .hero-host { color: #f5dba0 !important; }
+        .venue-shot { border-color: rgba(228,193,111,.4); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
+
+        /* High-energy countdown treatment */
+        .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
+        .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
+        .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
+        .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
+        .price-option-muted { opacity:.48; filter:grayscale(.85); }
+        .price-divider { border-color:rgba(255,255,255,.16); }
+        .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
+
+
         /* Strong contrast over the bright orange Halloween artwork */
         .hero-copy {
             position: relative;
@@ -242,9 +270,6 @@
         /* Compact filter/sort controls; aria-pressed communicates active sorting. */
         .sort-option { border: 1px solid rgba(212,175,55,.35); border-radius: 7px; color: #d8d3c8; padding: 7px 11px; font-size: 10px; letter-spacing: .04em; background: rgba(8,8,10,.55); }
         .sort-option[aria-pressed="true"] { color: #08080a; background: var(--gold); border-color: var(--gold); font-weight: 700; }
-        .checkin-mode-option { min-width: 0; border-radius: 8px; padding: 11px 12px; color: #c9c3b7; background: transparent; font-size: 12px; font-weight: 600; letter-spacing: .035em; transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
-        .checkin-mode-option[aria-pressed="true"] { color: #08080a; background: var(--gold); box-shadow: 0 1px 5px rgba(0,0,0,.35); }
-        .checkin-mode-option:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
         .form-field::placeholder { color: #85818a; }
         .form-label { display: block; margin-bottom: 8px; color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
         @media (max-width: 640px) {
@@ -645,129 +670,99 @@
     <main class="relative z-10 flex-1 container mx-auto px-4 pt-8 pb-3 sm:pt-12 sm:pb-5 max-w-4xl">
         <!-- Event identity, date and primary navigation into registration. -->
         <header class="hero-copy text-center mb-8 sm:mb-10">
-            <p class="font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">A Private Halloween Soirée</p>
-            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">The Dean<br class="sm:hidden"> After Dark</h1>
+            <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
+            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
+            <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
-            <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">Halloween Soirée <span class="text-gold px-1">•</span> Saturday, 31 October 2026</p>
-            <p class="hero-time text-sm mt-2">From 20:00 <span class="text-gold">·</span> Open end <span class="text-gold">·</span> Music winds down at 01:00</p>
-            <p class="hero-host text-xs font-serif tracking-wider uppercase mt-3">Hosted by Ari</p>
-            <p class="hero-venue text-xs sm:text-sm mt-2">The Dean Munich, Autograph Collection by Marriott</p>
-            <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Dean%20Munich%2C%20Autograph%20Collection%20by%20Marriott%2C%20Landsberger%20Stra%C3%9Fe%2068%2C%2080339%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open The Dean Munich address in Google Maps">Landsberger Straße 68, 80339 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
+            <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
+            <p class="hero-time text-sm mt-2">Aperitif &amp; drinks from 21:00 <span class="text-gold">·</span> Party from 22:00 <span class="text-gold">·</span> Until 04:00</p>
+            <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
-                <a href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-down-long"></i></a>
+                <a id="heroRsvpLink" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-down-long"></i></a>
             </div>
         </header>
 
-<section class="glass-panel rounded-2xl p-5 sm:p-9 mb-7 sm:mb-9 gold-border">
-            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">One night. Two moods.</p>
-            <h2 class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider mb-4">A hidden gem, revealed after dark</h2>
-            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-3 font-light">Discover a hidden gem tucked deep inside The Dean Munich, Autograph Collection by Marriott. True to its "Exactly like nothing else" spirit, this space has remained off-limits to the public and is now opening its doors for the first time.</p>
-            <p class="text-gray-200 text-sm leading-relaxed mb-6">Two distinct rooms, twin DJ setups and a dedicated bar set the scene—the perfect setting to bring your friends and share an unforgettable evening.</p>
-
-            <div class="venue-gallery mb-7" aria-label="Photos and atmosphere concept for the event spaces">
+<section class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border">
+            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">THURSDAY · 31 DECEMBER 2026</p>
+            <h2 class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration with a high-energy dance floor, an international crowd and the midnight countdown. Admission is by guest list, with limited places.</p>
+            <div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room">
-                    <img src="The Secret Party Room.jpg" alt="The Dean party rooms" loading="lazy" decoding="async">
-                    <figcaption>The Secret Party Room</figcaption>
+                    <img src="pics/1797467665115.jpg" alt="Young guests dancing and celebrating with the DJ at the hotel bar" loading="lazy" decoding="async">
                 </figure>
                 <figure class="venue-shot lobby">
-                    <img src="The chill-out Lounge.jpg" alt="The chill-out Lounge" loading="lazy" decoding="async">
-                    <figcaption>The chill-out Lounge</figcaption>
+                    <img src="pics/1797467683112.jpg" alt="Guests celebrating together with champagne in the hotel lounge" loading="lazy" decoding="async">
                 </figure>
                 <figure class="venue-shot concept">
-                    <img src="Atmosphere Concept 3.jpg" alt="AI-generated concept of the party room decorated for Halloween" loading="lazy" decoding="async">
-                    <figcaption>Atmosphere Concept</figcaption>
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85" alt="DJ performing to a crowd in a dramatic club setting" loading="lazy" decoding="async">
                 </figure>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-gold/25">
-                <div class="bg-black/35 p-4 rounded-xl border border-gold/20">
-                    <p class="text-xs uppercase text-gold font-serif font-bold tracking-wider mb-2"><i class="fa-solid fa-compact-disc mr-2"></i>The Secret Party Room</p>
-                    <p class="text-sm text-gray-200 leading-relaxed">High-energy DJ sets, heavy bass and an electric dance floor.</p>
+            <div class="border-t border-gold/25 pt-5 mt-1">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold mb-1">THE NIGHT, TAKEN CARE OF</p>
+                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">More than a midnight countdown</h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5 w-fit">Dress code · Gala Chic</span>
                 </div>
-                <div class="bg-black/35 p-4 rounded-xl border border-gold/20">
-                    <p class="text-xs uppercase text-gold font-serif font-bold tracking-wider mb-2"><i class="fa-solid fa-couch mr-2"></i>The Chill-Out Lounge</p>
-                    <p class="text-sm text-gray-200 leading-relaxed">Its own bar, ambient music, signature drinks and quieter conversation.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Welcome drink</p>
+                        <p class="text-gray-400 text-xs mt-1">Start the night in style</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Curated snacks</p>
+                        <p class="text-gray-400 text-xs mt-1">Bites throughout the evening</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Cloakroom</p>
+                        <p class="text-gray-400 text-xs mt-1">Self-service wardrobe</p>
+                    </div>
+                    <div class="rounded-xl bg-black/25 border border-white/10 p-3">
+                        <div class="text-gold text-xl mb-2"><i class="fa-solid fa-hotel" aria-hidden="true"></i></div>
+                        <p class="text-white text-sm font-semibold">Hotel setting</p>
+                        <p class="text-gray-400 text-xs mt-1">An upscale Munich venue</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="glass-panel rounded-2xl p-5 sm:p-7 mb-7 sm:mb-9 gold-border" aria-labelledby="dinner-before-party">
-            <h2 id="dinner-before-party" class="font-serif text-xl text-white uppercase tracking-wider mb-3"><i class="fa-solid fa-utensils mr-2 text-gold"></i>Dinner before the party</h2>
-            <p class="text-gray-100 text-sm sm:text-base leading-relaxed font-light">Thinking of making your evening extra special? Start the night with a Japanese culinary experience at Ibasho, The Dean’s signature restaurant. Especially curated for our party guests, this 8-course dinner features fresh seafood and sushi, seasonal pumpkin specialities, robata-grilled beef and mochi.</p>
-            <div class="mt-4 flex flex-wrap items-center gap-3">
-                <button type="button" onclick="openHalloweenDinnerMenu()" class="inline-flex items-center rounded-lg border border-gold px-4 py-2 text-sm font-semibold text-gold hover:bg-gold hover:text-black transition-colors"><i class="fa-solid fa-book-open mr-2"></i>View the 8-course menu &amp; join us for dinner</button>
+        <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
+        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
+            <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
+                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
+                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE</p>
+                    <p class="price-number">€25</p>
+                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
+                </div>
+                <div id="walkInPrice" class="min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
+                    <p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">PHASE 1 · EARLY BIRD</p>
+                    <p class="price-number">€30</p>
+                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
+                </div>
             </div>
         </section>
 
-        <div id="halloween-dinner-menu" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="halloween-dinner-title" onclick="if(event.target===this) closeHalloweenDinnerMenu()">
-            <div class="glass-panel gold-border w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl">
-                <div class="flex items-start justify-between gap-4 mb-5">
-                    <h2 id="halloween-dinner-title" class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider">Halloween Dinner Menu</h2>
-                    <button type="button" onclick="closeHalloweenDinnerMenu()" aria-label="Close menu" class="text-gray-300 hover:text-white text-2xl leading-none">&times;</button>
-                </div>
-                <p class="text-gold font-semibold text-lg mb-1">€79 per person</p>
-                <p class="text-gray-300 text-sm mb-2">Including a welcome drink. This discounted price is exclusively for party guests.</p>
-                <p class="text-gray-200 text-sm mb-3"><i class="fa-regular fa-clock mr-2 text-gold"></i>Dinner starts at 19:00, one hour before the party begins at 20:00.</p>
-                <p class="text-gray-200 text-sm mb-5">Prefer to order à la carte? <a href="https://ibashomunich.com/menus" target="_blank" rel="noopener noreferrer" class="text-gold underline underline-offset-4 hover:text-white">View Ibasho’s full menu</a>.</p>
-                <ol class="space-y-3 text-gray-100 text-sm sm:text-base list-decimal list-inside">
-                    <li>Edamame</li>
-                    <li>Nashi Pear Salad with Goma Tofu Dressing</li>
-                    <li>Salmon · Yellowtail · Sea Bass with Yuzu Soy Sauce and Sesame Oil</li>
-                    <li>Kaisen Roll with Shiso Miso</li>
-                    <li>Pumpkin Gyoza</li>
-                    <li>Hokkaido Pumpkin Tempura with Butter Ponzu and Matcha Sea Salt</li>
-                    <li>Beef Skewer · Robata Yaki</li>
-                    <li>Mochi Selection</li>
-                </ol>
-                <a href="https://wa.me/4917681117359" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn mt-6"><i class="fa-brands fa-whatsapp"></i> To join our reserved table, message Ari</a>
-            </div>
-        </div>
-
-        <!-- Event concept, space descriptions and venue imagery. -->
-        <section class="glass-panel rounded-2xl p-5 sm:p-9 mb-7 sm:mb-9 gold-border">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-8">
-                <div>
-                    <h2 class="font-serif text-base text-gold uppercase tracking-wider mb-2"><i class="fa-solid fa-location-dot mr-2"></i>Where</h2>
-                    <p class="text-white font-medium text-base">The Dean Munich, Autograph Collection by Marriott</p>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Dean%20Munich%2C%20Autograph%20Collection%20by%20Marriott%2C%20Landsberger%20Stra%C3%9Fe%2068%2C%2080339%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-300 text-sm mt-1 underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open The Dean Munich in Google Maps for directions">Landsberger Straße 68, 80339 München <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
-                </div>
-                <div>
-                    <h2 class="font-serif text-base text-gold uppercase tracking-wider mb-2"><i class="fa-solid fa-ticket mr-2"></i>Admission</h2>
-                    <p class="text-white font-medium text-base">€20 · cash only</p>
-                    <p class="text-gray-300 text-sm mt-1">Includes one welcome drink.</p>
-                </div>
-            </div>
-            <div class="pt-6 mt-6 border-t border-gold/25">
-                <h2 class="font-serif text-base text-gold uppercase tracking-wider mb-2"><i class="fa-solid fa-mask mr-2"></i>Dress to intrigue</h2>
-                <p class="text-gray-200 text-sm leading-relaxed">Dark glamour, striking costumes, elegant masks or a subtle hint of the uncanny. Go dramatic or keep it understated; make the look your own.</p>
-            </div>
-        </section>
-
-        <!-- Public RSVP form and in-place confirmation state. Keep the form to name plus optional inviter. -->
+        <!-- Public RSVP form; referral links prefill the inviter and leave only the guest name to enter. -->
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             <div id="rsvpIntro" class="text-center mb-7">
-                <p class="font-serif text-xs tracking-[0.2em] text-gold uppercase mb-2">Your place starts here</p>
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
-                <p class="text-gray-200 text-sm leading-relaxed max-w-2xl mx-auto">This is a private, guest-list-only event, so please register in advance. The hostess will welcome you and check your name at the entrance.</p>
-            </div>
-            <div id="registrationClosedPanel" class="hidden rounded-xl border-2 border-gold/60 bg-black/55 p-5 sm:p-6 text-center shadow-lg shadow-black/30" role="status" aria-live="polite">
-                <p id="registrationClosedTitle" class="font-serif text-xl sm:text-2xl uppercase tracking-wider text-gold-light mb-2">We're currently full!</p>
-                <p id="registrationClosedMessage" class="text-sm text-gray-100 leading-relaxed mb-4">Our guest list has reached capacity, but places may become available if someone cancels. Check back later!</p>
-                <a href="remove-dev.html" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-lg border-2 border-gold bg-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-black hover:bg-gold-light">
-                    <i class="fa-solid fa-user-minus" aria-hidden="true"></i> Cancel your registration
-                </a>
-                <p class="text-xs text-gray-300 mt-3">Cancelling your place gives someone on the waiting list a chance to join.</p>
-            </div>
+                            </div>
             <form id="rsvpForm" class="space-y-5">
                 <div>
                     <label for="guestName" class="form-label">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Name used at the entrance">
                 </div>
-                <div>
+                <div id="guestInviterField">
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
-                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Add me to the Guest List</button>
+                <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
+                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Join the Guest List</button>
                 <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
@@ -783,16 +778,11 @@
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border-2 border-emerald-500/50 bg-emerald-950/40 p-5 sm:p-6 text-center shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
                         <p class="text-emerald-300 text-xs font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-solid fa-calendar-check mr-2"></i>Keep the date</p>
                         <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-3">Want a reminder and future invitations?</h3>
-                        <p class="text-sm text-gray-100 leading-relaxed">Join the private Exclusive Parties (eXP) WhatsApp group for a reminder a few days before the party and invitations to future events. Leave anytime. Admin-only announcements, maximum 2 posts per month, no chat and a hidden members list.</p>
-                        <div class="flex flex-col items-center gap-3 mt-5">
-                            <div class="flex w-full justify-center">
-                                <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group</a>
-                            </div>
-                            <p class="text-sm text-emerald-100 leading-relaxed">No WhatsApp? Add a calendar reminder instead.</p>
-                            <div class="flex w-full flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Dean%20After%20Dark%20%E2%80%93%20Halloween%20Soir%C3%A9e&amp;dates=20261031T180000/20261101T020000&amp;ctz=Europe%2FBerlin&amp;details=Private%20Halloween%20soir%C3%A9e.%20%E2%82%AC20%20cash%20at%20the%20door%2C%20including%20one%20welcome%20drink.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fexp-vip.github.io%2Fhalloween-rsvp%2F&amp;location=The%20Dean%20Munich%2C%20Autograph%20Collection%20by%20Marriott%2C%20Landsberger%20Stra%C3%9Fe%2068%2C%2080339%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn"><i class="fa-brands fa-google"></i> Add Calendar Reminder</a>
-                                <button type="button" id="calendarDownloadBtn" class="calendar-option-btn"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
-                            </div>
+                        <p class="text-sm text-gray-100 leading-relaxed">Join the private Exclusive Parties (eXP) WhatsApp group for a reminder a few days before the party and invitations to future events. Leave anytime. Admin-only announcements, maximum 2 posts per month, no chat and a hidden members list. No WhatsApp? Add a calendar reminder instead.</p>
+                        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mt-5">
+                            <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group</a>
+                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn"><i class="fa-brands fa-google"></i> Add Calendar Reminder</a>
+                            <button type="button" id="calendarDownloadBtn" class="calendar-option-btn"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
                         </div>
                         <p class="text-xs text-emerald-100 leading-relaxed mt-4">The calendar file includes the venue, event details and a reminder three days before the party.</p>
                     </section>
@@ -942,7 +932,7 @@
                             </div>
                         </div>
                         <div id="welcomeDrinkMetric" class="staff-metric-card">
-                            <div class="flex flex-wrap items-center justify-between gap-2"><h5 class="h-6 flex items-end text-[10px] uppercase tracking-wider text-gray-300">Welcome drinks</h5><button type="button" id="basicUpgradeForecastButton" class="sort-option" onclick="toggleBasicUpgradeForecast()" aria-pressed="false">Potential upgrades: OFF</button></div>
+                            <h5 class="h-6 flex items-end text-[10px] uppercase tracking-wider text-gray-300">Welcome drinks</h5>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                                 <div class="stat-pair-grid">
                                     <div class="min-w-0">
@@ -979,7 +969,7 @@
                             </div>
                         </div>
                         <div id="collectedMetric" class="staff-metric-card">
-                            <div class="flex flex-wrap items-center justify-between gap-2"><h5 class="h-6 flex items-end text-[10px] uppercase tracking-wider text-gray-300">Revenue (€)</h5><div class="flex flex-wrap gap-2"><button type="button" id="attendance66Button" class="sort-option" onclick="toggleAttendanceForecast()">100% attendance</button></div></div>
+                            <div class="flex flex-wrap items-center justify-between gap-2"><h5 class="h-6 flex items-end text-[10px] uppercase tracking-wider text-gray-300">Revenue (€)</h5><button type="button" id="attendance66Button" class="sort-option" onclick="toggleAttendanceForecast()">100% attendance</button></div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 items-start">
                                 <div class="min-w-0">
                                     <div class="stat-pair-grid">
@@ -1026,34 +1016,10 @@
                         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
                             <button type="button" id="printGuestListBtn" class="sort-option" title="Automatically choose page orientation, columns and font size; include both roster versions in one PDF">Print / Save PDF</button>
                             <span id="printGuestListStatus" class="text-[10px] text-gray-400" role="status" aria-live="polite"></span>
+                            <input type="search" id="hotelSearchInput" oninput="filterHotelGuests()" aria-label="Search check-in list" placeholder="Search guests..." class="form-field w-full sm:w-64 max-w-full text-sm">
                         </div>
                     </div>
-                    <div id="checkInModeSwitch" class="grid grid-cols-2 w-full rounded-xl border border-gold/40 bg-black/50 p-1 mb-3" role="group" aria-label="Check-in method">
-                        <button type="button" id="checkInSearchModeBtn" class="checkin-mode-option" aria-pressed="true">Search name</button>
-                        <button type="button" id="checkInQrModeBtn" class="checkin-mode-option" aria-pressed="false">Scan QR</button>
-                    </div>
-                    <p id="hotelCheckInDescription" class="text-xs text-gray-400 mb-3">Choose how to identify the guest. Both methods use the same check-in action.</p>
-                    <div id="checkInQrPanel" class="hidden mb-4 rounded-xl border border-gold/30 bg-black/40 p-3">
-                        <div class="flex items-center justify-between gap-3 mb-2">
-                            <span class="text-xs uppercase tracking-wider text-amber-100">QR check-in</span>
-                            <button type="button" id="stopCheckInQrBtn" class="sort-option">Stop camera</button>
-                        </div>
-                        <div class="relative overflow-hidden rounded-lg bg-black aspect-video max-h-[42vh]">
-                            <video id="checkInQrVideo" class="w-full h-full object-cover" autoplay muted playsinline></video>
-                            <div class="pointer-events-none absolute inset-6 border-2 border-amber-300/80 rounded-lg"></div>
-                            <button type="button" id="checkInQrResult" onclick="resumeCheckInQrCamera()" class="hidden absolute inset-0 z-20 w-full flex flex-col items-center justify-center text-center p-5 sm:p-8 bg-black/95 backdrop-blur-sm cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-300" aria-label="Tap to scan the next guest" aria-live="polite">
-                                <p id="checkInQrResultStatus" class="text-base sm:text-lg font-bold uppercase tracking-[0.18em] text-emerald-200">Checked in</p>
-                                <p id="checkInQrResultName" class="text-3xl sm:text-5xl font-bold leading-tight text-white mt-4 break-words"></p>
-                                <p id="checkInQrResultMeta" class="text-lg sm:text-2xl text-gray-200 mt-4"></p>
-                                <p class="text-sm sm:text-base text-amber-200 mt-6">Tap here to scan the next guest</p>
-                            </button>
-                        </div>
-                        <canvas id="checkInQrCanvas" class="hidden"></canvas>
-                        <p id="checkInQrStatus" class="text-sm text-center text-gray-300 mt-3" role="status" aria-live="polite">Starting camera…</p>
-                        <p class="text-[10px] text-gray-500 text-center mt-2">Camera access requires HTTPS and browser permission. Manual name search remains available at any time.</p>
-                    </div>
-                    <div id="checkInManualPanel">
-                    <input type="search" id="hotelSearchInput" oninput="filterHotelGuests()" aria-label="Search check-in list" placeholder="Search guests..." class="form-field w-full text-sm mb-3">
+                    <p id="hotelCheckInDescription" class="text-xs text-gray-400 mb-3">Verify that the guest is on the list and record their arrival.</p>
                     <div id="hotelSortControls" class="flex flex-wrap items-center gap-2 mb-4" role="group" aria-label="Sort check-in lists">
                         <span class="self-center text-[10px] uppercase tracking-wider text-gray-400 mr-1">Sort by</span>
                         <button type="button" class="sort-option" data-sort-group="checkin" data-sort="firstName" aria-pressed="false" onclick="setGuestSort('firstName')">First name</button>
@@ -1081,7 +1047,6 @@
                             <div class="space-y-2 max-h-64 overflow-y-auto pr-1" id="combinedPaidContainer"></div>
                             <p id="noCombinedPaidGuests" class="text-xs text-gray-500 py-2 hidden">No guests have completed all required steps yet.</p>
                         </div>
-                    </div>
                     </div>
                     </section>
                     <section id="internationsPaymentPanel" class="staff-panel">
@@ -1128,56 +1093,14 @@
 
 
                     <div id="guestManagementPage" class="hidden">
-                        <section id="cancellationRequestsPanel" class="staff-panel mb-4" aria-labelledby="cancellationRequestsHeading">
-                            <div class="staff-panel__header">
-                                <h4 id="cancellationRequestsHeading" class="staff-panel__title">RSVP cancellation requests</h4>
-                                <span id="cancellationRequestsCount" class="staff-panel__meta">Loading…</span>
-                            </div>
-                            <p class="text-xs text-gray-300 mb-3">Review each request and remove the matching website registration when appropriate. Completed or dismissed requests no longer appear in this queue.</p>
-                            <div id="cancellationRequestsList" class="space-y-3"><p class="text-xs text-gray-400">Loading cancellation requests…</p></div>
-                        </section>
-                        <section id="guestRenamePanel" class="staff-panel mb-4" aria-labelledby="guestRenameHeading">
-                            <div class="staff-panel__header">
-                                <h4 id="guestRenameHeading" class="staff-panel__title">Rename guest</h4>
-                                <span class="staff-panel__meta">Admin only</span>
-                            </div>
-                            <p class="text-xs text-gray-300 mb-3">Search for the current name, select the correct guest, then enter the corrected name. Existing guest details and operational statuses are preserved.</p>
-                            <label for="guestRenameSearch" class="form-label">Search registered guests and members</label>
-                            <input id="guestRenameSearch" type="search" autocomplete="off" placeholder="Type a guest name…" class="form-field text-sm mb-2">
-                            <div id="guestRenameResults" class="flex max-h-48 flex-col gap-1 overflow-y-auto mb-3" aria-live="polite">
-                                <p class="text-xs text-gray-400 py-2">Type at least one character to search.</p>
-                            </div>
-                            <div id="guestRenameEditor" class="hidden rounded-lg border border-gold/20 bg-black/25 p-3 space-y-3">
-                                <p class="text-xs text-gray-300">Selected guest: <strong id="guestRenameCurrentName" class="text-white"></strong></p>
-                                <label for="guestRenameNewName" class="form-label">Guest name</label>
-                                <input id="guestRenameNewName" type="text" autocomplete="off" maxlength="120" class="form-field text-sm" placeholder="Correct full name">
-                                <label for="guestRenameInvitedBy" class="form-label">Invited by</label>
-                                <input id="guestRenameInvitedBy" type="text" autocomplete="off" maxlength="120" class="form-field text-sm" placeholder="Name of the inviting member (optional)">
-                                <p id="guestRenameStatus" class="text-xs text-gray-300" role="status" aria-live="polite"></p>
-                                <div class="flex flex-wrap gap-2">
-                                    <button id="guestRenameSave" type="button" class="gold-btn rounded-lg px-4 py-2 text-xs uppercase tracking-widest">Save guest details</button>
-                                    <button id="guestRenameCancel" type="button" class="sort-option">Cancel</button>
-                                </div>
-                            </div>
-                        </section>
-                        <section id="duplicateReviewPanel" class="staff-panel mb-4" aria-labelledby="duplicateReviewHeading">
-                            <div class="staff-panel__header">
-                                <h4 id="duplicateReviewHeading" class="staff-panel__title">Possible duplicate guests</h4>
-                                <span id="duplicateReviewCount" class="staff-panel__meta">Checking…</span>
-                            </div>
-                            <p class="text-xs text-gray-300 mb-3">Review likely name variants here, even when the records are far apart in the guest list. Nothing is merged automatically.</p>
-                            <div id="duplicateReviewList" class="space-y-3">
-                                <p class="text-xs text-gray-400">Duplicate suggestions will appear here when the guest list is loaded.</p>
-                            </div>
-                        </section>
                         <section id="internationsImportPanel" class="staff-panel">
                         <div class="staff-panel__header">
                             <h4 class="staff-panel__title">Import InterNations guest list</h4>
-                            <span class="staff-panel__meta">JSON / CSV / Excel · verified import</span>
+                            <span class="staff-panel__meta">CSV / Excel · repeatable import</span>
                         </div>
-                        <p class="text-xs text-gray-300 mb-3">Import a complete InterNations page capture (.json) or a full Members-List spreadsheet. JSON captures match members by InterNations ID; waiting-list entries are kept separate. Incomplete captures are rejected.</p>
-                        <label for="internationsFileInput" class="form-label">Guest-list capture or spreadsheet</label>
-                        <input id="internationsFileInput" type="file" accept=".json,.xlsx,.xls,.csv,.ods" class="form-field text-sm mb-3">
+                        <p class="text-xs text-gray-300 mb-3">Choose the full current InterNations Members-List export. Missing names are removed from the imported member list; matched guests keep their check-in, payment and chip status. An RSVP guest who is also a member remains a member for calculations.</p>
+                        <label for="internationsFileInput" class="form-label">Guest-list spreadsheet</label>
+                        <input id="internationsFileInput" type="file" accept=".xlsx,.xls,.csv,.ods" class="form-field text-sm mb-3">
                         <div id="internationsImportOptions" class="hidden space-y-3">
                             <p class="text-xs text-sky-100">Names are combined automatically from First Name + Last Name. Membership Type (or Status) sets the member category and badges; Country is retained and shown as a flag.</p>
                             <div id="internationsImportPreview" class="rounded-lg border border-sky-400/20 bg-black/30 p-3 text-xs text-gray-200"></div>
@@ -1185,7 +1108,24 @@
                         </div>
                         <p id="internationsImportStatus" role="status" aria-live="polite" class="text-xs text-gray-200 mt-3"></p>
                     </section>
-                        <section id="databaseBackupPanel" class="staff-panel hidden" aria-labelledby="databaseBackupHeading">
+                        <section id="bulkGuestDeletePanel" class="staff-panel mb-4" aria-labelledby="bulkGuestDeleteHeading">
+                        <div class="staff-panel__header">
+                            <h4 id="bulkGuestDeleteHeading" class="staff-panel__title">Bulk guest removal</h4>
+                            <span id="bulkGuestDeleteTotal" class="staff-panel__meta">0 records</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mb-3">Select individual records or search and select all matching results. This includes RSVP and imported member records, regardless of check-in or payment status. Deletion is permanent. Download a database backup first if you may need these records again.</p>
+                        <input id="bulkGuestSearch" type="search" class="form-field text-sm mb-3" placeholder="Search by guest name, email or country..." aria-label="Search guest records for bulk deletion">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <label class="flex items-center gap-2 text-xs text-gray-100"><input id="bulkGuestSelectAll" type="checkbox" class="accent-amber-300"> Select all matching records</label>
+                            <span id="bulkGuestSelectedCount" class="text-xs text-amber-100" aria-live="polite">0 selected</span>
+                        </div>
+                        <div id="bulkGuestDeleteList" class="space-y-2 max-h-80 overflow-y-auto pr-1 rounded-lg border border-gold/15 bg-black/20 p-2"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+                            <p id="bulkGuestDeleteStatus" class="text-xs text-gray-300" role="status" aria-live="polite">Select records to remove.</p>
+                            <button type="button" id="bulkGuestDeleteButton" class="rounded border border-red-500/50 bg-red-950/60 px-4 py-2 text-xs font-semibold tracking-wider text-red-100 hover:bg-red-900/70" disabled>DELETE SELECTED</button>
+                        </div>
+                    </section>
+                    <section id="databaseBackupPanel" class="staff-panel hidden" aria-labelledby="databaseBackupHeading">
                         <div class="staff-panel__header">
                             <h4 id="databaseBackupHeading" class="staff-panel__title">Database Backup & Restore</h4>
                         </div>
@@ -1200,22 +1140,6 @@
                     </section>
                     </div>
                     <div id="eventSettingsPage" class="hidden">
-                        <section id="registrationSettingsPanel" class="staff-panel" aria-labelledby="registrationSettingsHeading">
-                            <div class="staff-panel__header">
-                                <h4 id="registrationSettingsHeading" class="staff-panel__title">Public registration</h4>
-                                <span class="staff-panel__meta">Admin only</span>
-                            </div>
-                            <p class="text-xs text-gray-300 mb-3">Control whether the public sign-up page accepts registrations and set an optional guest-list capacity. The page closes automatically when the limit is reached. Current count includes all guest-list records.</p>
-                            <label class="flex items-start gap-3 text-sm text-gray-100 mb-3">
-                                <input id="registrationOpen" type="checkbox" class="mt-1 accent-amber-300" checked>
-                                <span><strong>Accept new registrations</strong><span class="block text-xs text-gray-400 mt-1">Switch off to close registration manually, regardless of the capacity.</span></span>
-                            </label>
-                            <label for="registrationCapacity" class="form-label">Maximum guest-list capacity (0 = unlimited)</label>
-                            <input id="registrationCapacity" type="number" min="0" step="1" inputmode="numeric" class="form-field mb-3" value="0">
-                            <p id="registrationCountSummary" class="text-xs text-gray-300 mb-3" role="status" aria-live="polite">Current guest-list count: loading…</p>
-                            <button type="button" id="saveRegistrationSettingsBtn" class="sort-option">Save registration settings</button>
-                            <p id="registrationSettingsStatus" class="text-xs text-gray-300 mt-3 min-h-[1rem]" role="status" aria-live="polite">Save once to initialise the registration counter from the current guest list.</p>
-                        </section>
                         <section id="adminPricingPanel" class="staff-panel">
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
@@ -1291,39 +1215,20 @@
     </main>
 
     <footer class="relative z-10 text-center px-4 py-7 border-t border-gold/20 bg-black/45 text-xs text-gray-300">
-        <div id="whatsapp-contact" class="text-center mb-6 px-2">
-            <a href="https://wa.me/4917681117359" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> Questions? Chat with Ari on WhatsApp</a>
+        <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
+            <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> <span id="whatsapp-contact-label">Questions? Contact your event organiser on WhatsApp</span></a>
         </div>
-        <p class="font-serif tracking-wider">THE DEAN AFTER DARK</p>
-        <p class="mt-1">The Dean Munich, Autograph Collection by Marriott</p>
-        <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Dean%20Munich%2C%20Autograph%20Collection%20by%20Marriott%2C%20Landsberger%20Stra%C3%9Fe%2068%2C%2080339%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open The Dean Munich address in Google Maps">Landsberger Straße 68, 80339 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
-        <p class="mt-2 text-gray-400">Saturday, 31 October 2026 <span class="text-gold">·</span> From 20:00 <span class="text-gold">·</span> Open end <span class="text-gold">·</span> Music winds down at 01:00</p>
+        <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
+        <p class="mt-1">Steigenberger Hotel München</p>
+        <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
+        <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.10.31.133</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Production build 2026.12.17.001</p>
         </div>
     </footer>
 
     <script>
-        function openHalloweenDinnerMenu() {
-            const modal = document.getElementById('halloween-dinner-menu');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            const closeButton = modal.querySelector('button[aria-label="Close menu"]');
-            if (closeButton) closeButton.focus();
-        }
-        function closeHalloweenDinnerMenu() {
-            const modal = document.getElementById('halloween-dinner-menu');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') closeHalloweenDinnerMenu();
-        });
         // UI helpers are grouped by domain; Firestore security rules enforce staff permissions.
         // Existing Firebase web-app configuration. These values connect to the original project.
         const firebaseConfig = {
@@ -1339,15 +1244,9 @@
         // Staff access uses Firebase Authentication plus a server-enforced event_users/{uid} role record.
         const WHATSAPP_GROUP_INVITE_URL = "https://chat.whatsapp.com/IwHZlKlyiKx40lMygnOZ58";
         const STAFF_ROLES = ['admin', 'hotel', 'internations'];
-        // Both pages use the same workflow settings and operational rules.
-        const WORKFLOW_SETTINGS_DOC_ID = 'workflow';
-        const REGISTRATION_SETTINGS_DOC_ID = 'registration';
-        let registrationSettings = { enabled: true, capacity: 0, count: 0 };
-        let registrationSettingsLoaded = false;
-        let registrationSettingsExists = false;
-        let registrationSettingsLoadError = false;
-        let registrationSettingsUnsubscribe = null;
-        let registrationCountSyncInProgress = false;
+        // DEV uses isolated workflow settings and session-only operational testing; production uses live workflow settings.
+        const IS_DEVELOPMENT_BUILD = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
+        const WORKFLOW_SETTINGS_DOC_ID = IS_DEVELOPMENT_BUILD ? 'workflow_dev' : 'workflow';
         let currentStaffRole = null;
         let activeStaffPage = 'overview';
         let currentAuthUser = null;
@@ -1362,7 +1261,7 @@
         const SIGNUP_ALERT_STORAGE_PREFIX = 'halloween-signup-alert-last-login-v1:';
         // DEV and LIVE share an origin, so keep their local alert history separate.
         function signupAlertStorageKey(uid) {
-            return SIGNUP_ALERT_STORAGE_PREFIX + uid;
+            return SIGNUP_ALERT_STORAGE_PREFIX + (IS_DEVELOPMENT_BUILD ? 'dev:' : 'live:') + uid;
         }
         let signupAlertSessionUid = null;
         let signupAlertSessionStartedAt = 0;
@@ -1556,8 +1455,6 @@
             } else {
                 loadLiveGuestlist();
             }
-            // The cancellation queue is independent of the cached guest-list render.
-            loadCancellationRequests();
         }
         /** Use Firestore timestamps in live mode and serializable local timestamps in test mode. */
         function guestActionTimestamp() {
@@ -1636,12 +1533,14 @@
             const checkbox = document.getElementById('eventCheckInActive');
             if (checkbox) {
                 checkbox.checked = active;
-                checkbox.disabled = eventModeChangeInProgress;
+                checkbox.disabled = IS_DEVELOPMENT_BUILD || eventModeChangeInProgress;
             }
             const status = document.getElementById('eventCheckInActiveStatus');
-            if (status) status.textContent = active
-                ? 'ACTIVE: check-ins, payments, upgrades and chip actions are saved permanently to the real guest records.'
-                : 'INACTIVE: staff actions are simulated in this browser tab only. Public registrations remain permanent.';
+            if (status) status.textContent = IS_DEVELOPMENT_BUILD
+                ? 'DEV PREVIEW: operational actions are always session-only. Public registrations remain permanent.'
+                : active
+                    ? 'ACTIVE: check-ins, payments, upgrades and chip actions are saved permanently to the real guest records.'
+                    : 'INACTIVE: staff actions are simulated in this browser tab only. Public registrations remain permanent.';
             const banner = document.getElementById('eventCheckInModeBanner');
             const title = document.getElementById('eventCheckInModeTitle');
             const message = document.getElementById('eventCheckInModeMessage');
@@ -1654,11 +1553,13 @@
             if (title) {
                 title.classList.toggle('text-amber-100', !active);
                 title.classList.toggle('text-emerald-100', active);
-                title.textContent = active ? 'EVENT CHECK-IN ACTIVE · LIVE MODE' : 'EVENT CHECK-IN INACTIVE · TEST MODE';
+                title.textContent = IS_DEVELOPMENT_BUILD ? 'DEV PREVIEW · TEST MODE' : (active ? 'EVENT CHECK-IN ACTIVE · LIVE MODE' : 'EVENT CHECK-IN INACTIVE · TEST MODE');
             }
             if (message) {
                 if (!visibleActions) {
                     message.textContent = 'No operational actions are available to this role in the current workflow. Public guest registrations remain saved.';
+                } else if (IS_DEVELOPMENT_BUILD) {
+                    message.textContent = `This DEV preview is always test-only. ${visibleActions} are temporary in this browser tab and clear on sign-out or reload; public guest registrations remain saved.`;
                 } else if (active) {
                     message.textContent = `${visibleActions} are saved permanently to the real guest records.`;
                 } else {
@@ -1843,14 +1744,17 @@
                 const key = normalizeGuestName(data.name) || doc.id;
                 if (key && !guests.has(key)) guests.set(key, data);
             });
-            // Use the same welcome-drink forecast total shown in the statistics block.
-            // This keeps potential and real upgrades, included drinks and referral rewards
-            // consistent with the extra-drink calculation.
-            const welcomeDrinkTotalEl = document.getElementById('drinkEstimateTotal');
-            let welcomeDrinkCount = welcomeDrinkTotalEl
-                ? parseStatAmount(welcomeDrinkTotalEl.textContent)
-                : cachedEstimatedWelcomeDrinkKeys.size;
-            if (!Number.isFinite(welcomeDrinkCount)) welcomeDrinkCount = cachedEstimatedWelcomeDrinkKeys.size;
+            const withWelcome = new Set(cachedEstimatedWelcomeDrinkKeys);
+            guests.forEach(data => {
+                const key = normalizeGuestName(data.name);
+                if (!key) return;
+                const rule = pricingSettings.drinkRules[getGuestTier(data)] || { mode: 'not_allowed' };
+                if (rule.mode === 'included' || Boolean(data.welcomeDrinkUpgradeSelected)) withWelcome.add(key);
+            });
+            const welcomeDrinkCount = [...guests.values()].reduce((total, data) => {
+                const key = normalizeGuestName(data.name);
+                return total + (key && withWelcome.has(key) ? 1 : 0);
+            }, 0);
             const count = Math.max(0, guests.size * multiplier - welcomeDrinkCount);
             output.dataset.fullAttendanceValue = String(count);
             output.textContent = Math.round(count * attendanceForecastRate).toLocaleString('de-DE');
@@ -1861,18 +1765,6 @@
         }
 
         let attendanceForecastRate = 1;
-        // Forecast-only assumption: Basics guests choose the €5 welcome-drink upgrade.
-        let basicUpgradeForecastEnabled = false;
-        function toggleBasicUpgradeForecast() {
-            if (currentStaffRole !== 'admin') return;
-            basicUpgradeForecastEnabled = !basicUpgradeForecastEnabled;
-            const button = document.getElementById('basicUpgradeForecastButton');
-            if (button) {
-                button.textContent = basicUpgradeForecastEnabled ? 'Potential upgrades: ON' : 'Potential upgrades: OFF';
-                button.setAttribute('aria-pressed', String(basicUpgradeForecastEnabled));
-            }
-            if (typeof refreshGuestlistView === 'function') refreshGuestlistView();
-        }
         const attendanceScaledStatIds = [
             'guestTotalCount',
             'hotelGuestTotalCount',
@@ -2237,20 +2129,12 @@
             );
         }
         /** Stable aliases let imports match a corrected display name to its original imported identity. */
-        /** Conservative comparison key for obvious spelling variants such as Loeffler/Löffler. */
-        function mergeCandidateNameKey(value) {
-            return sanitizeGuestDisplayName(value).toLocaleLowerCase()
-                .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-                .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
-        }
         function getStoredGuestNameKeys(data) {
             if (!data || typeof data !== 'object') return [];
             const firstName = typeof data.firstName === 'string' ? data.firstName.trim() : '';
             const lastName = typeof data.lastName === 'string' ? data.lastName.trim() : '';
             const combinedName = firstName && lastName ? firstName + ' ' + lastName : '';
-            const aliases = Array.isArray(data.mergeAliases) ? data.mergeAliases : [];
-            return Array.from(new Set([data.name, combinedName, data.importNameKey, ...aliases]
+            return Array.from(new Set([data.name, combinedName, data.importNameKey]
                 .map((value) => normalizeGuestName(value))
                 .filter(Boolean)));
         }
@@ -2385,26 +2269,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 .join(' ').toLocaleLowerCase();
         }
 
-        // Incomplete captures remain loadable for review; they are never allowed to remove existing members.
-        let pendingInternationsCaptureVerified = true;
-        let pendingInternationsCaptureSummary = '';
-
-        /** Read the member's residence country across supported capture/export field names. */
-        function getImportedCountryValue(member) {
-            const candidates = [member && member.countryOfResidence, member && member.residenceCountry,
-                member && member.country, member && member.countries];
-            for (const candidate of candidates) {
-                const values = (Array.isArray(candidate) ? candidate : [candidate]).map(value => {
-                    if (value && typeof value === 'object') {
-                        return value.country || value.countryName || value.name || value.label || value.code || '';
-                    }
-                    return value;
-                }).map(value => sanitizeGuestDisplayName(value).trim()).filter(value => !isMissingCountryValue(value));
-                if (values.length) return values[0];
-            }
-            return '';
-        }
-
         /** Extract first/last-name fields from spreadsheet rows with varying column headers. */
         function readImportedNameParts(row) {
             const cleanHeader = (header) => String(header).replace(/^\uFEFF/, '').trim();
@@ -2418,12 +2282,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             // Retain the source-cell text in Firestore; normalize names for matching and display only.
             const firstName = firstHeader ? String(row[firstHeader] || '').trim() : '';
             const lastName = lastHeader ? String(row[lastHeader] || '').trim() : '';
-            const memberIdHeader = pendingInternationsHeaders.find((header) => /^(member|membership|internations)?\s*(id|member id)$/i.test(cleanHeader(header)));
             return {
                 name: [firstName, lastName].filter(Boolean).join(' ').trim(),
                 firstName,
                 lastName,
-                memberId: memberIdHeader ? String(row[memberIdHeader] || '').trim() : '',
                 membershipStatus: statusHeader ? sanitizeGuestDisplayName(row[statusHeader]) : '',
                 country: countryHeader ? sanitizeGuestDisplayName(row[countryHeader]) : ''
             };
@@ -2442,11 +2304,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const parts = readImportedNameParts(row);
                 const key = normalizeGuestName(parts.name);
                 if (!key) { blankRows++; return; }
-                const identityKey = parts.memberId ? 'id:' + parts.memberId : 'name:' + key;
-                if (!seen.has(identityKey)) {
-                    seen.set(identityKey, { ...parts, key });
+                if (!seen.has(key)) {
+                    seen.set(key, { ...parts, key });
                 } else {
-                    const existingEntry = seen.get(identityKey);
+                    const existingEntry = seen.get(key);
                     if (!existingEntry.membershipStatus && parts.membershipStatus) existingEntry.membershipStatus = parts.membershipStatus;
                     if (!existingEntry.country && parts.country) existingEntry.country = parts.country;
                 }
@@ -2465,16 +2326,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
             const result = getUniqueImportedNames();
             const inputKeys = new Set(result.entries.map(item => item.key));
-            const inputIds = new Set(result.entries.map(item => String(item.memberId || '')).filter(Boolean));
             const existingKeys = new Set(cachedGuestDocs.flatMap(doc => getStoredGuestNameKeys(doc.data() || {})));
-            const existingIds = new Set(cachedGuestDocs.map(doc => String((doc.data() || {}).memberId || '')).filter(Boolean));
-            const newNames = result.entries.filter(item => !(item.memberId && existingIds.has(String(item.memberId))) && !existingKeys.has(item.key));
+            const newNames = result.entries.filter(item => !existingKeys.has(item.key));
             const matchingNames = result.entries.length - newNames.length;
-            const missingMembers = pendingInternationsCaptureVerified ? cachedGuestDocs.filter(doc => {
+            const missingMembers = cachedGuestDocs.filter(doc => {
                 const data = doc.data() || {};
                 return isImportedMemberRecord(data) && getStoredGuestNameKeys(data).length > 0 &&
-                    !(data.memberId && inputIds.has(String(data.memberId))) && !storedGuestMatchesInput(data, inputKeys);
-            }) : [];
+                    !storedGuestMatchesInput(data, inputKeys);
+            });
             const looksLikeRsvp = data => Boolean(
                 data.rsvpSubmitted === true ||
                 data.rsvpSource === 'website' ||
@@ -2492,9 +2351,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             preview.appendChild(summary);
             const note = document.createElement('p');
             note.className = 'text-gray-300 mb-2';
-            note.textContent = pendingInternationsCaptureVerified
-                ? 'Confirming synchronizes this verified full Members-List: new members are added, matches are updated and member-only records missing from the file are removed. Existing RSVPs and operational status are retained.'
-                : 'This capture is available for review and non-destructive import only. New members can be added and matching records updated; existing members missing from this file will NOT be removed because capture completeness is not verified.';
+            note.textContent = 'Confirming synchronizes to this full Members-List: new members are added, matches are updated, member-only records missing from the file are removed, and records marked as separate RSVPs are retained as RSVPs. Existing status is preserved for matches.';
             preview.appendChild(note);
             const appendNameList = (label, items, getName, toneClass) => {
                 const details = document.createElement('details');
@@ -2533,58 +2390,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const options = document.getElementById('internationsImportOptions');
             const file = event.target.files && event.target.files[0];
             pendingInternationsRows = [];
-            pendingInternationsCaptureVerified = true;
-            pendingInternationsCaptureSummary = '';
             pendingInternationsHeaders = [];
             pendingInternationsNameColumn = '';
             options.classList.add('hidden');
             status.textContent = '';
             if (!file) return;
             try {
-                if (file.name.toLowerCase().endsWith('.json')) {
-                    const capture = JSON.parse(await file.text());
-                    if (capture.source !== 'InterNations event guest list' || !Array.isArray(capture.attending) || !Array.isArray(capture.waitingList)) {
-                        throw new Error('This is not a supported InterNations guest-list capture.');
-                    }
-                    const expectedAttendees = Number(capture.expectedAttendeeCount || 0);
-                    const diagnostics = capture.diagnostics || {};
-                    const uniqueAttendingIds = new Set(capture.attending.map(member => String(member && member.id || '').trim()).filter(Boolean));
-                    const cardRows = Number(diagnostics.attendingCardEntries || diagnostics.totalMemberCardsFound || capture.attending.length);
-                    const remainingShowMore = Number(diagnostics.showMoreButtonsRemaining !== undefined
-                        ? diagnostics.showMoreButtonsRemaining
-                        : (diagnostics.showMoreRemaining !== undefined ? diagnostics.showMoreRemaining : 0));
-                    const extractionFailures = Array.isArray(diagnostics.extractionFailures) ? diagnostics.extractionFailures.length : 0;
-                    const unassignedCards = Array.isArray(diagnostics.unassignedCards) ? diagnostics.unassignedCards.length : 0;
-                    pendingInternationsCaptureVerified = capture.complete === true &&
-                        (!expectedAttendees || diagnostics.countMatches === true ||
-                            Number(diagnostics.uniqueAttending || capture.attending.length) === expectedAttendees) &&
-                        remainingShowMore === 0 && extractionFailures === 0 && unassignedCards === 0;
-                    pendingInternationsCaptureSummary = 'Expected ' + (expectedAttendees || 'unknown') +
-                        ' attendees; ' + capture.attending.length + ' attendee records; ' +
-                        uniqueAttendingIds.size + ' records with profile IDs; ' + cardRows +
-                        ' reported card rows; ' + remainingShowMore + ' Show more buttons; ' +
-                        extractionFailures + ' extraction failures; ' + unassignedCards + ' unassigned cards.';
-                    pendingInternationsHeaders = ['First Name','Last Name','Member ID','Membership Type','Country'];
-                    pendingInternationsRows = capture.attending.map(member => {
-                        const name = String(member && member.name || '').trim();
-                        const split = name.indexOf(' ');
-                        return {
-                            'First Name': split < 0 ? name : name.slice(0, split),
-                            'Last Name': split < 0 ? '' : name.slice(split + 1),
-                            'Member ID': String(member && member.id || '').trim(),
-                            'Membership Type': [Array.isArray(member && member.badges) ? member.badges.join(' ') : (member && (member.membershipType || member.membershipStatus) || ''), member && (member.firstTime === true || /members attending for the first time/i.test(String(member.section || ''))) ? '1st event' : ''].filter(Boolean).join(' '),
-                            'Country': getImportedCountryValue(member || {})
-                        };
-                    }).filter(row => row['First Name']);
-                    if (!pendingInternationsRows.length) throw new Error('The capture contains no attendee names to load.');
-                    pendingInternationsNameColumn = '__combined_first_last__';
-                    options.classList.remove('hidden');
-                    renderInternationsImportPreview();
-                    status.textContent = 'Loaded ' + pendingInternationsRows.length + ' attendee records. ' +
-                        (pendingInternationsCaptureVerified ? 'Capture verified for synchronization. ' : 'INCOMPLETE CAPTURE: review is available, but removals and full synchronization are blocked. ') +
-                        pendingInternationsCaptureSummary + ' Waiting-list entries are not imported.';
-                    return;
-                }
                 if (!window.XLSX) throw new Error('Spreadsheet reader could not be loaded. Check the network connection and reload this page.');
                 const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
                 const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -2631,11 +2442,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (!result.entries.length) { status.textContent = 'No valid guest names found.'; return; }
 
             const inputKeys = new Set(result.entries.map(item => item.key));
-            const latestInputIdsForPreview = new Set(result.entries.map(entry => String(entry.memberId || '')).filter(Boolean));
             const latestPreview = cachedGuestDocs.filter(doc => {
                 const data = doc.data() || {};
                 return isImportedMemberRecord(data) && getStoredGuestNameKeys(data).length > 0 &&
-                    !(data.memberId && latestInputIdsForPreview.has(String(data.memberId))) && !storedGuestMatchesInput(data, inputKeys);
+                    !storedGuestMatchesInput(data, inputKeys);
             });
             const looksLikeRsvp = data => Boolean(
                 data.rsvpSubmitted === true ||
@@ -2643,13 +2453,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 data.source === 'website' ||
                 String(data.invitedBy || '').trim()
             );
-            const removedPreview = pendingInternationsCaptureVerified
-                ? latestPreview.filter(doc => !looksLikeRsvp(doc.data() || {}))
-                : [];
-            if (!pendingInternationsCaptureVerified) {
-                status.textContent = 'SAFE PARTIAL IMPORT: this capture is not verified complete. Existing members absent from the file will be retained.';
-                if (!window.confirm('This capture is incomplete or its completeness cannot be verified. You may add/update the records present in the file, but NO existing members will be removed. Continue with a non-destructive import?')) return;
-            } else if (removedPreview.length) {
+            const removedPreview = latestPreview.filter(doc => !looksLikeRsvp(doc.data() || {}));
+            if (removedPreview.length) {
                 const names = removedPreview.slice(0, 12).map(doc => doc.data().name || '(No name)').join(', ');
                 const suffix = removedPreview.length > 12 ? ' and ' + (removedPreview.length - 12) + ' more' : '';
                 if (!window.confirm('This must be the FULL current InterNations Members-List. ' +
@@ -2666,11 +2471,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const current = await db.collection('halloween_guests').get();
                 const byName = new Map();
-                const byId = new Map();
                 const docsByName = new Map();
                 current.forEach(doc => {
                     const data = doc.data() || {};
-                    if (data.memberId) byId.set(String(data.memberId), doc);
                     getStoredGuestNameKeys(data).forEach((key) => {
                         if (!docsByName.has(key)) docsByName.set(key, []);
                         docsByName.get(key).push(doc);
@@ -2686,7 +2489,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const latestInputKeys = new Set(result.entries.map(item => item.key));
 
                 result.entries.forEach(entry => {
-                    const existing = (entry.memberId && byId.get(String(entry.memberId))) || byName.get(entry.key);
+                    const existing = byName.get(entry.key);
                     if (existing) {
                         matched++;
                         const prior = existing.data() || {};
@@ -2710,7 +2513,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             source: 'internations_import',
                             rsvpSubmitted: wasRsvp,
                             importNameKey: entry.key,
-                            ...(entry.memberId ? { memberId: String(entry.memberId) } : {}),
                             firstName: entry.firstName,
                             lastName: entry.lastName,
                             membershipRemovedAt: firebase.firestore.FieldValue.delete()
@@ -2721,15 +2523,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 updateData.invitedBy = sanitizeGuestDisplayName(rsvpSourceData.invitedBy);
                             }
                             if (rsvpSourceData.createdAt) updateData.createdAt = rsvpSourceData.createdAt;
-                            // Preserve RSVP/check-in/payment facts when consolidating an exact-name RSVP into its member record.
-                            ['checkedIn','checkedInAt','paid','paidAt','amountPaid','paymentStatusUpdatedAt',
-                             'welcomeDrinkChipIssued','welcomeDrinkChipIssuedAt','welcomeDrinkChipIssuedBy',
-                             'welcomeDrinkUpgradeSelected','welcomeDrinkUpgradePrice','welcomeDrinkUpgradeUpdatedAt',
-                             'welcomeDrinkUpgradePaidSeparately'].forEach(field => {
-                                if (rsvpSourceData[field] !== undefined && (prior[field] === undefined || prior[field] === null || prior[field] === false)) {
-                                    updateData[field] = rsvpSourceData[field];
-                                }
-                            });
                         }
                         if (entry.membershipStatus) updateData.interNationsStatus = entry.membershipStatus;
                         if (entry.country) updateData.country = entry.country;
@@ -2754,18 +2547,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             updateData.importedAt = firebase.firestore.FieldValue.serverTimestamp();
                         }
                         operations.push({ type: 'update', ref: existing.ref, data: updateData });
-                        // Exact normalized full-name matches are 100% matches: consolidate RSVP duplicates into the member record.
-                        // Accent/transliteration variants remain review suggestions and are never auto-merged here.
-                        if (isImportedMemberRecord(prior)) {
-                            sameNameDocs.forEach(candidateDoc => {
-                                if (candidateDoc.id === existing.id) return;
-                                const candidate = candidateDoc.data() || {};
-                                if (normalizeGuestName(candidate.name) !== entry.key || isImportedMemberRecord(candidate)) return;
-                                const isRsvpRecord = candidate.rsvpSubmitted === true || candidate.rsvpSource === 'website' ||
-                                    candidate.source === 'website' || Boolean(String(candidate.invitedBy || '').trim());
-                                if (isRsvpRecord) operations.push({ type: 'delete', ref: candidateDoc.ref });
-                            });
-                        }
                     } else {
                         added++;
                         const ref = db.collection('halloween_guests').doc();
@@ -2782,7 +2563,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             source: 'internations_import',
                             rsvpSubmitted: false,
                             importNameKey: entry.key,
-                            ...(entry.memberId ? { memberId: String(entry.memberId) } : {}),
                             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                             importedAt: firebase.firestore.FieldValue.serverTimestamp(),
                             welcomeDrinkChipIssued: false,
@@ -2792,16 +2572,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     }
                 });
 
-                const latestInputIds = new Set(result.entries.map(entry => String(entry.memberId || '')).filter(Boolean));
                 current.forEach(doc => {
                     const data = doc.data() || {};
                     if (!isImportedMemberRecord(data) || !getStoredGuestNameKeys(data).length ||
-                        (data.memberId && latestInputIds.has(String(data.memberId))) ||
                         storedGuestMatchesInput(data, latestInputKeys)) return;
                     currentMissing.push({ doc, data });
                 });
                 currentMissing.forEach(({doc, data}) => {
-                    if (!pendingInternationsCaptureVerified) return;
                     const wasRsvp = data.rsvpSubmitted === true ||
                         data.rsvpSource === 'website' ||
                         data.source === 'website' ||
@@ -2884,12 +2661,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         /** Generate and download the event invitation as an .ics calendar file. */
         function downloadCalendarFile() {
             const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-            const location = escapeIcsText('The Dean Munich, Autograph Collection by Marriott, Landsberger Straße 68, 80339 München, Germany');
-            const description = escapeIcsText('Private Halloween soirée. €20 cash at the door, including one welcome drink. Event details and guest list: https://exp-vip.github.io/halloween-rsvp/');
+            const location = escapeIcsText('Steigenberger Hotel München, Berliner Straße 85, 80805 München, Germany');
+            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, 21:00 to Friday 1 January 2027, 04:00. Dress code: Gala Chic. VIP list: https://sign-up.partybag.com/index-dev.html');
             const lines = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//eXP-VIP//The Dean After Dark//EN',
+                'PRODID:-//eXP-VIP//THE GRAND COUNTDOWN 2027//EN',
                 'CALSCALE:GREGORIAN',
                 'METHOD:PUBLISH',
                 'BEGIN:VTIMEZONE',
@@ -2911,18 +2688,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 'END:STANDARD',
                 'END:VTIMEZONE',
                 'BEGIN:VEVENT',
-                'UID:the-dean-after-dark-20261031@exp-vip.github.io',
+                'UID:midnight-2027-20261231@partybag.com',
                 'DTSTAMP:' + timestamp,
-                'DTSTART;TZID=Europe/Berlin:20261031T180000',
-                'DTEND;TZID=Europe/Berlin:20261101T020000',
-                'SUMMARY:The Dean After Dark - Halloween Soiree',
+                'DTSTART;TZID=Europe/Berlin:20261231T210000',
+                'DTEND;TZID=Europe/Berlin:20270101T050000',
+                'SUMMARY:THE GRAND COUNTDOWN 2027 - New Year’s Eve',
                 'LOCATION:' + location,
                 'DESCRIPTION:' + description,
-                'URL:https://exp-vip.github.io/halloween-rsvp/',
+                'URL:https://sign-up.partybag.com/index-dev.html',
                 'STATUS:CONFIRMED',
                 'BEGIN:VALARM',
                 'ACTION:DISPLAY',
-                'DESCRIPTION:The Dean After Dark is in three days.',
+                'DESCRIPTION:THE GRAND COUNTDOWN 2027 is in three days.',
                 'TRIGGER:-P3D',
                 'END:VALARM',
                 'END:VEVENT',
@@ -2933,7 +2710,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const calendarUrl = URL.createObjectURL(calendarBlob);
             const downloadLink = document.createElement('a');
             downloadLink.href = calendarUrl;
-            downloadLink.download = 'the-dean-after-dark-2026.ics';
+            downloadLink.download = 'midnight-2027-new-years-eve.ics';
             document.body.appendChild(downloadLink);
             downloadLink.click();
             downloadLink.remove();
@@ -2949,131 +2726,110 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const errorMessage = document.getElementById('errorMessage');
         let lastSubmittedGuest = null;
 
-        function currentGuestListCount() {
-            return new Set(cachedGuestDocs.map((guestDoc) => {
-                const data = guestDoc.data() || {};
-                return normalizeGuestName(data.name) || guestDoc.id;
-            })).size;
+        // Invitation links support ?vip=Name for personal VIP passes and recognised ?code= values.
+        // Add future promotional codes to INVITATION_CODE_LABELS below. Hash variants remain supported.
+        // Legacy ref/invitedBy links remain supported for previously distributed invitations.
+        function decodeInvitationValue(value) {
+            try { return decodeURIComponent(String(value || '').replace(/\\+/g, ' ')); }
+            catch (_) { return String(value || ''); }
         }
 
-        function registrationIsFull(settings = registrationSettings) {
-            const capacity = Number(settings.capacity) || 0;
-            return capacity > 0 && Number(settings.count || 0) >= capacity;
+        function getInvitationContext() {
+            const query = new URLSearchParams(window.location.search);
+            const hash = new URLSearchParams(window.location.hash.slice(1));
+            const getFirst = (params, keys) => {
+                for (const key of keys) {
+                    const value = params.get(key);
+                    if (value) return value;
+                }
+                return '';
+            };
+
+            let vip = getFirst(query, ['vip', 'invite', 'ref', 'invitedBy']);
+            let code = getFirst(query, ['code']);
+            if (!vip && !code) {
+                vip = getFirst(hash, ['vip', 'invite', 'ref', 'invitedBy']);
+                code = getFirst(hash, ['code']);
+            }
+            // Retain support for legacy bare-name links.
+            if (!vip && !code) {
+                const rawQuery = window.location.search.slice(1).trim();
+                const rawHash = window.location.hash.slice(1).trim();
+                if (rawQuery && !rawQuery.includes('=')) vip = decodeInvitationValue(rawQuery);
+                else if (rawHash && !rawHash.includes('=')) vip = decodeInvitationValue(rawHash);
+            }
+
+            return {
+                vip: sanitizeGuestDisplayName(vip).normalize('NFKC').slice(0, 100),
+                code: String(code || '').trim().toUpperCase().slice(0, 20)
+            };
         }
 
-        function renderRegistrationAvailability() {
-            const closedPanel = document.getElementById('registrationClosedPanel');
-            const intro = document.getElementById('rsvpIntro');
-            const introTitle = intro ? intro.querySelector('h2') : null;
-            const introDescription = intro ? intro.querySelector('p:last-child') : null;
-            if (!closedPanel || !form) return;
+        const invitationContext = getInvitationContext();
+        const referralInviter = invitationContext.vip;
+        const invitationCode = invitationContext.code;
+        // Invitation codes determine both the offer label and the organiser's WhatsApp contact.
+        // Add future codes here and assign each organiser's own international number (digits only).
+        const INVITATION_CODE_CONFIG = {
+            IN: { label: 'InterNations', whatsapp: '4917681117359' },
+            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' }
+        };
+        // Personal VIP links can also route to the referring organiser.
+        // Add names here only when that organiser should receive direct guest questions.
+        const VIP_REFERRAL_CONTACTS = {
+            ARI: { name: 'Ari', whatsapp: '4917681117359' }
+        };
+        const invitationCodeConfig = INVITATION_CODE_CONFIG[invitationCode] || null;
+        const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
+        const hasValidInvitationCode = Boolean(invitationCodeConfig);
+        const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
 
-            const unavailable = registrationSettingsLoadError || (registrationSettingsLoaded &&
-                (registrationSettings.enabled === false || registrationIsFull()));
-            form.classList.toggle('hidden', unavailable);
-            closedPanel.classList.toggle('hidden', !unavailable);
-
-            if (registrationSettingsLoadError) {
-                document.getElementById('registrationClosedTitle').textContent = 'Registration temporarily unavailable';
-                document.getElementById('registrationClosedMessage').textContent = 'We cannot verify registration availability at the moment. Please try again shortly.';
-                closedPanel.querySelector('a').classList.add('hidden');
-                if (introTitle) introTitle.textContent = 'Registration status';
-                if (introDescription) introDescription.textContent = 'Please check back in a moment.';
-                return;
+        // Show WhatsApp contact only when this page resolves to a real contact number.
+        // Name the contact only when that exact page links directly to the named organiser.
+        const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
+        const referralContact = VIP_REFERRAL_CONTACTS[referralContactKey] || null;
+        const organiserContact = referralContact || invitationCodeConfig || null;
+        const organiserWhatsapp = organiserContact?.whatsapp || '';
+        if (hasValidInvitationOffer && organiserWhatsapp) {
+            const contactSection = document.getElementById('whatsapp-contact');
+            const contactLink = document.getElementById('whatsapp-contact-link');
+            const contactLabel = document.getElementById('whatsapp-contact-label');
+            contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+            if (organiserContact.name) {
+                contactLabel.textContent = 'Questions? Contact ' + organiserContact.name + ' on WhatsApp';
             }
-
-            const manuallyClosed = registrationSettings.enabled === false;
-            const full = registrationIsFull();
-            if (unavailable) {
-                document.getElementById('registrationClosedTitle').textContent = full ? "We're currently full!" : 'Registration is currently closed';
-                document.getElementById('registrationClosedMessage').textContent = full
-                    ? 'Our guest list has reached capacity, but places may become available if someone cancels. Check back later!'
-                    : 'Registration is temporarily closed. Please check back later in case it reopens.';
-                closedPanel.querySelector('a').classList.remove('hidden');
-                if (introTitle) introTitle.textContent = full ? 'Guest List Full' : 'Registration Closed';
-                if (introDescription) introDescription.textContent = full
-                    ? 'The guest list has reached its current limit.'
-                    : 'New registrations are not being accepted at the moment.';
-            } else {
-                if (introTitle) introTitle.textContent = 'Join the Guest List';
-                if (introDescription) introDescription.textContent = 'This is a private, guest-list-only event, so please register in advance. The hostess will welcome you and check your name at the entrance.';
-            }
+            contactSection.classList.remove('hidden');
         }
 
-        function updateRegistrationAdminControls() {
-            const open = document.getElementById('registrationOpen');
-            const capacity = document.getElementById('registrationCapacity');
-            const count = document.getElementById('registrationCountSummary');
-            if (open && registrationSettingsLoaded && document.activeElement !== open) open.checked = registrationSettings.enabled !== false;
-            if (capacity && registrationSettingsLoaded && document.activeElement !== capacity) capacity.value = String(Number(registrationSettings.capacity) || 0);
-            if (count) {
-                const current = registrationSettingsLoaded && registrationSettingsExists
-                    ? Number(registrationSettings.count) || 0 : currentGuestListCount();
-                const limit = Number(registrationSettings.capacity) || 0;
-                count.textContent = 'Current guest-list count: ' + current + (limit > 0 ? ' / ' + limit : ' · No capacity limit');
-            }
-        }
-
-        async function saveRegistrationSettings() {
-            const status = document.getElementById('registrationSettingsStatus');
-            const button = document.getElementById('saveRegistrationSettingsBtn');
-            const open = document.getElementById('registrationOpen');
-            const capacityInput = document.getElementById('registrationCapacity');
-            if (currentStaffRole !== 'admin' || !db || !open || !capacityInput) {
-                if (status) status.textContent = 'Only an authenticated Admin can change registration settings.';
-                return;
-            }
-            const capacity = Number(capacityInput.value);
-            if (!Number.isInteger(capacity) || capacity < 0) {
-                if (status) status.textContent = 'Enter a whole number of 0 or more. Use 0 for unlimited capacity.';
-                return;
-            }
-            if (button) button.disabled = true;
-            if (status) status.textContent = 'Saving registration settings…';
-            try {
-                const currentCount = currentGuestListCount();
-                await db.collection('event_settings').doc(REGISTRATION_SETTINGS_DOC_ID).set({
-                    enabled: open.checked,
-                    capacity,
-                    count: currentCount,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    updatedBy: activeStaffUid || null
-                }, { merge: true });
-                if (status) status.textContent = 'Registration settings saved. The public sign-up page will update automatically.';
-            } catch (error) {
-                console.error('Registration settings save failed:', error);
-                if (status) status.textContent = 'Could not save registration settings. Check Firestore permissions and try again.';
-            } finally {
-                if (button) button.disabled = false;
-            }
-        }
-
-        const saveRegistrationSettingsButton = document.getElementById('saveRegistrationSettingsBtn');
-        if (saveRegistrationSettingsButton) saveRegistrationSettingsButton.addEventListener('click', saveRegistrationSettings);
-
-        if (db) {
-            registrationSettingsUnsubscribe = db.collection('event_settings').doc(REGISTRATION_SETTINGS_DOC_ID).onSnapshot((doc) => {
-                registrationSettingsLoaded = true;
-                registrationSettingsExists = doc.exists;
-                registrationSettingsLoadError = false;
-                const value = doc.exists ? doc.data() || {} : {};
-                registrationSettings = {
-                    enabled: value.enabled !== false,
-                    capacity: Math.max(0, Number(value.capacity) || 0),
-                    count: Math.max(0, Number(value.count) || 0)
-                };
-                renderRegistrationAvailability();
-                updateRegistrationAdminControls();
-            }, (error) => {
-                console.error('Public registration settings could not be read:', error);
-                registrationSettingsLoaded = false;
-                registrationSettingsExists = false;
-                registrationSettingsLoadError = true;
-                renderRegistrationAvailability();
-            });
+        // Show the €25 Phase 1 invitation rate alongside the €30 public Phase 1 rate.
+        // Standard visitors see the €30 public early-bird rate alone.
+        if (hasValidInvitationOffer) {
+            document.getElementById('vipPriceOffer').classList.remove('hidden');
+            document.getElementById('heroRsvpLink').childNodes[0].textContent = 'Join the VIP List ';
+            document.getElementById('rsvpIntro').querySelector('h2').textContent = 'Join the VIP List';
+            document.getElementById('submitBtn').textContent = 'Join the VIP List';
+            document.getElementById('vipPriceLabel').textContent = referralInviter
+                ? 'PHASE 1 VIP'
+                : 'PHASE 1 VIP CODE';
+            document.getElementById('priceOptions').classList.remove('grid-cols-1');
+            document.getElementById('priceOptions').classList.add('grid-cols-2');
+            document.getElementById('walkInPrice').classList.remove('max-w-sm', 'mx-auto');
+            document.getElementById('walkInPrice').classList.add('price-option-muted');
         } else {
-            registrationSettingsLoadError = true;
-            renderRegistrationAvailability();
+            const rsvpIntro = document.getElementById('rsvpIntro');
+            rsvpIntro.querySelector('h2').textContent = 'Join the Guest List';
+        }
+
+        if (hasValidInvitationOffer) {
+            // Do not ask invited guests to enter an inviter manually. Store the invitation
+            // source silently and present the appropriate guest-facing explanation.
+            document.getElementById('guestInviterField').remove();
+            const invitationDisplay = document.getElementById('referralInviterDisplay');
+            invitationDisplay.textContent = referralInviter
+                ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
+                : 'Your ' + invitationCodeLabel + ' code is valid.';
+            invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
+            invitationDisplay.classList.remove('hidden');
         }
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
@@ -3100,7 +2856,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 name: fullName,
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
-                invitedBy: sanitizeGuestDisplayName(document.getElementById('guestInviter').value),
+                invitedBy: referralInviter || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                invitationCode: invitationCode || '',
+                registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
                 checkedInAt: null,
                 paid: false,
@@ -3119,34 +2877,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             try {
-                const settingsRef = db.collection('event_settings').doc(REGISTRATION_SETTINGS_DOC_ID);
-                const guestRef = db.collection('halloween_guests').doc();
-                await db.runTransaction(async (transaction) => {
-                    const settingsSnapshot = await transaction.get(settingsRef);
-                    const settings = settingsSnapshot.exists ? settingsSnapshot.data() || {} : { enabled: true, capacity: 0, count: 0 };
-                    const currentCount = Math.max(0, Number(settings.count) || 0);
-                    const capacity = Math.max(0, Number(settings.capacity) || 0);
-                    if (settings.enabled === false || (capacity > 0 && currentCount >= capacity)) {
-                        const fullError = new Error(settings.enabled === false ? 'closed' : 'full');
-                        fullError.code = 'registration/full';
-                        throw fullError;
-                    }
-                    const nextCount = currentCount + 1;
-                    const counterUpdate = {
-                        count: nextCount,
-                        lastRegistrationId: guestRef.id,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    };
-                    if (settingsSnapshot.exists) transaction.update(settingsRef, counterUpdate);
-                    else transaction.set(settingsRef, {
-                        enabled: true,
-                        capacity: 0,
-                        ...counterUpdate
-                    });
-                    transaction.set(guestRef, {
-                        ...guest,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
+                await db.collection('halloween_guests').add({
+                    ...guest,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 lastSubmittedGuest = guest;
                 showSubmittedGuest(guest);
@@ -3158,16 +2891,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 form.classList.add('hidden');
                 document.getElementById('registerAnotherBtn').textContent = 'Register another guest';
             } catch (error) {
-                if (error && error.code === 'registration/full') {
-                    if (error.message === 'closed') registrationSettings.enabled = false;
-                    else if (Number(registrationSettings.capacity) > 0) registrationSettings.count = registrationSettings.capacity;
-                    registrationSettingsLoaded = true;
-                    renderRegistrationAvailability();
-                    errorMessage.textContent = 'The guest list has just filled up or registration has closed. Please check back later; places may become available if someone cancels.';
-                } else {
-                    console.error('Guest-list database save failed:', error);
-                    errorMessage.textContent = 'Registration could not be saved. Your entries are still in the form; please retry or contact Ari.';
-                }
+                console.error('Guest-list database save failed:', error);
+                errorMessage.textContent = 'Registration could not be saved. Your entries are still in the form; please retry or contact Ari.';
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -3357,7 +3082,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         /** Return the interface to the staff login state and hide role-protected tools. */
         function showStaffLogin() {
             activeStaffUid = null;
-            if (cancellationRequestsUnsubscribe) { cancellationRequestsUnsubscribe(); cancellationRequestsUnsubscribe = null; }
             currentStaffRole = null;
             activeStaffPage = 'overview';
             // Discard all simulated check-in/payment/drink changes when the staff session ends.
@@ -3413,8 +3137,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.getElementById('guestlistSection').classList.remove('hidden');
                 document.getElementById('staffLoginError').classList.add('hidden');
                 loadLiveGuestlist();
-                // Start the cancellation queue after the verified staff role is known.
-                loadCancellationRequests();
             })();
             staffActivationPromise = activation;
             try { await activation; }
@@ -3822,397 +3544,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Subscribe to workflow settings, pricing settings and guest changes, caching snapshots for consistent renders. */
         // Live subscriptions retain unsubscribe handles so they can be stopped when a staff session ends.
-
-        let cancellationRequestsUnsubscribe = null;
-
-        /** Subscribe to the public cancellation queue for verified Admin staff only. */
-        function loadCancellationRequests() {
-            const list = document.getElementById('cancellationRequestsList');
-            const count = document.getElementById('cancellationRequestsCount');
-            if (!db || currentStaffRole !== 'admin') {
-                if (count) count.textContent = 'Admin only';
-                if (list) list.textContent = 'Cancellation requests are visible to Admin staff only.';
-                return;
-            }
-            if (cancellationRequestsUnsubscribe) return;
-            cancellationRequestsUnsubscribe = db.collection('cancellation_requests').orderBy('createdAt', 'desc').onSnapshot((snapshot) => {
-                const requests = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                const pending = requests.filter(item => item.status !== 'completed' && item.status !== 'dismissed');
-                if (count) count.textContent = pending.length + ' pending';
-                if (!list) return;
-                list.replaceChildren();
-                if (!pending.length) { list.textContent = 'No pending cancellation requests.'; return; }
-
-                const candidatesByKey = new Map();
-                cachedGuestDocs.forEach(doc => {
-                    const data = doc.data() || {};
-                    const name = sanitizeGuestDisplayName(data.name);
-                    const key = normalizeGuestName(name);
-                    if (!key || !name) return;
-                    if (!candidatesByKey.has(key)) candidatesByKey.set(key, { key, name, docs: [] });
-                    candidatesByKey.get(key).docs.push(doc);
-                });
-                const candidates = Array.from(candidatesByKey.values()).sort((a, b) => a.name.localeCompare(b.name));
-                const levenshteinDistance = (a, b) => {
-                    const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
-                    for (let i = 1; i <= a.length; i++) {
-                        let diagonal = previous[0]; previous[0] = i;
-                        for (let j = 1; j <= b.length; j++) {
-                            const above = previous[j];
-                            previous[j] = Math.min(previous[j] + 1, previous[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
-                            diagonal = above;
-                        }
-                    }
-                    return previous[b.length];
-                };
-
-                pending.forEach((item) => {
-                    const card = document.createElement('div');
-                    card.className = 'rounded-lg border border-gray-700 bg-black/20 p-3 space-y-3';
-                    const heading = document.createElement('div');
-                    heading.className = 'flex flex-wrap items-center justify-between gap-2 font-semibold text-white';
-                    const name = document.createElement('span'); name.textContent = item.name || '(No name supplied)';
-                    const state = document.createElement('span');
-                    state.className = item.status === 'completed' || item.status === 'dismissed' ? 'text-xs text-green-300' : 'text-xs text-amber-200';
-                    state.textContent = item.status === 'completed' ? 'Completed' : item.status === 'dismissed' ? 'Dismissed' : 'Pending deletion';
-                    heading.append(name, state); card.appendChild(heading);
-                    const details = document.createElement('p'); details.className = 'text-xs text-gray-400';
-                    const created = item.createdAt && typeof item.createdAt.toDate === 'function' ? item.createdAt.toDate().toLocaleString() : 'Date unavailable';
-                    details.textContent = 'Requested: ' + created; card.appendChild(details);
-                    if (item.status === 'completed' || item.status === 'dismissed') { list.appendChild(card); return; }
-
-                    const requestKey = normalizeGuestName(item.name);
-                    const ranked = candidates.map(candidate => {
-                        const distance = levenshteinDistance(requestKey, candidate.key);
-                        const similarity = 1 - distance / Math.max(requestKey.length, candidate.key.length, 1);
-                        const aWords = requestKey.split(/\s+/).filter(Boolean);
-                        const bWords = candidate.key.split(/\s+/).filter(Boolean);
-                        const sharedWord = aWords.some(word => bWords.includes(word));
-                        return { ...candidate, similarity, plausible: candidate.key === requestKey || similarity >= 0.68 || (sharedWord && similarity >= 0.48) };
-                    }).filter(candidate => candidate.plausible)
-                      .sort((a, b) => (b.key === requestKey) - (a.key === requestKey) || b.similarity - a.similarity || a.name.localeCompare(b.name));
-
-                    const matchConfirmation = document.createElement('div');
-                    matchConfirmation.className = 'hidden rounded-lg border border-amber-300/40 bg-amber-950/30 p-3 space-y-2';
-                    const matchQuestion = document.createElement('p');
-                    matchQuestion.className = 'text-sm font-medium text-amber-100';
-                    const matchActions = document.createElement('div');
-                    matchActions.className = 'flex flex-wrap gap-2';
-                    const confirmMatch = document.createElement('button');
-                    confirmMatch.type = 'button';
-                    confirmMatch.className = 'rounded-md bg-amber-300 px-3 py-2 text-sm font-semibold text-black';
-                    confirmMatch.textContent = 'Confirm match and delete RSVP';
-                    const rejectMatch = document.createElement('button');
-                    rejectMatch.type = 'button';
-                    rejectMatch.className = 'rounded-md border border-gray-500 px-3 py-2 text-sm text-gray-100';
-                    rejectMatch.textContent = 'No, choose another';
-                    matchActions.append(confirmMatch, rejectMatch);
-                    matchConfirmation.append(matchQuestion, matchActions);
-                    card.appendChild(matchConfirmation);
-
-                    const manual = document.createElement('div');
-                    manual.className = 'space-y-2';
-                    const manualHeading = document.createElement('p');
-                    manualHeading.className = 'text-sm font-semibold text-gray-100';
-                    manualHeading.textContent = 'Match manually to any RSVP';
-                    const manualHelp = document.createElement('p');
-                    manualHelp.className = 'text-xs text-gray-400';
-                    manualHelp.textContent = ranked.length
-                        ? 'Review full and partial suggestions below. No match is selected automatically. Search all registrations if needed.'
-                        : 'No full or partial match suggested. Search all registrations to find the correct person.';
-                    const suggestions = document.createElement('div');
-                    suggestions.className = 'flex max-h-48 flex-col gap-1 overflow-y-auto';
-                    if (ranked.length) {
-                        const exact = ranked.filter(candidate => candidate.key === requestKey);
-                        const partial = ranked.filter(candidate => candidate.key !== requestKey);
-                        const appendSuggestionGroup = (label, group) => {
-                            if (!group.length) return;
-                            const groupLabel = document.createElement('p');
-                            groupLabel.className = 'text-xs font-semibold text-gray-300 pt-1';
-                            groupLabel.textContent = label;
-                            suggestions.appendChild(groupLabel);
-                            group.slice(0, 5).forEach(candidate => {
-                                const button = document.createElement('button');
-                                button.type = 'button';
-                                button.className = 'w-full rounded-md border border-gray-600 px-3 py-2 text-left text-sm text-gray-100 hover:bg-white/10';
-                                button.textContent = candidate.name + (candidate.docs.length > 1 ? ' · ' + candidate.docs.length + ' records' : '');
-                                button.addEventListener('click', () => showCandidateConfirmation(candidate));
-                                suggestions.appendChild(button);
-                            });
-                        };
-                        appendSuggestionGroup('Full match', exact);
-                        appendSuggestionGroup('Partial matches', partial);
-                    } else {
-                        const noSuggestion = document.createElement('p');
-                        noSuggestion.className = 'text-xs text-gray-400';
-                        noSuggestion.textContent = 'No full or partial matches suggested.';
-                        suggestions.appendChild(noSuggestion);
-                    }
-                    const search = document.createElement('input');
-                    search.type = 'search';
-                    search.placeholder = 'Search registered names…';
-                    search.className = 'w-full rounded-md border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white';
-                    search.setAttribute('aria-label', 'Search all registrations for cancellation request ' + (item.name || 'unnamed guest'));
-                    const results = document.createElement('div');
-                    results.className = 'flex max-h-48 flex-col gap-1 overflow-y-auto';
-                    manual.append(manualHeading, manualHelp, suggestions, search, results);
-                    card.appendChild(manual);
-
-                    const deleteArea = document.createElement('div');
-                    deleteArea.className = 'hidden space-y-2';
-                    const deleteButton = document.createElement('button');
-                    deleteButton.type = 'button';
-                    deleteButton.className = 'gold-btn rounded-lg px-4 py-3 text-xs uppercase tracking-wider';
-                    deleteButton.textContent = 'Delete matching registration';
-                    const deleteNote = document.createElement('p');
-                    deleteNote.className = 'text-xs text-amber-100';
-                    deleteArea.append(deleteButton, deleteNote);
-                    card.appendChild(deleteArea);
-
-                    let selectedCandidate = null;
-                    let confirmedCandidate = null;
-                    const showCandidateConfirmation = candidate => {
-                        selectedCandidate = candidate;
-                        confirmedCandidate = null;
-                        matchQuestion.textContent = 'Is "' + candidate.name + '" the correct RSVP for cancellation request "' + (item.name || '(No name supplied)') + '"?';
-                        matchConfirmation.classList.remove('hidden');
-                        deleteArea.classList.add('hidden');
-                    };
-                    const renderSearch = () => {
-                        results.replaceChildren();
-                        const rawQuery = search.value.trim();
-                        const query = normalizeGuestName(rawQuery);
-                        if (!rawQuery) return;
-                        const filtered = candidates.filter(candidate => candidate.key.includes(query) || candidate.name.toLocaleLowerCase().includes(rawQuery.toLocaleLowerCase()));
-                        const matches = filtered.slice(0, 40);
-                        if (!matches.length) {
-                            const empty = document.createElement('p');
-                            empty.className = 'text-xs text-gray-400 py-2';
-                            empty.textContent = 'No registrations match this search.';
-                            results.appendChild(empty);
-                            const dismissButton = document.createElement('button');
-                            dismissButton.type = 'button';
-                            dismissButton.className = 'rounded-md border border-gray-500 px-3 py-2 text-left text-sm text-gray-100 hover:bg-white/10';
-                            dismissButton.textContent = 'Dismiss cancellation request';
-                            dismissButton.addEventListener('click', async () => {
-                                if (currentStaffRole !== 'admin' || !db) return;
-                                if (!window.confirm('No matching registration was found. Dismiss the cancellation request for "' + (item.name || '(No name supplied)') + '" without deleting any RSVP?')) return;
-                                dismissButton.disabled = true;
-                                dismissButton.textContent = 'Dismissing…';
-                                try {
-                                    await db.collection('cancellation_requests').doc(item.id).update({
-                                        status: 'dismissed',
-                                        dismissedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                                        dismissedBy: activeStaffUid || ''
-                                    });
-                                } catch (error) {
-                                    console.error('Cancellation request dismissal failed:', error);
-                                    window.alert('Could not dismiss the cancellation request. Check Firestore permissions and try again.');
-                                    dismissButton.disabled = false;
-                                    dismissButton.textContent = 'Dismiss cancellation request';
-                                }
-                            });
-                            results.appendChild(dismissButton);
-                            return;
-                        }
-                        matches.forEach(candidate => {
-                            const button = document.createElement('button');
-                            button.type = 'button';
-                            button.className = 'w-full rounded-md border border-gray-600 px-3 py-2 text-left text-sm text-gray-100 hover:bg-white/10';
-                            const isSuggested = ranked.some(entry => entry.key === candidate.key);
-                            const label = candidate.name + (candidate.docs.length > 1 ? ' · ' + candidate.docs.length + ' records' : '') +
-                                (isSuggested && !query ? (candidate.key === requestKey ? ' · exact match' : ' · possible match') : '');
-                            button.textContent = label;
-                            button.addEventListener('click', () => showCandidateConfirmation(candidate));
-                            results.appendChild(button);
-                        });
-                    };
-                    search.addEventListener('input', renderSearch);
-                    confirmMatch.addEventListener('click', async () => {
-                        if (currentStaffRole !== 'admin' || !db || !selectedCandidate || confirmMatch.disabled) return;
-                        const candidate = selectedCandidate;
-                        confirmMatch.disabled = true;
-                        rejectMatch.disabled = true;
-                        matchQuestion.textContent = 'Deleting "' + candidate.name + '" and completing this cancellation request…';
-                        try {
-                            const batch = db.batch();
-                            candidate.docs.forEach(doc => batch.delete(db.collection('halloween_guests').doc(doc.id)));
-                            batch.update(db.collection('cancellation_requests').doc(item.id), {
-                                status: 'completed',
-                                completedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                                completedBy: activeStaffUid || ''
-                            });
-                            await batch.commit();
-                        } catch (error) {
-                            console.error('Cancellation registration deletion failed:', error);
-                            window.alert('Could not delete the selected registration (' + (error && error.code ? error.code : 'unknown error') + '). The request remains pending. Check that the latest Firestore rules are published and your Admin role is active.');
-                            confirmMatch.disabled = false;
-                            rejectMatch.disabled = false;
-                            matchQuestion.textContent = 'Deletion failed. Please verify the selected RSVP and try again.';
-                        }
-                    });
-                    rejectMatch.addEventListener('click', () => {
-                        selectedCandidate = null;
-                        confirmedCandidate = null;
-                        matchConfirmation.classList.add('hidden');
-                        matchActions.classList.remove('hidden');
-                        deleteArea.classList.add('hidden');
-                    });
-
-                    renderSearch();
-                    list.appendChild(card);
-                });
-            }, (error) => {
-                console.error('Cancellation request subscription failed:', error);
-                if (count) count.textContent = 'Unavailable';
-                if (list) list.textContent = 'Could not load cancellation requests. Check Firestore rules and your Admin access.';
-            });
-        }
-
-        let selectedGuestRename = null;
-
-        /** Search the current authoritative guest snapshot and let an Admin select a record to rename. */
-        function renderGuestRenameResults() {
-            const panel = document.getElementById('guestRenamePanel');
-            const search = document.getElementById('guestRenameSearch');
-            const results = document.getElementById('guestRenameResults');
-            if (!panel || !search || !results) return;
-            if (currentStaffRole !== 'admin') {
-                panel.classList.add('hidden');
-                return;
-            }
-            panel.classList.remove('hidden');
-            const query = normalizeGuestName(search.value);
-            results.replaceChildren();
-            if (!query) {
-                const hint = document.createElement('p');
-                hint.className = 'text-xs text-gray-400 py-2';
-                hint.textContent = 'Type at least one character to search.';
-                results.appendChild(hint);
-                return;
-            }
-            const matches = cachedGuestDocs
-                .map(doc => ({ doc, data: doc.data() || {} }))
-                .filter(item => String(item.data.name || '').trim() && normalizeGuestName(item.data.name).includes(query))
-                .sort((a, b) => String(a.data.name || '').localeCompare(String(b.data.name || ''), undefined, { sensitivity: 'base' }))
-                .slice(0, 40);
-            if (!matches.length) {
-                const empty = document.createElement('p');
-                empty.className = 'text-xs text-gray-400 py-2';
-                empty.textContent = 'No registered names match that search.';
-                results.appendChild(empty);
-                return;
-            }
-            matches.forEach(({ doc, data }) => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'w-full rounded-md border border-gray-600 px-3 py-2 text-left text-sm text-gray-100 hover:bg-white/10';
-                const kind = isImportedMemberRecord(data) ? 'InterNations member' : 'RSVP guest';
-                button.textContent = String(data.name || '') + ' · ' + kind;
-                button.addEventListener('click', () => {
-                    selectedGuestRename = { id: doc.id, oldName: String(data.name || '').trim(), oldKey: normalizeGuestName(data.name), oldInvitedBy: String(data.invitedBy || '').trim() };
-                    document.getElementById('guestRenameCurrentName').textContent = selectedGuestRename.oldName;
-                    document.getElementById('guestRenameNewName').value = selectedGuestRename.oldName;
-                    document.getElementById('guestRenameInvitedBy').value = selectedGuestRename.oldInvitedBy;
-                    document.getElementById('guestRenameStatus').textContent = '';
-                    document.getElementById('guestRenameEditor').classList.remove('hidden');
-                    document.getElementById('guestRenameNewName').focus();
-                });
-                results.appendChild(button);
-            });
-            if (matches.length === 40) {
-                const note = document.createElement('p');
-                note.className = 'text-[10px] text-gray-400';
-                note.textContent = 'Showing the first 40 matches. Refine your search for more specific results.';
-                results.appendChild(note);
-            }
-        }
-
-        function clearGuestRenameSelection() {
-            selectedGuestRename = null;
-            const editor = document.getElementById('guestRenameEditor');
-            if (editor) editor.classList.add('hidden');
-            const status = document.getElementById('guestRenameStatus');
-            if (status) status.textContent = '';
-        }
-
-        async function saveGuestRename() {
-            const status = document.getElementById('guestRenameStatus');
-            const saveButton = document.getElementById('guestRenameSave');
-            if (currentStaffRole !== 'admin') {
-                if (status) status.textContent = 'Only an Admin can edit guest details.';
-                return;
-            }
-            if (!db || !selectedGuestRename) {
-                if (status) status.textContent = 'Select a guest first.';
-                return;
-            }
-            const newName = sanitizeGuestDisplayName(document.getElementById('guestRenameNewName').value).normalize('NFKC').trim();
-            const newInvitedBy = sanitizeGuestDisplayName(document.getElementById('guestRenameInvitedBy').value).normalize('NFKC').trim();
-            if (!newName) {
-                if (status) status.textContent = 'Enter a valid name.';
-                return;
-            }
-            const newKey = normalizeGuestName(newName);
-            const nameChanged = newKey !== selectedGuestRename.oldKey;
-            const invitedByChanged = newInvitedBy !== selectedGuestRename.oldInvitedBy;
-            if (!nameChanged && !invitedByChanged) {
-                if (status) status.textContent = 'No changes to save.';
-                return;
-            }
-            if (nameChanged) {
-                const colliding = cachedGuestDocs.some(doc => {
-                    const data = doc.data() || {};
-                    return normalizeGuestName(data.name) === newKey && normalizeGuestName(data.name) !== selectedGuestRename.oldKey;
-                });
-                if (colliding) {
-                    if (status) status.textContent = 'A guest with that name already exists. Choose a more specific name to avoid combining separate people.';
-                    return;
-                }
-            }
-            const nameParts = newName.split(/\s+/).filter(Boolean);
-            const update = {
-                name: newName,
-                firstName: nameParts.shift() || '',
-                lastName: nameParts.join(' '),
-                invitedBy: newInvitedBy
-            };
-            const changes = [];
-            if (nameChanged) changes.push('name to "' + newName + '"');
-            if (invitedByChanged) changes.push('Invited by to "' + (newInvitedBy || '(blank)') + '"');
-            if (!window.confirm('Save changes for "' + selectedGuestRename.oldName + '"?\n\n' + changes.join('\n'))) return;
-            saveButton.disabled = true;
-            saveButton.textContent = 'Saving…';
-            if (status) status.textContent = 'Saving guest details…';
-            try {
-                // Keep duplicate records for the same normalized person in sync, without touching their other fields.
-                const matchingDocs = cachedGuestDocs.filter(doc => normalizeGuestName((doc.data() || {}).name) === selectedGuestRename.oldKey);
-                if (!matchingDocs.length) throw new Error('The selected guest is no longer in the current guest list. Refresh and try again.');
-                const batch = db.batch();
-                matchingDocs.forEach(doc => batch.update(db.collection('halloween_guests').doc(doc.id), update));
-                await batch.commit();
-                if (status) status.textContent = 'Guest details updated successfully.';
-                selectedGuestRename = null;
-                document.getElementById('guestRenameEditor').classList.add('hidden');
-                document.getElementById('guestRenameSearch').value = newName;
-                renderGuestRenameResults();
-            } catch (error) {
-                console.error('Guest details update failed:', error);
-                if (status) status.textContent = 'Could not update guest details. Check the connection and Admin permissions, then try again.';
-            } finally {
-                saveButton.disabled = false;
-                saveButton.textContent = 'Save guest details';
-            }
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            const search = document.getElementById('guestRenameSearch');
-            const save = document.getElementById('guestRenameSave');
-            const cancel = document.getElementById('guestRenameCancel');
-            if (search) search.addEventListener('input', renderGuestRenameResults);
-            if (save) save.addEventListener('click', saveGuestRename);
-            if (cancel) cancel.addEventListener('click', clearGuestRenameSelection);
-        });
-
         function loadLiveGuestlist() {
             const listError = document.getElementById('guestlistError');
             if (!db) {
@@ -4228,7 +3559,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     operationalStateBaselineVersion = typeof value.operationalStateBaselineVersion === 'string'
                         ? value.operationalStateBaselineVersion : null;
                     twoStepCheckInEnabled = value.twoStepCheckInEnabled !== false;
-                    eventCheckInActive = value.eventCheckInActive === true &&
+                    eventCheckInActive = !IS_DEVELOPMENT_BUILD && value.eventCheckInActive === true &&
                         value.eventCheckInModeVersion === EVENT_CHECKIN_MODE_VERSION;
                     if (previousEventCheckInActive !== eventCheckInActive) clearSessionGuestOverrides();
                     updateEventCheckInModeUI();
@@ -4291,34 +3622,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 cachedGuestSnapshot = snapshot;
                 const effectiveGuestDocs = snapshot.docs.map(makeEffectiveGuestDoc);
                 cachedGuestDocs = effectiveGuestDocs;
-                updateRegistrationAdminControls();
-                const currentGuestCount = currentGuestListCount();
-                if (currentStaffRole === 'admin' && !snapshot.metadata.fromCache && !registrationCountSyncInProgress) {
-                    const registrationRef = db.collection('event_settings').doc(REGISTRATION_SETTINGS_DOC_ID);
-                    registrationRef.get({ source: 'server' }).then((registrationDoc) => {
-                        if (!registrationDoc.exists) return;
-                        const savedCount = Number((registrationDoc.data() || {}).count) || 0;
-                        if (savedCount === currentGuestCount) return;
-                        registrationCountSyncInProgress = true;
-                        return registrationRef.set({
-                            count: currentGuestCount,
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            updatedBy: activeStaffUid || null
-                        }, { merge: true }).finally(() => { registrationCountSyncInProgress = false; });
-                    }).catch((error) => {
-                        console.warn('Could not reconcile registration count with the guest list:', error);
-                    });
-                }
-                renderGuestRenameResults();
-                // Rebuild cancellation matches whenever the authoritative guest snapshot changes.
-                // The cancellation queue can load before the guest list; without this refresh, its
-                // first render may incorrectly show no exact or close matches.
-                if (cancellationRequestsUnsubscribe && currentStaffRole === 'admin') {
-                    cancellationRequestsUnsubscribe();
-                    cancellationRequestsUnsubscribe = null;
-                    loadCancellationRequests();
-                }
-                renderDuplicateReviewList();
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
                 cachedImportedMemberByNameKey = new Map();
                 effectiveGuestDocs.forEach((guestDoc) => {
@@ -4414,15 +3717,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const recentSignupCount = document.getElementById('newSignups24hCount');
                 if (recentSignupCount) recentSignupCount.textContent = String(recentGuestPersonKeys.size);
 
-                // Count every distinct residence country represented in the guest records.
-                // Do not collapse by guest name here: duplicate RSVP/member records can carry the only
-                // populated country value, and collapsing them can silently remove countries from the total.
-                const representedCountryKeys = new Set();
+                // Count represented countries across all guests. Ignore missing values, normalize recognized aliases,
+                // and retain non-empty country values even if no flag mapping exists.
+                // Merge duplicate RSVP/member records by person; prefer a recognized country when records disagree.
+                const countryByPerson = new Map();
                 effectiveGuestDocs.forEach((guestDoc) => {
                     const data = guestDoc.data() || {};
-                    const countryKey = getCountryCountKey(data.country);
-                    if (countryKey) representedCountryKeys.add(countryKey);
+                    const personKey = normalizeGuestName(data.name) || guestDoc.id;
+                    const country = sanitizeGuestDisplayName(data.country).trim();
+                    const countryKey = getCountryCountKey(country);
+                    if (!countryKey) return;
+                    const hasKnownFlag = countryKey.startsWith('flag:');
+                    const existingCountry = countryByPerson.get(personKey);
+                    if (!existingCountry || (!existingCountry.hasKnownFlag && hasKnownFlag)) {
+                        countryByPerson.set(personKey, { key: countryKey, hasKnownFlag });
+                    }
                 });
+                const representedCountryKeys = new Set(Array.from(countryByPerson.values(), (country) => country.key));
                 const countryCount = document.getElementById('guestCountryCount');
                 if (countryCount) countryCount.textContent = String(representedCountryKeys.size);
                 const hotelCountryCount = document.getElementById('hotelGuestCountryCount');
@@ -4731,7 +4042,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             ? 'border-amber-300/90 bg-amber-950/70 text-amber-100 shadow-sm shadow-amber-400/20'
                             : 'border-sky-300/70 bg-sky-950/70 text-sky-100');
                     const memberStatus = String(memberDetails.interNationsStatus || data.interNationsStatus || '').trim();
-                    typeBadge.textContent = tier === 'friends' ? 'RSVP' : 'INTERNATIONS ' + getGuestCategory(data).toLocaleUpperCase();
+                    typeBadge.textContent = tier === 'friends' ? 'RSVP' : getGuestCategory(data).toLocaleUpperCase();
                     if (currentStaffRole !== 'hotel' && (isMemberRecord || currentStaffRole === 'admin' || isPaymentCard)) titleLine.appendChild(typeBadge);
                     const memberStatusKey = normalizeGuestName(memberStatus);
                     const appendMemberBadge = (label, title, kind) => {
@@ -4879,38 +4190,39 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 actions.appendChild(amount);
                             }
 
-                            // Always retain the payment reversal control, including when an optional
-                            // drink upgrade is available after the base admission has been paid.
-                            const paymentButton = document.createElement('button');
-                            paymentButton.type = 'button';
-                            paymentButton.className = 'guest-action-btn ' +
-                                (isPaid ? 'guest-action-btn--undo' : 'guest-action-btn--forward');
-                            const separatelyPaidUpgrade = isPaid &&
-                                Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
-                            paymentButton.textContent = separatelyPaidUpgrade
-                                ? 'UNPAY UPGRADE'
-                                : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
-                            paymentButton.setAttribute('aria-pressed', String(isPaid));
-                            if (isPaid && chipAlreadyIssued) {
-                                paymentButton.disabled = true;
-                                paymentButton.title = separatelyPaidUpgrade
-                                    ? 'Undo the issued drink chip first. The base admission will remain paid.'
-                                    : 'Undo the issued drink chip before marking the admission unpaid.';
-                                paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                            } else if (isPaid && !paymentComplete) {
-                                paymentButton.disabled = true;
-                                paymentButton.title = 'Payment recorded. Complete the outstanding drink-chip action.';
-                                paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                            } else {
-                                paymentButton.addEventListener('click', () => {
-                                    if (separatelyPaidUpgrade) {
-                                        toggleGuestDrinkUpgrade(doc.id, data, welcomeDrinkEarned);
-                                    } else {
-                                        toggleGuestPayment(doc.id, data.name, isPaid, data, welcomeDrinkEarned);
-                                    }
-                                });
+                            // Do not offer a misleading MARK UNPAID control for a paid base admission.
+                            if (!paidBaseWithOptionalUpgrade) {
+                                const paymentButton = document.createElement('button');
+                                paymentButton.type = 'button';
+                                paymentButton.className = 'guest-action-btn ' +
+                                    (isPaid ? 'guest-action-btn--undo' : 'guest-action-btn--forward');
+                                const separatelyPaidUpgrade = isPaid &&
+                                    Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
+                                paymentButton.textContent = separatelyPaidUpgrade
+                                    ? 'UNPAY UPGRADE'
+                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
+                                paymentButton.setAttribute('aria-pressed', String(isPaid));
+                                if (isPaid && chipAlreadyIssued) {
+                                    paymentButton.disabled = true;
+                                    paymentButton.title = separatelyPaidUpgrade
+                                        ? 'Undo the issued drink chip first. The base admission will remain paid.'
+                                        : 'Undo the issued drink chip before marking the admission unpaid.';
+                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
+                                } else if (isPaid && !paymentComplete) {
+                                    paymentButton.disabled = true;
+                                    paymentButton.title = 'Payment recorded. Complete the outstanding drink-chip action.';
+                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
+                                } else {
+                                    paymentButton.addEventListener('click', () => {
+                                        if (separatelyPaidUpgrade) {
+                                            toggleGuestDrinkUpgrade(doc.id, data, welcomeDrinkEarned);
+                                        } else {
+                                            toggleGuestPayment(doc.id, data.name, isPaid, data, welcomeDrinkEarned);
+                                        }
+                                    });
+                                }
+                                actions.appendChild(paymentButton);
                             }
-                            actions.appendChild(paymentButton);
 
                             if (drinkEntitled) {
                                 const chipButton = document.createElement('button');
@@ -4998,23 +4310,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     drinkForecastCounts[kind]++;
                     if (issuedNameKeys.has(key)) drinkIssuedCounts[kind]++;
                 });
-                if (basicUpgradeForecastEnabled) {
-                    categoryPeople.forEach(person => {
-                        const key = normalizeGuestName(person.data.name);
-                        if (!key || getGuestCategory(person.data) !== 'Basics' || estimatedDrinksByPerson.has(key) || estimatedEarnedKeys.has(key)) return;
-                        const rule = pricingSettings.drinkRules[getGuestTier(person.data)] || { mode: 'not_allowed' };
-                        if (rule.mode !== 'included') drinkForecastCounts.upgrades++;
-                    });
-                }
-                const forecastWelcomeKeys = new Set(estimatedDrinksByPerson.keys());
-                if (basicUpgradeForecastEnabled) {
-                    categoryPeople.forEach(person => {
-                        const key = normalizeGuestName(person.data.name);
-                        const rule = pricingSettings.drinkRules[getGuestTier(person.data)] || { mode: 'not_allowed' };
-                        if (key && getGuestCategory(person.data) === 'Basics' && rule.mode !== 'included' && !estimatedEarnedKeys.has(key)) forecastWelcomeKeys.add(key);
-                    });
-                }
-                const estimatedDrinkTotal = forecastWelcomeKeys.size;
+                const estimatedDrinkTotal = estimatedDrinksByPerson.size;
                 document.getElementById('drinkEstimateTotal').textContent = estimatedDrinkTotal;
                 updateExtraDrinkForecastDisplay();
                 const issuedEligibleDrinkTotal = Object.values(drinkIssuedCounts).reduce((sum, count) => sum + count, 0);
@@ -5037,14 +4333,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     const key = normalizeGuestName(person.data.name);
                     const category = getGuestCategory(person.data);
                     const categoryTotal = categoryPaymentTotals[category] || categoryPaymentTotals.RSVPs;
-                    const potentialCharge = calculateGuestCharge(person.data, estimatedEarnedKeys.has(key));
-                    let potentialAmount = potentialCharge.total;
-                    const isBasicsUpgradeForecast = basicUpgradeForecastEnabled &&
-                        category === 'Basics' &&
-                        potentialCharge.drinkMode !== 'included' &&
-                        !potentialCharge.upgradeSelected &&
-                        !estimatedEarnedKeys.has(key);
-                    if (isBasicsUpgradeForecast) potentialAmount += 5;
+                    const potentialAmount = calculateGuestCharge(person.data, estimatedEarnedKeys.has(key)).total;
                     categoryTotal.potential += potentialAmount;
                     maxFullAttendance += potentialAmount;
                     if (person.paid) {
@@ -5091,6 +4380,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.getElementById('noInternationsReferralPending').classList.toggle('hidden', referralPendingGuests.length > 0);
                 document.getElementById('noInternationsPaid').classList.toggle('hidden', paidGuests.length > 0);
                 renderInternationsImportPreview();
+                renderBulkGuestManager();
                 applyGuestSorts();
                 filterHotelGuests();
                 filterPaymentGuests();
@@ -5160,239 +4450,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
-        // QR mode is an alternate guest-identification path; both paths call toggleCheckIn().
-        let checkInQrStream = null;
-        let checkInQrAnimation = null;
-        let checkInQrBusy = false;
-        let checkInQrModeActive = false;
-
-        function stopCheckInQrCamera() {
-            if (checkInQrAnimation) cancelAnimationFrame(checkInQrAnimation);
-            checkInQrAnimation = null;
-            if (checkInQrStream) checkInQrStream.getTracks().forEach(track => track.stop());
-            checkInQrStream = null;
-            const video = document.getElementById('checkInQrVideo');
-            if (video) video.srcObject = null;
-            checkInQrBusy = false;
-        }
-
-        function setCheckInMode(mode) {
-            const qrMode = mode === 'qr';
-            checkInQrModeActive = qrMode;
-            const qrPanel = document.getElementById('checkInQrPanel');
-            const manualPanel = document.getElementById('checkInManualPanel');
-            const searchInput = document.getElementById('hotelSearchInput');
-            const searchButton = document.getElementById('checkInSearchModeBtn');
-            const qrButton = document.getElementById('checkInQrModeBtn');
-            const printButton = document.getElementById('printGuestListBtn');
-            if (qrPanel) qrPanel.classList.toggle('hidden', !qrMode);
-            if (manualPanel) manualPanel.classList.toggle('hidden', qrMode);
-            if (searchInput) searchInput.classList.toggle('hidden', qrMode);
-            if (printButton) printButton.classList.toggle('hidden', qrMode);
-            if (searchButton) searchButton.setAttribute('aria-pressed', String(!qrMode));
-            if (qrButton) qrButton.setAttribute('aria-pressed', String(qrMode));
-            if (qrMode) startCheckInQrCamera();
-            else stopCheckInQrCamera();
-        }
-
-        function parseCheckInQrPayload(rawValue) {
-            const raw = String(rawValue || '').trim();
-            if (!raw) return null;
-            const parseObject = value => {
-                if (!value || typeof value !== 'object') return null;
-                const rsvp = value.rsvpQrId || value.rsvpId || value.guestQrId;
-                if (rsvp) return { type: 'rsvp', id: String(rsvp).trim() };
-                const member = value.memberId || value.internationsUserId || value.userId;
-                if (member) return { type: 'member', id: String(member).trim() };
-                return null;
-            };
-            try {
-                const parsed = JSON.parse(raw);
-                const result = parseObject(parsed);
-                if (result) return result;
-            } catch (_) {}
-            try {
-                const url = new URL(raw);
-                const params = url.searchParams;
-                const rsvp = params.get('rsvpQrId') || params.get('rsvpId') || params.get('guestQrId');
-                if (rsvp) return { type: 'rsvp', id: rsvp.trim() };
-                const member = params.get('memberId') || params.get('userId');
-                if (member) return { type: 'member', id: member.trim() };
-                const profile = url.pathname.match(/\/profile\/(\d+)/i);
-                if (profile) return { type: 'member', id: profile[1] };
-            } catch (_) {}
-            const tagged = raw.match(/^(RSVP|GUEST)[:|/]([A-Za-z0-9_-]{4,})$/i);
-            if (tagged) return { type: 'rsvp', id: tagged[2] };
-            if (/^\d{4,}$/.test(raw)) return { type: 'member', id: raw };
-
-            // InterNations QR payloads contain several fields. We only need the
-            // User ID, so collect numeric candidates and resolve them against
-            // the imported memberId values in our own guest list. Event IDs,
-            // timestamps and unrelated numeric fields will not match a guest.
-            const numericCandidates = [...new Set(raw.match(/\d{4,}/g) || [])];
-            if (numericCandidates.length) return { type: 'member_candidates', ids: numericCandidates };
-            return null;
-        }
-
-        /** Provide short haptic feedback on supported phones; unsupported devices safely ignore it. */
-        function vibrateCheckIn(pattern) {
-            try {
-                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-                    navigator.vibrate(pattern === 'double' ? [110, 75, 110] : 110);
-                }
-            } catch (_) {}
-        }
-
-        function showCheckInQrResult(status, guestData, detail, vibration = 'single') {
-            const result = document.getElementById('checkInQrResult');
-            const statusNode = document.getElementById('checkInQrResultStatus');
-            const nameNode = document.getElementById('checkInQrResultName');
-            const metaNode = document.getElementById('checkInQrResultMeta');
-            const cameraStatus = document.getElementById('checkInQrStatus');
-            if (result) result.classList.remove('hidden');
-            if (statusNode) statusNode.textContent = status;
-            if (nameNode) nameNode.textContent = guestData ? sanitizeGuestDisplayName(guestData.name) : 'Guest not found';
-            if (guestData) {
-                const isMember = guestData.guestType === 'internations_member';
-                const membershipType = (currentStaffRole === 'admin' || currentStaffRole === 'internations')
-                    ? sanitizeGuestDisplayName(guestData.interNationsStatus || '') : '';
-                const memberStatusKey = normalizeGuestName(guestData.interNationsStatus || '');
-                const isFirstEvent = isMember && /(?:\b1st\b|\bfirst\b)\s*[-–—]?\s*event\b/.test(memberStatusKey);
-                const identity = isMember
-                    ? ((isFirstEvent ? 'NEW · ' : '') + (membershipType ? 'InterNations ' + membershipType : 'InterNations member'))
-                    : 'RSVP guest';
-                if (metaNode) metaNode.textContent = identity;
-            } else if (metaNode) {
-                metaNode.textContent = detail || 'The QR code could not be matched to a guest.';
-            }
-            if (cameraStatus) cameraStatus.textContent = 'Ready for the next guest…';
-            if (vibration !== 'none') vibrateCheckIn(vibration);
-        }
-
-        async function handleCheckInQr(rawValue) {
-            const rawPayload = String(rawValue || '');
-            const identifier = parseCheckInQrPayload(rawPayload);
-            let archiveSaved = false;
-            // Preserve the exact QR payload before any matching/early-return path, including unknown and already checked-in scans.
-            try {
-                if (!db) throw new Error('Database unavailable');
-                await db.collection('qr_scan_archive').add({
-                    rawValue: rawPayload,
-                    parsedType: identifier ? identifier.type : 'unrecognised',
-                    parsedId: identifier && identifier.id ? identifier.id : null,
-                    parsedIds: identifier && identifier.ids ? identifier.ids : [],
-                    eventId: '1063593',
-                    capturedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    capturedByRole: currentStaffRole || 'unknown'
-                });
-                archiveSaved = true;
-            } catch (archiveError) {
-                console.error('QR archive capture failed:', archiveError);
-            }
-            if (!identifier) {
-                showCheckInQrResult('QR NOT RECOGNISED', null,
-                    'This QR format is not supported yet. ' + (archiveSaved ? 'Original QR data archived. ' : 'QR archive could not be saved. ') + 'Switch to name search or use a supported guest QR.');
-                return;
-            }
-            const matches = cachedGuestDocs.filter(doc => {
-                const data = doc.data() || {};
-                if (identifier.type === 'member') return String(data.memberId || '').trim() === identifier.id;
-                if (identifier.type === 'member_candidates') {
-                    return identifier.ids.includes(String(data.memberId || '').trim());
-                }
-                return String(data.rsvpQrId || data.rsvpId || '').trim() === identifier.id;
-            });
-            if (matches.length !== 1) {
-                showCheckInQrResult(matches.length > 1 ? 'AMBIGUOUS QR' : 'GUEST NOT FOUND', null,
-                    (matches.length > 1 ? 'More than one guest record has this QR identifier. Use name search and report the duplicate. ' : 'No guest matches this QR identifier. Use name search. ')
-                    + (archiveSaved ? 'Original QR data archived.' : 'QR archive could not be saved; check Firestore permissions.'));
-                return;
-            }
-            const doc = matches[0];
-            const data = doc.data() || {};
-            if (data.checkedIn) {
-                showCheckInQrResult('ALREADY CHECKED IN', data,
-                    'This guest is already marked as checked in. ' + (archiveSaved ? 'Original QR data archived.' : 'QR archive could not be saved; check Firestore permissions.'));
-                return;
-            }
-            const saved = await toggleCheckIn(doc.id, false);
-            if (saved) showCheckInQrResult('CHECKED IN', data,
-                'Check-in saved successfully. ' + (archiveSaved ? 'Original QR data archived.' : 'QR archive could not be saved; check Firestore permissions.'),
-                twoStepCheckInEnabled ? 'none' : 'single');
-            else showCheckInQrResult('CHECK-IN FAILED', data,
-                'The check-in could not be saved. ' + (archiveSaved ? 'Original QR data archived. ' : 'QR archive could not be saved. ') + 'Check the error message and use name search if needed.');
-        }
-
-        function resumeCheckInQrCamera() {
-            if (!checkInQrModeActive) return;
-            const result = document.getElementById('checkInQrResult');
-            if (result) result.classList.add('hidden');
-            startCheckInQrCamera();
-        }
-
-        async function startCheckInQrCamera() {
-            const status = document.getElementById('checkInQrStatus');
-            const video = document.getElementById('checkInQrVideo');
-            const canvas = document.getElementById('checkInQrCanvas');
-            const result = document.getElementById('checkInQrResult');
-            if (result) result.classList.add('hidden');
-            if (!video || !canvas || !status) return;
-            stopCheckInQrCamera();
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                status.textContent = 'Camera access is unavailable. Open this page over HTTPS or use name search.';
-                return;
-            }
-            if (typeof window.jsQR !== 'function') {
-                status.textContent = 'QR decoder could not be loaded. Use name search or reload the page.';
-                return;
-            }
-            status.textContent = 'Requesting camera permission…';
-            try {
-                checkInQrStream = await navigator.mediaDevices.getUserMedia({
-                    audio: false,
-                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
-                });
-                if (!checkInQrModeActive) { stopCheckInQrCamera(); return; }
-                video.srcObject = checkInQrStream;
-                await video.play();
-                const context = canvas.getContext('2d', { willReadFrequently: true });
-                status.textContent = 'Point the camera at the guest QR code.';
-                const scanFrame = () => {
-                    if (!checkInQrModeActive || !checkInQrStream) return;
-                    if (!checkInQrBusy && video.readyState === video.HAVE_ENOUGH_DATA) {
-                        canvas.width = video.videoWidth;
-                        canvas.height = video.videoHeight;
-                        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-                        const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-                        const code = window.jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'dontInvert' });
-                        if (code && code.data) {
-                            checkInQrBusy = true;
-                            Promise.resolve(handleCheckInQr(code.data)).catch(error => {
-                                console.error('QR check-in failed:', error);
-                                showCheckInQrResult('CHECK-IN ERROR', null, 'An unexpected error occurred. Use name search or retry.');
-                            }).finally(() => {
-                                // Keep the last result visible and release the camera until staff are ready.
-                                stopCheckInQrCamera();
-                                const statusNode = document.getElementById('checkInQrStatus');
-                                if (statusNode && checkInQrModeActive) statusNode.textContent = 'Camera paused. Tap the result to scan the next guest.';
-                            });
-                        }
-                    }
-                    if (checkInQrModeActive && checkInQrStream) checkInQrAnimation = requestAnimationFrame(scanFrame);
-                };
-                checkInQrAnimation = requestAnimationFrame(scanFrame);
-            } catch (error) {
-                console.error('QR camera start failed:', error);
-                status.textContent = error && error.name === 'NotAllowedError'
-                    ? 'Camera permission was denied. Allow camera access or use name search.'
-                    : 'Could not start the camera. Check camera availability or use name search.';
-                stopCheckInQrCamera();
-            }
-        }
-
         /** Update check-in state while enforcing restrictions required by the active staff workflow. */
         async function toggleCheckIn(id, currentState) {
-            if (!twoStepCheckInEnabled && currentStaffRole !== 'admin' && currentStaffRole !== 'internations') {
+            if (!twoStepCheckInEnabled) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Separate check-in actions are disabled in the one-step workflow.';
                 listError.classList.remove('hidden');
@@ -5436,16 +4496,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     checkedInAt: currentState ? null : guestActionTimestamp()
                 };
                 await applyGuestStateUpdate(id, update);
-                // In the two-step workflow this arrival moves the guest into Awaiting payment.
-                // Give staff a distinct double pulse for that hand-off, including manual check-in.
-                if (!currentState && twoStepCheckInEnabled) vibrateCheckIn('double');
-                return true;
             } catch (error) {
                 console.error('Check-in update failed:', error);
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Could not save the check-in. Check the database access rules and try again.';
                 listError.classList.remove('hidden');
-                return false;
             }
         }
 
@@ -5490,220 +4545,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         /** Delete a guest record after UI confirmation and authorization checks. */
-        /** Conservative name-variant match; actual merge always requires explicit admin confirmation. */
-        function findStrongDuplicateCandidate(item) {
-            if (!item || !item.data || currentStaffRole !== 'admin') return null;
-            const key = mergeCandidateNameKey(item.data.name);
-            if (!key) return null;
-            const candidates = (cachedGuestDocs || []).filter(other => {
-                if (!other || other.id === item.doc.id) return false;
-                const d = other.data() || {};
-                return mergeCandidateNameKey(d.name) === key && normalizeGuestName(d.name) !== normalizeGuestName(item.data.name);
-            });
-            if (!candidates.length) return null;
-            const isRsvp = d => !isImportedMemberRecord(d) && (d.rsvpSubmitted === true || d.source === 'website' || Boolean(String(d.invitedBy || '').trim()));
-            const chosen = candidates.find(other => isRsvp(item.data) && isImportedMemberRecord(other.data() || {})) || candidates[0];
-            return {doc:chosen,data:chosen.data()||{}};
-        }
-        function renderDuplicateReviewList() {
-            const list = document.getElementById('duplicateReviewList');
-            const count = document.getElementById('duplicateReviewCount');
-            if (!list || !count) return;
-            list.replaceChildren();
-            if (currentStaffRole !== 'admin') {
-                count.textContent = 'Admin only';
-                return;
-            }
-            const docs = cachedGuestDocs || [];
-            const seen = new Set();
-            const pairs = [];
-            const duplicateSimilarity = (left, right) => {
-                const a = mergeCandidateNameKey(left);
-                const b = mergeCandidateNameKey(right);
-                if (!a || !b || a === b) return false;
-                const shorter = a.length <= b.length ? a : b;
-                const longer = a.length <= b.length ? b : a;
-                const shortTokens = shorter.split(' ').filter(Boolean);
-                const longTokens = longer.split(' ').filter(Boolean);
-                // Allow an initial/partial last name to match a fuller name, e.g. "Verena D" and "Verena Dittl".
-                if (shortTokens.length >= 2 && longTokens.length >= shortTokens.length &&
-                    shortTokens.every((token, index) => index === shortTokens.length - 1
-                        ? longTokens[index].startsWith(token)
-                        : token === longTokens[index])) return true;
-                // Conservative spelling-variant fallback for names of similar length.
-                if (Math.abs(a.length - b.length) > 2) return false;
-                const rows = Array.from({ length: a.length + 1 }, (_, i) => i);
-                for (let i = 1; i <= a.length; i++) {
-                    let diagonal = rows[0];
-                    rows[0] = i;
-                    for (let j = 1; j <= b.length; j++) {
-                        const above = rows[j];
-                        rows[j] = Math.min(rows[j] + 1, rows[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
-                        diagonal = above;
-                    }
-                }
-                return rows[b.length] <= 1 && Math.min(a.length, b.length) >= 8;
-            };
-            docs.forEach(item => {
-                const data = item.data() || {};
-                if (!mergeCandidateNameKey(data.name)) return;
-                docs.forEach(other => {
-                    if (other.id === item.id) return;
-                    const otherData = other.data() || {};
-                    const itemIsMember = isImportedMemberRecord(data), otherIsMember = isImportedMemberRecord(otherData);
-                    const itemIsRsvp = !itemIsMember && (data.rsvpSubmitted === true || data.rsvpSource === 'website' || data.source === 'website' || Boolean(String(data.invitedBy || '').trim()));
-                    const otherIsRsvp = !otherIsMember && (otherData.rsvpSubmitted === true || otherData.rsvpSource === 'website' || otherData.source === 'website' || Boolean(String(otherData.invitedBy || '').trim()));
-                    if ((itemIsMember && otherIsMember) || (!itemIsRsvp && !otherIsRsvp)) return;
-                    if (!duplicateSimilarity(data.name, otherData.name)) return;
-                    const pairKey = [item.id, other.id].sort().join('::');
-                    if (seen.has(pairKey)) return;
-                    seen.add(pairKey);
-                    pairs.push({ a: item, ad: data, b: other, bd: otherData, key: pairKey });
-                });
-            });
-            pairs.sort((x, y) => String(x.ad.name || '').localeCompare(String(y.ad.name || ''), undefined, { sensitivity: 'base' }));
-            const visiblePairs = pairs.filter(pair => !dismissedDuplicatePairs.has(pair.key));
-            count.textContent = visiblePairs.length + (visiblePairs.length === 1 ? ' suggestion' : ' suggestions');
-            if (!visiblePairs.length) {
-                const empty = document.createElement('p');
-                empty.className = 'text-xs text-gray-400';
-                empty.textContent = 'No strong duplicate suggestions found.';
-                list.appendChild(empty);
-                return;
-            }
-            visiblePairs.forEach(pair => {
-                const card = document.createElement('div');
-                card.className = 'rounded-lg border border-amber-400/30 bg-black/25 p-3';
-                const heading = document.createElement('p');
-                heading.className = 'text-sm font-semibold text-amber-100 mb-2';
-                heading.textContent = 'Possible match';
-                card.appendChild(heading);
-                const records = document.createElement('div');
-                records.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
-                [[pair.a,pair.ad],[pair.b,pair.bd]].forEach(([doc,data]) => {
-                    const record = document.createElement('div');
-                    record.className = 'rounded border border-white/10 bg-black/20 p-2 min-w-0';
-                    const name = document.createElement('p');
-                    name.className = 'text-sm font-semibold text-white break-words';
-                    name.textContent = sanitizeGuestDisplayName(data.name) || '(unnamed guest)';
-                    record.appendChild(name);
-                    const meta = document.createElement('p');
-                    meta.className = 'text-xs text-gray-300 mt-1 break-words';
-                    const source = isImportedMemberRecord(data) ? 'InterNations import' : 'RSVP / guest record';
-                    const status = data.checkedIn ? 'Checked in' : 'Not checked in';
-                    meta.textContent = [source, status].filter(Boolean).join(' · ');
-                    record.appendChild(meta);
-                    if (data.country) {
-                        const country = document.createElement('p');
-                        country.className = 'text-xs text-gray-400 mt-1';
-                        country.textContent = 'Country: ' + sanitizeGuestDisplayName(data.country);
-                        record.appendChild(country);
-                    }
-                    records.appendChild(record);
-                });
-                card.appendChild(records);
-                const actions = document.createElement('div');
-                actions.className = 'flex flex-wrap gap-2 mt-3';
-                const merge = document.createElement('button');
-                merge.type = 'button';
-                merge.className = 'gold-btn rounded-lg px-3 py-2 text-xs uppercase tracking-wider';
-                merge.textContent = 'Merge these records';
-                merge.addEventListener('click', async () => {
-                    await mergeStrongDuplicate(pair.a.id, pair.b.id);
-                    renderDuplicateReviewList();
-                });
-                const dismiss = document.createElement('button');
-                dismiss.type = 'button';
-                dismiss.className = 'sort-option';
-                dismiss.textContent = 'Not a duplicate';
-                dismiss.title = 'Hide this suggestion for this browser session.';
-                dismiss.addEventListener('click', () => {
-                    dismissedDuplicatePairs.add(pair.key);
-                    renderDuplicateReviewList();
-                });
-                if (dismissedDuplicatePairs.has(pair.key)) return;
-                actions.append(merge, dismiss);
-                card.appendChild(actions);
-                list.appendChild(card);
-            });
-            if (!list.children.length) {
-                const empty = document.createElement('p');
-                empty.className = 'text-xs text-gray-400';
-                empty.textContent = 'No unresolved suggestions. Dismissed suggestions stay hidden for this browser session.';
-                list.appendChild(empty);
-            }
-        }
-
-        const dismissedDuplicatePairs = new Set();
-        async function mergeStrongDuplicate(primaryId, duplicateId) {
-            if (!db || currentStaffRole !== 'admin') return;
-            const a=(cachedGuestDocs||[]).find(d=>d.id===primaryId), b=(cachedGuestDocs||[]).find(d=>d.id===duplicateId);
-            if(!a||!b)return;
-            const ad=a.data()||{}, bd=b.data()||{};
-            const isRsvp=d=>!isImportedMemberRecord(d)&&(d.rsvpSubmitted===true||d.rsvpSource==='website'||d.source==='website'||Boolean(String(d.invitedBy||'').trim()));
-            const aIsMember=isImportedMemberRecord(ad), bIsMember=isImportedMemberRecord(bd);
-            // Never merge two member records; at least one side must be an RSVP.
-            if ((aIsMember && bIsMember) || (!isRsvp(ad) && !isRsvp(bd))) return;
-            // Keep the RSVP record as the surviving document whenever one is present; copy membership metadata onto it.
-            const memberDoc=aIsMember?a:(bIsMember?b:null);
-            const rsvpDoc=isRsvp(ad)?a:(isRsvp(bd)?b:null);
-            const survivor=rsvpDoc||memberDoc||a;
-            const remove=survivor.id===a.id?b:a;
-            const sd=survivor.data()||{}, rd=remove.data()||{};
-            const member=isImportedMemberRecord(sd)?sd:(isImportedMemberRecord(rd)?rd:null);
-            const rsvp=isRsvp(sd)?sd:(isRsvp(rd)?rd:null);
-            const aliases=Array.from(new Set([...(Array.isArray(sd.mergeAliases)?sd.mergeAliases:[]),...(Array.isArray(rd.mergeAliases)?rd.mergeAliases:[]),sd.name,rd.name,sd.importNameKey,rd.importNameKey].map(v=>String(v||'').trim()).filter(Boolean)));
-            const mergePrompt = member && rsvp
-                ? 'Keep the RSVP record “' + (rsvp.name || 'RSVP guest') + '” as the main record and retain membership details such as country from “' + (member.name || 'InterNations member') + '”? The duplicate record will be deleted.'
-                : 'Merge “' + (rd.name || 'duplicate') + '” with the RSVP record kept as the main record. The duplicate record will be deleted.';
-            if(!window.confirm(mergePrompt))return;
-            try {
-                const update={
-                    mergeAliases:aliases,
-                    mergedDuplicateIds:Array.from(new Set([...(Array.isArray(sd.mergedDuplicateIds)?sd.mergedDuplicateIds:[]),remove.id])),
-                    checkedIn:Boolean(sd.checkedIn||rd.checkedIn),
-                    paid:Boolean(sd.paid||rd.paid),
-                    rsvpSubmitted:Boolean(sd.rsvpSubmitted||rd.rsvpSubmitted||isRsvp(sd)||isRsvp(rd))
-                };
-                if (!sd.checkedIn && rd.checkedInAt) update.checkedInAt=rd.checkedInAt;
-                else if (sd.checkedInAt) update.checkedInAt=sd.checkedInAt;
-                if (!sd.paidAt && rd.paidAt) update.paidAt=rd.paidAt;
-                else if (sd.paidAt) update.paidAt=sd.paidAt;
-                if (sd.amountPaid == null && rd.amountPaid != null) update.amountPaid=rd.amountPaid;
-                else if (sd.amountPaid != null) update.amountPaid=sd.amountPaid;
-                if (!String(sd.invitedBy||'').trim() && rsvp && String(rsvp.invitedBy||'').trim()) update.invitedBy=rsvp.invitedBy;
-                if (!sd.createdAt && rsvp && rsvp.createdAt) update.createdAt=rsvp.createdAt;
-                if (member) {
-                    const nameParts = value => String(value || '').trim().split(/\s+/).filter(Boolean);
-                    const memberName = String(member.name || '').trim();
-                    const rsvpName = String(rsvp && rsvp.name || '').trim();
-                    // RSVP display names are generally the better guest-facing names; use the RSVP name whenever available.
-                    const displayName = rsvpName || memberName;
-                    update.guestType=member.guestType||'internations_member';
-                    update.source='internations_import';
-                    update.importNameKey=member.importNameKey||rd.importNameKey||sd.importNameKey||'';
-                    update.membershipMerged=true;
-                    if(member.country)update.country=member.country;
-                    if(member.interNationsStatus)update.interNationsStatus=member.interNationsStatus;
-                    if(member.importedAt)update.importedAt=member.importedAt;
-                    if(displayName)update.name=displayName;
-                    const displayParts = nameParts(displayName);
-                    if(displayParts.length >= 2) {
-                        update.firstName = displayParts.slice(0, -1).join(' ');
-                        update.lastName = displayParts[displayParts.length - 1];
-                    } else {
-                        if(member.firstName)update.firstName=member.firstName;
-                        if(member.lastName)update.lastName=member.lastName;
-                    }
-                }
-                await survivor.ref.update(update);
-                await remove.ref.delete();
-            } catch(error) {
-                console.error('Guest merge failed:',error);
-                const e=document.getElementById('guestlistError');
-                if(e){e.textContent='Could not merge these records. Refresh the guest list and try again.';e.classList.remove('hidden');}
-            }
-        }
         async function deleteGuest(id, guestName) {
             if (!db) {
                 const listError = document.getElementById('guestlistError');
@@ -5711,8 +4552,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
                 return;
             }
-            // Guest-list maintenance is always permanent, regardless of operational check-in mode.
-            // Only check-in, payment, upgrade and chip statuses are simulated in test mode.
+            if (!eventCheckInActive) {
+                const listError = document.getElementById('guestlistError');
+                listError.textContent = 'Guest deletion is disabled in test mode so the real sign-up list cannot be changed.';
+                listError.classList.remove('hidden');
+                return;
+            }
             const selected = cachedGuestDocs.find((doc) => doc.id === id);
             const selectedName = selected ? (selected.data() || {}).name : guestName;
             const key = normalizeGuestName(selectedName);
@@ -5736,6 +4581,105 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
             }
         }
+
+        // Admin bulk deletion operates on exact Firestore document IDs; search selection is limited to matching rows.
+        const bulkGuestSelectedIds = new Set();
+        function getBulkGuestMatches() {
+            const query = (document.getElementById('bulkGuestSearch')?.value || '').trim().toLocaleLowerCase();
+            return cachedGuestDocs.filter((doc) => {
+                const data = doc.data() || {};
+                const haystack = [data.name, data.email, data.country, data.invitedBy, data.memberId]
+                    .map(value => String(value || '').toLocaleLowerCase()).join(' ');
+                return !query || haystack.includes(query);
+            });
+        }
+        function renderBulkGuestManager() {
+            const list = document.getElementById('bulkGuestDeleteList');
+            if (!list) return;
+            const matches = getBulkGuestMatches();
+            const validIds = new Set(cachedGuestDocs.map(doc => doc.id));
+            Array.from(bulkGuestSelectedIds).forEach(id => { if (!validIds.has(id)) bulkGuestSelectedIds.delete(id); });
+            list.replaceChildren();
+            matches.forEach((doc) => {
+                const data = doc.data() || {};
+                const row = document.createElement('label');
+                row.className = 'flex items-center gap-3 rounded border border-gold/10 bg-black/20 px-3 py-2 text-xs text-gray-100 cursor-pointer';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'accent-amber-300 shrink-0';
+                checkbox.checked = bulkGuestSelectedIds.has(doc.id);
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) bulkGuestSelectedIds.add(doc.id);
+                    else bulkGuestSelectedIds.delete(doc.id);
+                    renderBulkGuestManager();
+                });
+                const name = document.createElement('span');
+                name.className = 'min-w-0 flex-1 truncate';
+                name.textContent = sanitizeGuestDisplayName(data.name) || '(Unnamed guest)';
+                const meta = document.createElement('span');
+                meta.className = 'text-[10px] text-gray-400 shrink-0';
+                meta.textContent = isImportedMemberRecord(data) ? 'Imported member' : 'RSVP';
+                row.append(checkbox, name, meta);
+                list.appendChild(row);
+            });
+            const selectedCount = bulkGuestSelectedIds.size;
+            const selectedCountNode = document.getElementById('bulkGuestSelectedCount');
+            const totalNode = document.getElementById('bulkGuestDeleteTotal');
+            const selectAll = document.getElementById('bulkGuestSelectAll');
+            const deleteButton = document.getElementById('bulkGuestDeleteButton');
+            if (selectedCountNode) selectedCountNode.textContent = selectedCount + ' selected';
+            if (totalNode) totalNode.textContent = cachedGuestDocs.length + ' records';
+            if (selectAll) {
+                selectAll.checked = matches.length > 0 && matches.every(doc => bulkGuestSelectedIds.has(doc.id));
+                selectAll.indeterminate = matches.some(doc => bulkGuestSelectedIds.has(doc.id)) && !selectAll.checked;
+                selectAll.disabled = matches.length === 0;
+            }
+            if (deleteButton) deleteButton.disabled = selectedCount === 0;
+            if (!matches.length) list.textContent = 'No matching guest records.';
+        }
+        async function deleteSelectedGuests() {
+            if (currentStaffRole !== 'admin') return;
+            if (!db) {
+                setAdminStatus('bulkGuestDeleteStatus', 'The guest database is not connected.', true);
+                return;
+            }
+            if (!eventCheckInActive) {
+                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is disabled in DEV/test mode. It will be available only when the live event check-in mode is active.', true);
+                return;
+            }
+            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!targets.length) return;
+            const confirmed = window.confirm(
+                'PERMANENTLY DELETE ' + targets.length + ' selected guest record(s)? This includes RSVP and imported member records, including paid or checked-in guests. This cannot be undone.\n\nDownload a database backup first if you may need these records.'
+            );
+            if (!confirmed) return;
+            const button = document.getElementById('bulkGuestDeleteButton');
+            if (button) button.disabled = true;
+            setAdminStatus('bulkGuestDeleteStatus', 'Deleting ' + targets.length + ' selected records…', false);
+            try {
+                for (let start = 0; start < targets.length; start += 400) {
+                    const batch = db.batch();
+                    targets.slice(start, start + 400).forEach(doc => batch.delete(db.collection('halloween_guests').doc(doc.id)));
+                    await batch.commit();
+                }
+                targets.forEach(doc => bulkGuestSelectedIds.delete(doc.id));
+                setAdminStatus('bulkGuestDeleteStatus', targets.length + ' record(s) deleted.', false);
+            } catch (error) {
+                console.error('Bulk guest deletion failed:', error);
+                setAdminStatus('bulkGuestDeleteStatus', 'Deletion failed. Check Firestore permissions. Some earlier batches may already have completed.', true);
+            } finally {
+                renderBulkGuestManager();
+            }
+        }
+        document.getElementById('bulkGuestSearch')?.addEventListener('input', renderBulkGuestManager);
+        document.getElementById('bulkGuestSelectAll')?.addEventListener('change', (event) => {
+            getBulkGuestMatches().forEach(doc => {
+                if (event.target.checked) bulkGuestSelectedIds.add(doc.id);
+                else bulkGuestSelectedIds.delete(doc.id);
+            });
+            renderBulkGuestManager();
+        });
+        document.getElementById('bulkGuestDeleteButton')?.addEventListener('click', deleteSelectedGuests);
 
         let guestSortBy = 'firstName';
         let paymentSortBy = 'timeOrder';
@@ -6279,7 +5223,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const makePage = (items, mode, config) =>
                 '<section class="print-page ' + mode + '">' +
                     '<header class="page-header">' +
-                        '<h1>The Dean After Dark - Guest List</h1>' +
+                        '<h1>THE GRAND COUNTDOWN 2027 - Guest List</h1>' +
                     '</header>' +
                     rowsToColumnHtml(items, config, mode) +
                 '</section>';
@@ -6301,7 +5245,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             const printDocument = '<!doctype html><html><head><meta charset="utf-8">' +
-                '<title>The Dean After Dark - Guest List</title>' +
+                '<title>THE GRAND COUNTDOWN 2027 - Guest List</title>' +
                 '<style>' +
                 '@page{size:A4 ' + selected.orientation + ';margin:' + pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm}' +
                 '*{box-sizing:border-box}' +
@@ -6342,10 +5286,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
-        // Event mode is Admin-controlled and works the same on both pages.
+        // Production mode is Admin-controlled; the DEV preview is permanently test-only.
         const eventCheckInActiveCheckbox = document.getElementById('eventCheckInActive');
         if (eventCheckInActiveCheckbox) eventCheckInActiveCheckbox.addEventListener('change', async () => {
             const status = document.getElementById('eventCheckInActiveStatus');
+            if (IS_DEVELOPMENT_BUILD) {
+                eventCheckInActiveCheckbox.checked = false;
+                if (status) status.textContent = 'DEV preview is locked to test mode. Activate live operations only on the production site.';
+                return;
+            }
             if (currentStaffRole !== 'admin' || !db) {
                 eventCheckInActiveCheckbox.checked = eventCheckInActive;
                 if (status) status.textContent = 'Only an authenticated Admin can change this setting.';
@@ -6397,7 +5346,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (status) status.textContent = 'Could not save the event mode. Check Firestore permissions and try again.';
             } finally {
                 eventModeChangeInProgress = false;
-                eventCheckInActiveCheckbox.disabled = false;
+                eventCheckInActiveCheckbox.disabled = IS_DEVELOPMENT_BUILD;
             }
         });
 
@@ -6436,9 +5385,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('restoreDatabaseBackupBtn').addEventListener('click', restoreSelectedDatabaseBackup);
         document.getElementById('restoreDatabaseFileInput').addEventListener('change', readSelectedDatabaseBackup);
         document.getElementById('printGuestListBtn').addEventListener('click', printGuestList);
-        document.getElementById('checkInSearchModeBtn').addEventListener('click', () => setCheckInMode('search'));
-        document.getElementById('checkInQrModeBtn').addEventListener('click', () => setCheckInMode('qr'));
-        document.getElementById('stopCheckInQrBtn').addEventListener('click', () => setCheckInMode('search'));
 
     </script>
 </body>
