@@ -1147,6 +1147,18 @@
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="officialInterNationsEvent" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Official InterNations event</strong><span class="block text-xs text-gray-400 mt-1">Off: every registration is a standard RSVP; Albatross, Basics and member-specific rules are not used. On: InterNations member categories and workflows remain available.</span></span></label>
+                        </div>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="30"></div>
+                                <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
+                                <div><label for="ticketPhaseName" class="form-label">Phase name</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird"></div>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">Discounted price applies to registrations with a VIP invitation or valid code. Others are charged the full price. Each RSVP stores its price and phase at registration.</p>
+                        </div>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
                             <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
                         </div>
@@ -1227,7 +1239,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.028</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.029</p>
         </div>
     </footer>
 
@@ -1573,6 +1585,8 @@
 
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
+            officialInterNationsEvent: false,
+            ticketPricing: { discountedPrice: 30, fullPrice: 35, phaseName: 'Phase 1 Early Bird' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
             drinkRules: {
@@ -1614,6 +1628,12 @@
                 };
             };
             return {
+                officialInterNationsEvent: raw.officialInterNationsEvent === true,
+                ticketPricing: {
+                    discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 30),
+                    fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 35),
+                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || 'Phase 1 Early Bird').trim().slice(0, 60) || 'Current phase'
+                },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
                     ? String(raw.extraDrinkMode)
                     : (String(raw.extraDrinkMode) === 'none' ? '1' : DEFAULT_PRICING.extraDrinkMode),
@@ -1650,6 +1670,7 @@
         function isInterNationsMember(data) { return isImportedMemberRecord(data); }
         /** Map a guest record to the stable pricing tier used by admission calculations. */
         function getGuestTier(data) {
+            if (!pricingSettings.officialInterNationsEvent) return 'friends';
             const member = findImportedMemberData(data);
             if (member) {
                 const memberStatus = String(member.interNationsStatus || (data && data.interNationsStatus) || '').toLocaleLowerCase();
@@ -1893,6 +1914,10 @@
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
             const fields = {
+                officialInterNationsEvent: pricingSettings.officialInterNationsEvent,
+                ticketDiscountedPrice: pricingSettings.ticketPricing.discountedPrice,
+                ticketFullPrice: pricingSettings.ticketPricing.fullPrice,
+                ticketPhaseName: pricingSettings.ticketPricing.phaseName,
                 basePriceBasics: pricingSettings.basePrices.basics,
                 basePricePaidMembers: pricingSettings.basePrices.paidMembers,
                 basePriceFriends: pricingSettings.basePrices.friends,
@@ -1954,6 +1979,12 @@
                     let next;
                     try {
                         next = {
+                            officialInterNationsEvent: document.getElementById('officialInterNationsEvent').checked,
+                            ticketPricing: {
+                                discountedPrice: amount('ticketDiscountedPrice', 'Discounted ticket price'),
+                                fullPrice: amount('ticketFullPrice', 'Full ticket price'),
+                                phaseName: String(document.getElementById('ticketPhaseName').value || '').trim().slice(0, 60) || 'Current phase'
+                            },
                             basePrices: {
                                 basics: amount('basePriceBasics', 'Basics admission price'),
                                 paidMembers: amount('basePricePaidMembers', 'Albatross admission price'),
@@ -2860,6 +2891,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
                 invitedBy: referralInviter || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
                 invitationCode: invitationCode || '',
                 registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
@@ -2872,7 +2904,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             };
 
             if (!db) {
-                errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later or contact Ari.';
+                errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later.';
                 errorMessage.classList.remove('hidden');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'ADD ME TO THE GUEST LIST';
@@ -2880,6 +2912,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             try {
+                const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
+                const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
+                const hasDiscount = Boolean(referralInviter || hasValidInvitationCode);
+                const registrationPrice = hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
+                guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
+                guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
+                guest.registrationPrice = registrationPrice;
+                guest.amountDue = registrationPrice;
+                guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
+                guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
+                guest.pricePhase = livePricing.ticketPricing.phaseName;
+                guest.priceType = hasDiscount ? 'discounted' : 'full';
                 await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -2895,7 +2939,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.getElementById('registerAnotherBtn').textContent = 'Register another guest';
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
-                errorMessage.textContent = 'Registration could not be saved. Your entries are still in the form; please retry or contact Ari.';
+                const errorCode = error && error.code ? ' (' + error.code + ')' : '';
+                errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
