@@ -1198,8 +1198,8 @@
     </main>
 
     <footer class="relative z-10 text-center px-4 py-7 border-t border-gold/20 bg-black/45 text-xs text-gray-300">
-        <div id="whatsapp-contact" class="text-center mb-6 px-2">
-            <a href="https://wa.me/4917681117359" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> Questions? Chat with Ari on WhatsApp</a>
+        <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
+            <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> Questions? Contact your event organiser on WhatsApp</a>
         </div>
         <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
         <p class="mt-1">Steigenberger Hotel München</p>
@@ -1207,7 +1207,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.011</p>
+            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Development build 2026.12.17.012</p>
         </div>
     </footer>
 
@@ -2751,15 +2751,33 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const invitationContext = getInvitationContext();
         const referralInviter = invitationContext.vip;
         const invitationCode = invitationContext.code;
-        // Keys are case-insensitive because getInvitationContext() normalises codes to uppercase.
-        // Add future codes here with the label guests should see on the page.
-        const INVITATION_CODE_LABELS = {
-            IN: 'InterNations',
-            INTERNATIONS: 'InterNations'
+        // Invitation codes determine both the offer label and the organiser's WhatsApp contact.
+        // Add future codes here and assign each organiser's own international number (digits only).
+        const INVITATION_CODE_CONFIG = {
+            IN: { label: 'InterNations', whatsapp: '4917681117359' },
+            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' }
         };
-        const invitationCodeLabel = INVITATION_CODE_LABELS[invitationCode] || '';
-        const hasValidInvitationCode = Boolean(invitationCodeLabel);
+        // Personal VIP links can also route to the referring organiser.
+        // Add names here only when that organiser should receive direct guest questions.
+        const VIP_REFERRAL_CONTACTS = {
+            ARI: '4917681117359'
+        };
+        const invitationCodeConfig = INVITATION_CODE_CONFIG[invitationCode] || null;
+        const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
+        const hasValidInvitationCode = Boolean(invitationCodeConfig);
         const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
+
+        // Show a generic WhatsApp contact action only when the invitation identifies
+        // an organiser. Standard visitors without a valid code/referral see no contact number.
+        const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
+        const referralWhatsapp = VIP_REFERRAL_CONTACTS[referralContactKey] || '';
+        const organiserWhatsapp = invitationCodeConfig?.whatsapp || referralWhatsapp;
+        if (hasValidInvitationOffer && organiserWhatsapp) {
+            const contactSection = document.getElementById('whatsapp-contact');
+            const contactLink = document.getElementById('whatsapp-contact-link');
+            contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+            contactSection.classList.remove('hidden');
+        }
 
         // Show the €25 reserved rate only for a personal VIP invitation or a recognised promotional code.
         // Standard visitors see the €35 general guest-list price alone.
