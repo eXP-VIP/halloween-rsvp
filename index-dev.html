@@ -1306,7 +1306,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.022</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.023</p>
         </div>
     </footer>
 
@@ -1736,6 +1736,37 @@
         };
         let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
 
+        function normalizeReferralConfig(rawConfig) {
+            const raw = rawConfig || {};
+            const amount = (candidate, fallback) => {
+                const n = Number(candidate);
+                return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
+            };
+            const vipReferrers = (Array.isArray(raw.vipReferrers) ? raw.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
+                name: String(item.name || '').trim().slice(0, 100),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: item.overrideEnabled === true,
+                overridePrice: amount(item.overridePrice, 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+            })).filter(item => item.name);
+            const codes = (Array.isArray(raw.codes) ? raw.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
+                code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
+                label: String(item.label || item.code || '').trim().slice(0, 60),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: item.overrideEnabled === true,
+                overridePrice: amount(item.overridePrice, 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+            })).filter(item => item.code && item.label);
+            const priceOverrides = {};
+            vipReferrers.filter(item => item.overrideEnabled).forEach(item => {
+                priceOverrides['VIP: ' + item.name] = { enabled: true, price: item.overridePrice };
+            });
+            codes.filter(item => item.overrideEnabled).forEach(item => {
+                priceOverrides['CODE: ' + item.code] = { enabled: true, price: item.overridePrice };
+            });
+            return { vipReferrers, codes, priceOverrides };
+        }
+
         /** Normalize event pricing settings and fill supported defaults so partial or older documents remain safe to render. */
         // PRICING AND REFERRAL RULES: centralize decisions so cards and admin controls use the same calculations.
         function normalizePricingSettings(value) {
@@ -1786,23 +1817,7 @@
                     paidMembers: normalizeReferralRule('paidMembers'),
                     friends: normalizeReferralRule('friends')
                 },
-                referralConfig: {
-                    vipReferrers: (Array.isArray(raw.referralConfig?.vipReferrers) ? raw.referralConfig.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
-                        name: String(item.name || '').trim().slice(0, 100),
-                        discountEligible: item.discountEligible !== false,
-                        overrideEnabled: item.overrideEnabled === true,
-                        overridePrice: amount(item.overridePrice, 0),
-                        whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
-                    })).filter(item => item.name),
-                    codes: (Array.isArray(raw.referralConfig?.codes) ? raw.referralConfig.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
-                        code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
-                        label: String(item.label || item.code || '').trim().slice(0, 60),
-                        discountEligible: item.discountEligible !== false,
-                        overrideEnabled: item.overrideEnabled === true,
-                        overridePrice: amount(item.overridePrice, 0),
-                        whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
-                    })).filter(item => item.code && item.label)
-                }
+                referralConfig: normalizeReferralConfig(raw.referralConfig)
             };
         }
 
@@ -3036,7 +3051,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeConfig = validCode ? { label: activeCodeConfig.label, whatsapp: activeCodeConfig.whatsapp || '' } : null;
             invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
-            hasValidInvitationCode = Boolean(invitationCodeConfig && activeCodeConfig.discountEligible);
+            hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
 
             const contactSection = document.getElementById('whatsapp-contact');
