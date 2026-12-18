@@ -797,21 +797,20 @@
                 <div class="flex flex-col items-center gap-4 mt-6">
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border border-amber-200/30 bg-black/55 p-5 sm:p-6 text-left shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
                         <div class="text-center">
-                            <p class="text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-solid fa-calendar-check mr-2"></i>Your next step</p>
-                            <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Keep your New Year's Eve plans close</h3>
-                            <p class="text-sm text-gray-200 leading-relaxed">Your place for THE GRAND COUNTDOWN 2027 is reserved. Add this party to your calendar so you have the details handy and receive a reminder before the night.</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 w-full mt-4">
-                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
-                            <button type="button" id="calendarDownloadBtn" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
-                        </div>
-                        <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">The calendar entry includes the venue, event details and a reminder three days before the party.</p>
-                        <div class="border-t border-white/15 mt-5 pt-4">
-                            <h4 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">Occasional invitations to future parties</h4>
-                            <p class="text-sm text-gray-200 leading-relaxed">Join the eXP Exclusive Parties WhatsApp group for occasional invitations and important updates from the organisers. It is an announcement-only group: only admins can post, there is no member chat, and the member list is hidden. You can leave at any time.</p>
+                            <p class="text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-brands fa-whatsapp mr-2"></i>Stay in the loop</p>
+                            <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Party reminders &amp; future invitations</h3>
+                            <p class="text-sm text-gray-200 leading-relaxed">Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.</p>
                             <div class="flex justify-center mt-4">
                                 <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join eXP Exclusive Parties</a>
                             </div>
+                        </div>
+                        <div class="border-t border-white/15 mt-5 pt-4">
+                            <p class="text-sm text-gray-300 leading-relaxed text-center">Prefer not to join WhatsApp? Add this event to your calendar instead.</p>
+                            <div class="grid grid-cols-2 gap-2 w-full mt-3">
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
+                                <button type="button" id="calendarDownloadBtn" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
                         </div>
                     </section>
                     <button type="button" id="registerAnotherBtn" class="text-xs uppercase tracking-wider text-gray-200 underline underline-offset-4 hover:text-gold">Register another guest</button>
@@ -1294,7 +1293,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.011</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.012</p>
         </div>
     </footer>
 
