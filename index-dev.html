@@ -1306,7 +1306,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.021</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.022</p>
         </div>
     </footer>
 
@@ -3004,96 +3004,98 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const errorMessage = document.getElementById('errorMessage');
         let lastSubmittedGuest = null;
 
-        // Only explicitly approved VIP names and invitation codes activate a referral offer.
-        // Any malformed, unknown or incomplete referral URL is cleaned back to this page's home URL.
-        const APPROVED_DISCOUNT_VIP_REFERRERS = new Set(['ARI', 'TANYA']);
-        const INVITATION_CODE_CONFIG = {
-            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' },
-            MEETHUB: { label: 'MeetHub' }
-        };
+        // Referral configuration is read from the public pricing document so Admin-managed links take effect without a code release.
         const invitationParams = new URLSearchParams(window.location.search);
         const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || '').normalize('NFKC').trim().slice(0, 100);
         const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
-        const validVip = APPROVED_DISCOUNT_VIP_REFERRERS.has(requestedVip.toUpperCase());
-        const validCode = Boolean(INVITATION_CODE_CONFIG[requestedCode]);
-        const hasValidReferralParameter = validVip || validCode;
+        let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
+        let activeVipConfig = null;
+        let activeCodeConfig = null;
+        let referralInviter = '';
+        let hasApprovedVipReferrer = false;
+        let requestedInvitationCode = '';
+        let invitationCodeConfig = null;
+        let invitationCode = '';
+        let invitationCodeLabel = '';
+        let hasValidInvitationCode = false;
+        let hasValidInvitationOffer = false;
+        let validVip = false;
+        let validCode = false;
+        let hasValidReferralParameter = false;
 
-        if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
-            window.location.replace(window.location.pathname);
-        }
+        function applyInvitationSettings(referralConfig) {
+            activeReferralConfig = referralConfig || activeReferralConfig;
+            activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
+            activeCodeConfig = activeReferralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null;
+            validVip = Boolean(activeVipConfig);
+            validCode = Boolean(activeCodeConfig);
+            hasValidReferralParameter = validVip || validCode;
+            referralInviter = validVip ? activeVipConfig.name : '';
+            hasApprovedVipReferrer = Boolean(activeVipConfig?.discountEligible);
+            requestedInvitationCode = validCode ? activeCodeConfig.code : '';
+            invitationCodeConfig = validCode ? { label: activeCodeConfig.label, whatsapp: activeCodeConfig.whatsapp || '' } : null;
+            invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
+            invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
+            hasValidInvitationCode = Boolean(invitationCodeConfig && activeCodeConfig.discountEligible);
+            hasValidInvitationOffer = validVip || validCode;
 
-        const invitationContext = {
-            vip: validVip ? requestedVip : '',
-            code: validCode ? requestedCode : ''
-        };
-        const referralInviter = invitationContext.vip;
-        const hasApprovedVipReferrer = validVip;
-        const requestedInvitationCode = invitationContext.code;
-        const invitationCodeConfig = INVITATION_CODE_CONFIG[requestedInvitationCode] || null;
-        const invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
-        // Personal VIP links can also route to the referring organiser.
-        // Add names here only when that organiser should receive direct guest questions.
-        const VIP_REFERRAL_CONTACTS = {
-            ARI: { name: 'Ari', whatsapp: '4917681117359' }
-        };
-        const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
-        const hasValidInvitationCode = Boolean(invitationCodeConfig);
-        const hasValidInvitationOffer = hasApprovedVipReferrer || hasValidInvitationCode;
-
-        // Show WhatsApp contact only when this page resolves to a real contact number.
-        // Name the contact only when that exact page links directly to the named organiser.
-        const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
-        const referralContact = VIP_REFERRAL_CONTACTS[referralContactKey] || null;
-        const organiserContact = referralContact || invitationCodeConfig || null;
-        const organiserWhatsapp = organiserContact?.whatsapp || '';
-        if (hasValidInvitationOffer && organiserWhatsapp) {
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
             const contactLabel = document.getElementById('whatsapp-contact-label');
-            contactLink.href = 'https://wa.me/' + organiserWhatsapp;
-            if (organiserContact.name) {
-                contactLabel.textContent = 'Questions? Contact ' + organiserContact.name + ' on WhatsApp';
+            const organiserWhatsapp = (activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
+            if (hasValidInvitationOffer && organiserWhatsapp) {
+                contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+                contactLabel.textContent = referralInviter ? 'Questions? Contact ' + referralInviter + ' on WhatsApp' : 'Questions? Contact the event team on WhatsApp';
+                contactSection.classList.remove('hidden');
+            } else {
+                contactSection?.classList.add('hidden');
             }
-            contactSection.classList.remove('hidden');
-        }
 
-        // Show the €25 Phase 1 invitation rate alongside the €30 public Phase 1 rate.
-        // Standard visitors see the €30 public early-bird rate alone.
-        if (hasValidInvitationOffer) {
-            document.getElementById('vipPriceOffer').classList.remove('hidden');
-            document.getElementById('heroRsvpLink').childNodes[0].textContent = 'Join the VIP List ';
-            document.getElementById('rsvpIntro').querySelector('h2').textContent = 'Join the VIP List';
-            document.getElementById('submitBtn').textContent = 'Join the VIP List';
-            document.getElementById('vipPriceLabel').textContent = referralInviter
-                ? 'PHASE 1 VIP'
-                : 'PHASE 1 VIP CODE';
-            document.getElementById('priceOptions').classList.remove('grid-cols-1');
-            document.getElementById('priceOptions').classList.add('grid-cols-2');
-            document.getElementById('walkInPrice').classList.remove('max-w-sm', 'mx-auto');
-            document.getElementById('walkInPrice').classList.add('price-option-muted');
-        } else {
-            const rsvpIntro = document.getElementById('rsvpIntro');
-            rsvpIntro.querySelector('h2').textContent = 'Join the Guest List';
-        }
-
-        if (referralInviter || hasValidInvitationCode) {
-            // Do not ask referred guests to enter an inviter manually. Store the invitation
-            // source silently and present the appropriate guest-facing explanation.
-            document.getElementById('guestInviterField').remove();
+            const vipOffer = document.getElementById('vipPriceOffer');
+            const heroLink = document.getElementById('heroRsvpLink');
+            const intro = document.getElementById('rsvpIntro');
+            const button = document.getElementById('submitBtn');
+            const priceOptions = document.getElementById('priceOptions');
+            const walkInPrice = document.getElementById('walkInPrice');
             const invitationDisplay = document.getElementById('referralInviterDisplay');
-            invitationDisplay.textContent = referralInviter
-                ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
-                : 'Your ' + invitationCodeLabel + ' code is valid.';
-            invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
-            invitationDisplay.classList.remove('hidden');
+            if (hasValidInvitationOffer) {
+                vipOffer.classList.remove('hidden');
+                heroLink.childNodes[0].textContent = 'Join the VIP List ';
+                intro.querySelector('h2').textContent = 'Join the VIP List';
+                button.textContent = 'Join the VIP List';
+                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION' : 'VIP CODE';
+                priceOptions.classList.remove('grid-cols-1');
+                priceOptions.classList.add('grid-cols-2');
+                walkInPrice.classList.remove('max-w-sm', 'mx-auto');
+                walkInPrice.classList.add('price-option-muted');
+                document.getElementById('guestInviterField')?.remove();
+                invitationDisplay.textContent = referralInviter
+                    ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
+                    : 'Your ' + invitationCodeLabel + ' code is valid.';
+                invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
+                invitationDisplay.classList.remove('hidden');
+            } else {
+                vipOffer.classList.add('hidden');
+                intro.querySelector('h2').textContent = 'Join the Guest List';
+                button.textContent = 'Join the Guest List';
+                invitationDisplay.classList.add('hidden');
+                document.getElementById('guestInviterField')?.classList.remove('hidden');
+            }
         }
 
+        // Initial defaults preserve the currently approved links while the public settings load.
+        applyInvitationSettings(activeReferralConfig);
         // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
         (async function loadPublicTicketPricing() {
             if (!db) return;
             try {
                 const snapshot = await db.collection('event_settings').doc('pricing').get();
                 const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                applyInvitationSettings(settings.referralConfig);
+                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                    return;
+                }
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
                 const phaseLabel = document.querySelector('#walkInPrice p');
@@ -3394,16 +3396,20 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
                 const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
-                const hasDiscount = Boolean(hasApprovedVipReferrer || hasValidInvitationCode);
-                const registrationPrice = hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
+                const hasDiscount = Boolean(activeVipConfig?.discountEligible || activeCodeConfig?.discountEligible);
+                const referralOverride = activeVipConfig?.overrideEnabled ? activeVipConfig
+                    : activeCodeConfig?.overrideEnabled ? activeCodeConfig : null;
+                const registrationPrice = referralOverride
+                    ? Number(referralOverride.overridePrice)
+                    : hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
                 guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
                 guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
                 guest.registrationPrice = registrationPrice;
                 guest.amountDue = registrationPrice;
                 guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
-                guest.pricePhase = livePricing.ticketPricing.phaseName;
-                guest.priceType = hasDiscount ? 'discounted' : 'full';
+                guest.pricePhase = referralOverride ? (livePricing.ticketPricing.phaseName + ' · Referral override') : livePricing.ticketPricing.phaseName;
+                guest.priceType = referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
