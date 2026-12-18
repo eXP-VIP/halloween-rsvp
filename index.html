@@ -5239,14 +5239,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Delete a guest record after UI confirmation and authorization checks. */
         async function deleteGuest(id, guestName) {
+            if (currentStaffRole !== 'admin') return;
             if (!db) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'The guest database is not connected, so this guest could not be deleted.';
                 listError.classList.remove('hidden');
                 return;
             }
-            if (!eventCheckInActive) {
-                if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+            if (IS_DEVELOPMENT_BUILD && !eventCheckInActive) {
                 const displayGuestName = sanitizeGuestDisplayName(guestName) || 'this guest';
                 if (!window.confirm('Remove ' + displayGuestName + ' from this DEV session? The real database record will remain untouched.')) return;
                 if (devSessionAddedGuests.has(id)) devSessionAddedGuests.delete(id);
@@ -5342,11 +5342,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
-            if (!eventCheckInActive && !IS_DEVELOPMENT_BUILD) {
-                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is unavailable while event check-in is inactive.', true);
-                return;
-            }
-            if (!eventCheckInActive && IS_DEVELOPMENT_BUILD) {
+            if (IS_DEVELOPMENT_BUILD && !eventCheckInActive) {
                 if (!targets.length) return;
                 if (!window.confirm('Remove ' + targets.length + ' selected record(s) from this DEV session only? Firestore records will remain untouched.')) return;
                 targets.forEach(doc => {
