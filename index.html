@@ -1292,7 +1292,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.039</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.040</p>
         </div>
     </footer>
 
@@ -2081,7 +2081,7 @@
                 return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                     '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
-                    (vip ? '<div><label class="form-label">WhatsApp display name</label><input data-field="whatsappDisplayName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappDisplayName || '') + '" placeholder="Defaults to VIP name"></div>' : '<div><label class="form-label">Code display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. InterNations"></div>') +
+                    (vip ? '<div><label class="form-label">WhatsApp display name</label><input data-field="whatsappDisplayName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappDisplayName || '') + '" placeholder="Defaults to VIP name"></div>' : '<div><label class="form-label">Code display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. InterNations"></div><div><label class="form-label">WhatsApp display name</label><input data-field="whatsappDisplayName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappDisplayName || '') + '" placeholder="Name shown in contact link"></div>') +
                     '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
                     '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
                     '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
