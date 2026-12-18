@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-build-target" content="production">
+    <meta name="app-build-target" content="live">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -36,6 +36,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -280,6 +282,19 @@
         }
 
 
+        /* Keep the ticket rendered for QR generation and downloads, but never show a large preview after RSVP. */
+        #guestTicketCard { position:absolute !important; left:-10000px !important; top:0 !important; width:320px !important; visibility:hidden !important; pointer-events:none !important; background:linear-gradient(145deg,#10101b 0%,#171329 58%,#101b2a 100%); border:1px solid rgba(228,193,111,.65); }
+        #guestTicketQr { display:flex; justify-content:center; align-items:center; }
+        #guestTicketQr img, #guestTicketQr canvas { max-width:100%; height:auto; }
+        #guestTicketCard .ticket-detail-label { font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:#aaa6a0; }
+        #guestTicketCard .ticket-detail-value { font-size:11px; color:#fff; margin-top:2px; }
+        @media print {
+            @page { size: 90mm 150mm; margin: 5mm; }
+            body * { visibility:hidden !important; }
+            #guestTicketCard, #guestTicketCard * { visibility:visible !important; }
+            #guestTicketCard { position:absolute !important; left:0 !important; top:0 !important; width:80mm !important; visibility:visible !important; margin:0 !important; box-shadow:none !important; color:#fff !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+            #guestTicketActions { display:none !important; }
+        }
         /* Keep Total / Live stat pairs side by side and scale values to the available card width. */
         /* Management-only stats styling. The public sign-up page shares only the footer. */
         body.staff-mode .stat-pair-grid {
@@ -766,25 +781,43 @@
                 <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
-                <p id="statusText" class="text-sm sm:text-base text-amber-100 leading-relaxed"></p>
-                <div id="guestSummary" class="hidden text-left mt-5 p-4 rounded-lg bg-black/30 border border-gold/20">
-                    <h3 class="font-serif text-xs uppercase tracking-[0.16em] text-gold mb-3">Details submitted</h3>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-sm">
-                        <div><dt class="text-xs text-gray-400">Full name</dt><dd id="summaryName" class="text-white break-words"></dd></div>
-                        <div><dt class="text-xs text-gray-400">Invited by</dt><dd id="summaryInvitedBy" class="text-white break-words"></dd></div>
-                    </dl>
+                <p id="statusText" class="hidden"></p>
+                <div id="guestSummary" class="hidden text-left mt-2">
+                    <section id="guestTicketCard" class="rounded-xl p-3 sm:p-4 text-white">
+                        <div class="flex items-center justify-between gap-2 border-b border-amber-200/25 pb-2"><div><p class="text-[8px] uppercase tracking-[.2em] text-amber-200">New Year's Eve · Munich</p><h3 class="font-serif text-base leading-tight text-amber-100">THE GRAND COUNTDOWN 2027</h3></div><span class="text-[8px] uppercase tracking-widest text-amber-100 border border-amber-200/40 rounded px-2 py-1">Ticket</span></div>
+                        <div class="py-2"><p id="ticketGuestName" class="font-serif text-xl text-white break-words"></p><p class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-amber-200">Admission confirmed · Your place is reserved</p></div>
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 border-y border-amber-200/20 py-2">
+                            <div><p class="ticket-detail-label">Date</p><p class="ticket-detail-value">31 Dec 2026</p></div><div><p class="ticket-detail-label">Time</p><p class="ticket-detail-value">21:00 – 04:00</p></div>
+                            <div class="col-span-2"><p class="ticket-detail-label">Venue</p><p class="ticket-detail-value">Steigenberger Hotel München · Berliner Straße 85, 80805 München</p></div>
+                        </div>
+                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
+                        <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
+                    </section>
+                    <div id="guestTicketActions" class="mt-3">
+                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download Ticket (PDF)</button>
+                        <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
+                        <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
+                    </div>
+
                 </div>
                 <div class="flex flex-col items-center gap-4 mt-6">
-                    <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border-2 border-emerald-500/50 bg-emerald-950/40 p-5 sm:p-6 text-center shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
-                        <p class="text-emerald-300 text-xs font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-solid fa-calendar-check mr-2"></i>Keep the date</p>
-                        <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-3">Want a reminder and future invitations?</h3>
-                        <p class="text-sm text-gray-100 leading-relaxed">Join the private Exclusive Parties (eXP) WhatsApp group for a reminder a few days before the party and invitations to future events. Leave anytime. Admin-only announcements, maximum 2 posts per month, no chat and a hidden members list. No WhatsApp? Add a calendar reminder instead.</p>
-                        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mt-5">
-                            <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group</a>
-                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn"><i class="fa-brands fa-google"></i> Add Calendar Reminder</a>
-                            <button type="button" id="calendarDownloadBtn" class="calendar-option-btn"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
+                    <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border border-amber-200/30 bg-black/55 p-5 sm:p-6 text-left shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
+                        <div id="postRegistrationWhatsApp" class="text-center">
+                            <p class="text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-brands fa-whatsapp mr-2"></i>Stay in the loop</p>
+                            <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Party reminders &amp; future invitations</h3>
+                            <p class="text-sm text-gray-200 leading-relaxed">Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.</p>
+                            <div class="flex justify-center mt-4">
+                                <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join eXP Exclusive Parties</a>
+                            </div>
                         </div>
-                        <p class="text-xs text-emerald-100 leading-relaxed mt-4">The calendar file includes the venue, event details and a reminder three days before the party.</p>
+                        <div class="border-t border-white/15 mt-5 pt-4">
+                            <p class="text-sm text-gray-300 leading-relaxed text-center">Add this event to your calendar.</p>
+                            <div class="grid grid-cols-2 gap-2 w-full mt-3">
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Fhttps://sign-up.partybag.com/&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
+                                <button type="button" id="calendarDownloadBtn" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
+                        </div>
                     </section>
                     <button type="button" id="registerAnotherBtn" class="text-xs uppercase tracking-wider text-gray-200 underline underline-offset-4 hover:text-gold">Register another guest</button>
                 </div>
@@ -1009,6 +1042,20 @@
                     <!-- Destructive admin utility: restore replaces the supported event collections and must remain admin-only and confirmation-gated. -->
                     
 
+                    <section id="referralPerformancePanel" class="staff-panel mb-4">
+                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance</h4><span class="staff-panel__meta">Registrations attributed to each inviter</span></div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralTotalCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Referred guests</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralInviterCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Inviters</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookingValue" class="text-xl font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Booking value</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralPaidRevenue" class="text-xl font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Revenue collected</p></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
+                        <div class="overflow-x-auto"><table class="w-full min-w-[620px] text-xs text-gray-200">
+                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th></tr></thead>
+                            <tbody id="referralPerformanceRows"><tr><td colspan="5" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
+                        </table></div>
+                    </section>
                     <p id="guestlistError" class="text-red-300 text-sm hidden mb-3">Could not load the guest list. Check the database connection and access rules.</p>
                     <section id="hotelCheckInPanel" class="staff-panel">
                     <div class="staff-panel__header">
@@ -1052,7 +1099,7 @@
                     <section id="internationsPaymentPanel" class="staff-panel">
                         <div class="staff-panel__header">
                             <h4 class="staff-panel__title">Payment, Welcome Drinks & Final Admission</h4>
-                            <div class="flex w-full sm:w-auto">
+                            <div class="flex w-full sm:w-auto flex-wrap items-center gap-2"><button type="button" id="startQrCheckInBtn" onclick="openQrCheckInScanner()" class="guest-action-btn guest-action-btn--forward whitespace-nowrap"><i class="fa-solid fa-qrcode mr-2"></i>SCAN TICKET</button>
                                 <input type="search" id="paymentSearchInput" oninput="filterPaymentGuests()" aria-label="Search payment list" placeholder="Search guests..." class="form-field w-full sm:w-64 max-w-full text-sm">
                             </div>
                         </div>
@@ -1093,6 +1140,7 @@
 
 
                     <div id="guestManagementPage" class="hidden">
+                        
                         <section id="internationsImportPanel" class="staff-panel">
                         <div class="staff-panel__header">
                             <h4 class="staff-panel__title">Import InterNations guest list</h4>
@@ -1143,6 +1191,25 @@
                         <section id="adminPricingPanel" class="staff-panel">
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="officialInterNationsEvent" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Official InterNations event</strong><span class="block text-xs text-gray-400 mt-1">Off: every registration is a standard RSVP; Albatross, Basics and member-specific rules are not used. On: InterNations member categories and workflows remain available.</span></span></label>
+                        </div>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
+                                <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
+                                <div><label for="ticketPhaseName" class="form-label">Phase name</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird"></div>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">These are the default prices for all RSVPs. VIPs and codes can be configured below to use the discounted rate or an individual price override. Each RSVP stores its final price and phase at registration.</p>
+                        </div>
+                        <div id="referralManagementPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
+                            <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
+                            <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="text-xs text-amber-200 underline">+ Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
+                            <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="text-xs text-amber-200 underline">+ Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
+                            <p id="referralManagementStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite"></p>
+                        </div>
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
                             <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
@@ -1224,7 +1291,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="Hover or focus to enlarge the build version" class="build-version-label text-[9px] text-gray-600 mt-1 tracking-wide text-center cursor-zoom-in">Production build 2026.12.17.001</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.029</p>
         </div>
     </footer>
 
@@ -1244,7 +1311,7 @@
         // Staff access uses Firebase Authentication plus a server-enforced event_users/{uid} role record.
         const WHATSAPP_GROUP_INVITE_URL = "https://chat.whatsapp.com/IwHZlKlyiKx40lMygnOZ58";
         const STAFF_ROLES = ['admin', 'hotel', 'internations'];
-        // DEV uses isolated workflow settings and session-only operational testing; production uses live workflow settings.
+        // DEV reads independent workflow settings and is always locked to session-only operational testing.
         const IS_DEVELOPMENT_BUILD = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
         const WORKFLOW_SETTINGS_DOC_ID = IS_DEVELOPMENT_BUILD ? 'workflow_dev' : 'workflow';
         let currentStaffRole = null;
@@ -1409,11 +1476,68 @@
         let operationalStateBaselineVersion = null;
         // Test operational states live only in this page session's memory; reload/sign-out clears them.
         let sessionGuestOverrides = {};
+        // DEV-only guest CRUD simulation. These maps never write to Firestore and are cleared on sign-out/reload.
+        let devSessionAddedGuests = new Map();
+        let devSessionDeletedGuestIds = new Set();
+        let devSessionGuestSequence = 0;
         let singleTeamCombinedMode = false;
         let cachedUnaccountedReferrals = [];
         /** Test changes are memory-only and disappear on reload, sign-out or mode change. */
         function clearSessionGuestOverrides() {
             sessionGuestOverrides = {};
+            devSessionAddedGuests.clear();
+            devSessionDeletedGuestIds.clear();
+            devSessionGuestSequence = 0;
+        }
+        /** Build the DEV guest list from the latest real snapshot plus ephemeral additions, edits and removals. */
+        function getDevSessionGuestDocs(realDocs) {
+            if (!IS_DEVELOPMENT_BUILD) return realDocs.map(makeEffectiveGuestDoc);
+            const visible = realDocs
+                .filter(doc => !devSessionDeletedGuestIds.has(doc.id))
+                .map(makeEffectiveGuestDoc);
+            devSessionAddedGuests.forEach((data, id) => {
+                visible.push({ id, ref: null, data: () => ({ ...data, ...(sessionGuestOverrides[id] || {}) }) });
+            });
+            return visible;
+        }
+        function addDevSessionGuest() {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+            const name = sanitizeGuestDisplayName(document.getElementById('devGuestName')?.value || '');
+            const email = String(document.getElementById('devGuestEmail')?.value || '').trim();
+            const country = sanitizeGuestDisplayName(document.getElementById('devGuestCountry')?.value || '');
+            if (!name) { setAdminStatus('devGuestStatus', 'Enter a guest name.', true); return; }
+            const id = 'dev-session-' + (++devSessionGuestSequence);
+            const now = new Date().toISOString();
+            devSessionAddedGuests.set(id, {
+                name, email, country, guestType: 'rsvp', guestCategory: 'standard',
+                registrationChannel: 'dev-test', createdAt: now, registeredAt: now,
+                checkedIn: false, checkedInAt: null, paid: false, paidAt: null, amountPaid: null,
+                welcomeDrinkChipIssued: false, welcomeDrinkChipIssuedAt: null,
+                welcomeDrinkUpgradeSelected: false, welcomeDrinkUpgradePrice: null,
+                invitedBy: '', referralText: '', amountDue: Number(pricingSettings.fullPrice || 0),
+                registrationPrice: Number(pricingSettings.fullPrice || 0), priceType: 'full'
+            });
+            ['devGuestName','devGuestEmail','devGuestCountry'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+            setAdminStatus('devGuestStatus', name + ' added to this DEV session only.', false);
+            refreshGuestlistView();
+        }
+        function editDevSessionGuest(id) {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+            const doc = cachedGuestDocs.find(item => item.id === id);
+            if (!doc) return;
+            const data = doc.data() || {};
+            const name = window.prompt('Guest name:', data.name || '');
+            if (name === null) return;
+            const cleanName = sanitizeGuestDisplayName(name);
+            if (!cleanName) { window.alert('Guest name cannot be empty.'); return; }
+            const email = window.prompt('Email address:', data.email || '');
+            if (email === null) return;
+            const country = window.prompt('Country:', data.country || '');
+            if (country === null) return;
+            const changes = { name: cleanName, email: String(email).trim(), country: sanitizeGuestDisplayName(country) };
+            if (devSessionAddedGuests.has(id)) devSessionAddedGuests.set(id, { ...devSessionAddedGuests.get(id), ...changes });
+            else sessionGuestOverrides[id] = { ...(sessionGuestOverrides[id] || {}), ...changes };
+            refreshGuestlistView();
         }
         /** Return operational status for live mode, or a clean, non-persistent test baseline while inactive. */
         function getEffectiveGuestData(guestDoc) {
@@ -1570,6 +1694,8 @@
 
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
+            officialInterNationsEvent: false,
+            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: 'Phase 1 Early Bird' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
             drinkRules: {
@@ -1581,9 +1707,50 @@
                 basics: { eligible: true, threshold: 2 },
                 paidMembers: { eligible: true, threshold: 2 },
                 friends: { eligible: false, threshold: 2 }
+            },
+            referralConfig: {
+                vipReferrers: [
+                    { name: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { name: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                ],
+                codes: [
+                    { code: 'INTERNATIONS', label: 'InterNations', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { code: 'MEETHUB', label: 'MeetHub', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                ]
             }
         };
         let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
+
+        function normalizeReferralConfig(rawConfig) {
+            const raw = rawConfig || {};
+            const amount = (candidate, fallback) => {
+                const n = Number(candidate);
+                return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
+            };
+            const vipReferrers = (Array.isArray(raw.vipReferrers) ? raw.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
+                name: String(item.name || '').trim().slice(0, 100),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: item.overrideEnabled === true,
+                overridePrice: amount(item.overridePrice, 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+            })).filter(item => item.name);
+            const codes = (Array.isArray(raw.codes) ? raw.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
+                code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
+                label: String(item.label || item.code || '').trim().slice(0, 60),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: item.overrideEnabled === true,
+                overridePrice: amount(item.overridePrice, 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+            })).filter(item => item.code && item.label);
+            const priceOverrides = {};
+            vipReferrers.filter(item => item.overrideEnabled).forEach(item => {
+                priceOverrides['VIP: ' + item.name] = { enabled: true, price: item.overridePrice };
+            });
+            codes.filter(item => item.overrideEnabled).forEach(item => {
+                priceOverrides['CODE: ' + item.code] = { enabled: true, price: item.overridePrice };
+            });
+            return { vipReferrers, codes, priceOverrides };
+        }
 
         /** Normalize event pricing settings and fill supported defaults so partial or older documents remain safe to render. */
         // PRICING AND REFERRAL RULES: centralize decisions so cards and admin controls use the same calculations.
@@ -1591,7 +1758,7 @@
             const raw = value || {};
             const amount = (candidate, fallback) => {
                 const n = Number(candidate);
-                return Number.isFinite(n) && n >= 0 ? Math.round(n) : fallback;
+                return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
             };
             const normalizeRule = (tier) => {
                 const fallback = DEFAULT_PRICING.drinkRules[tier];
@@ -1611,6 +1778,12 @@
                 };
             };
             return {
+                officialInterNationsEvent: raw.officialInterNationsEvent === true,
+                ticketPricing: {
+                    discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
+                    fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
+                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || 'Phase 1 Early Bird').trim().slice(0, 60) || 'Current phase'
+                },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
                     ? String(raw.extraDrinkMode)
                     : (String(raw.extraDrinkMode) === 'none' ? '1' : DEFAULT_PRICING.extraDrinkMode),
@@ -1628,7 +1801,8 @@
                     basics: normalizeReferralRule('basics'),
                     paidMembers: normalizeReferralRule('paidMembers'),
                     friends: normalizeReferralRule('friends')
-                }
+                },
+                referralConfig: normalizeReferralConfig(raw.referralConfig)
             };
         }
 
@@ -1647,6 +1821,7 @@
         function isInterNationsMember(data) { return isImportedMemberRecord(data); }
         /** Map a guest record to the stable pricing tier used by admission calculations. */
         function getGuestTier(data) {
+            if (!pricingSettings.officialInterNationsEvent) return 'friends';
             const member = findImportedMemberData(data);
             if (member) {
                 const memberStatus = String(member.interNationsStatus || (data && data.interNationsStatus) || '').toLocaleLowerCase();
@@ -1715,8 +1890,11 @@
         /** Calculate the amount due from the guest tier, configured drink rules and earned-drink status. */
         function calculateGuestCharge(data, welcomeDrinkEarned) {
             const tier = getGuestTier(data);
-            const basePrice = Number(pricingSettings.basePrices[tier] || 0);
-            const drinkRule = pricingSettings.drinkRules[tier] || { mode: 'not_allowed', price: 0 };
+            const hasLockedRegistrationPrice = data && Number.isFinite(Number(data.registrationPrice));
+            const basePrice = hasLockedRegistrationPrice ? Number(data.registrationPrice) : Number(pricingSettings.basePrices[tier] || 0);
+            const drinkRule = pricingSettings.officialInterNationsEvent
+                ? (pricingSettings.drinkRules[tier] || { mode: 'not_allowed', price: 0 })
+                : { mode: 'not_allowed', price: 0 };
             const upgradeSelected = Boolean(data && data.welcomeDrinkUpgradeSelected);
             const upgradeCharge = drinkRule.mode === 'upgrade' && upgradeSelected && !welcomeDrinkEarned
                 ? Number(drinkRule.price || 0) : 0;
@@ -1885,11 +2063,69 @@
             saveExtraDrinkModeOnly();
         }
 
-        /** Populate the admin pricing controls from the normalized settings document. */
+        /** Render editable VIP and code rows in the admin panel. */
+        function renderReferralManagement() {
+            const escapeReferralText = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+            const vipHost = document.getElementById('vipReferrerRows');
+            const codeHost = document.getElementById('referralCodeRows');
+            if (!vipHost || !codeHost) return;
+            const row = (type, item, index) => {
+                const vip = type === 'vip';
+                const key = vip ? 'name' : 'code';
+                const title = vip ? 'VIP name' : 'Code';
+                const value = item[key] || '';
+                const label = vip ? '' : (item.label || '');
+                return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
+                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
+                    '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
+                    '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
+                    '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
+                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
+                    '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
+            };
+            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
+            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<p class="text-xs text-gray-500">No discount codes configured.</p>';
+        }
+
+        function collectReferralManagement() {
+            const collect = (hostId, type) => Array.from(document.querySelectorAll('#' + hostId + ' [data-referral-type="' + type + '"]')).map(card => {
+                const get = field => card.querySelector('[data-field="' + field + '"]');
+                const value = field => get(field)?.value || '';
+                const checked = field => Boolean(get(field)?.checked);
+                const item = {
+                    discountEligible: checked('discountEligible'),
+                    overrideEnabled: checked('overrideEnabled'),
+                    overridePrice: Number(value('overridePrice') || 0),
+                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20)
+                };
+                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
+                else {
+                    item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
+                    item.label = value('label').trim().slice(0, 60);
+                }
+                if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
+                return item;
+            }).filter(item => type === 'vip' ? item.name : item.code && item.label);
+            const vipReferrers = collect('vipReferrerRows', 'vip');
+            const codes = collect('referralCodeRows', 'code');
+            if (new Set(vipReferrers.map(x => x.name.toUpperCase())).size !== vipReferrers.length) throw new Error('VIP names must be unique.');
+            if (new Set(codes.map(x => x.code)).size !== codes.length) throw new Error('Discount codes must be unique.');
+            return { vipReferrers, codes };
+        }
+
         function renderPricingForm() {
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
             const fields = {
+                officialInterNationsEvent: pricingSettings.officialInterNationsEvent,
+                ticketDiscountedPrice: pricingSettings.ticketPricing.discountedPrice,
+                ticketFullPrice: pricingSettings.ticketPricing.fullPrice,
+                ticketPhaseName: pricingSettings.ticketPricing.phaseName,
                 basePriceBasics: pricingSettings.basePrices.basics,
                 basePricePaidMembers: pricingSettings.basePrices.paidMembers,
                 basePriceFriends: pricingSettings.basePrices.friends,
@@ -1913,6 +2149,9 @@
                     else el.value = String(value);
                 }
             });
+            renderReferralManagement();
+            const legacyPricingGrid = document.getElementById('adminPricingGrid');
+            if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
                 const mode = document.getElementById('drinkMode' + tier);
                 const price = document.getElementById('drinkPrice' + tier);
@@ -1941,7 +2180,7 @@
                     const amount = (id, label) => {
                         const n = Number(document.getElementById(id).value);
                         if (!Number.isFinite(n) || n < 0) throw new Error(label + ' must be zero or a positive amount.');
-                        return Math.round(n);
+                        return Math.round(n * 100) / 100;
                     };
                     const whole = (id, label) => {
                         const n = Number(document.getElementById(id).value);
@@ -1951,6 +2190,12 @@
                     let next;
                     try {
                         next = {
+                            officialInterNationsEvent: document.getElementById('officialInterNationsEvent').checked,
+                            ticketPricing: {
+                                discountedPrice: amount('ticketDiscountedPrice', 'Discounted ticket price'),
+                                fullPrice: amount('ticketFullPrice', 'Full ticket price'),
+                                phaseName: String(document.getElementById('ticketPhaseName').value || '').trim().slice(0, 60) || 'Current phase'
+                            },
                             basePrices: {
                                 basics: amount('basePriceBasics', 'Basics admission price'),
                                 paidMembers: amount('basePricePaidMembers', 'Albatross admission price'),
@@ -1964,9 +2209,10 @@
                             extraDrinkMode: pricingSettings.extraDrinkMode || '1',
                             referralRules: {
                                 basics: { eligible: document.getElementById('referralEligibleBasics').checked, threshold: whole('referralThresholdBasics', 'Basics referral threshold') },
-                                paidMembers: { eligible: document.getElementById('referralEligiblePaidMembers').checked, threshold: whole('referralThresholdPaidMembers', 'Albatross referral threshold') },
+                                paidMembers: { eligible: document.getElementById('referralEligiblePaidMembers').checked, threshold: whole('referralThresholdPaidMembers', 'RSVP referral threshold') },
                                 friends: { eligible: document.getElementById('referralEligibleFriends').checked, threshold: whole('referralThresholdFriends', 'RSVP referral threshold') }
-                            }
+                            },
+                            referralConfig: normalizeReferralConfig({ ...collectReferralManagement() })
                         };
                     } catch (error) {
                         if (status) status.textContent = error.message;
@@ -2001,7 +2247,42 @@
                         const verifiedSettings = normalizePricingSettings(verifiedSnapshot.data());
                         if (JSON.stringify(verifiedSettings) !== JSON.stringify(intendedSettings)) {
                             pricingSettings = verifiedSettings;
-                            renderPricingForm();
+                            document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.codes.push({ code: '', label: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            const card = event.target.closest('[data-referral-type]');
+            if (!card) return;
+            const field = event.target.dataset.field;
+            if (field === 'overrideEnabled') {
+                const price = card.querySelector('[data-field="overridePrice"]');
+                if (price) price.disabled = !event.target.checked;
+            }
+            if (field === 'discountEligible' || field === 'overrideEnabled') return;
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
+            const button = event.target.closest('[data-remove-referral]');
+            if (!button) return;
+            const card = button.closest('[data-referral-type]');
+            const type = card.dataset.referralType;
+            const index = Number(card.dataset.referralIndex);
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig[type === 'vip' ? 'vipReferrers' : 'codes'].splice(index, 1);
+            renderReferralManagement();
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            if (event.target.dataset.field === 'discountEligible' || event.target.dataset.field === 'overrideEnabled') void savePricingSettings();
+        });
+        renderPricingForm();
                             updateExtraDrinkForecastDisplay();
                             const error = new Error('The server returned different pricing values after saving. The form has been reset to the server values.');
                             error.code = 'pricing/verification-mismatch';
@@ -2051,7 +2332,8 @@
                 }
             }
         }
-        ['basePriceBasics','basePricePaidMembers','basePriceFriends',
+        ['officialInterNationsEvent','ticketDiscountedPrice','ticketFullPrice','ticketPhaseName',
+         'basePriceBasics','basePricePaidMembers','basePriceFriends',
          'drinkModeBasics','drinkModePaidMembers','drinkModeFriends',
          'drinkPriceBasics','drinkPricePaidMembers','drinkPriceFriends',
          'referralEligibleBasics','referralEligiblePaidMembers','referralEligibleFriends',
@@ -2662,7 +2944,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function downloadCalendarFile() {
             const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
             const location = escapeIcsText('Steigenberger Hotel München, Berliner Straße 85, 80805 München, Germany');
-            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, 21:00 to Friday 1 January 2027, 04:00. Dress code: Gala Chic. VIP list: https://sign-up.partybag.com/index-dev.html');
+            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, 21:00 to Friday 1 January 2027, 04:00. Dress code: Gala Chic. VIP list: https://sign-up.partybag.com/');
             const lines = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
@@ -2695,7 +2977,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 'SUMMARY:THE GRAND COUNTDOWN 2027 - New Year’s Eve',
                 'LOCATION:' + location,
                 'DESCRIPTION:' + description,
-                'URL:https://sign-up.partybag.com/index-dev.html',
+                'URL:https://sign-up.partybag.com/',
                 'STATUS:CONFIRMED',
                 'BEGIN:VALARM',
                 'ACTION:DISPLAY',
@@ -2726,116 +3008,369 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const errorMessage = document.getElementById('errorMessage');
         let lastSubmittedGuest = null;
 
-        // Invitation links support ?vip=Name for personal VIP passes and recognised ?code= values.
-        // Add future promotional codes to INVITATION_CODE_LABELS below. Hash variants remain supported.
-        // Legacy ref/invitedBy links remain supported for previously distributed invitations.
-        function decodeInvitationValue(value) {
-            try { return decodeURIComponent(String(value || '').replace(/\\+/g, ' ')); }
-            catch (_) { return String(value || ''); }
-        }
+        // Referral configuration is read from the public pricing document so Admin-managed links take effect without a code release.
+        const invitationParams = new URLSearchParams(window.location.search);
+        const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || '').normalize('NFKC').trim().slice(0, 100);
+        const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
+        let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
+        let activeVipConfig = null;
+        let activeCodeConfig = null;
+        let referralInviter = '';
+        let hasApprovedVipReferrer = false;
+        let requestedInvitationCode = '';
+        let invitationCodeConfig = null;
+        let invitationCode = '';
+        let invitationCodeLabel = '';
+        let hasValidInvitationCode = false;
+        let hasValidInvitationOffer = false;
+        let validVip = false;
+        let validCode = false;
+        let hasValidReferralParameter = false;
 
-        function getInvitationContext() {
-            const query = new URLSearchParams(window.location.search);
-            const hash = new URLSearchParams(window.location.hash.slice(1));
-            const getFirst = (params, keys) => {
-                for (const key of keys) {
-                    const value = params.get(key);
-                    if (value) return value;
-                }
-                return '';
-            };
+        function applyInvitationSettings(referralConfig) {
+            activeReferralConfig = referralConfig || activeReferralConfig;
+            activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
+            activeCodeConfig = activeVipConfig ? null : (activeReferralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null);
+            validVip = Boolean(activeVipConfig);
+            validCode = Boolean(activeCodeConfig);
+            hasValidReferralParameter = validVip || validCode;
+            referralInviter = validVip ? activeVipConfig.name : '';
+            hasApprovedVipReferrer = Boolean(activeVipConfig?.discountEligible);
+            requestedInvitationCode = validCode ? activeCodeConfig.code : '';
+            invitationCodeConfig = validCode ? { label: activeCodeConfig.label, whatsapp: activeCodeConfig.whatsapp || '' } : null;
+            invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
+            invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
+            hasValidInvitationCode = Boolean(invitationCodeConfig);
+            hasValidInvitationOffer = validVip || validCode;
 
-            let vip = getFirst(query, ['vip', 'invite', 'ref', 'invitedBy']);
-            let code = getFirst(query, ['code']);
-            if (!vip && !code) {
-                vip = getFirst(hash, ['vip', 'invite', 'ref', 'invitedBy']);
-                code = getFirst(hash, ['code']);
-            }
-            // Retain support for legacy bare-name links.
-            if (!vip && !code) {
-                const rawQuery = window.location.search.slice(1).trim();
-                const rawHash = window.location.hash.slice(1).trim();
-                if (rawQuery && !rawQuery.includes('=')) vip = decodeInvitationValue(rawQuery);
-                else if (rawHash && !rawHash.includes('=')) vip = decodeInvitationValue(rawHash);
-            }
-
-            return {
-                vip: sanitizeGuestDisplayName(vip).normalize('NFKC').slice(0, 100),
-                code: String(code || '').trim().toUpperCase().slice(0, 20)
-            };
-        }
-
-        const invitationContext = getInvitationContext();
-        const referralInviter = invitationContext.vip;
-        const invitationCode = invitationContext.code;
-        // Invitation codes determine both the offer label and the organiser's WhatsApp contact.
-        // Add future codes here and assign each organiser's own international number (digits only).
-        const INVITATION_CODE_CONFIG = {
-            IN: { label: 'InterNations', whatsapp: '4917681117359' },
-            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' }
-        };
-        // Personal VIP links can also route to the referring organiser.
-        // Add names here only when that organiser should receive direct guest questions.
-        const VIP_REFERRAL_CONTACTS = {
-            ARI: { name: 'Ari', whatsapp: '4917681117359' }
-        };
-        const invitationCodeConfig = INVITATION_CODE_CONFIG[invitationCode] || null;
-        const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
-        const hasValidInvitationCode = Boolean(invitationCodeConfig);
-        const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
-
-        // Show WhatsApp contact only when this page resolves to a real contact number.
-        // Name the contact only when that exact page links directly to the named organiser.
-        const referralContactKey = referralInviter.normalize('NFKC').trim().toUpperCase();
-        const referralContact = VIP_REFERRAL_CONTACTS[referralContactKey] || null;
-        const organiserContact = referralContact || invitationCodeConfig || null;
-        const organiserWhatsapp = organiserContact?.whatsapp || '';
-        if (hasValidInvitationOffer && organiserWhatsapp) {
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
             const contactLabel = document.getElementById('whatsapp-contact-label');
-            contactLink.href = 'https://wa.me/' + organiserWhatsapp;
-            if (organiserContact.name) {
-                contactLabel.textContent = 'Questions? Contact ' + organiserContact.name + ' on WhatsApp';
+            const organiserWhatsapp = (activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
+            if (hasValidInvitationOffer && organiserWhatsapp) {
+                contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+                contactLabel.textContent = referralInviter ? 'Questions? Contact ' + referralInviter + ' on WhatsApp' : 'Questions? Contact the event team on WhatsApp';
+                contactSection.classList.remove('hidden');
+            } else {
+                contactSection?.classList.add('hidden');
             }
-            contactSection.classList.remove('hidden');
-        }
 
-        // Show the €25 Phase 1 invitation rate alongside the €30 public Phase 1 rate.
-        // Standard visitors see the €30 public early-bird rate alone.
-        if (hasValidInvitationOffer) {
-            document.getElementById('vipPriceOffer').classList.remove('hidden');
-            document.getElementById('heroRsvpLink').childNodes[0].textContent = 'Join the VIP List ';
-            document.getElementById('rsvpIntro').querySelector('h2').textContent = 'Join the VIP List';
-            document.getElementById('submitBtn').textContent = 'Join the VIP List';
-            document.getElementById('vipPriceLabel').textContent = referralInviter
-                ? 'PHASE 1 VIP'
-                : 'PHASE 1 VIP CODE';
-            document.getElementById('priceOptions').classList.remove('grid-cols-1');
-            document.getElementById('priceOptions').classList.add('grid-cols-2');
-            document.getElementById('walkInPrice').classList.remove('max-w-sm', 'mx-auto');
-            document.getElementById('walkInPrice').classList.add('price-option-muted');
-        } else {
-            const rsvpIntro = document.getElementById('rsvpIntro');
-            rsvpIntro.querySelector('h2').textContent = 'Join the Guest List';
-        }
-
-        if (hasValidInvitationOffer) {
-            // Do not ask invited guests to enter an inviter manually. Store the invitation
-            // source silently and present the appropriate guest-facing explanation.
-            document.getElementById('guestInviterField').remove();
+            const vipOffer = document.getElementById('vipPriceOffer');
+            const heroLink = document.getElementById('heroRsvpLink');
+            const intro = document.getElementById('rsvpIntro');
+            const button = document.getElementById('submitBtn');
+            const priceOptions = document.getElementById('priceOptions');
+            const walkInPrice = document.getElementById('walkInPrice');
             const invitationDisplay = document.getElementById('referralInviterDisplay');
-            invitationDisplay.textContent = referralInviter
-                ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
-                : 'Your ' + invitationCodeLabel + ' code is valid.';
-            invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
-            invitationDisplay.classList.remove('hidden');
+            if (hasValidInvitationOffer) {
+                vipOffer.classList.remove('hidden');
+                heroLink.childNodes[0].textContent = 'Join the VIP List ';
+                intro.querySelector('h2').textContent = 'Join the VIP List';
+                button.textContent = 'Join the VIP List';
+                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION' : 'VIP CODE';
+                priceOptions.classList.remove('grid-cols-1');
+                priceOptions.classList.add('grid-cols-2');
+                walkInPrice.classList.remove('max-w-sm', 'mx-auto');
+                walkInPrice.classList.add('price-option-muted');
+                document.getElementById('guestInviterField')?.remove();
+                invitationDisplay.textContent = referralInviter
+                    ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
+                    : 'Your ' + invitationCodeLabel + ' code is valid.';
+                invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
+                invitationDisplay.classList.remove('hidden');
+            } else {
+                vipOffer.classList.add('hidden');
+                intro.querySelector('h2').textContent = 'Join the Guest List';
+                button.textContent = 'Join the Guest List';
+                invitationDisplay.classList.add('hidden');
+                document.getElementById('guestInviterField')?.classList.remove('hidden');
+            }
         }
+
+        // Initial defaults preserve the currently approved links while the public settings load.
+        applyInvitationSettings(activeReferralConfig);
+        // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
+        (async function loadPublicTicketPricing() {
+            if (!db) {
+                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                }
+                return;
+            }
+            try {
+                const snapshot = await db.collection('event_settings').doc('pricing').get();
+                const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                applyInvitationSettings(settings.referralConfig);
+                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                    return;
+                }
+                const vipPrice = document.querySelector('#vipPriceOffer .price-number');
+                const publicPrice = document.querySelector('#walkInPrice .price-number');
+                const phaseLabel = document.querySelector('#walkInPrice p');
+                const vipPhaseLabel = document.getElementById('vipPriceLabel');
+                const selectedReferral = activeVipConfig || activeCodeConfig;
+                const referralOfferPrice = selectedReferral?.overrideEnabled
+                    ? Number(selectedReferral.overridePrice)
+                    : selectedReferral?.discountEligible
+                        ? settings.ticketPricing.discountedPrice
+                        : settings.ticketPricing.fullPrice;
+                if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
+                if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
+                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase();
+                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase() + (referralInviter ? ' VIP' : ' VIP CODE');
+                const priceLockup = document.getElementById('priceLockup');
+                if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
+            } catch (error) {
+                console.error('Public ticket pricing could not be loaded:', error);
+                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                    return;
+                }
+                const errorMessage = document.getElementById('errorMessage');
+                if (errorMessage) {
+                    errorMessage.textContent = 'Ticket pricing could not be loaded. Please refresh the page before registering.';
+                    errorMessage.classList.remove('hidden');
+                }
+                const submit = document.getElementById('submitBtn');
+                if (submit) submit.disabled = true;
+            }
+        })();
+
+        /** QR payload intentionally contains only the guest's registered name. */
+        function renderGuestTicket(guest, documentId) {
+            const qr = document.getElementById('guestTicketQr');
+            if (!qr || !guest) return;
+            const name = String(guest.name || '').trim();
+            const amount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
+            document.getElementById('ticketGuestName').textContent = name;
+            document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2});
+            qr.innerHTML = '';
+            qr.className = '';
+            if (typeof QRCode === 'function' && name) new QRCode(qr, {text:name,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+            else { qr.textContent = 'QR code unavailable. Refresh this page to retry.'; qr.className = 'text-red-700 text-xs p-4'; }
+            document.getElementById('guestTicketCard').classList.remove('hidden');
+        }
+        /** Build one high-resolution wallet-proportion ticket image. QR payload remains the guest name only. */
+        function buildGuestTicketCanvas() {
+            const name = (document.getElementById('ticketGuestName')?.textContent || '').trim();
+            const amount = (document.getElementById('ticketAmountDue')?.textContent || '').trim();
+            const qrCanvas = document.querySelector('#guestTicketQr canvas');
+            const qrImage = document.querySelector('#guestTicketQr img');
+            const qrData = qrCanvas?.toDataURL('image/png') || qrImage?.src || '';
+            if (!name || !qrData) throw new Error('The ticket is not ready yet. Please wait for the QR code and try again.');
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 1400;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error('Your browser could not prepare the ticket image.');
+
+            const bg = ctx.createLinearGradient(0, 0, 900, 1400);
+            bg.addColorStop(0, '#10101b');
+            bg.addColorStop(.55, '#171329');
+            bg.addColorStop(1, '#101b2a');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 900, 1400);
+
+            ctx.strokeStyle = '#d9b86b';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.roundRect(24, 24, 852, 1352, 34);
+            ctx.stroke();
+
+            const glow = ctx.createRadialGradient(450, 160, 10, 450, 160, 520);
+            glow.addColorStop(0, 'rgba(190,130,220,.20)');
+            glow.addColorStop(1, 'rgba(190,130,220,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(25, 25, 850, 600);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#e8cf91';
+            ctx.font = '600 25px Arial, sans-serif';
+            ctx.letterSpacing = '6px';
+            ctx.fillText("NEW YEAR'S EVE  ·  MUNICH", 450, 105);
+            ctx.fillStyle = '#fff0c4';
+            ctx.font = 'bold 51px Georgia, serif';
+            ctx.letterSpacing = '1px';
+            ctx.fillText('THE GRAND COUNTDOWN', 450, 190);
+            ctx.font = 'bold 74px Georgia, serif';
+            ctx.fillStyle = '#e8cf91';
+            ctx.fillText('2027', 450, 275);
+
+            ctx.strokeStyle = 'rgba(217,184,107,.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(100, 330);
+            ctx.lineTo(800, 330);
+            ctx.stroke();
+
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 23px Arial, sans-serif';
+            ctx.letterSpacing = '5px';
+            ctx.fillText('ADMIT ONE', 450, 395);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '48px Georgia, serif';
+            ctx.letterSpacing = '0px';
+            const words = name.split(/\s+/);
+            const nameLines = [];
+            let line = '';
+            words.forEach(word => {
+                const candidate = line ? line + ' ' + word : word;
+                if (ctx.measureText(candidate).width > 720 && line) {
+                    nameLines.push(line);
+                    line = word;
+                } else line = candidate;
+            });
+            if (line) nameLines.push(line);
+            const visibleNameLines = nameLines.slice(0, 2);
+            visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, 485 + index * 62));
+            ctx.fillStyle = '#e8cf91';
+            ctx.font = '600 19px Arial, sans-serif';
+            ctx.letterSpacing = '2px';
+            ctx.fillText('ADMISSION CONFIRMED · YOUR PLACE IS RESERVED', 450, 570);
+
+            ctx.strokeStyle = 'rgba(217,184,107,.38)';
+            ctx.beginPath();
+            ctx.moveTo(100, 625);
+            ctx.lineTo(800, 625);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 20px Arial, sans-serif';
+            ctx.letterSpacing = '4px';
+            ctx.fillText('DATE', 105, 690);
+            ctx.fillText('TIME', 490, 690);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('31 DEC 2026', 105, 738);
+            ctx.fillText('21:00 – 04:00', 490, 738);
+
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 20px Arial, sans-serif';
+            ctx.letterSpacing = '4px';
+            ctx.fillText('VENUE', 105, 815);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('Steigenberger Hotel München', 105, 865);
+            ctx.font = '25px Arial, sans-serif';
+            ctx.fillStyle = '#d7d2ca';
+            ctx.fillText('Berliner Straße 85 · 80805 München', 105, 910);
+
+            ctx.strokeStyle = 'rgba(217,184,107,.38)';
+            ctx.beginPath();
+            ctx.moveTo(100, 960);
+            ctx.lineTo(800, 960);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 18px Arial, sans-serif';
+            ctx.letterSpacing = '3px';
+            ctx.fillText('PAY IN CASH AT THE ENTRANCE', 105, 1015);
+            ctx.fillStyle = '#f0d48a';
+            ctx.font = 'bold 56px Georgia, serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText(amount, 105, 1085);
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 18px Arial, sans-serif';
+            ctx.letterSpacing = '3px';
+            ctx.fillText('DRESS CODE', 540, 1015);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('Gala Chic', 540, 1065);
+
+            const qr = new Image();
+            return new Promise((resolve, reject) => {
+                qr.onload = () => {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.roundRect(280, 1120, 340, 230, 18);
+                    ctx.fill();
+                    const size = 190;
+                    ctx.drawImage(qr, 355, 1135, size, size);
+                    ctx.fillStyle = '#222222';
+                    ctx.textAlign = 'center';
+                    ctx.font = 'bold 16px Arial, sans-serif';
+                    ctx.letterSpacing = '3px';
+                    ctx.fillText('SCAN AT CHECK-IN', 450, 1340);
+                    resolve({canvas, name});
+                };
+                qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
+                qr.src = qrData;
+            });
+        }
+
+        function safeTicketFilename(name) {
+            return name.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'Guest';
+        }
+
+        async function downloadGuestTicketImage() {
+            const button = document.getElementById('downloadGuestTicketImageBtn');
+            const originalLabel = button?.innerHTML;
+            if (button) { button.disabled = true; button.textContent = 'PREPARING IMAGE…'; }
+            try {
+                const {canvas, name} = await buildGuestTicketCanvas();
+                const link = document.createElement('a');
+                link.download = 'Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            } catch (error) {
+                console.error('Ticket image generation failed:', error);
+                alert(error.message || 'The ticket image could not be generated.');
+            } finally {
+                if (button) { button.disabled = false; button.innerHTML = originalLabel || 'Save ticket image'; }
+            }
+        }
+
+        /** Download a larger, easy-to-read PDF ticket while preserving the artwork's proportions. */
+        let ticketPdfLibraryPromise = null;
+        function loadTicketPdfLibrary() {
+            if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+            if (!ticketPdfLibraryPromise) {
+                ticketPdfLibraryPromise = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';
+                    script.onload = () => window.jspdf?.jsPDF
+                        ? resolve(window.jspdf.jsPDF)
+                        : reject(new Error('PDF library did not initialise.'));
+                    script.onerror = () => reject(new Error('Could not load the PDF generator.'));
+                    document.head.appendChild(script);
+                });
+            }
+            return ticketPdfLibraryPromise;
+        }
+
+        async function downloadGuestTicketPdf() {
+            const button = document.getElementById('downloadGuestTicketBtn');
+            const originalLabel = button?.innerHTML;
+            if (button) { button.disabled = true; button.textContent = 'GENERATING PDF…'; }
+            try {
+                const {canvas, name} = await buildGuestTicketCanvas();
+                const jsPDF = await loadTicketPdfLibrary();
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,140], compress:true});
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 140, undefined, 'FAST');
+                pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
+            } catch (error) {
+                console.error('Ticket PDF generation failed:', error);
+                alert(error.message || 'The PDF could not be generated. Please try again.');
+            } finally {
+                if (button) { button.disabled = false; button.innerHTML = originalLabel || 'Ticket PDF'; }
+            }
+        }
+
+        document.getElementById('downloadGuestTicketImageBtn')?.addEventListener('click', downloadGuestTicketImage);
+        document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', downloadGuestTicketPdf);
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
-        function showSubmittedGuest(guest) {
-            document.getElementById('summaryName').textContent = guest.name;
-            document.getElementById('summaryInvitedBy').textContent = guest.invitedBy || 'Not specified';
+        function showSubmittedGuest(guest, documentId) {
+            renderGuestTicket(guest, documentId);
             document.getElementById('guestSummary').classList.remove('hidden');
             configureGroupInviteButton();
         }
@@ -2856,7 +3391,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 name: fullName,
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
-                invitedBy: referralInviter || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : '')),
+                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
                 invitationCode: invitationCode || '',
                 registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
@@ -2869,7 +3405,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             };
 
             if (!db) {
-                errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later or contact Ari.';
+                errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later.';
                 errorMessage.classList.remove('hidden');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'ADD ME TO THE GUEST LIST';
@@ -2877,22 +3413,41 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             try {
-                await db.collection('halloween_guests').add({
+                const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
+                const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
+                const hasDiscount = Boolean(activeVipConfig?.discountEligible || activeCodeConfig?.discountEligible);
+                const referralOverride = activeVipConfig?.overrideEnabled ? activeVipConfig
+                    : activeCodeConfig?.overrideEnabled ? activeCodeConfig : null;
+                const registrationPrice = referralOverride
+                    ? Number(referralOverride.overridePrice)
+                    : hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
+                guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
+                guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
+                guest.registrationPrice = registrationPrice;
+                guest.amountDue = registrationPrice;
+                guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
+                guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
+                guest.pricePhase = livePricing.ticketPricing.phaseName;
+                guest.priceType = referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
+                const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 lastSubmittedGuest = guest;
-                showSubmittedGuest(guest);
-                statusText.textContent = 'Thank you — your registration has been saved to the guest list. Please use the same full name when you arrive so the hotel can find you.';
+                showSubmittedGuest(guest, registrationRef.id);
+                statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
+                // The WhatsApp community invitation is a benefit for personal VIP invitees only.
+                document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !Boolean(referralInviter));
                 document.body.classList.add('confirmation-mode');
                 form.reset();
                 form.classList.add('hidden');
                 document.getElementById('registerAnotherBtn').textContent = 'Register another guest';
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
-                errorMessage.textContent = 'Registration could not be saved. Your entries are still in the form; please retry or contact Ari.';
+                const errorCode = error && error.code ? ' (' + error.code + ')' : '';
+                errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -2987,6 +3542,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function applyStaffRole(role) {
             if (!STAFF_ROLES.includes(role)) throw new Error('The account does not have a valid staff role.');
             currentStaffRole = role;
+            const devManager = document.getElementById('devSessionGuestPanel');
+            if (devManager) devManager.classList.toggle('hidden', !(IS_DEVELOPMENT_BUILD && role === 'admin'));
             const portalDescription = document.getElementById('adminPortalDescription');
             if (portalDescription) portalDescription.textContent = role === 'admin'
                 ? 'Guest list, check-in, payment and event administration'
@@ -3542,6 +4099,65 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
+        /** Aggregate referrals from the effective guest view so DEV edits and payment toggles recalculate immediately. */
+        function renderReferralPerformanceReport(guestDocs) {
+            const panel = document.getElementById('referralPerformancePanel');
+            if (!panel) return;
+            panel.classList.toggle('hidden', currentStaffRole !== 'admin');
+            if (currentStaffRole !== 'admin' || !guestDocs) return;
+            const referredGuests = new Map();
+            guestDocs.forEach((doc) => {
+                const data = doc.data() || {};
+                if (isImportedMemberRecord(data)) return;
+                let inviter = String(data.invitedBy || '').trim();
+                if (!inviter) {
+                    const referral = String(data.referralText || '').trim();
+                    const match = referral.match(/^(?:VIP|INVITED BY)\s*:\s*(.+)$/i);
+                    if (match) inviter = match[1].trim();
+                }
+                const guestKey = normalizeGuestName(data.name) || doc.id;
+                const inviterKey = normalizeGuestName(inviter);
+                if (!inviterKey || !guestKey || inviterKey === guestKey) return;
+                const priceFields = [data.amountDue, data.registrationPrice, data.fullPriceAtRegistration, data.discountedPriceAtRegistration];
+                const rawPrice = priceFields.find(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)));
+                const bookingValue = rawPrice !== undefined ? Number(rawPrice) : Number(pricingSettings.basePrices[getGuestTier(data)] || 0);
+                const paid = data.paid === true;
+                const parsedPaid = Number(data.amountPaid);
+                const paidValue = paid ? (data.amountPaid != null && data.amountPaid !== '' && Number.isFinite(parsedPaid) ? parsedPaid : bookingValue) : 0;
+                const existing = referredGuests.get(guestKey);
+                if (!existing || (!existing.inviterKey && inviterKey)) referredGuests.set(guestKey, { inviter, inviterKey, bookingValue, paid, paidValue });
+                else if (existing.inviterKey === inviterKey) {
+                    existing.bookingValue = Math.max(existing.bookingValue, bookingValue);
+                    existing.paid = existing.paid || paid;
+                    existing.paidValue = Math.max(existing.paidValue, paidValue);
+                }
+            });
+            const inviters = new Map();
+            referredGuests.forEach((guest) => {
+                let item = inviters.get(guest.inviterKey);
+                if (!item) { item = { name: guest.inviter, referrals: 0, paid: 0, bookingValue: 0, paidValue: 0 }; inviters.set(guest.inviterKey, item); }
+                item.referrals++; if (guest.paid) item.paid++;
+                item.bookingValue += guest.bookingValue; item.paidValue += guest.paidValue;
+            });
+            const rows = Array.from(inviters.values()).sort((a,b) => b.bookingValue-a.bookingValue || b.referrals-a.referrals || a.name.localeCompare(b.name));
+            const totalBooking = rows.reduce((sum,item) => sum+item.bookingValue,0);
+            const totalPaid = rows.reduce((sum,item) => sum+item.paidValue,0);
+            const setText = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+            setText('referralTotalCount',referredGuests.size.toLocaleString('de-DE'));
+            setText('referralInviterCount',rows.length.toLocaleString('de-DE'));
+            setText('referralBookingValue',formatEuro(totalBooking));
+            setText('referralPaidRevenue',formatEuro(totalPaid));
+            const body=document.getElementById('referralPerformanceRows'); if(!body) return;
+            body.replaceChildren();
+            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=5; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
+            rows.forEach((item) => {
+                const tr=document.createElement('tr'); tr.className='border-b border-white/5';
+                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue)];
+                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
+                body.appendChild(tr);
+            });
+        }
+
         /** Subscribe to workflow settings, pricing settings and guest changes, caching snapshots for consistent renders. */
         // Live subscriptions retain unsubscribe handles so they can be stopped when a staff session ends.
         function loadLiveGuestlist() {
@@ -3620,8 +4236,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             guestlistSnapshotHandler = (snapshot) => {
                 try {
                 cachedGuestSnapshot = snapshot;
-                const effectiveGuestDocs = snapshot.docs.map(makeEffectiveGuestDoc);
+                const effectiveGuestDocs = getDevSessionGuestDocs(snapshot.docs);
                 cachedGuestDocs = effectiveGuestDocs;
+                renderReferralPerformanceReport(effectiveGuestDocs);
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
                 cachedImportedMemberByNameKey = new Map();
                 effectiveGuestDocs.forEach((guestDoc) => {
@@ -3915,6 +4532,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
                     if (!Boolean(data.paid)) return false;
+                    // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
+                    // workflows remain independently testable, but must not block payment reversal/movement.
+                    if (IS_DEVELOPMENT_BUILD) return true;
                     // Admin may close an unresolved referral reward for this payment only.
                     if (isReferralRewardResolvedForCurrentPayment(data)) return true;
                     const key = normalizeGuestName(data.name);
@@ -3937,6 +4557,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 /** Paid guests with a qualifying referral opportunity remain here until the chip is claimed, upgraded or administratively closed. */
                 function isReferralPendingPayment(item) {
                     const data = item.data || {};
+                    if (IS_DEVELOPMENT_BUILD) return false;
                     if (!Boolean(data.paid) || isReferralRewardResolvedForCurrentPayment(data) || isGuestDrinkChipIssued(data)) return false;
                     const key = normalizeGuestName(data.name);
                     const identity = guestByNameKey.get(key)?.data || data;
@@ -4143,6 +4764,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         actions.appendChild(checkInButton);
                     };
                     const appendDeleteAction = () => {
+                        if (IS_DEVELOPMENT_BUILD && currentStaffRole === 'admin') {
+                            const editButton = document.createElement('button');
+                            editButton.type = 'button';
+                            editButton.className = 'shrink-0 rounded border border-sky-400/40 bg-sky-950/40 px-3 py-2 text-xs text-sky-100 hover:bg-sky-900/60 transition-colors';
+                            editButton.textContent = 'EDIT';
+                            editButton.setAttribute('aria-label', 'Edit guest ' + sanitizeGuestDisplayName(data.name));
+                            editButton.addEventListener('click', () => editDevSessionGuest(doc.id));
+                            actions.appendChild(editButton);
+                        }
                         const deleteButton = document.createElement('button');
                         deleteButton.type = 'button';
                         deleteButton.className = 'shrink-0 rounded border border-red-500/40 bg-red-950/50 px-3 py-2 text-xs text-red-200 hover:bg-red-900/70 transition-colors';
@@ -4504,15 +5134,104 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
+        let qrCheckInScanner = null;
+        let qrCheckInPendingGuest = null;
+        let qrCheckInFinishing = false;
+
+        async function openQrCheckInScanner() {
+            if (!['admin', 'internations'].includes(currentStaffRole)) return;
+            const modal = document.getElementById('qrCheckInModal');
+            document.getElementById('qrScannerStage').classList.remove('hidden');
+            document.getElementById('qrResultStage').classList.add('hidden');
+            document.getElementById('qrScannerStatus').textContent = 'Starting camera…';
+            qrCheckInPendingGuest = null;
+            qrCheckInFinishing = false;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof Html5Qrcode !== 'function') {
+                document.getElementById('qrScannerStatus').textContent = 'QR scanner library unavailable. Reload the page and try again.';
+                return;
+            }
+            try {
+                qrCheckInScanner = new Html5Qrcode('qrScannerViewport');
+                await qrCheckInScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, handleGuestQrScan, () => {});
+                document.getElementById('qrScannerStatus').textContent = 'Camera ready. Scan the QR code on the ticket.';
+            } catch (error) {
+                console.error('QR camera start failed:', error);
+                document.getElementById('qrScannerStatus').textContent = 'Camera unavailable. Allow camera access and use HTTPS, then try again.';
+            }
+        }
+
+        async function handleGuestQrScan(decodedText) {
+            if (qrCheckInPendingGuest || qrCheckInFinishing) return;
+            const key = normalizeGuestName(sanitizeGuestDisplayName(decodedText));
+            const matches = cachedGuestDocs.filter(item => getStoredGuestNameKeys(item.data() || {}).includes(key));
+            if (matches.length !== 1) {
+                document.getElementById('qrScannerStatus').textContent = matches.length > 1
+                    ? 'Duplicate guest names found. Use guest search to select the correct record.'
+                    : 'No guest found for this ticket. Try again or use guest search.';
+                return;
+            }
+            if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
+            const item = matches[0], data = item.data() || {};
+            qrCheckInPendingGuest = { id: item.id, name: sanitizeGuestDisplayName(data.name), data };
+            const amount = data.paid ? 0 : Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+            document.getElementById('qrResultGuestName').textContent = qrCheckInPendingGuest.name;
+            document.getElementById('qrResultAmount').textContent = formatEuro(Number.isFinite(amount) ? amount : 0);
+            document.getElementById('qrResultStatus').textContent = data.checkedIn && data.paid
+                ? 'Already checked in and paid. Closing will leave the status unchanged.'
+                : 'Close this window to mark the guest as paid and checked in.';
+            document.getElementById('qrScannerStage').classList.add('hidden');
+            document.getElementById('qrResultStage').classList.remove('hidden');
+        }
+
+        async function closeQrCheckInModal() {
+            const modal = document.getElementById('qrCheckInModal');
+            if (qrCheckInFinishing) return;
+            if (qrCheckInPendingGuest) {
+                qrCheckInFinishing = true;
+                const guest = qrCheckInPendingGuest, data = guest.data || {};
+                try {
+                    if (!data.paid || !data.checkedIn) {
+                        const amount = Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+                        const now = guestActionTimestamp();
+                        await applyGuestStateUpdate(guest.id, {
+                            paid: true, paidAt: data.paidAt || now,
+                            amountPaid: data.paid ? data.amountPaid : (Number.isFinite(amount) ? amount : 0),
+                            paymentStatusUpdatedAt: now, checkedIn: true, checkedInAt: data.checkedInAt || now
+                        });
+                    }
+                    qrCheckInPendingGuest = null;
+                    if (qrCheckInScanner) {
+                        try { await qrCheckInScanner.clear(); } catch (_) {}
+                        qrCheckInScanner = null;
+                    }
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                } catch (error) {
+                    console.error('QR check-in update failed:', error);
+                    document.getElementById('qrResultStatus').textContent = 'Could not save payment and check-in. Keep this window open and retry.';
+                } finally { qrCheckInFinishing = false; }
+                return;
+            }
+            if (qrCheckInScanner) {
+                try { if (qrCheckInScanner.isScanning) await qrCheckInScanner.stop(); } catch (_) {}
+                try { await qrCheckInScanner.clear(); } catch (_) {}
+                qrCheckInScanner = null;
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         /** Record or undo payment and refresh dependent admission, referral reward and chip state. */
         async function toggleGuestPayment(id, guestName, currentlyPaid, data, welcomeDrinkEarned) {
             // A separately paid upgrade is its own transaction; never reverse base admission here.
-            if (currentlyPaid && Boolean(data.welcomeDrinkUpgradePaidSeparately) &&
+            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && Boolean(data.welcomeDrinkUpgradePaidSeparately) &&
                 Boolean(data.welcomeDrinkUpgradeSelected)) {
                 await toggleGuestDrinkUpgrade(id, data, welcomeDrinkEarned);
                 return;
             }
-            if (currentlyPaid && isGuestDrinkChipIssued(data)) {
+            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Undo the issued drink chip before marking the admission unpaid.';
                 listError.classList.remove('hidden');
@@ -4533,6 +5252,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     amountPaid: nextPaid ? charge.total : null,
                     paymentStatusUpdatedAt: guestActionTimestamp()
                 };
+                if (IS_DEVELOPMENT_BUILD && !nextPaid) {
+                    update.referralRewardResolved = false;
+                    update.referralRewardResolvedForPaidAt = null;
+                }
                 // Issue chip is a separate staff action. Payment alone does not complete
                 // the workflow while a required welcome-drink chip remains outstanding.
                 await applyGuestStateUpdate(id, update);
@@ -4553,9 +5276,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             if (!eventCheckInActive) {
-                const listError = document.getElementById('guestlistError');
-                listError.textContent = 'Guest deletion is disabled in test mode so the real sign-up list cannot be changed.';
-                listError.classList.remove('hidden');
+                if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+                const displayGuestName = sanitizeGuestDisplayName(guestName) || 'this guest';
+                if (!window.confirm('Remove ' + displayGuestName + ' from this DEV session? The real database record will remain untouched.')) return;
+                if (devSessionAddedGuests.has(id)) devSessionAddedGuests.delete(id);
+                else { devSessionDeletedGuestIds.add(id); delete sessionGuestOverrides[id]; }
+                bulkGuestSelectedIds.delete(id);
+                refreshGuestlistView();
+                setAdminStatus('bulkGuestDeleteStatus', displayGuestName + ' removed from this DEV session.', false);
                 return;
             }
             const selected = cachedGuestDocs.find((doc) => doc.id === id);
@@ -4643,11 +5371,24 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 setAdminStatus('bulkGuestDeleteStatus', 'The guest database is not connected.', true);
                 return;
             }
-            if (!eventCheckInActive) {
-                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is disabled in DEV/test mode. It will be available only when the live event check-in mode is active.', true);
+            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!eventCheckInActive && !IS_DEVELOPMENT_BUILD) {
+                setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is unavailable while event check-in is inactive.', true);
                 return;
             }
-            const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
+            if (!eventCheckInActive && IS_DEVELOPMENT_BUILD) {
+                if (!targets.length) return;
+                if (!window.confirm('Remove ' + targets.length + ' selected record(s) from this DEV session only? Firestore records will remain untouched.')) return;
+                targets.forEach(doc => {
+                    if (devSessionAddedGuests.has(doc.id)) devSessionAddedGuests.delete(doc.id);
+                    else { devSessionDeletedGuestIds.add(doc.id); delete sessionGuestOverrides[doc.id]; }
+                    bulkGuestSelectedIds.delete(doc.id);
+                });
+                setAdminStatus('bulkGuestDeleteStatus', targets.length + ' record(s) removed from this DEV session. Database unchanged.', false);
+                refreshGuestlistView();
+                renderBulkGuestManager();
+                return;
+            }
             if (!targets.length) return;
             const confirmed = window.confirm(
                 'PERMANENTLY DELETE ' + targets.length + ' selected guest record(s)? This includes RSVP and imported member records, including paid or checked-in guests. This cannot be undone.\n\nDownload a database backup first if you may need these records.'
@@ -4671,6 +5412,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 renderBulkGuestManager();
             }
         }
+        document.getElementById('devAddGuestButton')?.addEventListener('click', addDevSessionGuest);
         document.getElementById('bulkGuestSearch')?.addEventListener('input', renderBulkGuestManager);
         document.getElementById('bulkGuestSelectAll')?.addEventListener('change', (event) => {
             getBulkGuestMatches().forEach(doc => {
@@ -5387,5 +6129,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('printGuestListBtn').addEventListener('click', printGuestList);
 
     </script>
+<div id="qrCheckInModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="qrCheckInTitle">
+<div class="w-full max-w-md rounded-xl border border-amber-400/40 bg-gray-950 p-5 shadow-2xl">
+<div class="flex items-center justify-between gap-3 mb-4"><h3 id="qrCheckInTitle" class="text-sm font-bold uppercase tracking-widest text-amber-100">QR ticket check-in</h3><button type="button" onclick="closeQrCheckInModal()" class="text-gray-300 hover:text-white text-2xl" aria-label="Close">&times;</button></div>
+<div id="qrScannerStage"><p class="text-sm text-gray-300 mb-3">Point the camera at the guest's ticket QR code.</p><div id="qrScannerViewport" class="w-full overflow-hidden rounded-lg bg-black"></div><p id="qrScannerStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite">Starting camera…</p></div>
+<div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
+</div></div>
 </body>
 </html>
