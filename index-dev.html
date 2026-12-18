@@ -37,6 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -1098,7 +1099,7 @@
                     <section id="internationsPaymentPanel" class="staff-panel">
                         <div class="staff-panel__header">
                             <h4 class="staff-panel__title">Payment, Welcome Drinks & Final Admission</h4>
-                            <div class="flex w-full sm:w-auto">
+                            <div class="flex w-full sm:w-auto flex-wrap items-center gap-2"><button type="button" id="startQrCheckInBtn" onclick="openQrCheckInScanner()" class="guest-action-btn guest-action-btn--forward whitespace-nowrap"><i class="fa-solid fa-qrcode mr-2"></i>SCAN TICKET</button>
                                 <input type="search" id="paymentSearchInput" oninput="filterPaymentGuests()" aria-label="Search payment list" placeholder="Search guests..." class="form-field w-full sm:w-64 max-w-full text-sm">
                             </div>
                         </div>
@@ -1298,7 +1299,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.015</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.016</p>
         </div>
     </footer>
 
@@ -5007,6 +5008,93 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
+
+        let qrCheckInScanner = null;
+        let qrCheckInPendingGuest = null;
+        let qrCheckInFinishing = false;
+
+        async function openQrCheckInScanner() {
+            if (!['admin', 'internations'].includes(currentStaffRole)) return;
+            const modal = document.getElementById('qrCheckInModal');
+            document.getElementById('qrScannerStage').classList.remove('hidden');
+            document.getElementById('qrResultStage').classList.add('hidden');
+            document.getElementById('qrScannerStatus').textContent = 'Starting camera…';
+            qrCheckInPendingGuest = null;
+            qrCheckInFinishing = false;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof Html5Qrcode !== 'function') {
+                document.getElementById('qrScannerStatus').textContent = 'QR scanner library unavailable. Reload the page and try again.';
+                return;
+            }
+            try {
+                qrCheckInScanner = new Html5Qrcode('qrScannerViewport');
+                await qrCheckInScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, handleGuestQrScan, () => {});
+                document.getElementById('qrScannerStatus').textContent = 'Camera ready. Scan the QR code on the ticket.';
+            } catch (error) {
+                console.error('QR camera start failed:', error);
+                document.getElementById('qrScannerStatus').textContent = 'Camera unavailable. Allow camera access and use HTTPS, then try again.';
+            }
+        }
+
+        async function handleGuestQrScan(decodedText) {
+            if (qrCheckInPendingGuest || qrCheckInFinishing) return;
+            const key = normalizeGuestName(sanitizeGuestDisplayName(decodedText));
+            const matches = cachedGuestDocs.filter(item => getStoredGuestNameKeys(item.data() || {}).includes(key));
+            if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
+            if (matches.length !== 1) {
+                document.getElementById('qrScannerStatus').textContent = matches.length > 1
+                    ? 'Duplicate guest names found. Use guest search to select the correct record.'
+                    : 'No guest found for this ticket. Try again or use guest search.';
+                qrCheckInScanner = null;
+                return;
+            }
+            const item = matches[0], data = item.data() || {};
+            qrCheckInPendingGuest = { id: item.id, name: sanitizeGuestDisplayName(data.name), data };
+            const amount = data.paid ? 0 : Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+            document.getElementById('qrResultGuestName').textContent = qrCheckInPendingGuest.name;
+            document.getElementById('qrResultAmount').textContent = formatEuro(Number.isFinite(amount) ? amount : 0);
+            document.getElementById('qrResultStatus').textContent = data.checkedIn && data.paid
+                ? 'Already checked in and paid. Closing will leave the status unchanged.'
+                : 'Close this window to mark the guest as paid and checked in.';
+            document.getElementById('qrScannerStage').classList.add('hidden');
+            document.getElementById('qrResultStage').classList.remove('hidden');
+        }
+
+        async function closeQrCheckInModal() {
+            const modal = document.getElementById('qrCheckInModal');
+            if (qrCheckInFinishing) return;
+            if (qrCheckInPendingGuest) {
+                qrCheckInFinishing = true;
+                const guest = qrCheckInPendingGuest, data = guest.data || {};
+                try {
+                    if (!data.paid || !data.checkedIn) {
+                        const amount = Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+                        const now = guestActionTimestamp();
+                        await applyGuestStateUpdate(guest.id, {
+                            paid: true, paidAt: data.paidAt || now,
+                            amountPaid: data.paid ? data.amountPaid : (Number.isFinite(amount) ? amount : 0),
+                            paymentStatusUpdatedAt: now, checkedIn: true, checkedInAt: data.checkedInAt || now
+                        });
+                    }
+                    qrCheckInPendingGuest = null;
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                } catch (error) {
+                    console.error('QR check-in update failed:', error);
+                    document.getElementById('qrResultStatus').textContent = 'Could not save payment and check-in. Keep this window open and retry.';
+                } finally { qrCheckInFinishing = false; }
+                return;
+            }
+            if (qrCheckInScanner) {
+                try { if (qrCheckInScanner.isScanning) await qrCheckInScanner.stop(); } catch (_) {}
+                try { await qrCheckInScanner.clear(); } catch (_) {}
+                qrCheckInScanner = null;
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         /** Record or undo payment and refresh dependent admission, referral reward and chip state. */
         async function toggleGuestPayment(id, guestName, currentlyPaid, data, welcomeDrinkEarned) {
             // A separately paid upgrade is its own transaction; never reverse base admission here.
@@ -5793,7 +5881,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '<div id="qrCheckInModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="qrCheckInTitle">
+<div class="w-full max-w-md rounded-xl border border-amber-400/40 bg-gray-950 p-5 shadow-2xl">
+<div class="flex items-center justify-between gap-3 mb-4"><h3 id="qrCheckInTitle" class="text-sm font-bold uppercase tracking-widest text-amber-100">QR ticket check-in</h3><button type="button" onclick="closeQrCheckInModal()" class="text-gray-300 hover:text-white text-2xl" aria-label="Close">&times;</button></div>
+<div id="qrScannerStage"><p class="text-sm text-gray-300 mb-3">Point the camera at the guest's ticket QR code.</p><div id="qrScannerViewport" class="w-full overflow-hidden rounded-lg bg-black"></div><p id="qrScannerStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite">Starting camera…</p></div>
+<div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
+</div></div>
+</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
