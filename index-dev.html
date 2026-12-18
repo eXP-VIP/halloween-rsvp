@@ -784,7 +784,7 @@
                 <div id="guestSummary" class="hidden text-left mt-2">
                     <section id="guestTicketCard" class="rounded-xl p-3 sm:p-4 text-white">
                         <div class="flex items-center justify-between gap-2 border-b border-amber-200/25 pb-2"><div><p class="text-[8px] uppercase tracking-[.2em] text-amber-200">New Year's Eve · Munich</p><h3 class="font-serif text-base leading-tight text-amber-100">THE GRAND COUNTDOWN 2027</h3></div><span class="text-[8px] uppercase tracking-widest text-amber-100 border border-amber-200/40 rounded px-2 py-1">Ticket</span></div>
-                        <div class="py-2"><p id="ticketGuestName" class="font-serif text-xl text-white break-words"></p></div>
+                        <div class="py-2"><p id="ticketGuestName" class="font-serif text-xl text-white break-words"></p><p class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-amber-200">Admission confirmed · Your place is reserved</p></div>
                         <div class="grid grid-cols-2 gap-x-3 gap-y-2 border-y border-amber-200/20 py-2">
                             <div><p class="ticket-detail-label">Date</p><p class="ticket-detail-value">31 Dec 2026</p></div><div><p class="ticket-detail-label">Time</p><p class="ticket-detail-value">21:00 – 04:00</p></div>
                             <div class="col-span-2"><p class="ticket-detail-label">Venue</p><p class="ticket-detail-value">Steigenberger Hotel München · Berliner Straße 85, 80805 München</p></div>
@@ -1297,7 +1297,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.013</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.014</p>
         </div>
     </footer>
 
@@ -3103,6 +3103,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (line) nameLines.push(line);
             const visibleNameLines = nameLines.slice(0, 2);
             visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, 485 + index * 62));
+            ctx.fillStyle = '#e8cf91';
+            ctx.font = '600 19px Arial, sans-serif';
+            ctx.letterSpacing = '2px';
+            ctx.fillText('ADMISSION CONFIRMED · YOUR PLACE IS RESERVED', 450, 570);
 
             ctx.strokeStyle = 'rgba(217,184,107,.38)';
             ctx.beginPath();
@@ -3203,7 +3207,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
-        /** Download a print-ready PDF at the ticket's physical size, not on an A4 sheet. */
+        /** Download a larger, easy-to-read PDF ticket while preserving the artwork's proportions. */
         let ticketPdfLibraryPromise = null;
         function loadTicketPdfLibrary() {
             if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
@@ -3228,8 +3232,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const {canvas, name} = await buildGuestTicketCanvas();
                 const jsPDF = await loadTicketPdfLibrary();
-                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[63,98], compress:true});
-                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 63, 98, undefined, 'FAST');
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,140], compress:true});
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 140, undefined, 'FAST');
                 pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
             } catch (error) {
                 console.error('Ticket PDF generation failed:', error);
