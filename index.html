@@ -1061,6 +1061,7 @@
                     <div class="staff-panel__header">
                         <h4 id="hotelCheckInTitle" class="staff-panel__title">Guest-list Verification</h4>
                         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
+                            <button type="button" id="combinedQrCheckInBtn" onclick="openQrCheckInScanner()" class="guest-action-btn guest-action-btn--forward whitespace-nowrap hidden"><i class="fa-solid fa-qrcode mr-2"></i>SCAN TICKET</button>
                             <button type="button" id="printGuestListBtn" class="sort-option" title="Automatically choose page orientation, columns and font size; include both roster versions in one PDF">Print / Save PDF</button>
                             <span id="printGuestListStatus" class="text-[10px] text-gray-400" role="status" aria-live="polite"></span>
                             <input type="search" id="hotelSearchInput" oninput="filterHotelGuests()" aria-label="Search check-in list" placeholder="Search guests..." class="form-field w-full sm:w-64 max-w-full text-sm">
@@ -1291,7 +1292,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.030</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.031</p>
         </div>
     </footer>
 
@@ -3476,6 +3477,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const paymentPanel = document.getElementById('internationsPaymentPanel');
             if (checkInPanel) checkInPanel.classList.toggle('hidden', !checkInVisible);
             if (paymentPanel) paymentPanel.classList.toggle('hidden', !paymentVisible);
+            const combinedQrButton = document.getElementById('combinedQrCheckInBtn');
+            if (combinedQrButton) combinedQrButton.classList.toggle('hidden', !(singleTeamCombinedMode && (role === 'admin' || role === 'internations')));
 
             const title = document.getElementById('hotelCheckInTitle');
             const description = document.getElementById('hotelCheckInDescription');
