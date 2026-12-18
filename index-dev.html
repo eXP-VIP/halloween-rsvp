@@ -5041,14 +5041,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (qrCheckInPendingGuest || qrCheckInFinishing) return;
             const key = normalizeGuestName(sanitizeGuestDisplayName(decodedText));
             const matches = cachedGuestDocs.filter(item => getStoredGuestNameKeys(item.data() || {}).includes(key));
-            if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
             if (matches.length !== 1) {
                 document.getElementById('qrScannerStatus').textContent = matches.length > 1
                     ? 'Duplicate guest names found. Use guest search to select the correct record.'
                     : 'No guest found for this ticket. Try again or use guest search.';
-                qrCheckInScanner = null;
                 return;
             }
+            if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
             const item = matches[0], data = item.data() || {};
             qrCheckInPendingGuest = { id: item.id, name: sanitizeGuestDisplayName(data.name), data };
             const amount = data.paid ? 0 : Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
@@ -5078,6 +5077,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         });
                     }
                     qrCheckInPendingGuest = null;
+                    if (qrCheckInScanner) {
+                        try { await qrCheckInScanner.clear(); } catch (_) {}
+                        qrCheckInScanner = null;
+                    }
                     modal.classList.add('hidden');
                     modal.classList.remove('flex');
                 } catch (error) {
