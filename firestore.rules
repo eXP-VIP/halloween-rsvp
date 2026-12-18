@@ -85,23 +85,39 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // Keep anonymous RSVP price snapshots aligned with the Admin-managed event pricing document.
+    // Validate the default price when no pricing document exists.
+    function publicRsvpPriceMatchesDefaultSettings() {
+      return request.resource.data.officialInterNationsEvent == false
+        && request.resource.data.fullPriceAtRegistration == 30
+        && request.resource.data.discountedPriceAtRegistration == 25
+        && request.resource.data.pricePhase == 'Phase 1 Early Bird'
+        && request.resource.data.priceType != 'override'
+        && request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30);
+    }
+
+    // Validate standard prices or an explicit per-referral override stored in Admin settings.
+    function publicRsvpPriceMatchesStoredSettings() {
+      let pricingPath = /databases/$(database)/documents/event_settings/pricing;
+      let settings = get(pricingPath).data;
+      let ticket = settings.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'});
+      let overrides = settings.get('referralConfig', {}).get('priceOverrides', {});
+      let referralOverride = overrides.get(request.resource.data.referralText, {'enabled': false, 'price': -1});
+      return request.resource.data.officialInterNationsEvent == settings.get('officialInterNationsEvent', false)
+        && request.resource.data.fullPriceAtRegistration == ticket.get('fullPrice', 30)
+        && request.resource.data.discountedPriceAtRegistration == ticket.get('discountedPrice', 25)
+        && request.resource.data.pricePhase == ticket.get('phaseName', 'Phase 1 Early Bird')
+        && (request.resource.data.priceType == 'override'
+          ? referralOverride.get('enabled', false) == true
+            && request.resource.data.registrationPrice == referralOverride.get('price', -1)
+          : request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted'
+            ? ticket.get('discountedPrice', 25)
+            : ticket.get('fullPrice', 30)));
+    }
+
     function publicRsvpPriceMatchesSettings() {
       let pricingPath = /databases/$(database)/documents/event_settings/pricing;
-      return (!exists(pricingPath)
-          && request.resource.data.officialInterNationsEvent == false
-          && request.resource.data.fullPriceAtRegistration == 30
-          && request.resource.data.discountedPriceAtRegistration == 25
-          && request.resource.data.pricePhase == 'Phase 1 Early Bird'
-          && request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30))
-        || (exists(pricingPath)
-          && request.resource.data.officialInterNationsEvent == get(pricingPath).data.get('officialInterNationsEvent', false)
-          && request.resource.data.fullPriceAtRegistration == get(pricingPath).data.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'}).get('fullPrice', 30)
-          && request.resource.data.discountedPriceAtRegistration == get(pricingPath).data.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'}).get('discountedPrice', 25)
-          && request.resource.data.pricePhase == get(pricingPath).data.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'}).get('phaseName', 'Phase 1 Early Bird')
-          && request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted'
-            ? get(pricingPath).data.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'}).get('discountedPrice', 25)
-            : get(pricingPath).data.get('ticketPricing', {'fullPrice': 30, 'discountedPrice': 25, 'phaseName': 'Phase 1 Early Bird'}).get('fullPrice', 30)));
+      return (!exists(pricingPath) && publicRsvpPriceMatchesDefaultSettings())
+        || (exists(pricingPath) && publicRsvpPriceMatchesStoredSettings());
     }
 
     // Validate the current RSVP schema, including the immutable referral and ticket-price snapshot.
@@ -147,10 +163,12 @@ service cloud.firestore {
         && request.resource.data.discountedPriceAtRegistration >= 0
         && request.resource.data.pricePhase is string
         && request.resource.data.pricePhase.size() <= 60
-        && request.resource.data.priceType in ['full', 'discounted']
-        && (request.resource.data.priceType == 'discounted'
+        && request.resource.data.priceType in ['full', 'discounted', 'override']
+        && (request.resource.data.priceType == 'override'
           ? request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code']
-          : request.resource.data.registrationChannel == 'website')
+          : request.resource.data.priceType == 'discounted'
+            ? request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code']
+            : request.resource.data.registrationChannel in ['website', 'personal_vip_invitation', 'internations_code', 'promo_code'])
         && publicRsvpPriceMatchesSettings()
         && request.resource.data.checkedIn == false
         && request.resource.data.checkedInAt == null
