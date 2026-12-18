@@ -1299,7 +1299,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.016</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.018</p>
         </div>
     </footer>
 
@@ -2923,23 +2923,27 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         const invitationContext = getInvitationContext();
+        // Any named VIP referrer is retained for attribution, but only approved referrers receive the discount.
         const referralInviter = invitationContext.vip;
-        const invitationCode = invitationContext.code;
-        // Invitation codes determine both the offer label and the organiser's WhatsApp contact.
-        // Add future codes here and assign each organiser's own international number (digits only).
+        const APPROVED_DISCOUNT_VIP_REFERRERS = new Set(['ARI', 'TANYA']);
+        const hasApprovedVipReferrer = APPROVED_DISCOUNT_VIP_REFERRERS.has(referralInviter.normalize('NFKC').trim().toUpperCase());
+        // Only explicitly listed codes are recognised. Unknown code parameters are ignored.
         const INVITATION_CODE_CONFIG = {
             IN: { label: 'InterNations', whatsapp: '4917681117359' },
-            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' }
+            INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' },
+            MEETHUB: { label: 'MeetHub' }
         };
+        const requestedInvitationCode = invitationContext.code;
+        const invitationCodeConfig = INVITATION_CODE_CONFIG[requestedInvitationCode] || null;
+        const invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
         // Personal VIP links can also route to the referring organiser.
         // Add names here only when that organiser should receive direct guest questions.
         const VIP_REFERRAL_CONTACTS = {
             ARI: { name: 'Ari', whatsapp: '4917681117359' }
         };
-        const invitationCodeConfig = INVITATION_CODE_CONFIG[invitationCode] || null;
         const invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
         const hasValidInvitationCode = Boolean(invitationCodeConfig);
-        const hasValidInvitationOffer = Boolean(referralInviter) || hasValidInvitationCode;
+        const hasValidInvitationOffer = hasApprovedVipReferrer || hasValidInvitationCode;
 
         // Show WhatsApp contact only when this page resolves to a real contact number.
         // Name the contact only when that exact page links directly to the named organiser.
@@ -2977,8 +2981,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             rsvpIntro.querySelector('h2').textContent = 'Join the Guest List';
         }
 
-        if (hasValidInvitationOffer) {
-            // Do not ask invited guests to enter an inviter manually. Store the invitation
+        if (referralInviter || hasValidInvitationCode) {
+            // Do not ask referred guests to enter an inviter manually. Store the invitation
             // source silently and present the appropriate guest-facing explanation.
             document.getElementById('guestInviterField').remove();
             const invitationDisplay = document.getElementById('referralInviterDisplay');
@@ -3295,7 +3299,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
                 const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
-                const hasDiscount = Boolean(referralInviter || hasValidInvitationCode);
+                const hasDiscount = Boolean(hasApprovedVipReferrer || hasValidInvitationCode);
                 const registrationPrice = hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
                 guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
                 guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
