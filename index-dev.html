@@ -1218,6 +1218,13 @@
                             </div>
                             <p class="text-xs text-gray-400 mt-2">Discounted price applies to registrations with a VIP invitation or valid code. Others are charged the full price. Each RSVP stores its price and phase at registration.</p>
                         </div>
+                        <div id="referralManagementPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
+                            <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
+                            <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="text-xs text-amber-200 underline">+ Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
+                            <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="text-xs text-amber-200 underline">+ Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
+                            <p id="referralManagementStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite"></p>
+                        </div>
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
                             <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
@@ -1299,7 +1306,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.020</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.021</p>
         </div>
     </footer>
 
@@ -1715,6 +1722,16 @@
                 basics: { eligible: true, threshold: 2 },
                 paidMembers: { eligible: true, threshold: 2 },
                 friends: { eligible: false, threshold: 2 }
+            },
+            referralConfig: {
+                vipReferrers: [
+                    { name: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { name: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                ],
+                codes: [
+                    { code: 'INTERNATIONS', label: 'InterNations', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { code: 'MEETHUB', label: 'MeetHub', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                ]
             }
         };
         let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
@@ -1768,6 +1785,23 @@
                     basics: normalizeReferralRule('basics'),
                     paidMembers: normalizeReferralRule('paidMembers'),
                     friends: normalizeReferralRule('friends')
+                },
+                referralConfig: {
+                    vipReferrers: (Array.isArray(raw.referralConfig?.vipReferrers) ? raw.referralConfig.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
+                        name: String(item.name || '').trim().slice(0, 100),
+                        discountEligible: item.discountEligible !== false,
+                        overrideEnabled: item.overrideEnabled === true,
+                        overridePrice: amount(item.overridePrice, 0),
+                        whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+                    })).filter(item => item.name),
+                    codes: (Array.isArray(raw.referralConfig?.codes) ? raw.referralConfig.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
+                        code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
+                        label: String(item.label || item.code || '').trim().slice(0, 60),
+                        discountEligible: item.discountEligible !== false,
+                        overrideEnabled: item.overrideEnabled === true,
+                        overridePrice: amount(item.overridePrice, 0),
+                        whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+                    })).filter(item => item.code && item.label)
                 }
             };
         }
@@ -2029,7 +2063,60 @@
             saveExtraDrinkModeOnly();
         }
 
-        /** Populate the admin pricing controls from the normalized settings document. */
+        /** Render editable VIP and code rows in the admin panel. */
+        function renderReferralManagement() {
+            const vipHost = document.getElementById('vipReferrerRows');
+            const codeHost = document.getElementById('referralCodeRows');
+            if (!vipHost || !codeHost) return;
+            const row = (type, item, index) => {
+                const vip = type === 'vip';
+                const key = vip ? 'name' : 'code';
+                const title = vip ? 'VIP name' : 'Code';
+                const value = item[key] || '';
+                const label = vip ? '' : (item.label || '');
+                return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeHtml(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
+                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeHtml(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
+                    '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
+                    '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
+                    '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
+                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeHtml(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
+                    '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
+            };
+            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
+            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<p class="text-xs text-gray-500">No discount codes configured.</p>';
+        }
+
+        function collectReferralManagement() {
+            const collect = (hostId, type) => Array.from(document.querySelectorAll('#' + hostId + ' [data-referral-type="' + type + '"]')).map(card => {
+                const get = field => card.querySelector('[data-field="' + field + '"]');
+                const value = field => get(field)?.value || '';
+                const checked = field => Boolean(get(field)?.checked);
+                const item = {
+                    discountEligible: checked('discountEligible'),
+                    overrideEnabled: checked('overrideEnabled'),
+                    overridePrice: Number(value('overridePrice') || 0),
+                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20)
+                };
+                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
+                else {
+                    item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
+                    item.label = value('label').trim().slice(0, 60);
+                }
+                if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
+                return item;
+            }).filter(item => type === 'vip' ? item.name : item.code && item.label);
+            const vipReferrers = collect('vipReferrerRows', 'vip');
+            const codes = collect('referralCodeRows', 'code');
+            if (new Set(vipReferrers.map(x => x.name.toUpperCase())).size !== vipReferrers.length) throw new Error('VIP names must be unique.');
+            if (new Set(codes.map(x => x.code)).size !== codes.length) throw new Error('Discount codes must be unique.');
+            return { vipReferrers, codes };
+        }
+
         function renderPricingForm() {
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
@@ -2061,6 +2148,7 @@
                     else el.value = String(value);
                 }
             });
+            renderReferralManagement();
             const legacyPricingGrid = document.getElementById('adminPricingGrid');
             if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
@@ -2120,9 +2208,10 @@
                             extraDrinkMode: pricingSettings.extraDrinkMode || '1',
                             referralRules: {
                                 basics: { eligible: document.getElementById('referralEligibleBasics').checked, threshold: whole('referralThresholdBasics', 'Basics referral threshold') },
-                                paidMembers: { eligible: document.getElementById('referralEligiblePaidMembers').checked, threshold: whole('referralThresholdPaidMembers', 'Albatross referral threshold') },
+                                paidMembers: { eligible: document.getElementById('referralEligiblePaidMembers').checked, threshold: whole('referralThresholdPaidMembers', 'RSVP referral threshold') },
                                 friends: { eligible: document.getElementById('referralEligibleFriends').checked, threshold: whole('referralThresholdFriends', 'RSVP referral threshold') }
-                            }
+                            },
+                            referralConfig: collectReferralManagement()
                         };
                     } catch (error) {
                         if (status) status.textContent = error.message;
@@ -2157,7 +2246,39 @@
                         const verifiedSettings = normalizePricingSettings(verifiedSnapshot.data());
                         if (JSON.stringify(verifiedSettings) !== JSON.stringify(intendedSettings)) {
                             pricingSettings = verifiedSettings;
-                            renderPricingForm();
+                            document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig.codes.push({ code: '', label: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            const card = event.target.closest('[data-referral-type]');
+            if (!card) return;
+            const field = event.target.dataset.field;
+            if (field === 'overrideEnabled') {
+                const price = card.querySelector('[data-field="overridePrice"]');
+                if (price) price.disabled = !event.target.checked;
+            }
+            if (field === 'discountEligible' || field === 'overrideEnabled') return;
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
+            const button = event.target.closest('[data-remove-referral]');
+            if (!button) return;
+            const card = button.closest('[data-referral-type]');
+            const type = card.dataset.referralType;
+            const index = Number(card.dataset.referralIndex);
+            pricingSettings.referralConfig[type === 'vip' ? 'vipReferrers' : 'codes'].splice(index, 1);
+            renderReferralManagement();
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            if (event.target.dataset.field === 'discountEligible' || event.target.dataset.field === 'overrideEnabled') void savePricingSettings();
+        });
+        renderPricingForm();
                             updateExtraDrinkForecastDisplay();
                             const error = new Error('The server returned different pricing values after saving. The form has been reset to the server values.');
                             error.code = 'pricing/verification-mismatch';
