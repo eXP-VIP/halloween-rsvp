@@ -1306,7 +1306,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.027</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.028</p>
         </div>
     </footer>
 
@@ -3138,6 +3138,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
                 console.error('Public ticket pricing could not be loaded:', error);
+                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                    return;
+                }
                 const errorMessage = document.getElementById('errorMessage');
                 if (errorMessage) {
                     errorMessage.textContent = 'Ticket pricing could not be loaded. Please refresh the page before registering.';
