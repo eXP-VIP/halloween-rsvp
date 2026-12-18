@@ -6003,5 +6003,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('printGuestListBtn').addEventListener('click', printGuestList);
 
     </script>
+<div id="qrCheckInModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="qrCheckInTitle">
+<div class="w-full max-w-md rounded-xl border border-amber-400/40 bg-gray-950 p-5 shadow-2xl">
+<div class="flex items-center justify-between gap-3 mb-4"><h3 id="qrCheckInTitle" class="text-sm font-bold uppercase tracking-widest text-amber-100">QR ticket check-in</h3><button type="button" onclick="closeQrCheckInModal()" class="text-gray-300 hover:text-white text-2xl" aria-label="Close">&times;</button></div>
+<div id="qrScannerStage"><p class="text-sm text-gray-300 mb-3">Point the camera at the guest's ticket QR code.</p><div id="qrScannerViewport" class="w-full overflow-hidden rounded-lg bg-black"></div><p id="qrScannerStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite">Starting camera…</p></div>
+<div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
+</div></div>
 </body>
 </html>
