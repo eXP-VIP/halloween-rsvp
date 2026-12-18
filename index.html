@@ -1292,7 +1292,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.035</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.036</p>
         </div>
     </footer>
 
@@ -2248,42 +2248,7 @@
                         const verifiedSettings = normalizePricingSettings(verifiedSnapshot.data());
                         if (JSON.stringify(verifiedSettings) !== JSON.stringify(intendedSettings)) {
                             pricingSettings = verifiedSettings;
-                            document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
-            renderReferralManagement();
-        });
-        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.codes.push({ code: '', label: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
-            renderReferralManagement();
-        });
-        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
-            const card = event.target.closest('[data-referral-type]');
-            if (!card) return;
-            const field = event.target.dataset.field;
-            if (field === 'overrideEnabled') {
-                const price = card.querySelector('[data-field="overridePrice"]');
-                if (price) price.disabled = !event.target.checked;
-            }
-            if (field === 'discountEligible' || field === 'overrideEnabled') return;
-            void savePricingSettings();
-        });
-        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
-            const button = event.target.closest('[data-remove-referral]');
-            if (!button) return;
-            const card = button.closest('[data-referral-type]');
-            const type = card.dataset.referralType;
-            const index = Number(card.dataset.referralIndex);
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig[type === 'vip' ? 'vipReferrers' : 'codes'].splice(index, 1);
-            renderReferralManagement();
-            void savePricingSettings();
-        });
-        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
-            if (event.target.dataset.field === 'discountEligible' || event.target.dataset.field === 'overrideEnabled') void savePricingSettings();
-        });
-        renderPricingForm();
+                            updateExtraDrinkForecastDisplay();
                             updateExtraDrinkForecastDisplay();
                             const error = new Error('The server returned different pricing values after saving. The form has been reset to the server values.');
                             error.code = 'pricing/verification-mismatch';
@@ -2333,6 +2298,46 @@
                 }
             }
         }
+
+        // Referral controls must be wired once at page initialization, not from inside the
+        // save-verification error branch. This ensures edits (including clearing optional
+        // fields such as WhatsApp) are collected and persisted normally.
+        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.codes.push({ code: '', label: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            renderReferralManagement();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            const card = event.target.closest('[data-referral-type]');
+            if (!card) return;
+            const field = event.target.dataset.field;
+            if (field === 'overrideEnabled') {
+                const price = card.querySelector('[data-field="overridePrice"]');
+                if (price) price.disabled = !event.target.checked;
+            }
+            if (field === 'discountEligible' || field === 'overrideEnabled') return;
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
+            const button = event.target.closest('[data-remove-referral]');
+            if (!button) return;
+            const card = button.closest('[data-referral-type]');
+            const type = card.dataset.referralType;
+            const index = Number(card.dataset.referralIndex);
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig[type === 'vip' ? 'vipReferrers' : 'codes'].splice(index, 1);
+            renderReferralManagement();
+            void savePricingSettings();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
+            if (event.target.dataset.field === 'discountEligible' || event.target.dataset.field === 'overrideEnabled') void savePricingSettings();
+        });
+
         ['officialInterNationsEvent','ticketDiscountedPrice','ticketFullPrice','ticketPhaseName',
          'basePriceBasics','basePricePaidMembers','basePriceFriends',
          'drinkModeBasics','drinkModePaidMembers','drinkModeFriends',
