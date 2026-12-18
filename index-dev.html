@@ -791,7 +791,7 @@
                         <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
-                    <div id="guestTicketActions" class="flex flex-col sm:flex-row gap-2 mt-3"><button type="button" id="downloadGuestTicketBtn" class="gold-btn flex-1 rounded-lg py-3 text-[10px] uppercase tracking-widest"><i class="fa-solid fa-file-pdf mr-2"></i>Download PDF ticket</button></div>
+                    <div id="guestTicketActions" class="flex flex-col sm:flex-row gap-2 mt-3"><button type="button" id="downloadGuestTicketImageBtn" class="gold-btn flex-1 rounded-lg py-3 text-[10px] uppercase tracking-widest"><i class="fa-solid fa-image mr-2"></i>Save ticket image</button><button type="button" id="downloadGuestTicketBtn" class="rounded-lg border border-amber-200/50 bg-white/5 px-4 py-3 text-[10px] uppercase tracking-widest text-amber-100 hover:bg-white/10"><i class="fa-solid fa-file-pdf mr-2"></i>Ticket PDF</button></div><p class="mt-2 text-center text-[10px] leading-relaxed text-gray-400">Save the image to your phone. Native Apple Wallet and Google Wallet passes require wallet-provider setup.</p>
 
                 </div>
                 <div class="flex flex-col items-center gap-4 mt-6">
@@ -1294,7 +1294,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.010</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.011</p>
         </div>
     </footer>
 
@@ -3026,7 +3026,181 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             else { qr.textContent = 'QR code unavailable. Refresh this page to retry.'; qr.className = 'text-red-700 text-xs p-4'; }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
-        /** Generate and download a one-page A4 PDF directly; no browser print dialog. */
+        /** Build one high-resolution wallet-proportion ticket image. QR payload remains the guest name only. */
+        function buildGuestTicketCanvas() {
+            const name = (document.getElementById('ticketGuestName')?.textContent || '').trim();
+            const amount = (document.getElementById('ticketAmountDue')?.textContent || '').trim();
+            const qrCanvas = document.querySelector('#guestTicketQr canvas');
+            const qrImage = document.querySelector('#guestTicketQr img');
+            const qrData = qrCanvas?.toDataURL('image/png') || qrImage?.src || '';
+            if (!name || !qrData) throw new Error('The ticket is not ready yet. Please wait for the QR code and try again.');
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 1400;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error('Your browser could not prepare the ticket image.');
+
+            const bg = ctx.createLinearGradient(0, 0, 900, 1400);
+            bg.addColorStop(0, '#10101b');
+            bg.addColorStop(.55, '#171329');
+            bg.addColorStop(1, '#101b2a');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 900, 1400);
+
+            ctx.strokeStyle = '#d9b86b';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.roundRect(24, 24, 852, 1352, 34);
+            ctx.stroke();
+
+            const glow = ctx.createRadialGradient(450, 160, 10, 450, 160, 520);
+            glow.addColorStop(0, 'rgba(190,130,220,.20)');
+            glow.addColorStop(1, 'rgba(190,130,220,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(25, 25, 850, 600);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#e8cf91';
+            ctx.font = '600 25px Arial, sans-serif';
+            ctx.letterSpacing = '6px';
+            ctx.fillText("NEW YEAR'S EVE  ·  MUNICH", 450, 105);
+            ctx.fillStyle = '#fff0c4';
+            ctx.font = 'bold 51px Georgia, serif';
+            ctx.letterSpacing = '1px';
+            ctx.fillText('THE GRAND COUNTDOWN', 450, 190);
+            ctx.font = 'bold 74px Georgia, serif';
+            ctx.fillStyle = '#e8cf91';
+            ctx.fillText('2027', 450, 275);
+
+            ctx.strokeStyle = 'rgba(217,184,107,.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(100, 330);
+            ctx.lineTo(800, 330);
+            ctx.stroke();
+
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 23px Arial, sans-serif';
+            ctx.letterSpacing = '5px';
+            ctx.fillText('ADMIT ONE', 450, 395);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '48px Georgia, serif';
+            ctx.letterSpacing = '0px';
+            const words = name.split(/\s+/);
+            const nameLines = [];
+            let line = '';
+            words.forEach(word => {
+                const candidate = line ? line + ' ' + word : word;
+                if (ctx.measureText(candidate).width > 720 && line) {
+                    nameLines.push(line);
+                    line = word;
+                } else line = candidate;
+            });
+            if (line) nameLines.push(line);
+            const visibleNameLines = nameLines.slice(0, 2);
+            visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, 485 + index * 62));
+
+            ctx.strokeStyle = 'rgba(217,184,107,.38)';
+            ctx.beginPath();
+            ctx.moveTo(100, 625);
+            ctx.lineTo(800, 625);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 20px Arial, sans-serif';
+            ctx.letterSpacing = '4px';
+            ctx.fillText('DATE', 105, 690);
+            ctx.fillText('TIME', 490, 690);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('31 DEC 2026', 105, 738);
+            ctx.fillText('21:00 – 04:00', 490, 738);
+
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 20px Arial, sans-serif';
+            ctx.letterSpacing = '4px';
+            ctx.fillText('VENUE', 105, 815);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('Steigenberger Hotel München', 105, 865);
+            ctx.font = '25px Arial, sans-serif';
+            ctx.fillStyle = '#d7d2ca';
+            ctx.fillText('Berliner Straße 85 · 80805 München', 105, 910);
+
+            ctx.strokeStyle = 'rgba(217,184,107,.38)';
+            ctx.beginPath();
+            ctx.moveTo(100, 960);
+            ctx.lineTo(800, 960);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 18px Arial, sans-serif';
+            ctx.letterSpacing = '3px';
+            ctx.fillText('PAY IN CASH AT THE ENTRANCE', 105, 1015);
+            ctx.fillStyle = '#f0d48a';
+            ctx.font = 'bold 56px Georgia, serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText(amount, 105, 1085);
+            ctx.fillStyle = '#aaa6a0';
+            ctx.font = '600 18px Arial, sans-serif';
+            ctx.letterSpacing = '3px';
+            ctx.fillText('DRESS CODE', 540, 1015);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '30px Arial, sans-serif';
+            ctx.letterSpacing = '0px';
+            ctx.fillText('Gala Chic', 540, 1065);
+
+            const qr = new Image();
+            return new Promise((resolve, reject) => {
+                qr.onload = () => {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.roundRect(280, 1120, 340, 230, 18);
+                    ctx.fill();
+                    const size = 190;
+                    ctx.drawImage(qr, 355, 1135, size, size);
+                    ctx.fillStyle = '#222222';
+                    ctx.textAlign = 'center';
+                    ctx.font = 'bold 16px Arial, sans-serif';
+                    ctx.letterSpacing = '3px';
+                    ctx.fillText('SCAN AT CHECK-IN', 450, 1340);
+                    resolve({canvas, name});
+                };
+                qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
+                qr.src = qrData;
+            });
+        }
+
+        function safeTicketFilename(name) {
+            return name.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'Guest';
+        }
+
+        async function downloadGuestTicketImage() {
+            const button = document.getElementById('downloadGuestTicketImageBtn');
+            const originalLabel = button?.innerHTML;
+            if (button) { button.disabled = true; button.textContent = 'PREPARING IMAGE…'; }
+            try {
+                const {canvas, name} = await buildGuestTicketCanvas();
+                const link = document.createElement('a');
+                link.download = 'Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            } catch (error) {
+                console.error('Ticket image generation failed:', error);
+                alert(error.message || 'The ticket image could not be generated.');
+            } finally {
+                if (button) { button.disabled = false; button.innerHTML = originalLabel || 'Save ticket image'; }
+            }
+        }
+
+        /** Download a print-ready PDF at the ticket's physical size, not on an A4 sheet. */
         let ticketPdfLibraryPromise = null;
         function loadTicketPdfLibrary() {
             if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
@@ -3046,101 +3220,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         async function downloadGuestTicketPdf() {
             const button = document.getElementById('downloadGuestTicketBtn');
-            const name = (document.getElementById('ticketGuestName')?.textContent || '').trim();
-            const amount = (document.getElementById('ticketAmountDue')?.textContent || '').trim();
-            const qrCanvas = document.querySelector('#guestTicketQr canvas');
-            const qrImage = document.querySelector('#guestTicketQr img');
-            const qrData = qrCanvas?.toDataURL('image/png') || qrImage?.src || '';
-            if (!name || !qrData) {
-                alert('The ticket is not ready yet. Please wait for the QR code and try again.');
-                return;
-            }
-
             const originalLabel = button?.innerHTML;
-            if (button) {
-                button.disabled = true;
-                button.textContent = 'GENERATING PDF…';
-            }
+            if (button) { button.disabled = true; button.textContent = 'GENERATING PDF…'; }
             try {
+                const {canvas, name} = await buildGuestTicketCanvas();
                 const jsPDF = await loadTicketPdfLibrary();
-                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:'a4', compress:true});
-                const x = 10, y = 10, w = 190, h = 95;
-                pdf.setFillColor(16, 16, 27);
-                pdf.roundedRect(x, y, w, h, 3, 3, 'F');
-                pdf.setDrawColor(201, 168, 93);
-                pdf.setLineWidth(0.6);
-                pdf.roundedRect(x, y, w, h, 3, 3, 'S');
-
-                pdf.setTextColor(232, 207, 145);
-                pdf.setFont('helvetica', 'normal');
-                pdf.setFontSize(8);
-                pdf.text("NEW YEAR'S EVE · MUNICH", x + 8, y + 9);
-                pdf.setTextColor(255, 240, 196);
-                pdf.setFont('times', 'bold');
-                pdf.setFontSize(17);
-                pdf.text('THE GRAND COUNTDOWN 2027', x + 8, y + 17);
-                pdf.setDrawColor(110, 91, 60);
-                pdf.setLineWidth(0.25);
-                pdf.line(x + 8, y + 21, x + w - 8, y + 21);
-
-                pdf.setTextColor(255, 255, 255);
-                pdf.setFont('times', 'normal');
-                pdf.setFontSize(20);
-                const guestLines = pdf.splitTextToSize(name, 125);
-                pdf.text(guestLines.slice(0, 2), x + 8, y + 32);
-
-                const detailY = y + 48;
-                pdf.setTextColor(198, 189, 169);
-                pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(6.5);
-                pdf.text('DATE', x + 8, detailY);
-                pdf.text('TIME', x + 65, detailY);
-                pdf.text('VENUE', x + 8, detailY + 13);
-                pdf.setTextColor(255, 255, 255);
-                pdf.setFont('helvetica', 'normal');
-                pdf.setFontSize(9);
-                pdf.text('31 Dec 2026', x + 8, detailY + 5);
-                pdf.text('21:00 – 04:00', x + 65, detailY + 5);
-                pdf.text('Steigenberger Hotel München', x + 8, detailY + 18);
-                pdf.setFontSize(8);
-                pdf.text('Berliner Straße 85 · 80805 München', x + 8, detailY + 24);
-
-                pdf.setDrawColor(110, 91, 60);
-                pdf.line(x + 8, y + 79, x + w - 8, y + 79);
-                pdf.setTextColor(198, 189, 169);
-                pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(6.5);
-                pdf.text('PAY IN CASH AT THE ENTRANCE', x + 8, y + 86);
-                pdf.setTextColor(240, 212, 138);
-                pdf.setFont('times', 'bold');
-                pdf.setFontSize(17);
-                pdf.text(amount, x + 8, y + 93);
-                pdf.setTextColor(255, 255, 255);
-                pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(7);
-                pdf.text('DRESS CODE', x + 92, y + 86);
-                pdf.setFont('helvetica', 'normal');
-                pdf.setFontSize(9);
-                pdf.text('Gala Chic', x + 92, y + 92);
-
-                pdf.addImage(qrData, 'PNG', x + w - 39, y + 57, 29, 29, undefined, 'FAST');
-                pdf.setTextColor(45, 45, 45);
-                pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(5.5);
-                pdf.text('SCAN AT CHECK-IN', x + w - 39, y + 89, {align:'center'});
-
-                const safeName = name.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'Guest';
-                pdf.save('Grand-Countdown-2027-Ticket-' + safeName + '.pdf');
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[63,98], compress:true});
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 63, 98, undefined, 'FAST');
+                pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
             } catch (error) {
                 console.error('Ticket PDF generation failed:', error);
-                alert('The PDF could not be generated. Please check your internet connection and try again.');
+                alert(error.message || 'The PDF could not be generated. Please try again.');
             } finally {
-                if (button) {
-                    button.disabled = false;
-                    button.innerHTML = originalLabel || 'Download PDF ticket';
-                }
+                if (button) { button.disabled = false; button.innerHTML = originalLabel || 'Ticket PDF'; }
             }
         }
+
+        document.getElementById('downloadGuestTicketImageBtn')?.addEventListener('click', downloadGuestTicketImage);
         document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', downloadGuestTicketPdf);
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
