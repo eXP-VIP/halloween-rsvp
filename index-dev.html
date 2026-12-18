@@ -802,7 +802,7 @@
                 </div>
                 <div class="flex flex-col items-center gap-4 mt-6">
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border border-amber-200/30 bg-black/55 p-5 sm:p-6 text-left shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
-                        <div class="text-center">
+                        <div id="postRegistrationWhatsApp" class="text-center">
                             <p class="text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-brands fa-whatsapp mr-2"></i>Stay in the loop</p>
                             <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Party reminders &amp; future invitations</h3>
                             <p class="text-sm text-gray-200 leading-relaxed">Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.</p>
@@ -3271,7 +3271,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 name: fullName,
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
-                invitedBy: referralInviter || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : '')),
                 referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
                 invitationCode: invitationCode || '',
                 registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
@@ -3314,6 +3314,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
+                // The WhatsApp community invitation is a benefit for personal VIP invitees only.
+                document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !Boolean(referralInviter));
                 document.body.classList.add('confirmation-mode');
                 form.reset();
                 form.classList.add('hidden');
