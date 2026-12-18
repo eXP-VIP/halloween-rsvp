@@ -1283,13 +1283,16 @@
     </main>
 
     <footer class="relative z-10 text-center px-4 py-7 border-t border-gold/20 bg-black/45 text-xs text-gray-300">
+        <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
+            <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> <span id="whatsapp-contact-label">Questions? Contact the event team on WhatsApp</span></a>
+        </div>
         <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
         <p class="mt-1">Steigenberger Hotel München</p>
         <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.034</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.035</p>
         </div>
     </footer>
 
@@ -3040,6 +3043,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
+
+            const contactSection = document.getElementById('whatsapp-contact');
+            const contactLink = document.getElementById('whatsapp-contact-link');
+            const contactLabel = document.getElementById('whatsapp-contact-label');
+            const selectedReferral = activeVipConfig || activeCodeConfig;
+            const organiserWhatsapp = String(selectedReferral?.whatsapp || '').replace(/[^0-9]/g, '');
+            const contactPerson = String(activeVipConfig?.displayName || activeCodeConfig?.label || activeVipConfig?.name || '').trim();
+            if (contactSection && contactLink && contactLabel && hasValidInvitationOffer && organiserWhatsapp) {
+                contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+                contactLabel.textContent = 'Questions? Contact ' + (contactPerson || 'the event team') + ' on WhatsApp';
+                contactSection.classList.remove('hidden');
+            } else {
+                contactSection?.classList.add('hidden');
+                if (contactLink) contactLink.removeAttribute('href');
+            }
 
             const vipOffer = document.getElementById('vipPriceOffer');
             const heroLink = document.getElementById('heroRsvpLink');
