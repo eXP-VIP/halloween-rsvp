@@ -1292,7 +1292,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.037</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.18.038</p>
         </div>
     </footer>
 
@@ -1711,8 +1711,8 @@
             },
             referralConfig: {
                 vipReferrers: [
-                    { name: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
-                    { name: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                    { name: 'Ari', whatsappDisplayName: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { name: 'Tanya', whatsappDisplayName: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
                 ],
                 codes: [
                     { code: 'INTERNATIONS', label: 'InterNations', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
@@ -1730,6 +1730,7 @@
             };
             const vipReferrers = (Array.isArray(raw.vipReferrers) ? raw.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
                 name: String(item.name || '').trim().slice(0, 100),
+                whatsappDisplayName: String(item.whatsappDisplayName || '').trim().slice(0, 60),
                 discountEligible: item.discountEligible !== false,
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
@@ -2079,7 +2080,7 @@
                 return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                     '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
-                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    (vip ? '<div><label class="form-label">WhatsApp display name</label><input data-field="whatsappDisplayName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappDisplayName || '') + '" placeholder="Defaults to VIP name"></div>' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
                     '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
                     '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
                     '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
@@ -2104,7 +2105,10 @@
                     overridePrice: Number(value('overridePrice') || 0),
                     whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20)
                 };
-                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
+                if (type === 'vip') {
+                    item.name = value('name').trim().slice(0, 100);
+                    item.whatsappDisplayName = value('whatsappDisplayName').trim().slice(0, 60);
+                }
                 else {
                     item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
                     item.label = value('label').trim().slice(0, 60);
@@ -2304,7 +2308,7 @@
         // fields such as WhatsApp) are collected and persisted normally.
         document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
             pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
+            pricingSettings.referralConfig.vipReferrers.push({ name: '', whatsappDisplayName: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
             renderReferralManagement();
         });
         document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
@@ -3057,7 +3061,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const contactPerson = String(activeVipConfig?.displayName || activeCodeConfig?.label || activeVipConfig?.name || '').trim();
             if (contactSection && contactLink && contactLabel && hasValidInvitationOffer && organiserWhatsapp) {
                 contactLink.href = 'https://wa.me/' + organiserWhatsapp;
-                contactLabel.textContent = 'Contact ' + (contactPerson || 'the event team');
+                contactLabel.textContent = 'Any questions? Contact ' + (contactPerson || 'the event team');
                 contactSection.classList.remove('hidden');
             } else {
                 contactSection?.classList.add('hidden');
