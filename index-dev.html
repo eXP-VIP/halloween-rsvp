@@ -1299,7 +1299,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.018</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.019</p>
         </div>
     </footer>
 
@@ -2883,56 +2883,30 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const errorMessage = document.getElementById('errorMessage');
         let lastSubmittedGuest = null;
 
-        // Invitation links support ?vip=Name for personal VIP passes and recognised ?code= values.
-        // Add future promotional codes to INVITATION_CODE_LABELS below. Hash variants remain supported.
-        // Legacy ref/invitedBy links remain supported for previously distributed invitations.
-        function decodeInvitationValue(value) {
-            try { return decodeURIComponent(String(value || '').replace(/\\+/g, ' ')); }
-            catch (_) { return String(value || ''); }
-        }
-
-        function getInvitationContext() {
-            const query = new URLSearchParams(window.location.search);
-            const hash = new URLSearchParams(window.location.hash.slice(1));
-            const getFirst = (params, keys) => {
-                for (const key of keys) {
-                    const value = params.get(key);
-                    if (value) return value;
-                }
-                return '';
-            };
-
-            let vip = getFirst(query, ['vip', 'invite', 'ref', 'invitedBy']);
-            let code = getFirst(query, ['code']);
-            if (!vip && !code) {
-                vip = getFirst(hash, ['vip', 'invite', 'ref', 'invitedBy']);
-                code = getFirst(hash, ['code']);
-            }
-            // Retain support for legacy bare-name links.
-            if (!vip && !code) {
-                const rawQuery = window.location.search.slice(1).trim();
-                const rawHash = window.location.hash.slice(1).trim();
-                if (rawQuery && !rawQuery.includes('=')) vip = decodeInvitationValue(rawQuery);
-                else if (rawHash && !rawHash.includes('=')) vip = decodeInvitationValue(rawHash);
-            }
-
-            return {
-                vip: sanitizeGuestDisplayName(vip).normalize('NFKC').slice(0, 100),
-                code: String(code || '').trim().toUpperCase().slice(0, 20)
-            };
-        }
-
-        const invitationContext = getInvitationContext();
-        // Any named VIP referrer is retained for attribution, but only approved referrers receive the discount.
-        const referralInviter = invitationContext.vip;
+        // Only explicitly approved VIP names and invitation codes activate a referral offer.
+        // Any malformed, unknown or incomplete referral URL is cleaned back to this page's home URL.
         const APPROVED_DISCOUNT_VIP_REFERRERS = new Set(['ARI', 'TANYA']);
-        const hasApprovedVipReferrer = APPROVED_DISCOUNT_VIP_REFERRERS.has(referralInviter.normalize('NFKC').trim().toUpperCase());
-        // Only explicitly listed codes are recognised. Unknown code parameters are ignored.
         const INVITATION_CODE_CONFIG = {
-            IN: { label: 'InterNations', whatsapp: '4917681117359' },
             INTERNATIONS: { label: 'InterNations', whatsapp: '4917681117359' },
             MEETHUB: { label: 'MeetHub' }
         };
+        const invitationParams = new URLSearchParams(window.location.search);
+        const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || '').normalize('NFKC').trim().slice(0, 100);
+        const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
+        const validVip = APPROVED_DISCOUNT_VIP_REFERRERS.has(requestedVip.toUpperCase());
+        const validCode = Boolean(INVITATION_CODE_CONFIG[requestedCode]);
+        const hasValidReferralParameter = validVip || validCode;
+
+        if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+            window.location.replace(window.location.pathname);
+        }
+
+        const invitationContext = {
+            vip: validVip ? requestedVip : '',
+            code: validCode ? requestedCode : ''
+        };
+        const referralInviter = invitationContext.vip;
+        const hasApprovedVipReferrer = validVip;
         const requestedInvitationCode = invitationContext.code;
         const invitationCodeConfig = INVITATION_CODE_CONFIG[requestedInvitationCode] || null;
         const invitationCode = invitationCodeConfig ? requestedInvitationCode : '';
