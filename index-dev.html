@@ -1306,7 +1306,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> 21:00 – Friday, 1 January 2027 <span class="text-gold">·</span> 04:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.023</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.18.024</p>
         </div>
     </footer>
 
@@ -2080,6 +2080,7 @@
 
         /** Render editable VIP and code rows in the admin panel. */
         function renderReferralManagement() {
+            const escapeReferralText = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
             const vipHost = document.getElementById('vipReferrerRows');
             const codeHost = document.getElementById('referralCodeRows');
             if (!vipHost || !codeHost) return;
@@ -2091,15 +2092,15 @@
                 const label = vip ? '' : (item.label || '');
                 return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
-                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeHtml(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
-                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeHtml(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
+                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
                     '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
                     '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
                     '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
                     '</div>' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
                     '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
-                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeHtml(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
+                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
                     '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
             };
             vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
@@ -2262,10 +2263,12 @@
                         if (JSON.stringify(verifiedSettings) !== JSON.stringify(intendedSettings)) {
                             pricingSettings = verifiedSettings;
                             document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
             pricingSettings.referralConfig.vipReferrers.push({ name: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
             renderReferralManagement();
         });
         document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
             pricingSettings.referralConfig.codes.push({ code: '', label: '', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' });
             renderReferralManagement();
         });
@@ -2286,6 +2289,7 @@
             const card = button.closest('[data-referral-type]');
             const type = card.dataset.referralType;
             const index = Number(card.dataset.referralIndex);
+            pricingSettings.referralConfig = collectReferralManagement();
             pricingSettings.referralConfig[type === 'vip' ? 'vipReferrers' : 'codes'].splice(index, 1);
             renderReferralManagement();
             void savePricingSettings();
@@ -3115,12 +3119,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
                 const phaseLabel = document.querySelector('#walkInPrice p');
                 const vipPhaseLabel = document.getElementById('vipPriceLabel');
-                if (vipPrice) vipPrice.textContent = '€' + settings.ticketPricing.discountedPrice.toLocaleString('de-DE');
+                const selectedReferral = activeVipConfig || activeCodeConfig;
+                const referralOfferPrice = selectedReferral?.overrideEnabled
+                    ? Number(selectedReferral.overridePrice)
+                    : selectedReferral?.discountEligible
+                        ? settings.ticketPricing.discountedPrice
+                        : settings.ticketPricing.fullPrice;
+                if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
                 if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase();
                 if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase() + (referralInviter ? ' VIP' : ' VIP CODE');
                 const priceLockup = document.getElementById('priceLockup');
-                if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + settings.ticketPricing.discountedPrice + ' with a valid VIP invitation or code.');
+                if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
                 console.error('Public ticket pricing could not be loaded:', error);
                 const errorMessage = document.getElementById('errorMessage');
@@ -3423,7 +3433,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 guest.amountDue = registrationPrice;
                 guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
-                guest.pricePhase = referralOverride ? (livePricing.ticketPricing.phaseName + ' · Referral override') : livePricing.ticketPricing.phaseName;
+                guest.pricePhase = livePricing.ticketPricing.phaseName;
                 guest.priceType = referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
