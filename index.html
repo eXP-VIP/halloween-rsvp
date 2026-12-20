@@ -713,6 +713,92 @@
         html[dir="rtl"] .hero-copy, html[dir="rtl"] #rsvp-section { text-align: center; }
         html[dir="rtl"] .benefit-card { direction: rtl; }
 </style>
+    <script>
+    /* Developer-only deployment watcher. Enable once with ?devwatch=1. */
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('devwatch') === '1') {
+            document.cookie = 'partybag_devwatch=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+            params.delete('devwatch');
+            const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+        } else if (params.get('devwatch') === '0') {
+            document.cookie = 'partybag_devwatch=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+            params.delete('devwatch');
+            const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+        }
+
+        const isEnabled = document.cookie.split(';').some(part => part.trim() === 'partybag_devwatch=1');
+        if (!isEnabled) return;
+
+        const isDev = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
+        const fileName = isDev ? 'index-dev.html' : 'index.html';
+        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
+        const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
+        const status = document.createElement('div');
+        status.id = 'partybag-dev-watch-status';
+        status.textContent = 'DEV WATCH · checking deployment…';
+        status.style.cssText = 'position:fixed;right:10px;bottom:8px;z-index:2147483647;font:10px/1.4 Arial,sans-serif;letter-spacing:.04em;opacity:.72;pointer-events:none;';
+        document.addEventListener('DOMContentLoaded', () => document.body.appendChild(status));
+
+        const extractVersion = html => {
+            const match = html.match(/(?:LIVE|DEV)\s+BUILD\s*[·|]\s*([^<\r\n]+)/i);
+            return match ? match[1].trim() : null;
+        };
+        const currentLabel = document.querySelector('.build-version-label')?.textContent || '';
+        const currentVersion = extractVersion(currentLabel);
+        let checking = false;
+
+        async function checkDeployment() {
+            if (checking) return;
+            checking = true;
+            try {
+                const cacheKey = Date.now();
+                const sourceResponse = await fetch(sourceUrl + '?_watch=' + cacheKey, { cache: 'no-store' });
+                if (!sourceResponse.ok) throw new Error('Source check returned ' + sourceResponse.status);
+                const sourceVersion = extractVersion(await sourceResponse.text());
+                if (!sourceVersion) throw new Error('Source build identifier not found');
+
+                if (sourceVersion === currentVersion) {
+                    status.textContent = 'DEV WATCH · up to date (' + currentVersion + ')';
+                    return;
+                }
+
+                status.textContent = 'DEV WATCH · update committed; waiting for deployment…';
+                const publishedResponse = await fetch(publishedUrl + (publishedUrl.includes('?') ? '&' : '?') + '_watch=' + Date.now(), { cache: 'no-store' });
+                if (!publishedResponse.ok) throw new Error('Published page check returned ' + publishedResponse.status);
+                const publishedVersion = extractVersion(await publishedResponse.text());
+
+                if (publishedVersion === sourceVersion) {
+                    status.textContent = 'DEV WATCH · update ready; refreshing…';
+                    const refreshUrl = new URL(window.location.href);
+                    refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
+                    window.location.replace(refreshUrl.href);
+                    return;
+                }
+                status.textContent = 'DEV WATCH · deployment not ready; checking again…';
+            } catch (error) {
+                status.textContent = 'DEV WATCH · version check unavailable; retrying…';
+            } finally {
+                checking = false;
+            }
+        }
+
+        const refreshParam = new URLSearchParams(window.location.search);
+        if (refreshParam.has('_partybag_refresh')) {
+            refreshParam.delete('_partybag_refresh');
+            const cleanUrl = window.location.pathname + (refreshParam.toString() ? '?' + refreshParam.toString() : '') + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkDeployment();
+            window.setInterval(checkDeployment, 20000);
+        });
+    })();
+    </script>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -1392,7 +1478,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.20.017</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">LIVE BUILD · 2026.12.21.001</p>
         </div>
     </footer>
 
