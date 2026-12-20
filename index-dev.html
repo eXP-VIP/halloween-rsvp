@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
+    <meta name="app-build-version" content="2026.12.21.002">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -49,9 +50,6 @@
             --obsidian: #08080a;
         }
         /* Hover or keyboard focus enlarges the tiny build label so staff can read the exact deployed version. */
-        .build-version-label { display: block; width: fit-content; margin-left: auto; margin-right: auto; transform-origin: top center; transition: transform 160ms ease, color 160ms ease; }
-        .build-version-label:hover, .build-version-label:focus-visible { transform: scale(1.8); color: #f3e5ab; position: relative; z-index: 20; }
-        @media (prefers-reduced-motion: reduce) { .build-version-label { transition: none; } }
         /* Base document typography and overflow behavior. */
         body {
             background-color: var(--obsidian);
@@ -714,89 +712,116 @@
         html[dir="rtl"] .benefit-card { direction: rtl; }
 </style>
     <script>
-    /* Developer-only deployment watcher. Enable once with ?devwatch=1. */
+    /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
         const params = new URLSearchParams(window.location.search);
-        if (params.get('devwatch') === '1') {
-            document.cookie = 'partybag_devwatch=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+        const cookieName = 'partybag_devwatch';
+        const cookieEnabled = () => document.cookie.split(';').some(part => part.trim() === cookieName + '=1');
+        const cleanUrl = () => {
             params.delete('devwatch');
-            const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
-            window.history.replaceState({}, document.title, cleanUrl);
-        } else if (params.get('devwatch') === '0') {
-            document.cookie = 'partybag_devwatch=; Max-Age=0; Path=/; SameSite=Lax; Secure';
-            params.delete('devwatch');
-            const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
-            window.history.replaceState({}, document.title, cleanUrl);
-        }
+            const query = params.toString();
+            window.history.replaceState({}, document.title, window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+        };
 
-        const isEnabled = document.cookie.split(';').some(part => part.trim() === 'partybag_devwatch=1');
-        if (!isEnabled) return;
+        if (params.get('devwatch') === '1') {
+            document.cookie = cookieName + '=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+            cleanUrl();
+        } else if (params.get('devwatch') === '0') {
+            document.cookie = cookieName + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+            cleanUrl();
+        }
 
         const isDev = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
         const fileName = isDev ? 'index-dev.html' : 'index.html';
         const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
         const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
-        const status = document.createElement('div');
-        status.id = 'partybag-dev-watch-status';
-        status.textContent = 'DEV WATCH · checking deployment…';
-        status.style.cssText = 'position:fixed;right:10px;bottom:8px;z-index:2147483647;font:10px/1.4 Arial,sans-serif;letter-spacing:.04em;opacity:.72;pointer-events:none;';
-        document.addEventListener('DOMContentLoaded', () => document.body.appendChild(status));
-
-        const extractVersion = html => {
-            const match = html.match(/(?:LIVE|DEV)\s+BUILD\s*[·|]\s*([^<\r\n]+)/i);
-            return match ? match[1].trim() : null;
-        };
-        let currentVersion = null;
+        let status = null;
+        let pollTimer = null;
         let checking = false;
+        let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || '';
+
+        function ensureStatus() {
+            if (status && status.isConnected) return;
+            status = document.createElement('div');
+            status.id = 'partybag-dev-watch-status';
+            status.textContent = 'DEV WATCH · checking deployment…';
+            status.style.cssText = 'position:fixed;right:10px;bottom:8px;z-index:2147483647;font:10px/1.4 Arial,sans-serif;letter-spacing:.04em;opacity:.72;pointer-events:none;';
+            document.body.appendChild(status);
+        }
+
+        function extractVersion(html) {
+            const match = html.match(/<meta\\s+name=["']app-build-version["']\\s+content=["']([^"']+)["']/i);
+            return match ? match[1].trim() : null;
+        }
+
+        function setStatus(message) {
+            if (status) status.textContent = message;
+            const adminStatus = document.getElementById('devWatchPreferenceStatus');
+            if (adminStatus) adminStatus.textContent = message.replace(/^DEV WATCH · /, '');
+        }
 
         async function checkDeployment() {
-            if (checking) return;
+            if (checking || !cookieEnabled()) return;
             checking = true;
             try {
-                const cacheKey = Date.now();
-                const sourceResponse = await fetch(sourceUrl + '?_watch=' + cacheKey, { cache: 'no-store' });
+                const sourceResponse = await fetch(sourceUrl + '?_watch=' + Date.now(), { cache: 'no-store' });
                 if (!sourceResponse.ok) throw new Error('Source check returned ' + sourceResponse.status);
                 const sourceVersion = extractVersion(await sourceResponse.text());
                 if (!sourceVersion) throw new Error('Source build identifier not found');
 
                 if (sourceVersion === currentVersion) {
-                    status.textContent = 'DEV WATCH · up to date (' + currentVersion + ')';
+                    setStatus('DEV WATCH · up to date (' + currentVersion + ')');
                     return;
                 }
 
-                status.textContent = 'DEV WATCH · update committed; waiting for deployment…';
-                const publishedResponse = await fetch(publishedUrl + (publishedUrl.includes('?') ? '&' : '?') + '_watch=' + Date.now(), { cache: 'no-store' });
+                setStatus('DEV WATCH · update committed; waiting for deployment…');
+                const publishedResponse = await fetch(publishedUrl + '?_watch=' + Date.now(), { cache: 'no-store' });
                 if (!publishedResponse.ok) throw new Error('Published page check returned ' + publishedResponse.status);
                 const publishedVersion = extractVersion(await publishedResponse.text());
 
                 if (publishedVersion === sourceVersion) {
-                    status.textContent = 'DEV WATCH · update ready; refreshing…';
+                    setStatus('DEV WATCH · update ready; refreshing…');
                     const refreshUrl = new URL(window.location.href);
                     refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                     window.location.replace(refreshUrl.href);
                     return;
                 }
-                status.textContent = 'DEV WATCH · deployment not ready; checking again…';
+                setStatus('DEV WATCH · deployment not ready; checking again…');
             } catch (error) {
-                status.textContent = 'DEV WATCH · version check unavailable; retrying…';
+                setStatus('DEV WATCH · version check unavailable; retrying…');
             } finally {
                 checking = false;
             }
         }
 
+        window.isPartybagDevWatchEnabled = cookieEnabled;
+        window.setPartybagDevWatch = function (enabled) {
+            document.cookie = cookieName + '=' + (enabled ? '1; Max-Age=31536000' : '; Max-Age=0') + '; Path=/; SameSite=Lax; Secure';
+            const toggle = document.getElementById('devWatchEnabled');
+            if (toggle) toggle.checked = Boolean(enabled);
+            if (enabled) {
+                ensureStatus();
+                setStatus('DEV WATCH · checking deployment…');
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 20000);
+                checkDeployment();
+            } else {
+                if (pollTimer) window.clearInterval(pollTimer);
+                pollTimer = null;
+                if (status) status.remove();
+                status = null;
+                const adminStatus = document.getElementById('devWatchPreferenceStatus');
+                if (adminStatus) adminStatus.textContent = 'Deployment watcher is off in this browser.';
+            }
+        };
+
         const refreshParam = new URLSearchParams(window.location.search);
         if (refreshParam.has('_partybag_refresh')) {
             refreshParam.delete('_partybag_refresh');
-            const cleanUrl = window.location.pathname + (refreshParam.toString() ? '?' + refreshParam.toString() : '') + window.location.hash;
-            window.history.replaceState({}, document.title, cleanUrl);
+            window.history.replaceState({}, document.title, window.location.pathname + (refreshParam.toString() ? '?' + refreshParam.toString() : '') + window.location.hash);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            document.body.appendChild(status);
-            const currentLabel = document.querySelector('.build-version-label')?.textContent || '';
-            currentVersion = extractVersion(currentLabel);
-            checkDeployment();
-            window.setInterval(checkDeployment, 20000);
+            if (cookieEnabled()) window.setPartybagDevWatch(true);
         });
     })();
     </script>
@@ -1377,6 +1402,14 @@
                     </section>
                     </div>
                     <div id="eventSettingsPage" class="hidden">
+                        <section id="developerWatcherPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4 hidden" aria-labelledby="developerWatcherHeading">
+                            <h4 id="developerWatcherHeading" class="text-xs uppercase tracking-wider text-amber-100 mb-2">Developer deployment watcher</h4>
+                            <label class="flex items-start gap-3 text-sm text-gray-100">
+                                <input id="devWatchEnabled" type="checkbox" class="mt-1 accent-amber-300" onchange="window.setPartybagDevWatch(this.checked)">
+                                <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub and GitHub Pages every 20 seconds. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
+                            </label>
+                            <p id="devWatchPreferenceStatus" class="text-xs text-gray-300 mt-2" role="status" aria-live="polite">Deployment watcher is off in this browser.</p>
+                        </section>
                         <section id="adminPricingPanel" class="staff-panel">
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
@@ -1480,7 +1513,6 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.21.001</p>
         </div>
     </footer>
 
@@ -3777,6 +3809,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             show('adminViewportMode', true);
             updateAdminViewportMode();
             show('adminPricingPanel', role === 'admin');
+             show('developerWatcherPanel', role === 'admin');
+             const devWatchToggle = document.getElementById('devWatchEnabled');
+             if (devWatchToggle) devWatchToggle.checked = Boolean(window.isPartybagDevWatchEnabled && window.isPartybagDevWatchEnabled());
+             const devWatchStatus = document.getElementById('devWatchPreferenceStatus');
+             if (devWatchStatus) devWatchStatus.textContent = devWatchToggle && devWatchToggle.checked ? 'Deployment watcher is enabled in this browser.' : 'Deployment watcher is off in this browser.';
             show('extraDrinkEstimateSection', role === 'admin');
             show('extraDrinkAdminControls', role === 'admin');
             show('internationsImportPanel', role === 'admin');
