@@ -1379,7 +1379,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.004</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.005</p>
         </div>
     </footer>
 
@@ -6643,15 +6643,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     const setText = (selector, value, key) => {
       const node = document.querySelector(selector);
       if (!node) return;
+      // Avoid rewriting already translated nodes; this also makes DOM observation safe.
       if (key === "join" || key === "submit" || key === "download") {
+        if (node.textContent.trim() === value) return;
         const icon = node.querySelector("i");
         node.textContent = value + " ";
         if (icon) node.appendChild(icon);
       } else if (key === "preferImage") {
+        if (node.firstChild?.nodeType === Node.TEXT_NODE && node.firstChild.nodeValue.trim() === value) return;
         const button = node.querySelector("button");
         node.textContent = value + " ";
         if (button) node.appendChild(button);
-      } else node.textContent = value;
+      } else if (node.textContent !== value) node.textContent = value;
     };
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
@@ -6689,6 +6692,24 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     window.addEventListener("load", () => {
       requestAnimationFrame(() => applyLanguage(selectedLanguage));
     }, { once: true });
+
+    // Some public-page elements are populated or replaced asynchronously by the RSVP
+    // startup code. Re-translate whenever the public page DOM changes, rather than
+    // requiring the visitor to switch languages away and back again.
+    const publicContent = document.querySelector("main");
+    if (publicContent && document.getElementById("heroRsvpLink")) {
+      let translationRefreshQueued = false;
+      const translationObserver = new MutationObserver(() => {
+        if (translationRefreshQueued) return;
+        translationRefreshQueued = true;
+        queueMicrotask(() => {
+          translationRefreshQueued = false;
+          applyLanguage(selectedLanguage);
+        });
+      });
+      translationObserver.observe(publicContent, { childList: true, subtree: true });
+    }
+
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
 })();
