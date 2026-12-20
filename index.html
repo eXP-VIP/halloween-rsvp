@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.002">
+    <meta name="app-build-version" content="2026.12.21.003">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -733,24 +733,27 @@
 
         const isDev = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
         const fileName = isDev ? 'index-dev.html' : 'index.html';
-        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
+        const sourceUrls = [
+            'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName,
+            'https://cdn.jsdelivr.net/gh/eXP-VIP/halloween-rsvp@main/' + fileName
+        ];
         const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
         let status = null;
         let pollTimer = null;
         let checking = false;
         let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || '';
+        const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
         function ensureStatus() {
-            if (status && status.isConnected) return;
+            if (status) return;
             status = document.createElement('div');
-            status.id = 'partybag-dev-watch-status';
-            status.textContent = 'DEV WATCH · checking deployment…';
-            status.style.cssText = 'position:fixed;right:10px;bottom:8px;z-index:2147483647;font:10px/1.4 Arial,sans-serif;letter-spacing:.04em;opacity:.72;pointer-events:none;';
+            status.id = 'devWatchStatus';
+            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:rgba(0,0,0,.88);color:#ddd;text-align:center;font:11px system-ui;padding:4px 8px;pointer-events:none;';
             document.body.appendChild(status);
         }
 
         function extractVersion(html) {
-            const match = html.match(/<meta\s+name=["']app-build-version["']\s+content=["']([^"']+)["']/i);
+            const match = html.match(/<meta\\s+name=["']app-build-version["']\\s+content=["']([^"']+)["']/i);
             return match ? match[1].trim() : null;
         }
 
@@ -760,25 +763,58 @@
             if (adminStatus) adminStatus.textContent = message.replace(/^DEV WATCH · /, '');
         }
 
+        async function fetchText(url) {
+            const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return await response.text();
+        }
+
+        async function fetchSourceVersion() {
+            let lastError;
+            for (const sourceUrl of sourceUrls) {
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const html = await fetchText(sourceUrl + (sourceUrl.includes('?') ? '&' : '?') + '_watch=' + Date.now());
+                        const version = extractVersion(html);
+                        if (!version) throw new Error('Build identifier missing');
+                        return version;
+                    } catch (error) {
+                        lastError = error;
+                        if (attempt === 0) await sleep(900);
+                    }
+                }
+            }
+            throw lastError || new Error('Source unavailable');
+        }
+
+        async function fetchPublishedVersion() {
+            let lastError;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const html = await fetchText(publishedUrl + '?_watch=' + Date.now());
+                    const version = extractVersion(html);
+                    if (!version) throw new Error('Published build identifier missing');
+                    return version;
+                } catch (error) {
+                    lastError = error;
+                    if (attempt < 2) await sleep(1000 * (attempt + 1));
+                }
+            }
+            throw lastError || new Error('Published page unavailable');
+        }
+
         async function checkDeployment() {
             if (checking || !cookieEnabled()) return;
             checking = true;
             try {
-                const sourceResponse = await fetch(sourceUrl + '?_watch=' + Date.now(), { cache: 'no-store' });
-                if (!sourceResponse.ok) throw new Error('Source check returned ' + sourceResponse.status);
-                const sourceVersion = extractVersion(await sourceResponse.text());
-                if (!sourceVersion) throw new Error('Source build identifier not found');
-
+                const sourceVersion = await fetchSourceVersion();
                 if (sourceVersion === currentVersion) {
                     setStatus('DEV WATCH · up to date (' + currentVersion + ')');
                     return;
                 }
 
                 setStatus('DEV WATCH · update committed; waiting for deployment…');
-                const publishedResponse = await fetch(publishedUrl + '?_watch=' + Date.now(), { cache: 'no-store' });
-                if (!publishedResponse.ok) throw new Error('Published page check returned ' + publishedResponse.status);
-                const publishedVersion = extractVersion(await publishedResponse.text());
-
+                const publishedVersion = await fetchPublishedVersion();
                 if (publishedVersion === sourceVersion) {
                     setStatus('DEV WATCH · update ready; refreshing…');
                     const refreshUrl = new URL(window.location.href);
@@ -786,9 +822,10 @@
                     window.location.replace(refreshUrl.href);
                     return;
                 }
+
                 setStatus('DEV WATCH · deployment not ready; checking again…');
             } catch (error) {
-                setStatus('DEV WATCH · version check unavailable; retrying…');
+                setStatus('DEV WATCH · temporary connection issue; retrying automatically…');
             } finally {
                 checking = false;
             }
@@ -817,7 +854,9 @@
         const refreshParam = new URLSearchParams(window.location.search);
         if (refreshParam.has('_partybag_refresh')) {
             refreshParam.delete('_partybag_refresh');
-            window.history.replaceState({}, document.title, window.location.pathname + (refreshParam.toString() ? '?' + refreshParam.toString() : '') + window.location.hash);
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete('_partybag_refresh');
+            window.history.replaceState({}, '', cleanUrl.href);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
