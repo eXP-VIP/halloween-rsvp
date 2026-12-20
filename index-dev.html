@@ -746,8 +746,7 @@
             const match = html.match(/(?:LIVE|DEV)\s+BUILD\s*[·|]\s*([^<\r\n]+)/i);
             return match ? match[1].trim() : null;
         };
-        const currentLabel = document.querySelector('.build-version-label')?.textContent || '';
-        const currentVersion = extractVersion(currentLabel);
+        let currentVersion = null;
         let checking = false;
 
         async function checkDeployment() {
@@ -793,6 +792,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            document.body.appendChild(status);
+            const currentLabel = document.querySelector('.build-version-label')?.textContent || '';
+            currentVersion = extractVersion(currentLabel);
             checkDeployment();
             window.setInterval(checkDeployment, 20000);
         });
