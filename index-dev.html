@@ -1379,7 +1379,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.006</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.007</p>
         </div>
     </footer>
 
@@ -1820,7 +1820,8 @@
                 discountEligible: item.discountEligible !== false,
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
-                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
+                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
             })).filter(item => item.name);
             const codes = (Array.isArray(raw.codes) ? raw.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
                 code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
@@ -1828,7 +1829,8 @@
                 discountEligible: item.discountEligible !== false,
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
-                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20)
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
+                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
             })).filter(item => item.code && item.label);
             const priceOverrides = {};
             vipReferrers.filter(item => item.overrideEnabled).forEach(item => {
@@ -2174,6 +2176,7 @@
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
                     '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
                     '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
+                    '<div class="sm:col-span-2"><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Alona or Event Team"></div>' +
                     '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
             };
             vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
@@ -2189,7 +2192,8 @@
                     discountEligible: checked('discountEligible'),
                     overrideEnabled: checked('overrideEnabled'),
                     overridePrice: Number(value('overridePrice') || 0),
-                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20)
+                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20),
+                    whatsappName: value('whatsappName').trim().slice(0, 60)
                 };
                 if (type === 'vip') item.name = value('name').trim().slice(0, 100);
                 else {
@@ -3135,9 +3139,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const contactLink = document.getElementById('whatsapp-contact-link');
             const contactLabel = document.getElementById('whatsapp-contact-label');
             const organiserWhatsapp = (activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
+            const whatsappContactName = String(activeVipConfig?.whatsappName || activeCodeConfig?.whatsappName || '').trim();
             if (hasValidInvitationOffer && organiserWhatsapp) {
                 contactLink.href = 'https://wa.me/' + organiserWhatsapp;
-                contactLabel.textContent = referralInviter ? 'Questions? Contact ' + referralInviter + ' on WhatsApp' : 'Questions? Contact the event team on WhatsApp';
+                contactLabel.textContent = whatsappContactName
+                    ? 'Questions? Contact ' + whatsappContactName + ' on WhatsApp'
+                    : referralInviter ? 'Questions? Contact ' + referralInviter + ' on WhatsApp' : 'Questions? Contact the event team on WhatsApp';
                 contactSection.classList.remove('hidden');
             } else {
                 contactSection?.classList.add('hidden');
