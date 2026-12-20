@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.005">
+    <meta name="app-build-version" content="2026.12.21.006">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -741,7 +741,7 @@
         let status = null;
         let pollTimer = null;
         let checking = false;
-        let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || '';
+        let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || 'unknown';
         let pendingVersion = null;
         const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
@@ -749,7 +749,7 @@
             if (status) return;
             status = document.createElement('div');
             status.id = 'devWatchStatus';
-            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:rgba(0,0,0,.88);color:#ddd;text-align:center;font:11px system-ui;padding:4px 8px;pointer-events:none;';
+            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:rgba(0,0,0,.92);color:#fff;text-align:center;font:12px system-ui;padding:6px 8px;pointer-events:none;';
             document.body.appendChild(status);
         }
 
@@ -759,15 +759,22 @@
         }
 
         function setStatus(message) {
-            if (status) status.textContent = message;
+            ensureStatus();
+            status.textContent = message;
             const adminStatus = document.getElementById('devWatchPreferenceStatus');
             if (adminStatus) adminStatus.textContent = message.replace(/^DEV WATCH · /, '');
         }
 
-        async function fetchText(url) {
-            const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            return await response.text();
+        async function fetchText(url, timeoutMs = 4000) {
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return await response.text();
+            } finally {
+                window.clearTimeout(timeout);
+            }
         }
 
         async function fetchSourceVersion() {
@@ -788,18 +795,18 @@
         async function checkPublishedUntilReady() {
             while (cookieEnabled() && pendingVersion) {
                 try {
-                    const html = await fetchText(publishedUrl + '?_watch=' + Date.now());
+                    const html = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
                     const publishedVersion = extractVersion(html);
                     if (publishedVersion === pendingVersion) {
-                        setStatus('DEV WATCH · update ready; refreshing…');
+                        setStatus('DEV WATCH · deployed ' + publishedVersion + '; refreshing…');
                         const refreshUrl = new URL(window.location.href);
                         refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                         window.location.replace(refreshUrl.href);
                         return;
                     }
-                    setStatus('DEV WATCH · deployment detected; checking published page every second…');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; published page is ' + (publishedVersion || 'not readable') + ' — checking every second…');
                 } catch (error) {
-                    setStatus('DEV WATCH · deployment detected; published-page check retrying…');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; published-page request timed out/failed — retrying…');
                 }
                 await sleep(1000);
             }
@@ -811,15 +818,15 @@
             try {
                 const sourceVersion = await fetchSourceVersion();
                 if (sourceVersion === currentVersion) {
-                    setStatus('DEV WATCH · up to date (' + currentVersion + ')');
+                    setStatus('DEV WATCH · loaded ' + currentVersion + ' — up to date');
                     return;
                 }
 
                 pendingVersion = sourceVersion;
-                setStatus('DEV WATCH · GitHub update detected; checking deployment now…');
+                setStatus('DEV WATCH · GitHub update ' + sourceVersion + ' detected; checking published page now…');
                 await checkPublishedUntilReady();
             } catch (error) {
-                setStatus('DEV WATCH · temporary connection issue; retrying automatically…');
+                setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub check failed/timed out; retrying in 10 seconds…');
             } finally {
                 checking = false;
             }
@@ -832,7 +839,7 @@
             if (toggle) toggle.checked = Boolean(enabled);
             if (enabled) {
                 ensureStatus();
-                setStatus('DEV WATCH · checking deployment…');
+                setStatus('DEV WATCH · loaded build ' + currentVersion + ' — checking GitHub now…');
                 if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 10000);
                 checkDeployment();
             } else {
@@ -848,7 +855,6 @@
 
         const refreshParam = new URLSearchParams(window.location.search);
         if (refreshParam.has('_partybag_refresh')) {
-            refreshParam.delete('_partybag_refresh');
             const cleanUrl = new URL(window.location.href);
             cleanUrl.searchParams.delete('_partybag_refresh');
             window.history.replaceState({}, '', cleanUrl.href);
