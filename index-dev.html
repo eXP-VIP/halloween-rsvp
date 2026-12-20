@@ -690,16 +690,36 @@
         #priceLockup { margin-top:1.75rem; margin-bottom:1.75rem; }
         #priceOptions { gap:1.5rem; }
         #priceOptions > div { width:100%; min-width:0; }
-        #languageSwitcher { max-width: 116px; }
+        .language-control {
+            display:flex; align-items:center; gap:.55rem;
+            padding:.45rem .6rem; border:1px solid rgba(228,193,111,.72);
+            border-radius:12px; background:rgba(5,5,14,.94);
+            box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 18px rgba(228,193,111,.14);
+            backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+        }
+        .language-control .language-icon { color:#f5dba0; font-size:1rem; }
+        #languageSwitcher {
+            width:clamp(145px, 19vw, 178px); min-height:42px;
+            padding:.55rem .65rem; border:1px solid rgba(245,219,160,.55);
+            border-radius:8px; background:#171321; color:#fff4d5;
+            font-size:14px; font-weight:700; letter-spacing:.01em;
+            cursor:pointer; color-scheme:dark;
+        }
+        #languageSwitcher:focus-visible { outline:2px solid #ffe8b5; outline-offset:2px; }
+        @media (max-width:480px) {
+            .language-control { top:.55rem; right:.55rem; gap:.4rem; padding:.35rem .45rem; }
+            #languageSwitcher { width:150px; min-height:40px; font-size:13px; }
+        }
         html[dir="rtl"] .hero-copy, html[dir="rtl"] #rsvp-section { text-align: center; }
         html[dir="rtl"] .benefit-card { direction: rtl; }
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
-    <div class="language-control fixed top-3 right-3 z-50">
-        <label for="languageSwitcher" class="sr-only">Language</label>
-        <select id="languageSwitcher" aria-label="Select language" class="rounded-md border border-amber-200/30 bg-black/70 px-2 py-1.5 text-xs text-amber-100 shadow-lg backdrop-blur focus:outline-none focus:ring-1 focus:ring-amber-300">
+    <div class="language-control fixed top-3 right-3 z-50" aria-label="Language selection">
+        <i class="fa-solid fa-globe language-icon" aria-hidden="true"></i>
+        <label for="languageSwitcher" class="text-[11px] sm:text-xs font-bold tracking-wider text-amber-100 uppercase whitespace-nowrap">Language / Sprache</label>
+        <select id="languageSwitcher" aria-label="Select page language">
             <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="ro">Română</option><option value="fr">Français</option><option value="ar">العربية</option><option value="he">עברית</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="el">Ελληνικά</option>
         </select>
     </div>
@@ -1359,7 +1379,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.001</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.004</p>
         </div>
     </footer>
 
@@ -3441,6 +3461,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             renderGuestTicket(guest, documentId);
             document.getElementById('guestSummary').classList.remove('hidden');
             configureGroupInviteButton();
+            // Reapply the selected page language after the confirmation UI is rendered.
+            // Ticket artwork and ticket text intentionally remain in English.
+            requestAnimationFrame(() => {
+                if (typeof window.partybagApplyLanguage === 'function') {
+                    window.partybagApplyLanguage(window.partybagCurrentLanguage?.() || 'en');
+                }
+            });
         }
 
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
@@ -6603,10 +6630,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
       invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p",
-      ticket:"#guestTicketCard .border-b span", confirmed:"#guestTicketCard .py-2 .text-amber-200",
-      pay:"#guestTicketCard .flex.items-end.justify-between > div:first-child .ticket-detail-label", dateLabel:"#guestTicketCard .grid .ticket-detail-label:nth-child(1)",
-      timeLabel:"#guestTicketCard .grid .ticket-detail-label:nth-child(2)", venue:"#guestTicketCard .grid .col-span-2 .ticket-detail-label",
-      dressLabel:"#guestTicketCard .text-right .ticket-detail-label", scan:"#guestTicketCard .rounded-lg p",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
@@ -6661,6 +6684,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     } catch (_) {}
     if (languageSelect) languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
     applyLanguage(initial);
+    // A second pass after the full page load fixes first-visit translations
+    // when other page scripts finish updating visible content during startup.
+    window.addEventListener("load", () => {
+      requestAnimationFrame(() => applyLanguage(selectedLanguage));
+    }, { once: true });
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
 })();
