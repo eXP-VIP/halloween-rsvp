@@ -851,7 +851,7 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Join the Guest List</button>
-                <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
+                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
                 <p id="statusText" class="hidden"></p>
@@ -1379,7 +1379,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.006</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.007</p>
         </div>
     </footer>
 
@@ -6258,6 +6258,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Join the Guest List", privacy:"Your name is only used to confirm your identity and grant access to the party.",
+        invitationPersonal:"Your personal VIP invitation from {name} is confirmed.", invitationCodeAccepted:"Your {code} group discount code has been accepted.",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
         download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
@@ -6287,6 +6288,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Auf die Gästeliste", fullName:"Vor- und Nachname", namePlaceholder:"Name wie am Einlass",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
         submit:"Auf die Gästeliste", privacy:"Dein Name wird nur zur Identitätsprüfung und für den Einlass zur Party verwendet.",
+        invitationPersonal:"Deine persönliche VIP-Einladung von {name} ist bestätigt.", invitationCodeAccepted:"Der Gruppencode {code} wurde akzeptiert.",
         ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang",
         dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
         download:"Ticket herunterladen (PDF)", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
@@ -6316,6 +6318,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Unirme a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Nombre que usarás en la entrada",
         invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
         submit:"Unirme a la lista", privacy:"Tu nombre solo se utilizará para confirmar tu identidad y permitirte el acceso a la fiesta.",
+        invitationPersonal:"Tu invitación VIP personal de {name} está confirmada.", invitationCodeAccepted:"El código de descuento para el grupo {code} ha sido aceptado.",
         ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada",
         dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
         download:"Descargar entrada (PDF)", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
@@ -6345,6 +6348,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Entra nella lista degli ospiti", fullName:"Nome e cognome", namePlaceholder:"Nome da usare all’ingresso",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
         submit:"Entra nella lista", privacy:"Il tuo nome sarà utilizzato solo per verificare la tua identità e consentire l’accesso alla festa.",
+        invitationPersonal:"Il tuo invito VIP personale da parte di {name} è confermato.", invitationCodeAccepted:"Il codice sconto di gruppo {code} è stato accettato.",
         ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso",
         dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
         download:"Scarica il biglietto (PDF)", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
@@ -6374,6 +6378,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Ім’я, яке ви назвете на вході",
         invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
         submit:"До списку гостей", privacy:"Ваше ім’я використовується лише для підтвердження особи та надання доступу до вечірки.",
+        invitationPersonal:"Твоє персональне VIP-запрошення від {name} підтверджено.", invitationCodeAccepted:"Груповий код знижки {code} прийнято.",
         ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході",
         dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
         download:"Завантажити квиток (PDF)", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
@@ -6403,6 +6408,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Имя, которое вы назовёте на входе",
         invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
         submit:"В список гостей", privacy:"Ваше имя используется только для подтверждения личности и предоставления доступа на вечеринку.",
+        invitationPersonal:"Ваше персональное VIP-приглашение от {name} подтверждено.", invitationCodeAccepted:"Групповой код скидки {code} принят.",
         ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе",
         dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
         download:"Скачать билет (PDF)", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
@@ -6432,6 +6438,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Înscrie-te pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Numele folosit la intrare",
         invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
         submit:"Înscrie-te pe listă", privacy:"Numele tău este folosit doar pentru confirmarea identității și accesul la petrecere.",
+        invitationPersonal:"Invitația ta VIP personală din partea lui {name} este confirmată.", invitationCodeAccepted:"Codul de reducere pentru grupul {code} a fost acceptat.",
         ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare",
         dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
         download:"Descarcă biletul (PDF)", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
@@ -6461,6 +6468,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Nom à présenter à l’entrée",
         invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
         submit:"Rejoindre la liste", privacy:"Votre nom sert uniquement à confirmer votre identité et à vous donner accès à la soirée.",
+        invitationPersonal:"Votre invitation VIP personnelle de la part de {name} est confirmée.", invitationCodeAccepted:"Le code de réduction de groupe {code} a été accepté.",
         ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée",
         dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
         download:"Télécharger le billet (PDF)", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
@@ -6490,6 +6498,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"الاسم المستخدم عند الدخول",
         invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
         submit:"انضم إلى القائمة", privacy:"يُستخدم اسمك فقط لتأكيد هويتك والسماح لك بدخول الحفلة.",
+        invitationPersonal:"تم تأكيد دعوة VIP الشخصية من {name}.", invitationCodeAccepted:"تم قبول رمز الخصم الجماعي {code}.",
         ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل",
         dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
         download:"تنزيل التذكرة (PDF)", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
@@ -6519,6 +6528,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"השם שבו תשתמשו בכניסה",
         invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
         submit:"הצטרפות לרשימה", privacy:"השם שלכם משמש רק לאימות זהותכם ולאישור הכניסה למסיבה.",
+        invitationPersonal:"הזמנת ה-VIP האישית שלך מאת {name} אושרה.", invitationCodeAccepted:"קוד ההנחה הקבוצתי {code} התקבל.",
         ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה",
         dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
         download:"הורדת כרטיס (PDF)", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
@@ -6548,6 +6558,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Nome a apresentar à entrada",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
         submit:"Entrar na lista", privacy:"O seu nome será utilizado apenas para confirmar a sua identidade e permitir a entrada na festa.",
+        invitationPersonal:"O teu convite VIP pessoal de {name} está confirmado.", invitationCodeAccepted:"O código de desconto do grupo {code} foi aceite.",
         ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada",
         dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
         download:"Descarregar bilhete (PDF)", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
@@ -6577,6 +6588,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Girişte kullanacağınız ad",
         invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
         submit:"Listeye katıl", privacy:"Adınız yalnızca kimliğinizi doğrulamak ve partiye girişinizi sağlamak için kullanılır.",
+        invitationPersonal:"{name} tarafından gönderilen kişisel VIP davetiniz onaylandı.", invitationCodeAccepted:"{code} grup indirim kodu kabul edildi.",
         ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme",
         dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
         download:"Bileti indir (PDF)", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
@@ -6606,6 +6618,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Το όνομα που θα δηλώσετε στην είσοδο",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
         submit:"Εγγραφή στη λίστα", privacy:"Το όνομά σας χρησιμοποιείται μόνο για την επιβεβαίωση της ταυτότητάς σας και την είσοδο στο πάρτι.",
+        invitationPersonal:"Η προσωπική VIP πρόσκλησή σας από τον/την {name} επιβεβαιώθηκε.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός ομάδας {code} έγινε δεκτός.",
         ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο",
         dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
         download:"Λήψη εισιτηρίου (PDF)", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
@@ -6629,7 +6642,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
-      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p",
+      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
@@ -6664,6 +6677,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const referralMessage = document.getElementById("referralInviterDisplay");
+      if (referralMessage && !referralMessage.classList.contains("hidden")) {
+        const template = referralInviter ? dict.invitationPersonal : dict.invitationCodeAccepted;
+        if (template) {
+          const value = referralInviter
+            ? template.replace("{name}", referralInviter)
+            : template.replace("{code}", invitationCodeLabel || requestedInvitationCode || "");
+          referralMessage.textContent = value;
+        }
+      }
       const name = document.getElementById("guestName");
       const inviter = document.getElementById("guestInviter");
       if (name) name.placeholder = dict.namePlaceholder;
