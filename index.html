@@ -750,7 +750,7 @@
         }
 
         function extractVersion(html) {
-            const match = html.match(/<meta\\s+name=["']app-build-version["']\\s+content=["']([^"']+)["']/i);
+            const match = html.match(/<meta\s+name=["']app-build-version["']\s+content=["']([^"']+)["']/i);
             return match ? match[1].trim() : null;
         }
 
