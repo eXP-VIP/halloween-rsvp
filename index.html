@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.004">
+    <meta name="app-build-version" content="2026.12.21.005">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -742,6 +742,7 @@
         let pollTimer = null;
         let checking = false;
         let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || '';
+        let pendingVersion = null;
         const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
         function ensureStatus() {
@@ -772,35 +773,36 @@
         async function fetchSourceVersion() {
             let lastError;
             for (const sourceUrl of sourceUrls) {
-                for (let attempt = 0; attempt < 2; attempt++) {
-                    try {
-                        const html = await fetchText(sourceUrl + (sourceUrl.includes('?') ? '&' : '?') + '_watch=' + Date.now());
-                        const version = extractVersion(html);
-                        if (!version) throw new Error('Build identifier missing');
-                        return version;
-                    } catch (error) {
-                        lastError = error;
-                        if (attempt === 0) await sleep(900);
-                    }
+                try {
+                    const html = await fetchText(sourceUrl + '?_watch=' + Date.now());
+                    const version = extractVersion(html);
+                    if (!version) throw new Error('Build identifier missing');
+                    return version;
+                } catch (error) {
+                    lastError = error;
                 }
             }
             throw lastError || new Error('Source unavailable');
         }
 
-        async function fetchPublishedVersion() {
-            let lastError;
-            for (let attempt = 0; attempt < 3; attempt++) {
+        async function checkPublishedUntilReady() {
+            while (cookieEnabled() && pendingVersion) {
                 try {
                     const html = await fetchText(publishedUrl + '?_watch=' + Date.now());
-                    const version = extractVersion(html);
-                    if (!version) throw new Error('Published build identifier missing');
-                    return version;
+                    const publishedVersion = extractVersion(html);
+                    if (publishedVersion === pendingVersion) {
+                        setStatus('DEV WATCH · update ready; refreshing…');
+                        const refreshUrl = new URL(window.location.href);
+                        refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
+                        window.location.replace(refreshUrl.href);
+                        return;
+                    }
+                    setStatus('DEV WATCH · deployment detected; checking published page every second…');
                 } catch (error) {
-                    lastError = error;
-                    if (attempt < 2) await sleep(1000 * (attempt + 1));
+                    setStatus('DEV WATCH · deployment detected; published-page check retrying…');
                 }
+                await sleep(1000);
             }
-            throw lastError || new Error('Published page unavailable');
         }
 
         async function checkDeployment() {
@@ -813,17 +815,9 @@
                     return;
                 }
 
-                setStatus('DEV WATCH · update committed; waiting for deployment…');
-                const publishedVersion = await fetchPublishedVersion();
-                if (publishedVersion === sourceVersion) {
-                    setStatus('DEV WATCH · update ready; refreshing…');
-                    const refreshUrl = new URL(window.location.href);
-                    refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
-                    window.location.replace(refreshUrl.href);
-                    return;
-                }
-
-                setStatus('DEV WATCH · deployment not ready; checking again…');
+                pendingVersion = sourceVersion;
+                setStatus('DEV WATCH · GitHub update detected; checking deployment now…');
+                await checkPublishedUntilReady();
             } catch (error) {
                 setStatus('DEV WATCH · temporary connection issue; retrying automatically…');
             } finally {
@@ -839,11 +833,12 @@
             if (enabled) {
                 ensureStatus();
                 setStatus('DEV WATCH · checking deployment…');
-                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 20000);
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 10000);
                 checkDeployment();
             } else {
                 if (pollTimer) window.clearInterval(pollTimer);
                 pollTimer = null;
+                pendingVersion = null;
                 if (status) status.remove();
                 status = null;
                 const adminStatus = document.getElementById('devWatchPreferenceStatus');
