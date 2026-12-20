@@ -1379,7 +1379,7 @@
         <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
-            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.005</p>
+            <p tabindex="0" title="DEV build identifier" class="build-version-label text-[10px] font-semibold text-amber-200/70 mt-2 tracking-[0.16em] text-center cursor-default">DEV BUILD · 2026.12.20.006</p>
         </div>
     </footer>
 
@@ -6667,9 +6667,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (name) name.placeholder = dict.namePlaceholder;
       if (inviter) inviter.placeholder = dict.inviterPlaceholder;
       const priceNotes = document.querySelectorAll(".price-note");
-      priceNotes.forEach(node => node.textContent = dict.priceNote);
+      priceNotes.forEach(node => {
+        if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
+      });
       const phaseLabel = document.querySelector("#walkInPrice > p:first-child");
-      if (phaseLabel) phaseLabel.textContent = dict.phaseLabel;
+      if (phaseLabel && phaseLabel.textContent !== dict.phaseLabel) phaseLabel.textContent = dict.phaseLabel;
       const vipOffer = document.getElementById("vipPriceOffer");
       if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
       const mapLink = document.querySelector(".hero-venue + p a");
@@ -6678,14 +6680,31 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       document.documentElement.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
       document.body.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
       if (languageSelect) languageSelect.value = selectedLanguage;
-      try { localStorage.setItem("partybag-language", selectedLanguage); } catch (_) {}
     }
-    let initial = browserLanguage;
+
+    // A manually selected language takes priority. Otherwise use the browser's
+    // supported language, then the referral-specific fallback, then German.
+    // Automatic choices are never saved as manual preferences.
+    const params = new URLSearchParams(window.location.search);
+    const vipParam = (params.get("vip") || "").trim().toLowerCase();
+    const codeParam = (params.get("code") || "").trim().toLowerCase();
+    const routeFallback = vipParam === "tanya"
+      ? "uk"
+      : (vipParam === "ari" || vipParam === "alona" || codeParam === "internations")
+        ? "en"
+        : "de";
+    let manualLanguage = null;
     try {
-      const saved = localStorage.getItem("partybag-language");
-      if (saved && translations[saved]) initial = saved;
+      const saved = localStorage.getItem("partybag-language-manual");
+      if (saved && translations[saved]) manualLanguage = saved;
     } catch (_) {}
-    if (languageSelect) languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+    const initial = manualLanguage || browserLanguage || routeFallback;
+    if (languageSelect) languageSelect.addEventListener("change", () => {
+      const chosen = languageSelect.value;
+      if (!translations[chosen]) return;
+      try { localStorage.setItem("partybag-language-manual", chosen); } catch (_) {}
+      applyLanguage(chosen);
+    });
     applyLanguage(initial);
     // A second pass after the full page load fixes first-visit translations
     // when other page scripts finish updating visible content during startup.
