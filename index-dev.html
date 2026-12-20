@@ -690,10 +690,19 @@
         #priceLockup { margin-top:1.75rem; margin-bottom:1.75rem; }
         #priceOptions { gap:1.5rem; }
         #priceOptions > div { width:100%; min-width:0; }
+        #languageSwitcher { max-width: 116px; }
+        html[dir="rtl"] .hero-copy, html[dir="rtl"] #rsvp-section { text-align: center; }
+        html[dir="rtl"] .benefit-card { direction: rtl; }
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
+    <div class="language-control fixed top-3 right-3 z-50">
+        <label for="languageSwitcher" class="sr-only">Language</label>
+        <select id="languageSwitcher" aria-label="Select language" class="rounded-md border border-amber-200/30 bg-black/70 px-2 py-1.5 text-xs text-amber-100 shadow-lg backdrop-blur focus:outline-none focus:ring-1 focus:ring-amber-300">
+            <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="ro">Română</option><option value="fr">Français</option><option value="ar">العربية</option><option value="he">עברית</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="el">Ελληνικά</option>
+        </select>
+    </div>
     <main class="relative z-10 flex-1 container mx-auto px-4 pt-8 pb-3 sm:pt-12 sm:pb-5 max-w-4xl">
         <!-- Event identity, date and primary navigation into registration. -->
         <header class="hero-copy text-center mb-8 sm:mb-10">
@@ -6194,5 +6203,467 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 <div id="qrScannerStage"><p class="text-sm text-gray-300 mb-3">Point the camera at the guest's ticket QR code.</p><div id="qrScannerViewport" class="w-full overflow-hidden rounded-lg bg-black"></div><p id="qrScannerStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite">Starting camera…</p></div>
 <div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
 </div></div>
+
+<script>
+(() => {
+    const translations = {
+      en: {
+        kicker:"MUNICH · ONE NIGHT TO GO ALL IN", pulse:"ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.",
+        meta:"NEW YEAR’S EVE • THURSDAY, 31 DECEMBER 2026", time:"Doors open for drinks at 20:00 · Party starts at 21:00 · Until 03:00",
+        address:"Open hotel address in Google Maps", join:"Join the Guest List",
+        date:"THURSDAY · 31 DECEMBER 2026", headline:"ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.",
+        intro:"A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.",
+        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"More than a midnight countdown", dress:"Dress code · Gala Chic",
+        welcome:"Welcome drink", welcomeDesc:"Lillet Wild Berry · alcoholic or alcohol-free",
+        prosecco:"Midnight Prosecco", proseccoDesc:"A complimentary toast to welcome 2027",
+        snacks:"Curated snacks", snacksDesc:"Bites during the evening",
+        cloak:"Self-service wardrobe", cloakDesc:"Convenient cloakroom facilities",
+        setting:"Upscale setting", settingDesc:"Celebrate at Steigenberger Hotel München",
+        dj:"Party DJ", djDesc:"Music and dancing from 21:00",
+        chill:"Chill-out areas", chillDesc:"Quieter spaces to relax and chat",
+        food:"Bar food available", foodDesc:"Hamburgers and other bar bites during the night",
+        prices:"Reasonable prices", pricesDesc:"Food and drinks at reasonable prices",
+        dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
+        dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
+        dinnerLimit:"Very limited availability · Advance request required",
+        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"PHASE 1 · EARLY BIRD",
+        priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
+        invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
+        submit:"Join the Guest List", privacy:"Your name is only used to confirm your identity and grant access to the party.",
+        ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
+        dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
+        download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
+        lost:"Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance."
+      },
+      de: {
+        kicker:"MÜNCHEN · EINE NACHT VOLLER ENERGIE", pulse:"EINE STADT. EINE NACHT. GEMEINSAM INS JAHR 2027.",
+        meta:"SILVESTER • DONNERSTAG, 31. DEZEMBER 2026", time:"Einlass und Drinks ab 20:00 · Partybeginn um 21:00 · Ende um 03:00",
+        address:"Hoteladresse in Google Maps öffnen", join:"Auf die Gästeliste",
+        date:"DONNERSTAG · 31. DEZEMBER 2026", headline:"EINE NACHT. EIN NEUES JAHR. EINE VOLLE TANZFLÄCHE.",
+        intro:"Eine private Silvesterfeier in elegantem Hotelambiente – mit einer energiegeladenen Tanzfläche, internationalem Publikum und gemeinsamem Mitternachtscountdown. Einlass und Drinks ab 20:00, die Party beginnt um 21:00 und geht bis 03:00. Eintritt über die Gästeliste, Plätze sind begrenzt.",
+        taken:"ALLES FÜR EINE BESONDERE NACHT", benefitsTitle:"Mehr als nur ein Mitternachtscountdown", dress:"Dresscode · Gala Chic",
+        welcome:"Begrüßungsdrink", welcomeDesc:"Lillet Wild Berry · alkoholisch oder alkoholfrei",
+        prosecco:"Mitternachts-Prosecco", proseccoDesc:"Ein Glas Prosecco zum Anstoßen auf 2027 inklusive",
+        snacks:"Ausgewählte Snacks", snacksDesc:"Kleine Häppchen am Abend",
+        cloak:"Selbstbedienungs-Garderobe", cloakDesc:"Praktische Garderobe zur Selbstbedienung",
+        setting:"Elegantes Ambiente", settingDesc:"Feiere im Steigenberger Hotel München",
+        dj:"Party-DJ", djDesc:"Musik und Tanz ab 21:00",
+        chill:"Chill-out-Bereiche", chillDesc:"Ruhigere Bereiche zum Entspannen und Unterhalten",
+        food:"Speisen an der Hotelbar", foodDesc:"Hamburger und weitere Snacks während der Nacht",
+        prices:"Faire Preise", pricesDesc:"Speisen und Getränke zu fairen Preisen",
+        dinnerKicker:"EIN BESONDERES DINNER-ANGEBOT", dinnerTitle:"3-Gänge-Silvestermenü",
+        dinnerDesc:"Ab 19:00 steht vor Partybeginn eine begrenzte Anzahl an Dinnerplätzen zur Verfügung. Reservierungen erfolgen persönlich und müssen direkt bei Ari per WhatsApp angefragt werden. Bitte schreibe eine private Nachricht, um Verfügbarkeit und Details zu erfahren.",
+        dinnerLimit:"Sehr begrenzte Plätze · Reservierung erforderlich",
+        vipLabel:"PHASE 1 · VIP-CODE", phaseLabel:"PHASE 1 · EARLY BIRD",
+        priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
+        rsvpTitle:"Auf die Gästeliste", fullName:"Vor- und Nachname", namePlaceholder:"Name wie am Einlass",
+        invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
+        submit:"Auf die Gästeliste", privacy:"Dein Name wird nur zur Identitätsprüfung und für den Einlass zur Party verwendet.",
+        ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang",
+        dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
+        download:"Ticket herunterladen (PDF)", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
+        lost:"Ticket verloren? Deine Reservierung, dein registrierter Name und dein Preis stehen weiterhin auf der Gästeliste. Nenne am Eingang einfach deinen Namen."
+      },
+      es: {
+        kicker:"MÚNICH · UNA NOCHE PARA DARLO TODO", pulse:"UNA CIUDAD. UNA NOCHE. HASTA ENTRAR EN 2027.",
+        meta:"NOCHEVIEJA • JUEVES, 31 DE DICIEMBRE DE 2026", time:"Apertura y bebidas desde las 20:00 · Fiesta desde las 21:00 · Hasta las 03:00",
+        address:"Abrir la dirección del hotel en Google Maps", join:"Unirme a la lista de invitados",
+        date:"JUEVES · 31 DE DICIEMBRE DE 2026", headline:"UNA NOCHE. UN AÑO NUEVO. UNA PISTA LLENA.",
+        intro:"Una celebración privada de Nochevieja en un elegante hotel, con una pista llena de energía, público internacional y la cuenta atrás de medianoche. Abrimos a las 20:00 para tomar algo; la fiesta empieza a las 21:00 y continúa hasta las 03:00. Acceso con lista de invitados y plazas limitadas.",
+        taken:"TODO PREPARADO PARA LA NOCHE", benefitsTitle:"Mucho más que una cuenta atrás", dress:"Vestimenta · Gala Chic",
+        welcome:"Bebida de bienvenida", welcomeDesc:"Lillet Wild Berry · con o sin alcohol",
+        prosecco:"Prosecco de medianoche", proseccoDesc:"Una copa de Prosecco de cortesía para brindar por 2027",
+        snacks:"Aperitivos seleccionados", snacksDesc:"Pequeños bocados durante la velada",
+        cloak:"Guardarropa de autoservicio", cloakDesc:"Servicio práctico de guardarropa",
+        setting:"Ambiente exclusivo", settingDesc:"Celebra en Steigenberger Hotel München",
+        dj:"DJ de la fiesta", djDesc:"Música y baile desde las 21:00",
+        chill:"Zonas de descanso", chillDesc:"Espacios tranquilos para relajarse y conversar",
+        food:"Comida en el bar", foodDesc:"Hamburguesas y otros platos durante toda la noche",
+        prices:"Precios razonables", pricesDesc:"Comida y bebidas a precios razonables",
+        dinnerKicker:"UNA CENA ESPECIAL CON PLAZAS LIMITADAS", dinnerTitle:"Menú de Nochevieja de 3 platos",
+        dinnerDesc:"Hay un número limitado de plazas para cenar desde las 19:00, antes de que empiece la fiesta. Las reservas se gestionan de forma privada y deben solicitarse directamente a Ari por WhatsApp. Escribe un mensaje privado para consultar disponibilidad y detalles.",
+        dinnerLimit:"Plazas muy limitadas · Se requiere reserva previa",
+        vipLabel:"FASE 1 · CÓDIGO VIP", phaseLabel:"FASE 1 · ANTICIPADA",
+        priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
+        rsvpTitle:"Unirme a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Nombre que usarás en la entrada",
+        invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
+        submit:"Unirme a la lista", privacy:"Tu nombre solo se utilizará para confirmar tu identidad y permitirte el acceso a la fiesta.",
+        ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada",
+        dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
+        download:"Descargar entrada (PDF)", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
+        lost:"¿Has perdido tu entrada? Tu reserva, nombre registrado y precio siguen en nuestra lista. Solo tienes que decir tu nombre en la entrada."
+      },
+      it: {
+        kicker:"MONACO · UNA NOTTE SENZA LIMITI", pulse:"UNA CITTÀ. UNA NOTTE. FINO AL 2027.",
+        meta:"CAPODANNO • GIOVEDÌ 31 DICEMBRE 2026", time:"Apertura e drink dalle 20:00 · Party dalle 21:00 · Fino alle 03:00",
+        address:"Apri l’indirizzo dell’hotel su Google Maps", join:"Entra nella lista degli ospiti",
+        date:"GIOVEDÌ · 31 DICEMBRE 2026", headline:"UNA NOTTE. UN NUOVO ANNO. UNA PISTA PIENA.",
+        intro:"Una festa privata di Capodanno in un elegante hotel, con una pista carica di energia, un pubblico internazionale e il conto alla rovescia di mezzanotte. Apertura alle 20:00 per un drink; la festa inizia alle 21:00 e continua fino alle 03:00. Ingresso su lista, posti limitati.",
+        taken:"TUTTO PRONTO PER LA NOTTE", benefitsTitle:"Molto più di un conto alla rovescia", dress:"Abbigliamento · Gala Chic",
+        welcome:"Drink di benvenuto", welcomeDesc:"Lillet Wild Berry · alcolico o analcolico",
+        prosecco:"Prosecco di mezzanotte", proseccoDesc:"Un calice di Prosecco offerto per brindare al 2027",
+        snacks:"Snack selezionati", snacksDesc:"Stuzzichini durante la serata",
+        cloak:"Guardaroba self-service", cloakDesc:"Comodo guardaroba self-service",
+        setting:"Ambiente elegante", settingDesc:"Festeggia allo Steigenberger Hotel München",
+        dj:"DJ set", djDesc:"Musica e balli dalle 21:00",
+        chill:"Aree relax", chillDesc:"Spazi tranquilli per rilassarsi e conversare",
+        food:"Cibo al bar dell’hotel", foodDesc:"Hamburger e altri piatti disponibili per tutta la notte",
+        prices:"Prezzi ragionevoli", pricesDesc:"Cibo e bevande a prezzi ragionevoli",
+        dinnerKicker:"UN’ESPERIENZA A CENA IN EDIZIONE LIMITATA", dinnerTitle:"Menu di Capodanno di 3 portate",
+        dinnerDesc:"Sono disponibili pochi posti per la cena dalle 19:00, prima dell’inizio della festa. Le prenotazioni sono gestite privatamente e vanno richieste direttamente ad Ari su WhatsApp. Scrivi un messaggio privato per informazioni su disponibilità e dettagli.",
+        dinnerLimit:"Posti molto limitati · Prenotazione anticipata richiesta",
+        vipLabel:"FASE 1 · CODICE VIP", phaseLabel:"FASE 1 · EARLY BIRD",
+        priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
+        rsvpTitle:"Entra nella lista degli ospiti", fullName:"Nome e cognome", namePlaceholder:"Nome da usare all’ingresso",
+        invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
+        submit:"Entra nella lista", privacy:"Il tuo nome sarà utilizzato solo per verificare la tua identità e consentire l’accesso alla festa.",
+        ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso",
+        dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
+        download:"Scarica il biglietto (PDF)", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
+        lost:"Hai perso il biglietto? La prenotazione, il nome registrato e il prezzo sono ancora nella lista degli ospiti. Comunica il tuo nome all’ingresso."
+      },
+      uk: {
+        kicker:"МЮНХЕН · НІЧ НА ПОВНУ", pulse:"ОДНЕ МІСТО. ОДНА НІЧ. ЗУСТРІЧАЄМО 2027 РАЗОМ.",
+        meta:"НОВОРІЧНА НІЧ • ЧЕТВЕР, 31 ГРУДНЯ 2026", time:"Відкриття та напої з 20:00 · Вечірка з 21:00 · До 03:00",
+        address:"Відкрити адресу готелю в Google Maps", join:"До списку гостей",
+        date:"ЧЕТВЕР · 31 ГРУДНЯ 2026", headline:"ОДНА НІЧ. НОВИЙ РІК. ПОВНИЙ ТАНЦЮВАЛЬНИЙ МАЙДАНЧИК.",
+        intro:"Приватне святкування Нового року в елегантному готелі, з енергійним танцмайданчиком, міжнародною компанією та опівнічним відліком. Двері відчиняються о 20:00 для напоїв; вечірка починається о 21:00 і триває до 03:00. Вхід за списком гостей, кількість місць обмежена.",
+        taken:"УСЕ ДЛЯ ОСОБЛИВОЇ НОЧІ", benefitsTitle:"Більше, ніж просто опівнічний відлік", dress:"Дрес-код · Gala Chic",
+        welcome:"Вітальний напій", welcomeDesc:"Lillet Wild Berry · алкогольний або безалкогольний",
+        prosecco:"Опівнічне просекко", proseccoDesc:"Келих просекко включено для святкового тосту за 2027 рік",
+        snacks:"Добірні закуски", snacksDesc:"Легкі закуски протягом вечора",
+        cloak:"Гардероб самообслуговування", cloakDesc:"Зручний гардероб самообслуговування",
+        setting:"Елегантна атмосфера", settingDesc:"Святкуйте у Steigenberger Hotel München",
+        dj:"Діджей вечірки", djDesc:"Музика й танці з 21:00",
+        chill:"Зони відпочинку", chillDesc:"Спокійніші місця для відпочинку та спілкування",
+        food:"Їжа в барі протягом ночі", foodDesc:"Гамбургери та інші страви доступні протягом ночі",
+        prices:"Помірні ціни", pricesDesc:"Їжа та напої за помірними цінами",
+        dinnerKicker:"ОБМЕЖЕНА КІЛЬКІСТЬ МІСЦЬ НА ВЕЧЕРЮ", dinnerTitle:"Новорічне меню з трьох страв",
+        dinnerDesc:"З 19:00, до початку вечірки, доступна обмежена кількість місць на вечерю. Бронювання оформлюється приватно безпосередньо через Ari у WhatsApp. Напишіть приватне повідомлення, щоб дізнатися про наявність місць і деталі.",
+        dinnerLimit:"Дуже мало місць · Потрібне попереднє бронювання",
+        vipLabel:"ФАЗА 1 · VIP-КОД", phaseLabel:"ФАЗА 1 · РАННЄ БРОНЮВАННЯ",
+        priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
+        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Ім’я, яке ви назвете на вході",
+        invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
+        submit:"До списку гостей", privacy:"Ваше ім’я використовується лише для підтвердження особи та надання доступу до вечірки.",
+        ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході",
+        dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
+        download:"Завантажити квиток (PDF)", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
+        lost:"Загубили квиток? Ваше бронювання, зареєстроване ім’я та ціна залишаються у списку гостей. Просто назвіть своє ім’я на вході."
+      },
+      ru: {
+        kicker:"МЮНХЕН · НОЧЬ НА ПОЛНУЮ", pulse:"ОДИН ГОРОД. ОДНА НОЧЬ. ВСТРЕЧАЕМ 2027 ВМЕСТЕ.",
+        meta:"НОВОГОДНЯЯ НОЧЬ • ЧЕТВЕРГ, 31 ДЕКАБРЯ 2026", time:"Открытие и напитки с 20:00 · Вечеринка с 21:00 · До 03:00",
+        address:"Открыть адрес отеля в Google Maps", join:"В список гостей",
+        date:"ЧЕТВЕРГ · 31 ДЕКАБРЯ 2026", headline:"ОДНА НОЧЬ. НОВЫЙ ГОД. ПОЛНЫЙ ТАНЦПОЛ.",
+        intro:"Закрытое празднование Нового года в элегантном отеле, с энергичным танцполом, международной компанией и полуночным обратным отсчётом. Двери открываются в 20:00, вечеринка начинается в 21:00 и продолжается до 03:00. Вход по спискам гостей, количество мест ограничено.",
+        taken:"ВСЁ ДЛЯ ОСОБЕННОЙ НОЧИ", benefitsTitle:"Больше, чем просто обратный отсчёт", dress:"Дресс-код · Gala Chic",
+        welcome:"Приветственный напиток", welcomeDesc:"Lillet Wild Berry · алкогольный или безалкогольный",
+        prosecco:"Полуночное просекко", proseccoDesc:"Бокал просекко включён для праздничного тоста за 2027 год",
+        snacks:"Подборка закусок", snacksDesc:"Лёгкие закуски в течение вечера",
+        cloak:"Гардероб самообслуживания", cloakDesc:"Удобный гардероб самообслуживания",
+        setting:"Элегантная атмосфера", settingDesc:"Празднуйте в Steigenberger Hotel München",
+        dj:"Диджей вечеринки", djDesc:"Музыка и танцы с 21:00",
+        chill:"Зоны отдыха", chillDesc:"Спокойные места для отдыха и общения",
+        food:"Еда в баре всю ночь", foodDesc:"Гамбургеры и другие блюда доступны в течение ночи",
+        prices:"Разумные цены", pricesDesc:"Еда и напитки по разумным ценам",
+        dinnerKicker:"ОГРАНИЧЕННОЕ КОЛИЧЕСТВО МЕСТ НА УЖИН", dinnerTitle:"Новогоднее меню из трёх блюд",
+        dinnerDesc:"С 19:00, до начала вечеринки, доступно ограниченное количество мест на ужин. Бронирование оформляется лично через Ari в WhatsApp. Напишите личное сообщение, чтобы уточнить наличие мест и детали.",
+        dinnerLimit:"Мест очень мало · Требуется предварительное бронирование",
+        vipLabel:"ФАЗА 1 · VIP-КОД", phaseLabel:"ФАЗА 1 · РАННЕЕ БРОНИРОВАНИЕ",
+        priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
+        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Имя, которое вы назовёте на входе",
+        invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
+        submit:"В список гостей", privacy:"Ваше имя используется только для подтверждения личности и предоставления доступа на вечеринку.",
+        ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе",
+        dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
+        download:"Скачать билет (PDF)", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
+        lost:"Потеряли билет? Ваша бронь, зарегистрированное имя и цена остаются в списке гостей. Просто назовите своё имя на входе."
+      },
+      ro: {
+        kicker:"MÜNCHEN · O NOAPTE FĂRĂ LIMITE", pulse:"UN ORAȘ. O NOAPTE. ÎMPREUNĂ PÂNĂ ÎN 2027.",
+        meta:"REVELION • JOI, 31 DECEMBRIE 2026", time:"Deschidere și băuturi de la 20:00 · Petrecerea începe la 21:00 · Până la 03:00",
+        address:"Deschide adresa hotelului în Google Maps", join:"Înscrie-te pe lista invitaților",
+        date:"JOI · 31 DECEMBRIE 2026", headline:"O NOAPTE. UN AN NOU. UN RING DE DANS PLIN.",
+        intro:"O petrecere privată de Revelion într-un hotel elegant, cu ring de dans plin de energie, invitați internaționali și numărătoarea inversă de la miezul nopții. Deschidem la 20:00 pentru băuturi; petrecerea începe la 21:00 și continuă până la 03:00. Acces pe bază de listă, locuri limitate.",
+        taken:"TOTUL PREGĂTIT PENTRU O NOAPTE SPECIALĂ", benefitsTitle:"Mai mult decât numărătoarea inversă", dress:"Ținută · Gala Chic",
+        welcome:"Băutură de bun venit", welcomeDesc:"Lillet Wild Berry · alcoolică sau fără alcool",
+        prosecco:"Prosecco la miezul nopții", proseccoDesc:"Un pahar de Prosecco oferit pentru a întâmpina anul 2027",
+        snacks:"Gustări atent alese", snacksDesc:"Gustări pe parcursul serii",
+        cloak:"Garderobă self-service", cloakDesc:"Facilități practice de garderobă",
+        setting:"Ambianță elegantă", settingDesc:"Sărbătorește la Steigenberger Hotel München",
+        dj:"DJ pentru petrecere", djDesc:"Muzică și dans de la 21:00",
+        chill:"Zone de relaxare", chillDesc:"Spații mai liniștite pentru relaxare și conversație",
+        food:"Mâncare la bar toată noaptea", foodDesc:"Hamburgeri și alte preparate disponibile pe parcursul nopții",
+        prices:"Prețuri rezonabile", pricesDesc:"Mâncare și băuturi la prețuri rezonabile",
+        dinnerKicker:"EXPERIENȚĂ CULINARĂ CU LOCURI LIMITATE", dinnerTitle:"Meniu de Revelion cu 3 feluri",
+        dinnerDesc:"Un număr limitat de locuri pentru cină este disponibil de la ora 19:00, înainte de începerea petrecerii. Rezervările se fac în privat și trebuie solicitate direct lui Ari pe WhatsApp. Trimite un mesaj privat pentru disponibilitate și detalii.",
+        dinnerLimit:"Locuri foarte limitate · Rezervare în avans necesară",
+        vipLabel:"FAZA 1 · COD VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
+        priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
+        rsvpTitle:"Înscrie-te pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Numele folosit la intrare",
+        invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
+        submit:"Înscrie-te pe listă", privacy:"Numele tău este folosit doar pentru confirmarea identității și accesul la petrecere.",
+        ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare",
+        dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
+        download:"Descarcă biletul (PDF)", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
+        lost:"Ai pierdut biletul? Rezervarea, numele înregistrat și prețul rămân pe lista invitaților. Spune-ți numele la intrare."
+      },
+      fr: {
+        kicker:"MUNICH · UNE NUIT À VIVRE À FOND", pulse:"UNE VILLE. UNE NUIT. JUSQU’EN 2027.",
+        meta:"RÉVEILLON • JEUDI 31 DÉCEMBRE 2026", time:"Ouverture et boissons dès 20 h · Début de la fête à 21 h · Jusqu’à 3 h",
+        address:"Ouvrir l’adresse de l’hôtel dans Google Maps", join:"Rejoindre la liste des invités",
+        date:"JEUDI · 31 DÉCEMBRE 2026", headline:"UNE NUIT. UNE NOUVELLE ANNÉE. UNE PISTE PLEINE.",
+        intro:"Une soirée privée du Nouvel An dans un hôtel élégant, avec une piste de danse pleine d’énergie, un public international et le compte à rebours de minuit. Ouverture à 20 h pour prendre un verre ; la fête commence à 21 h et se poursuit jusqu’à 3 h. Entrée sur liste d’invités, places limitées.",
+        taken:"TOUT EST PRÉVU POUR LA SOIRÉE", benefitsTitle:"Bien plus qu’un compte à rebours", dress:"Tenue · Gala Chic",
+        welcome:"Boisson de bienvenue", welcomeDesc:"Lillet Wild Berry · avec ou sans alcool",
+        prosecco:"Prosecco de minuit", proseccoDesc:"Une coupe de Prosecco offerte pour accueillir 2027",
+        snacks:"Petites bouchées", snacksDesc:"Des amuse-bouches pendant la soirée",
+        cloak:"Vestiaire en libre-service", cloakDesc:"Vestiaire pratique en libre-service",
+        setting:"Cadre élégant", settingDesc:"Célébrez au Steigenberger Hotel München",
+        dj:"DJ de la soirée", djDesc:"Musique et danse à partir de 21 h",
+        chill:"Espaces détente", chillDesc:"Des espaces plus calmes pour se détendre et discuter",
+        food:"Restauration au bar toute la nuit", foodDesc:"Hamburgers et autres plats disponibles pendant la nuit",
+        prices:"Prix raisonnables", pricesDesc:"Nourriture et boissons à prix raisonnables",
+        dinnerKicker:"UNE EXPÉRIENCE DE DÎNER EN ÉDITION LIMITÉE", dinnerTitle:"Menu du réveillon en 3 plats",
+        dinnerDesc:"Un nombre limité de places pour le dîner est disponible dès 19 h, avant le début de la fête. Les réservations se font en privé et doivent être demandées directement à Ari sur WhatsApp. Envoyez un message privé pour connaître les disponibilités et les détails.",
+        dinnerLimit:"Places très limitées · Réservation à l’avance requise",
+        vipLabel:"PHASE 1 · CODE VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
+        priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
+        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Nom à présenter à l’entrée",
+        invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
+        submit:"Rejoindre la liste", privacy:"Votre nom sert uniquement à confirmer votre identité et à vous donner accès à la soirée.",
+        ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée",
+        dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
+        download:"Télécharger le billet (PDF)", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
+        lost:"Billet perdu ? Votre réservation, votre nom et votre tarif restent sur la liste des invités. Indiquez simplement votre nom à l’entrée."
+      },
+      ar: {
+        kicker:"ميونخ · ليلة للاحتفال حتى النهاية", pulse:"مدينة واحدة. ليلة واحدة. نحتفل حتى عام 2027.",
+        meta:"ليلة رأس السنة • الخميس، 31 ديسمبر 2026", time:"فتح الأبواب والمشروبات 20:00 · تبدأ الحفلة 21:00 · حتى 03:00",
+        address:"افتح عنوان الفندق في خرائط Google", join:"انضم إلى قائمة الضيوف",
+        date:"الخميس · 31 ديسمبر 2026", headline:"ليلة واحدة. عام جديد. ساحة رقص ممتلئة.",
+        intro:"احتفال خاص بليلة رأس السنة في أجواء فندقية أنيقة، مع ساحة رقص نابضة بالحيوية وجمهور دولي وعدّ تنازلي عند منتصف الليل. تفتح الأبواب للمشروبات الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 03:00. الدخول عبر قائمة الضيوف والأماكن محدودة.",
+        taken:"كل ما تحتاجه لقضاء ليلة مميزة", benefitsTitle:"أكثر من مجرد عدّ تنازلي", dress:"الزي · Gala Chic",
+        welcome:"مشروب ترحيبي", welcomeDesc:"Lillet Wild Berry · كحولي أو خالٍ من الكحول",
+        prosecco:"بروسيكو منتصف الليل", proseccoDesc:"كأس بروسيكو مجاني للاحتفال بقدوم عام 2027",
+        snacks:"وجبات خفيفة مختارة", snacksDesc:"لقيمات خفيفة خلال الأمسية",
+        cloak:"خزانة ملابس ذاتية الخدمة", cloakDesc:"خدمة مريحة لحفظ المعاطف",
+        setting:"أجواء راقية", settingDesc:"احتفل في Steigenberger Hotel München",
+        dj:"منسق موسيقى للحفلة", djDesc:"موسيقى ورقص ابتداءً من 21:00",
+        chill:"مناطق للاسترخاء", chillDesc:"مساحات أكثر هدوءاً للاسترخاء والتحدث",
+        food:"مأكولات البار طوال الليل", foodDesc:"هامبرغر وأطباق خفيفة أخرى متوفرة طوال الليل",
+        prices:"أسعار مناسبة", pricesDesc:"مأكولات ومشروبات بأسعار مناسبة",
+        dinnerKicker:"تجربة عشاء بعدد محدود من الأماكن", dinnerTitle:"قائمة عشاء رأس السنة من ثلاثة أطباق",
+        dinnerDesc:"تتوفر أماكن محدودة للعشاء ابتداءً من الساعة 19:00 قبل بدء الحفلة. تتم الحجوزات بشكل خاص ويجب طلبها مباشرة من Ari عبر WhatsApp. أرسل رسالة خاصة للاستفسار عن التوافر والتفاصيل.",
+        dinnerLimit:"الأماكن محدودة جداً · الحجز المسبق مطلوب",
+        vipLabel:"المرحلة 1 · رمز VIP", phaseLabel:"المرحلة 1 · الحجز المبكر",
+        priceNote:"هذا السعر المبكر متاح لفترة محدودة. احجز الآن وادفع نقداً عند المدخل.",
+        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"الاسم المستخدم عند الدخول",
+        invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
+        submit:"انضم إلى القائمة", privacy:"يُستخدم اسمك فقط لتأكيد هويتك والسماح لك بدخول الحفلة.",
+        ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل",
+        dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
+        download:"تنزيل التذكرة (PDF)", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
+        lost:"هل فقدت تذكرتك؟ سيظل حجزك واسمك المسجل والسعر محفوظاً في قائمة الضيوف. اذكر اسمك عند المدخل."
+      },
+      he: {
+        kicker:"מינכן · לילה אחד עד הסוף", pulse:"עיר אחת. לילה אחד. חוגגים עד 2027.",
+        meta:"ערב השנה החדשה • יום חמישי, 31 בדצמבר 2026", time:"פתיחת דלתות ומשקאות ב־20:00 · המסיבה מתחילה ב־21:00 · עד 03:00",
+        address:"פתיחת כתובת המלון ב-Google Maps", join:"הצטרפות לרשימת האורחים",
+        date:"יום חמישי · 31 בדצמבר 2026", headline:"לילה אחד. שנה חדשה. רחבת ריקודים מלאה.",
+        intro:"חגיגת ערב שנה חדשה פרטית במלון אלגנטי, עם רחבת ריקודים מלאת אנרגיה, קהל בינלאומי וספירה לאחור בחצות. הדלתות נפתחות למשקאות ב־20:00; המסיבה מתחילה ב־21:00 ונמשכת עד 03:00. הכניסה ברשימת אורחים בלבד ומספר המקומות מוגבל.",
+        taken:"כל מה שצריך ללילה מיוחד", benefitsTitle:"יותר מספירה לאחור בחצות", dress:"קוד לבוש · Gala Chic",
+        welcome:"משקה קבלת פנים", welcomeDesc:"Lillet Wild Berry · אלכוהולי או ללא אלכוהול",
+        prosecco:"פרוסקו בחצות", proseccoDesc:"כוס פרוסקו על חשבון הבית לקבלת שנת 2027",
+        snacks:"כיבוד נבחר", snacksDesc:"נשנושים במהלך הערב",
+        cloak:"מלתחה בשירות עצמי", cloakDesc:"שירות מלתחה נוח",
+        setting:"אווירה יוקרתית", settingDesc:"חוגגים ב-Steigenberger Hotel München",
+        dj:"תקליטן למסיבה", djDesc:"מוזיקה וריקודים החל מ־21:00",
+        chill:"אזורי מנוחה", chillDesc:"חללים שקטים יותר למנוחה ולשיחה",
+        food:"אוכל בבר לאורך כל הלילה", foodDesc:"המבורגרים ומנות בר נוספות לאורך הלילה",
+        prices:"מחירים נוחים", pricesDesc:"אוכל ומשקאות במחירים נוחים",
+        dinnerKicker:"חוויית ארוחת ערב במספר מקומות מוגבל", dinnerTitle:"תפריט ערב השנה החדשה – שלוש מנות",
+        dinnerDesc:"מספר מוגבל של מקומות לארוחת ערב זמין החל מ־19:00, לפני תחילת המסיבה. ההזמנות מתבצעות באופן פרטי ויש לבקש אותן ישירות מ-Ari ב-WhatsApp. שלחו הודעה פרטית לבירור זמינות ופרטים.",
+        dinnerLimit:"מספר המקומות מוגבל מאוד · נדרשת הזמנה מראש",
+        vipLabel:"שלב 1 · קוד VIP", phaseLabel:"שלב 1 · הזמנה מוקדמת",
+        priceNote:"מחיר ההזמנה המוקדמת תקף לזמן מוגבל. הזמינו עכשיו ושלמו במזומן בכניסה.",
+        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"השם שבו תשתמשו בכניסה",
+        invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
+        submit:"הצטרפות לרשימה", privacy:"השם שלכם משמש רק לאימות זהותכם ולאישור הכניסה למסיבה.",
+        ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה",
+        dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
+        download:"הורדת כרטיס (PDF)", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
+        lost:"איבדתם את הכרטיס? ההזמנה, השם והמחיר שלכם עדיין מופיעים ברשימת האורחים. פשוט מסרו את שמכם בכניסה."
+      },
+      pt: {
+        kicker:"MUNIQUE · UMA NOITE PARA VIVER AO MÁXIMO", pulse:"UMA CIDADE. UMA NOITE. ATÉ ENTRAR EM 2027.",
+        meta:"PASSAGEM DE ANO • QUINTA-FEIRA, 31 DE DEZEMBRO DE 2026", time:"Abertura e bebidas às 20:00 · Festa começa às 21:00 · Até às 03:00",
+        address:"Abrir endereço do hotel no Google Maps", join:"Entrar na lista de convidados",
+        date:"QUINTA-FEIRA · 31 DE DEZEMBRO DE 2026", headline:"UMA NOITE. UM NOVO ANO. UMA PISTA CHEIA.",
+        intro:"Uma celebração privada de Ano Novo num hotel elegante, com uma pista de dança cheia de energia, público internacional e contagem decrescente à meia-noite. As portas abrem às 20:00 para bebidas; a festa começa às 21:00 e continua até às 03:00. Entrada mediante lista de convidados, lugares limitados.",
+        taken:"TUDO PREPARADO PARA UMA NOITE ESPECIAL", benefitsTitle:"Muito mais do que uma contagem decrescente", dress:"Traje · Gala Chic",
+        welcome:"Bebida de boas-vindas", welcomeDesc:"Lillet Wild Berry · com ou sem álcool",
+        prosecco:"Prosecco à meia-noite", proseccoDesc:"Uma taça de Prosecco de oferta para brindar a 2027",
+        snacks:"Petiscos selecionados", snacksDesc:"Pequenos petiscos durante a noite",
+        cloak:"Bengaleiro self-service", cloakDesc:"Serviço prático de bengaleiro",
+        setting:"Ambiente elegante", settingDesc:"Celebre no Steigenberger Hotel München",
+        dj:"DJ da festa", djDesc:"Música e dança a partir das 21:00",
+        chill:"Áreas de descanso", chillDesc:"Espaços mais tranquilos para relaxar e conversar",
+        food:"Comida no bar durante toda a noite", foodDesc:"Hambúrgueres e outros pratos disponíveis durante a noite",
+        prices:"Preços acessíveis", pricesDesc:"Comida e bebidas a preços acessíveis",
+        dinnerKicker:"UMA EXPERIÊNCIA DE JANTAR COM LUGARES LIMITADOS", dinnerTitle:"Menu de Ano Novo de 3 pratos",
+        dinnerDesc:"Há um número limitado de lugares para jantar a partir das 19:00, antes do início da festa. As reservas são tratadas em privado e devem ser solicitadas diretamente a Ari por WhatsApp. Envie uma mensagem privada para consultar a disponibilidade e os detalhes.",
+        dinnerLimit:"Lugares muito limitados · Reserva antecipada necessária",
+        vipLabel:"FASE 1 · CÓDIGO VIP", phaseLabel:"FASE 1 · EARLY BIRD",
+        priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
+        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Nome a apresentar à entrada",
+        invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
+        submit:"Entrar na lista", privacy:"O seu nome será utilizado apenas para confirmar a sua identidade e permitir a entrada na festa.",
+        ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada",
+        dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
+        download:"Descarregar bilhete (PDF)", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
+        lost:"Perdeu o bilhete? A sua reserva, nome registado e preço continuam na lista de convidados. Basta indicar o seu nome à entrada."
+      },
+      tr: {
+        kicker:"MÜNİH · DOLU DOLU YAŞANACAK BİR GECE", pulse:"TEK ŞEHİR. TEK GECE. 2027’YE KADAR EĞLENCE.",
+        meta:"YILBAŞI GECESİ • 31 ARALIK 2026 PERŞEMBE", time:"İçecekler ve kapı açılışı 20:00 · Parti 21:00’de başlar · 03:00’e kadar",
+        address:"Otel adresini Google Maps’te aç", join:"Misafir listesine katıl",
+        date:"PERŞEMBE · 31 ARALIK 2026", headline:"TEK GECE. YENİ BİR YIL. DOLU BİR DANS PİSTİ.",
+        intro:"Şık bir otel ortamında, enerjik dans pisti, uluslararası konuklar ve gece yarısı geri sayımıyla özel bir yılbaşı kutlaması. İçecekler için kapılar 20:00’de açılır; parti 21:00’de başlar ve 03:00’e kadar sürer. Giriş misafir listesiyle, kontenjan sınırlıdır.",
+        taken:"ÖZEL BİR GECE İÇİN HER ŞEY HAZIR", benefitsTitle:"Gece yarısı geri sayımından çok daha fazlası", dress:"Kıyafet · Gala Chic",
+        welcome:"Hoş geldiniz içeceği", welcomeDesc:"Lillet Wild Berry · alkollü veya alkolsüz",
+        prosecco:"Gece yarısı Prosecco", proseccoDesc:"2027’yi karşılamak için ikram edilen bir kadeh Prosecco",
+        snacks:"Özenle seçilmiş atıştırmalıklar", snacksDesc:"Gece boyunca küçük ikramlar",
+        cloak:"Self-servis vestiyer", cloakDesc:"Kullanışlı vestiyer hizmeti",
+        setting:"Şık ortam", settingDesc:"Kutlamayı Steigenberger Hotel München’de yapın",
+        dj:"Parti DJ’i", djDesc:"21:00’den itibaren müzik ve dans",
+        chill:"Dinlenme alanları", chillDesc:"Rahatlamak ve sohbet etmek için daha sakin alanlar",
+        food:"Gece boyunca bar yiyecekleri", foodDesc:"Hamburger ve diğer bar atıştırmalıkları gece boyunca mevcut",
+        prices:"Uygun fiyatlar", pricesDesc:"Yiyecek ve içeceklerde makul fiyatlar",
+        dinnerKicker:"SINIRLI KONTENJANLI AKŞAM YEMEĞİ", dinnerTitle:"3 çeşit yılbaşı menüsü",
+        dinnerDesc:"Parti başlamadan önce 19:00’dan itibaren sınırlı sayıda akşam yemeği yeri vardır. Rezervasyonlar özel olarak yapılır ve doğrudan Ari’den WhatsApp üzerinden istenmelidir. Müsaitlik ve ayrıntılar için özel mesaj gönderin.",
+        dinnerLimit:"Çok sınırlı yer · Önceden rezervasyon gerekir",
+        vipLabel:"1. AŞAMA · VIP KODU", phaseLabel:"1. AŞAMA · ERKEN REZERVASYON",
+        priceNote:"Bu erken rezervasyon fiyatı kısa süre geçerlidir. Şimdi yerinizi ayırtın, girişte nakit ödeyin.",
+        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Girişte kullanacağınız ad",
+        invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
+        submit:"Listeye katıl", privacy:"Adınız yalnızca kimliğinizi doğrulamak ve partiye girişinizi sağlamak için kullanılır.",
+        ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme",
+        dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
+        download:"Bileti indir (PDF)", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
+        lost:"Biletinizi mi kaybettiniz? Rezervasyonunuz, kayıtlı adınız ve fiyatınız misafir listesinde kalır. Girişte adınızı söylemeniz yeterlidir."
+      },
+      el: {
+        kicker:"ΜΟΝΑΧΟ · ΜΙΑ ΝΥΧΤΑ ΧΩΡΙΣ ΟΡΙΑ", pulse:"ΜΙΑ ΠΟΛΗ. ΜΙΑ ΝΥΧΤΑ. ΜΕΧΡΙ ΤΟ 2027.",
+        meta:"ΠΑΡΑΜΟΝΗ ΠΡΩΤΟΧΡΟΝΙΑΣ • ΠΕΜΠΤΗ, 31 ΔΕΚΕΜΒΡΙΟΥ 2026", time:"Άνοιγμα και ποτά στις 20:00 · Το πάρτι ξεκινά στις 21:00 · Έως τις 03:00",
+        address:"Άνοιγμα διεύθυνσης ξενοδοχείου στους Χάρτες Google", join:"Εγγραφή στη λίστα καλεσμένων",
+        date:"ΠΕΜΠΤΗ · 31 ΔΕΚΕΜΒΡΙΟΥ 2026", headline:"ΜΙΑ ΝΥΧΤΑ. ΜΙΑ ΝΕΑ ΧΡΟΝΙΑ. ΜΙΑ ΓΕΜΑΤΗ ΠΙΣΤΑ.",
+        intro:"Μια ιδιωτική γιορτή για την Πρωτοχρονιά σε ένα κομψό ξενοδοχείο, με δυνατή πίστα χορού, διεθνές κοινό και την αντίστροφη μέτρηση των μεσάνυχτων. Οι πόρτες ανοίγουν στις 20:00 για ποτό· το πάρτι ξεκινά στις 21:00 και συνεχίζεται έως τις 03:00. Είσοδος με λίστα καλεσμένων, περιορισμένες θέσεις.",
+        taken:"ΟΛΑ ΕΤΟΙΜΑ ΓΙΑ ΜΙΑ ΞΕΧΩΡΙΣΤΗ ΝΥΧΤΑ", benefitsTitle:"Περισσότερα από μια αντίστροφη μέτρηση", dress:"Ενδυμασία · Gala Chic",
+        welcome:"Ποτό καλωσορίσματος", welcomeDesc:"Lillet Wild Berry · με ή χωρίς αλκοόλ",
+        prosecco:"Prosecco τα μεσάνυχτα", proseccoDesc:"Ένα δωρεάν ποτήρι Prosecco για να καλωσορίσουμε το 2027",
+        snacks:"Επιλεγμένα σνακ", snacksDesc:"Μικρά εδέσματα κατά τη διάρκεια της βραδιάς",
+        cloak:"Βεστιάριο self-service", cloakDesc:"Εύκολη εξυπηρέτηση βεστιαρίου",
+        setting:"Κομψός χώρος", settingDesc:"Γιορτάστε στο Steigenberger Hotel München",
+        dj:"DJ πάρτι", djDesc:"Μουσική και χορός από τις 21:00",
+        chill:"Χώροι χαλάρωσης", chillDesc:"Πιο ήσυχοι χώροι για χαλάρωση και συζήτηση",
+        food:"Φαγητό από το μπαρ όλη τη νύχτα", foodDesc:"Χάμπουργκερ και άλλα σνακ διαθέσιμα όλη τη νύχτα",
+        prices:"Λογικές τιμές", pricesDesc:"Φαγητό και ποτά σε λογικές τιμές",
+        dinnerKicker:"ΔΕΙΠΝΟ ΜΕ ΠΕΡΙΟΡΙΣΜΕΝΕΣ ΘΕΣΕΙΣ", dinnerTitle:"Πρωτοχρονιάτικο μενού 3 πιάτων",
+        dinnerDesc:"Υπάρχει περιορισμένος αριθμός θέσεων για δείπνο από τις 19:00, πριν ξεκινήσει το πάρτι. Οι κρατήσεις γίνονται ιδιωτικά και πρέπει να ζητηθούν απευθείας από τον Ari μέσω WhatsApp. Στείλτε προσωπικό μήνυμα για διαθεσιμότητα και λεπτομέρειες.",
+        dinnerLimit:"Πολύ περιορισμένες θέσεις · Απαιτείται κράτηση εκ των προτέρων",
+        vipLabel:"ΦΑΣΗ 1 · ΚΩΔΙΚΟΣ VIP", phaseLabel:"ΦΑΣΗ 1 · EARLY BIRD",
+        priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
+        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Το όνομα που θα δηλώσετε στην είσοδο",
+        invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
+        submit:"Εγγραφή στη λίστα", privacy:"Το όνομά σας χρησιμοποιείται μόνο για την επιβεβαίωση της ταυτότητάς σας και την είσοδο στο πάρτι.",
+        ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο",
+        dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
+        download:"Λήψη εισιτηρίου (PDF)", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
+        lost:"Χάσατε το εισιτήριό σας; Η κράτηση, το καταχωρισμένο όνομα και η τιμή σας παραμένουν στη λίστα καλεσμένων. Απλώς πείτε το όνομά σας στην είσοδο."
+      }
+    };
+    const selectors = {
+      kicker:".hero-kicker", pulse:".party-pulse", meta:".hero-meta", time:".hero-time",
+      join:"#heroRsvpLink", date:".glass-panel > p.font-serif.text-xs", headline:".glass-panel > h2",
+      intro:".glass-panel > p.text-gray-100", taken:".glass-panel .border-t .text-gold",
+      benefitsTitle:".glass-panel .border-t h3", dress:".glass-panel .border-t span",
+      welcome:".benefit-card:nth-child(1) p:nth-child(2)", welcomeDesc:".benefit-card:nth-child(1) p:nth-child(3)",
+      prosecco:".benefit-card:nth-child(2) p:nth-child(2)", proseccoDesc:".benefit-card:nth-child(2) p:nth-child(3)",
+      snacks:".benefit-card:nth-child(3) p:nth-child(2)", snacksDesc:".benefit-card:nth-child(3) p:nth-child(3)",
+      cloak:".benefit-card:nth-child(4) p:nth-child(2)", cloakDesc:".benefit-card:nth-child(4) p:nth-child(3)",
+      setting:".benefit-card:nth-child(5) p:nth-child(2)", settingDesc:".benefit-card:nth-child(5) p:nth-child(3)",
+      dj:".benefit-card:nth-child(6) p:nth-child(2)", djDesc:".benefit-card:nth-child(6) p:nth-child(3)",
+      chill:".benefit-card:nth-child(7) p:nth-child(2)", chillDesc:".benefit-card:nth-child(7) p:nth-child(3)",
+      food:".benefit-card:nth-child(8) p:nth-child(2)", foodDesc:".benefit-card:nth-child(8) p:nth-child(3)",
+      prices:".benefit-card:nth-child(9) p:nth-child(2)", pricesDesc:".benefit-card:nth-child(9) p:nth-child(3)",
+      dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
+      dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
+      vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
+      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p",
+      ticket:"#guestTicketCard .border-b span", confirmed:"#guestTicketCard .py-2 .text-amber-200",
+      pay:"#guestTicketCard .ticket-detail-label", dateLabel:"#guestTicketCard .grid .ticket-detail-label:nth-child(1)",
+      timeLabel:"#guestTicketCard .grid .ticket-detail-label:nth-child(2)", venue:"#guestTicketCard .grid .col-span-2 .ticket-detail-label",
+      dressLabel:"#guestTicketCard .text-right .ticket-detail-label", scan:"#guestTicketCard .rounded-lg p",
+      download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
+      saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
+    };
+    const rtl = new Set(["ar","he"]);
+    const supported = Object.keys(translations);
+    const languageSelect = document.getElementById("languageSwitcher");
+    const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+      .map(value => String(value).toLowerCase().split("-")[0]);
+    const browserLanguage = preferred.find(value => supported.includes(value)) || "en";
+    let selectedLanguage = "en";
+    const setText = (selector, value, key) => {
+      const node = document.querySelector(selector);
+      if (!node) return;
+      if (key === "join" || key === "submit" || key === "download") {
+        const icon = node.querySelector("i");
+        node.textContent = value + " ";
+        if (icon) node.appendChild(icon);
+      } else if (key === "preferImage") {
+        const button = node.querySelector("button");
+        node.textContent = value + " ";
+        if (button) node.appendChild(button);
+      } else node.textContent = value;
+    };
+    function applyLanguage(language) {
+      selectedLanguage = translations[language] ? language : "en";
+      const dict = translations[selectedLanguage];
+      Object.entries(selectors).forEach(([key, selector]) => {
+        if (dict[key]) setText(selector, dict[key], key);
+      });
+      const name = document.getElementById("guestName");
+      const inviter = document.getElementById("guestInviter");
+      if (name) name.placeholder = dict.namePlaceholder;
+      if (inviter) inviter.placeholder = dict.inviterPlaceholder;
+      const priceNotes = document.querySelectorAll(".price-note");
+      priceNotes.forEach(node => node.textContent = dict.priceNote);
+      const phaseLabel = document.querySelector("#walkInPrice > p:first-child");
+      if (phaseLabel) phaseLabel.textContent = dict.phaseLabel;
+      const vipOffer = document.getElementById("vipPriceOffer");
+      if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
+      const mapLink = document.querySelector(".hero-venue + p a");
+      if (mapLink) mapLink.setAttribute("aria-label", dict.address);
+      document.documentElement.lang = selectedLanguage;
+      document.documentElement.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
+      document.body.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
+      if (languageSelect) languageSelect.value = selectedLanguage;
+      try { localStorage.setItem("partybag-language", selectedLanguage); } catch (_) {}
+    }
+    let initial = browserLanguage;
+    try {
+      const saved = localStorage.getItem("partybag-language");
+      if (saved && translations[saved]) initial = saved;
+    } catch (_) {}
+    if (languageSelect) languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+    applyLanguage(initial);
+    window.partybagApplyLanguage = applyLanguage;
+    window.partybagCurrentLanguage = () => selectedLanguage;
+})();
+</script>
 </body>
 </html>
