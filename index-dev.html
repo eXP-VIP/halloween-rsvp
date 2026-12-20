@@ -6636,9 +6636,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     const rtl = new Set(["ar","he"]);
     const supported = Object.keys(translations);
     const languageSelect = document.getElementById("languageSwitcher");
-    const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+    const preferred = (navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : (navigator.language ? [navigator.language] : []))
       .map(value => String(value).toLowerCase().split("-")[0]);
-    const browserLanguage = preferred.find(value => supported.includes(value)) || "en";
+    const browserLanguage = preferred.find(value => supported.includes(value)) || null;
     let selectedLanguage = "en";
     const setText = (selector, value, key) => {
       const node = document.querySelector(selector);
