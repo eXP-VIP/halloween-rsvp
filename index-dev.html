@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.103">
+    <meta name="app-build-version" content="2026.12.21.104">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5564,7 +5564,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     titleLine.className = 'flex flex-wrap items-center gap-2';
                     const makeInlineEditor = (field, currentValue, label, className) => {
                         const display = document.createElement('span');
-                        display.textContent = currentValue || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)');
+                        display.textContent = field === 'invitedBy'
+                            ? (currentValue ? 'INVITED BY · ' + currentValue : 'ADD REFERRER')
+                            : (currentValue || '(No name provided)');
                         display.className = className + (currentStaffRole === 'admin' ? ' cursor-text rounded-sm hover:bg-white/5' : '');
                         if (currentStaffRole === 'admin') {
                             display.title = 'Click to edit';
@@ -5577,13 +5579,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 let cancelled = false;
                                 input.addEventListener('keydown', event => {
                                     if (event.key === 'Enter') input.blur();
-                                    if (event.key === 'Escape') { cancelled = true; display.textContent = currentValue || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)'); input.replaceWith(display); }
+                                    if (event.key === 'Escape') {
+                                        cancelled = true;
+                                        display.textContent = field === 'invitedBy'
+                                            ? (currentValue ? 'INVITED BY · ' + currentValue : 'ADD REFERRER')
+                                            : (currentValue || '(No name provided)');
+                                        input.replaceWith(display);
+                                    }
                                 });
                                 input.addEventListener('blur', () => {
                                     if (!cancelled) {
                                         const next = input.value.trim();
                                         if (next !== String(currentValue || '').trim()) saveInlineGuestField(doc.id, field, next, data);
-                                        display.textContent = next || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)');
+                                        display.textContent = field === 'invitedBy'
+                                            ? (next ? 'INVITED BY · ' + next : 'ADD REFERRER')
+                                            : (next || '(No name provided)');
                                     }
                                     if (input.isConnected) input.replaceWith(display);
                                 });
@@ -5594,8 +5604,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     };
                     const name = makeInlineEditor('name', sanitizeGuestDisplayName(data.name) || '', 'Guest name', 'font-medium text-sm text-white break-words');
                     titleLine.appendChild(name);
-                    const inviter = makeInlineEditor('invitedBy', String(data.invitedBy || data.referralText || ''), 'Invited by / Referrer', 'block text-xs text-amber-100/70 mt-1');
-                    details.appendChild(inviter);
+                    const inviter = makeInlineEditor(
+                        'invitedBy',
+                        String(data.invitedBy || data.referralText || ''),
+                        'Invited by / Referrer',
+                        'inline-flex items-center rounded-full border border-amber-300/70 bg-amber-950/60 px-2 py-1 text-[9px] font-semibold tracking-wider text-amber-100'
+                    );
+                    titleLine.appendChild(inviter);
                     if (data.isComplimentary === true) {
                         const complimentaryBadge = document.createElement('span');
                         complimentaryBadge.className = 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200';
