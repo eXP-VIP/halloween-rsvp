@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.012">
+    <meta name="app-build-version" content="2026.12.21.013">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -763,6 +763,38 @@
         #referralManagementPanel .referral-empty { grid-column:1/-1; padding:1.1rem; border:1px dashed rgba(255,255,255,.13); border-radius:12px; color:#85858e; text-align:center; font-size:11px; }
         @media(max-width:700px) { #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { grid-template-columns:1fr; } }
         @media(max-width:420px) { #referralManagementPanel .referral-primary-grid,#referralManagementPanel .referral-advanced-grid { grid-template-columns:1fr; } }
+
+
+        /* Dynamic referral manager: summary cards plus native modal editing. */
+        #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+        #referralManagementPanel .referral-summary-card { display:flex; flex-direction:column; gap:.85rem; min-width:0; padding:1rem; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:linear-gradient(145deg,rgba(30,30,34,.94),rgba(12,12,14,.98)); }
+        #referralManagementPanel .referral-summary-top { display:flex; justify-content:space-between; align-items:flex-start; gap:.6rem; }
+        #referralManagementPanel .referral-summary-name { color:#f3e7c7; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
+        #referralManagementPanel .referral-summary-sub { margin-top:.2rem; color:#92929b; font-size:10px; }
+        #referralManagementPanel .referral-badges { display:flex; flex-wrap:wrap; gap:.35rem; }
+        #referralManagementPanel .referral-badge { padding:.28rem .48rem; border:1px solid rgba(212,175,55,.18); border-radius:99px; background:rgba(212,175,55,.07); color:#d9c58f; font-size:9px; font-weight:700; }
+        #referralManagementPanel .referral-card-actions { display:flex; gap:.5rem; border-top:1px solid rgba(255,255,255,.07); padding-top:.7rem; }
+        #referralManagementPanel .referral-card-actions button { display:inline-flex; align-items:center; gap:.4rem; min-height:34px; padding:.45rem .7rem; border:1px solid rgba(255,255,255,.12); border-radius:8px; color:#dedee3; font-size:10px; font-weight:700; }
+        #referralManagementPanel .referral-card-actions [data-edit-referral] { border-color:rgba(212,175,55,.28); color:#ecd69b; background:rgba(212,175,55,.07); }
+        #referralManagementPanel .referral-card-actions [data-remove-referral] { margin-left:auto; color:#fca5a5; border-color:rgba(248,113,113,.2); }
+        #referralManagementPanel .referral-add-btn { display:inline-flex; align-items:center; gap:.5rem; min-height:36px; padding:.5rem .8rem; border:1px solid rgba(212,175,55,.3); border-radius:9px; background:rgba(212,175,55,.09); color:#f1dfae; font-size:11px; font-weight:750; transition:.18s ease; }
+        #referralManagementPanel .referral-add-btn:hover { border-color:rgba(212,175,55,.6); background:rgba(212,175,55,.16); transform:translateY(-1px); }
+        #referralManagementPanel .referral-empty { grid-column:1/-1; padding:1.2rem; border:1px dashed rgba(255,255,255,.13); border-radius:12px; color:#85858e; text-align:center; font-size:11px; }
+        #referralEditorDialog { width:min(620px,calc(100vw - 28px)); max-width:none; max-height:min(86vh,850px); padding:0; overflow:auto; border:1px solid rgba(212,175,55,.28); border-radius:18px; background:#111114; color:#f4f4f5; box-shadow:0 24px 80px rgba(0,0,0,.65); }
+        #referralEditorDialog::backdrop { background:rgba(0,0,0,.76); backdrop-filter:blur(5px); }
+        #referralEditorDialog .referral-dialog-head { padding:1.1rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08); background:radial-gradient(ellipse at 90% 0%,rgba(212,175,55,.13),transparent 55%); }
+        #referralEditorDialog .referral-dialog-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; padding:1.2rem 1.25rem; }
+        #referralEditorDialog .referral-dialog-foot { display:flex; justify-content:flex-end; gap:.6rem; padding:.9rem 1.25rem; border-top:1px solid rgba(255,255,255,.08); background:#0b0b0d; }
+        #referralEditorDialog .referral-dialog-foot button { min-height:38px; padding:.55rem .9rem; border-radius:9px; font-size:11px; font-weight:750; }
+        #referralEditorDialog .referral-dialog-save { background:#d6b96b; color:#17130a; }
+        #referralEditorDialog .referral-dialog-cancel { border:1px solid rgba(255,255,255,.14); color:#d4d4d8; }
+        #referralEditorDialog .referral-dialog-options { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.55rem; }
+        #referralEditorDialog .referral-dialog-options label { display:flex; align-items:center; gap:.5rem; padding:.65rem .75rem; border:1px solid rgba(255,255,255,.1); border-radius:9px; color:#d4d4d8; font-size:11px; }
+        #referralEditorDialog .referral-dialog-advanced { grid-column:1/-1; padding-top:.85rem; border-top:1px solid rgba(255,255,255,.08); }
+        #referralEditorDialog .referral-dialog-advanced summary { color:#d6c18a; font-size:11px; font-weight:700; cursor:pointer; }
+        #referralEditorDialog .referral-dialog-advanced-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-top:.8rem; }
+        @media(max-width:700px) { #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { grid-template-columns:1fr; } }
+        @media(max-width:480px) { #referralEditorDialog .referral-dialog-body,#referralEditorDialog .referral-dialog-advanced-grid { grid-template-columns:1fr; } }
 
 </style>
     <script>
@@ -1552,6 +1584,28 @@
                             <h3 class="settings-group-heading"><i class="fa-solid fa-user-tag"></i>Invitations &amp; discount codes</h3>
                             <p class="settings-group-description">Manage personal invitation links, promotional codes and their individual pricing rules.</p>
                         <div id="referralManagementPanel" class="settings-card">
+                            <dialog id="referralEditorDialog" aria-labelledby="referralEditorTitle">
+                                <form id="referralEditorForm">
+                                    <div class="referral-dialog-head"><p class="settings-eyebrow">Referral configuration</p><h3 id="referralEditorTitle" class="mt-1 text-lg font-semibold text-amber-100">Edit invitation</h3><p class="mt-1 text-xs text-gray-400">Changes are saved to the event settings when you confirm.</p></div>
+                                    <div class="referral-dialog-body">
+                                        <div id="referralPrimaryField"><label id="referralPrimaryLabel" class="form-label" for="referralPrimaryInput">Name</label><input id="referralPrimaryInput" class="form-field w-full" required></div>
+                                        <div id="referralLabelField" hidden><label class="form-label" for="referralLabelInput">Internal display name</label><input id="referralLabelInput" class="form-field w-full" maxlength="60"></div>
+                                        <div class="referral-dialog-options">
+                                            <label><input id="referralDiscountEligible" type="checkbox" checked> Discount applies</label>
+                                            <label><input id="referralOverrideEnabled" type="checkbox"> Custom ticket price</label>
+                                        </div>
+                                        <div id="referralOverrideField" hidden><label class="form-label" for="referralOverridePrice">Custom ticket price (€)</label><input id="referralOverridePrice" type="number" min="0" step="0.01" class="form-field w-full" value="0"></div>
+                                        <details class="referral-dialog-advanced">
+                                            <summary><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp contact settings</summary>
+                                            <div class="referral-dialog-advanced-grid">
+                                                <div><label class="form-label" for="referralWhatsapp">WhatsApp number</label><input id="referralWhatsapp" class="form-field w-full" inputmode="tel" placeholder="+49…"></div>
+                                                <div><label class="form-label" for="referralWhatsappName">Contact name</label><input id="referralWhatsappName" class="form-field w-full" maxlength="60" placeholder="Event Team"></div>
+                                            </div>
+                                        </details>
+                                    </div>
+                                    <div class="referral-dialog-foot"><button type="button" class="referral-dialog-cancel" id="referralEditorCancel">Cancel</button><button type="submit" class="referral-dialog-save"><i class="fa-solid fa-check mr-1"></i>Save changes</button></div>
+                                </form>
+                            </dialog>
                             <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
                             <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
                             <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="referral-add-btn"><i class="fa-solid fa-plus"></i> Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
@@ -2430,57 +2484,49 @@
             const row = (type, item, index) => {
                 const vip = type === 'vip';
                 const key = vip ? 'name' : 'code';
-                const primaryTitle = vip ? 'VIP name' : 'Discount code';
-                const primaryValue = item[key] || '';
-                const label = item.label || '';
-                const prefix = type + '-' + index;
-                return '<article class="referral-editor-card" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
-                    '<div class="referral-editor-head"><div class="referral-editor-kind"><span class="referral-editor-index">' + (index + 1) + '</span><i class="fa-solid ' + (vip ? 'fa-user-star' : 'fa-tag') + '"></i>' + (vip ? 'Personal invitation' : 'Group promotion') + '</div>' +
-                    '<button type="button" data-remove-referral class="referral-remove-btn" aria-label="Remove ' + (vip ? 'VIP invitation' : 'discount code') + '"><i class="fa-regular fa-trash-can"></i><span>Remove</span></button></div>' +
-                    '<div class="referral-primary-grid">' +
-                    '<div><label class="form-label" for="' + prefix + '-primary">' + primaryTitle + '</label><input id="' + prefix + '-primary" data-field="' + key + '" class="form-field w-full" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(primaryValue) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. NYE2027') + '"></div>' +
-                    (vip ? '' : '<div><label class="form-label" for="' + prefix + '-label">Internal display name</label><input id="' + prefix + '-label" data-field="label" class="form-field w-full" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Partner invitation"></div>') +
-                    '</div>' +
-                    '<div class="referral-options">' +
-                    '<label class="referral-option"><input data-field="discountEligible" type="checkbox"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount applies</label>' +
-                    '<label class="referral-option"><input data-field="overrideEnabled" type="checkbox"' + (item.overrideEnabled ? ' checked' : '') + '> Custom ticket price</label>' +
-                    '</div>' +
-                    '<div class="mt-3" data-override-wrap="' + prefix + '"' + (item.overrideEnabled ? '' : ' hidden') + '><label class="form-label" for="' + prefix + '-price">Custom ticket price (€)</label><input id="' + prefix + '-price" data-field="overridePrice" type="number" min="0" step="0.01" class="form-field w-full" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
-                    '<details class="referral-advanced"><summary><span><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp contact settings</span><i class="fa-solid fa-chevron-down text-[10px]"></i></summary>' +
-                    '<div class="referral-advanced-grid"><div><label class="form-label" for="' + prefix + '-whatsapp">WhatsApp number</label><input id="' + prefix + '-whatsapp" data-field="whatsapp" class="form-field w-full" inputmode="tel" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="+49…"></div>' +
-                    '<div><label class="form-label" for="' + prefix + '-whatsapp-name">Contact name</label><input id="' + prefix + '-whatsapp-name" data-field="whatsappName" class="form-field w-full" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="Event Team"></div></div></details>' +
+                const title = item[key] || (vip ? 'Unnamed VIP' : 'Untitled code');
+                const sub = vip ? 'Personal invitation' : (item.label || 'Discount code');
+                const badges = [
+                    item.discountEligible !== false ? '<span class="referral-badge">Discount enabled</span>' : '<span class="referral-badge">No discount</span>',
+                    item.overrideEnabled ? '<span class="referral-badge">Custom price €' + Number(item.overridePrice || 0).toFixed(2) + '</span>' : '',
+                    item.whatsapp ? '<span class="referral-badge"><i class="fa-brands fa-whatsapp mr-1"></i>Contact configured</span>' : ''
+                ].filter(Boolean).join('');
+                return '<article class="referral-summary-card" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
+                    '<div class="referral-summary-top"><div class="min-w-0"><div class="referral-summary-name">' + escapeReferralText(title) + '</div><div class="referral-summary-sub">' + escapeReferralText(sub) + '</div></div><span class="referral-editor-index">' + (index + 1) + '</span></div>' +
+                    '<div class="referral-badges">' + badges + '</div>' +
+                    '<div class="referral-card-actions"><button type="button" data-edit-referral><i class="fa-solid fa-pen"></i>Edit details</button><button type="button" data-remove-referral><i class="fa-regular fa-trash-can"></i>Remove</button></div>' +
                     '</article>';
             };
-            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<div class="referral-empty"><i class="fa-regular fa-user mb-2 block text-lg"></i>No VIP invitations yet. Add one to create a personal invitation link.</div>';
-            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<div class="referral-empty"><i class="fa-solid fa-ticket mb-2 block text-lg"></i>No discount codes yet. Add one to create a shareable promotion.</div>';
+            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<div class="referral-empty"><i class="fa-regular fa-user mb-2 block text-lg"></i>No VIP invitations yet.</div>';
+            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<div class="referral-empty"><i class="fa-solid fa-ticket mb-2 block text-lg"></i>No discount codes yet.</div>';
         }
         function collectReferralManagement() {
-            const collect = (hostId, type) => Array.from(document.querySelectorAll('#' + hostId + ' [data-referral-type="' + type + '"]')).map(card => {
-                const get = field => card.querySelector('[data-field="' + field + '"]');
-                const value = field => get(field)?.value || '';
-                const checked = field => Boolean(get(field)?.checked);
-                const item = {
-                    discountEligible: checked('discountEligible'),
-                    overrideEnabled: checked('overrideEnabled'),
-                    overridePrice: Number(value('overridePrice') || 0),
-                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20),
-                    whatsappName: value('whatsappName').trim().slice(0, 60)
-                };
-                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
-                else {
-                    item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
-                    item.label = value('label').trim().slice(0, 60);
-                }
-                if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
-                return item;
-            }).filter(item => type === 'vip' ? item.name : item.code && item.label);
-            const vipReferrers = collect('vipReferrerRows', 'vip');
-            const codes = collect('referralCodeRows', 'code');
+            const config = pricingSettings.referralConfig || {};
+            const vipReferrers = (config.vipReferrers || []).map(item => ({
+                name: String(item.name || '').trim().slice(0, 100),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: Boolean(item.overrideEnabled),
+                overridePrice: Number(item.overridePrice || 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
+                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
+            })).filter(item => item.name);
+            const codes = (config.codes || []).map(item => ({
+                code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
+                label: String(item.label || '').trim().slice(0, 60),
+                discountEligible: item.discountEligible !== false,
+                overrideEnabled: Boolean(item.overrideEnabled),
+                overridePrice: Number(item.overridePrice || 0),
+                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
+                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
+            })).filter(item => item.code && item.label);
+            if (vipReferrers.some(item => item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) ||
+                codes.some(item => item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0))) {
+                throw new Error('Override prices must be zero or a positive amount.');
+            }
             if (new Set(vipReferrers.map(x => x.name.toUpperCase())).size !== vipReferrers.length) throw new Error('VIP names must be unique.');
             if (new Set(codes.map(x => x.code)).size !== codes.length) throw new Error('Discount codes must be unique.');
             return { vipReferrers, codes };
         }
-
         function renderPricingForm() {
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
@@ -2660,55 +2706,92 @@
             }
         }
 
-        // Referral controls must be registered during page initialization, not inside
-        // the pricing-save verification error branch.
-        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.vipReferrers.push({
-                name: '', discountEligible: true, overrideEnabled: false,
-                overridePrice: 0, whatsapp: '', whatsappName: ''
-            });
-            renderReferralManagement();
+        // Referral records are managed through a native dialog and summary cards.
+        let referralEditorType = null;
+        let referralEditorIndex = -1;
+        function openReferralEditor(type, index = -1) {
+            const dialog = document.getElementById('referralEditorDialog');
+            const vip = type === 'vip';
+            const list = vip ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+            const item = index >= 0 ? list[index] : null;
+            referralEditorType = type;
+            referralEditorIndex = index;
+            document.getElementById('referralEditorTitle').textContent = (item ? 'Edit ' : 'Add ') + (vip ? 'VIP invitation' : 'discount code');
+            document.getElementById('referralPrimaryLabel').textContent = vip ? 'VIP name' : 'Discount code';
+            document.getElementById('referralPrimaryInput').value = item ? (vip ? item.name : item.code) : '';
+            document.getElementById('referralPrimaryInput').maxLength = vip ? 100 : 20;
+            document.getElementById('referralPrimaryInput').placeholder = vip ? 'e.g. Alex' : 'e.g. NYE2027';
+            document.getElementById('referralLabelField').hidden = vip;
+            document.getElementById('referralLabelInput').value = item?.label || '';
+            document.getElementById('referralDiscountEligible').checked = item ? item.discountEligible !== false : true;
+            document.getElementById('referralOverrideEnabled').checked = Boolean(item?.overrideEnabled);
+            document.getElementById('referralOverridePrice').value = Number(item?.overridePrice || 0);
+            document.getElementById('referralOverrideField').hidden = !item?.overrideEnabled;
+            document.getElementById('referralWhatsapp').value = item?.whatsapp || '';
+            document.getElementById('referralWhatsappName').value = item?.whatsappName || '';
+            dialog.showModal();
+            window.setTimeout(() => document.getElementById('referralPrimaryInput')?.focus(), 0);
+        }
+        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => openReferralEditor('vip'));
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => openReferralEditor('code'));
+        document.getElementById('referralEditorCancel')?.addEventListener('click', () => document.getElementById('referralEditorDialog')?.close());
+        document.getElementById('referralOverrideEnabled')?.addEventListener('change', event => {
+            document.getElementById('referralOverrideField').hidden = !event.target.checked;
         });
-        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.codes.push({
-                code: '', label: '', discountEligible: true, overrideEnabled: false,
-                overridePrice: 0, whatsapp: '', whatsappName: ''
-            });
-            renderReferralManagement();
-        });
-        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
-            const card = event.target.closest('[data-referral-type]');
-            if (!card) return;
-            const field = event.target.dataset.field;
-            if (field === 'overrideEnabled') {
-                const price = card.querySelector('[data-field="overridePrice"]');
-                const wrap = card.querySelector('[data-override-wrap]');
-                if (price) price.disabled = !event.target.checked;
-                if (wrap) wrap.hidden = !event.target.checked;
+        document.getElementById('referralEditorForm')?.addEventListener('submit', event => {
+            event.preventDefault();
+            const vip = referralEditorType === 'vip';
+            const primary = document.getElementById('referralPrimaryInput').value.trim();
+            const item = {
+                discountEligible: document.getElementById('referralDiscountEligible').checked,
+                overrideEnabled: document.getElementById('referralOverrideEnabled').checked,
+                overridePrice: Number(document.getElementById('referralOverridePrice').value || 0),
+                whatsapp: document.getElementById('referralWhatsapp').value.replace(/[^0-9]/g, '').slice(0, 20),
+                whatsappName: document.getElementById('referralWhatsappName').value.trim().slice(0, 60)
+            };
+            if (!primary) return;
+            if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) {
+                document.getElementById('pricingSaveStatus').textContent = 'Custom ticket price must be zero or a positive amount.';
+                return;
             }
+            if (vip) item.name = primary.slice(0, 100);
+            else {
+                item.code = primary.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
+                item.label = document.getElementById('referralLabelInput').value.trim().slice(0, 60);
+                if (!item.code || !item.label) {
+                    document.getElementById('pricingSaveStatus').textContent = 'Enter a valid discount code and internal display name.';
+                    return;
+                }
+            }
+            const list = vip ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+            const duplicate = list.some((existing, i) => i !== referralEditorIndex &&
+                String(vip ? existing.name : existing.code).toUpperCase() === String(vip ? item.name : item.code).toUpperCase());
+            if (duplicate) {
+                document.getElementById('pricingSaveStatus').textContent = vip ? 'VIP names must be unique.' : 'Discount codes must be unique.';
+                return;
+            }
+            if (referralEditorIndex >= 0) list[referralEditorIndex] = item;
+            else list.push(item);
+            document.getElementById('referralEditorDialog').close();
+            renderReferralManagement();
             void savePricingSettings();
         });
         document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
-            const removeButton = event.target.closest('[data-remove-referral]');
-            if (!removeButton) return;
-            const card = removeButton.closest('[data-referral-type]');
+            const card = event.target.closest('[data-referral-type]');
             if (!card) return;
             const type = card.dataset.referralType;
             const index = Number(card.dataset.referralIndex);
             if (!Number.isInteger(index)) return;
-            try {
-                const list = type === 'vip'
-                    ? pricingSettings.referralConfig.vipReferrers
-                    : pricingSettings.referralConfig.codes;
-                if (!Array.isArray(list) || index < 0 || index >= list.length) return;
+            if (event.target.closest('[data-edit-referral]')) {
+                openReferralEditor(type, index);
+                return;
+            }
+            if (event.target.closest('[data-remove-referral]')) {
+                const list = type === 'vip' ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+                if (index < 0 || index >= list.length) return;
                 list.splice(index, 1);
                 renderReferralManagement();
                 void savePricingSettings();
-            } catch (error) {
-                const status = document.getElementById('pricingSaveStatus');
-                if (status) status.textContent = error.message;
             }
         });
 
