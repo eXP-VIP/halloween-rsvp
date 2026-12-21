@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.030">
+    <meta name="app-build-version" content="2026.12.21.031">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -117,6 +117,7 @@
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-option-muted { opacity:.48; filter:grayscale(.85); }
+        .price-struck { text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:rgba(255,255,255,.9); }
         .price-divider { border-color:rgba(255,255,255,.16); }
         .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
 
@@ -1161,7 +1162,7 @@
                     // A stale CDN/raw mirror is not a new deployment waiting to publish.
                     pendingVersion = null;
                     pendingFingerprint = null;
-                    setStatus(watchLabel + ' · GitHub mirror stale (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
+                    setStatus(watchLabel + ' · loaded ' + currentVersion + ' · up to date (GitHub mirror cache ' + source.version + ')');
                     return;
                 }
                 // Compare actual file contents, not just the build label. Every GitHub
@@ -1356,12 +1357,12 @@
                 <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col items-center justify-center px-2 sm:px-4">
                     <p id="vipPriceLabel" class="price-tier-label">PHASE 1 VIP INVITATION</p>
                     <p class="price-number">€25</p>
-                    <p class="price-explainer">Your invitation saves €5</p>
+                    
                 </div>
                 <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-col items-center justify-center gap-1 px-2 sm:px-4">
                     <p id="walkInPriceLabel" class="price-tier-label">PHASE 1 - EARLY BIRD</p>
                     <p class="price-number">€30</p>
-                    <p class="price-explainer">Standard price · Without invitation</p>
+                    <p class="price-explainer">FULL PRICE</p>
                 </div>
             </div>
             <p class="price-payment-note">Both rates: Pay cash at the entrance.</p>
@@ -1962,10 +1963,6 @@
         <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
             <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> <span id="whatsapp-contact-label">Questions? Contact your event organiser on WhatsApp</span></a>
         </div>
-        <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
-        <p class="mt-1">Steigenberger Hotel München</p>
-        <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
-        <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
         </div>
@@ -3817,6 +3814,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
                 walkInPrice.classList.add('price-option-muted');
+                walkInPrice.querySelector('.price-number')?.classList.add('price-struck');
                 document.getElementById('guestInviterField')?.remove();
                 invitationDisplay.textContent = referralInviter
                     ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
