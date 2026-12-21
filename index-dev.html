@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.044">
+    <meta name="app-build-version" content="2026.12.21.045">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -749,6 +749,55 @@
             #languageSwitcher { width:92px !important; min-height:25px !important; font-size:9px !important; }
         }
 
+
+        /* DEV 045: compact public RSVP layout. Staff console remains unchanged. */
+        body:not(.staff-mode) main { padding-top:1.15rem !important; padding-bottom:.75rem !important; }
+        body:not(.staff-mode) .hero-copy { margin-bottom:1rem !important; }
+        body:not(.staff-mode) .hero-kicker { margin-bottom:.35rem !important; font-size:.65rem !important; }
+        body:not(.staff-mode) .hero-title { font-size:clamp(2rem,5vw,3.8rem) !important; line-height:1.04 !important; margin-bottom:.25rem !important; }
+        body:not(.staff-mode) .party-pulse { margin-top:.35rem !important; }
+        body:not(.staff-mode) .hero-meta { margin-top:.4rem !important; }
+        body:not(.staff-mode) .hero-time,
+        body:not(.staff-mode) .hero-venue,
+        body:not(.staff-mode) .hero-venue + p { margin-top:.2rem !important; }
+        body:not(.staff-mode) #heroRsvpLink { padding:.62rem 1.15rem !important; }
+        body:not(.staff-mode) .hero-copy .mt-6 { margin-top:.65rem !important; }
+        body:not(.staff-mode) main > section.glass-panel { padding:1rem !important; margin-bottom:1rem !important; }
+        body:not(.staff-mode) main > section.glass-panel > p:first-child { margin-bottom:.35rem !important; }
+        body:not(.staff-mode) main > section.glass-panel h2 { font-size:1.1rem !important; line-height:1.2 !important; margin-bottom:.45rem !important; }
+        body:not(.staff-mode) main > section.glass-panel > p.leading-relaxed { margin-bottom:.8rem !important; line-height:1.45 !important; }
+        body:not(.staff-mode) .venue-gallery { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.45rem !important; margin-bottom:.85rem !important; }
+        body:not(.staff-mode) .venue-shot,
+        body:not(.staff-mode) .venue-shot.concept { height:clamp(90px,13vw,150px) !important; min-height:0 !important; }
+        body:not(.staff-mode) .venue-shot img { height:100% !important; object-fit:cover !important; }
+        body:not(.staff-mode) .venue-gallery + div { padding-top:.8rem !important; }
+        body:not(.staff-mode) .venue-gallery + div h3 { font-size:1rem !important; }
+        body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.35rem !important; }
+        body:not(.staff-mode) .benefit-card { min-height:3.25rem !important; padding:.4rem .5rem !important; }
+        body:not(.staff-mode) #priceLockup { margin:.75rem 0 1rem !important; padding:.8rem !important; }
+        body:not(.staff-mode) #priceOptions { gap:.6rem !important; }
+        body:not(.staff-mode) #priceOptions > div { padding:.1rem .5rem !important; }
+        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(2.4rem,5vw,3.5rem) !important; line-height:1 !important; }
+        body:not(.staff-mode) #priceOptions .price-note { margin-top:.35rem !important; }
+        body:not(.staff-mode) #rsvp-section { padding:1rem !important; margin-bottom:1rem !important; }
+        body:not(.staff-mode) #rsvpIntro { margin-bottom:.75rem !important; }
+        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.35rem !important; margin-bottom:0 !important; }
+        body:not(.staff-mode) #rsvpForm { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.65rem !important; }
+        body:not(.staff-mode) #rsvpForm > button,
+        body:not(.staff-mode) #rsvpForm > p,
+        body:not(.staff-mode) #rsvpForm > #referralInviterDisplay { grid-column:1 / -1 !important; }
+        body:not(.staff-mode) #rsvpForm .form-field { min-height:42px !important; padding:.55rem .7rem !important; }
+        body:not(.staff-mode) #rsvpForm > button { padding:.75rem !important; margin-top:0 !important; }
+        body:not(.staff-mode) #rsvpForm > p { margin-top:0 !important; }
+        @media (max-width:640px) {
+            body:not(.staff-mode) main { padding-left:.65rem !important; padding-right:.65rem !important; }
+            body:not(.staff-mode) .hero-title { font-size:clamp(1.9rem,8vw,2.7rem) !important; }
+            body:not(.staff-mode) .venue-shot,
+            body:not(.staff-mode) .venue-shot.concept { height:92px !important; }
+            body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+            body:not(.staff-mode) .benefit-card { min-height:3.1rem !important; }
+            body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
+        }
     </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
