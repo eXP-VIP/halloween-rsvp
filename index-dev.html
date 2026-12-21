@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.072">
+    <meta name="app-build-version" content="2026.12.21.073">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -891,7 +891,7 @@
         body.rsvp-no-manual-inviter #rsvpForm > p,
         body.rsvp-no-manual-inviter #rsvpForm > #referralInviterDisplay { width:min(100%,520px) !important; }
         body:not(.staff-mode) #priceLockup { width:fit-content !important; max-width:100% !important; margin:.45rem auto .7rem !important; padding:.45rem .8rem !important; border-radius:.8rem !important; }
-        /* DEV 070: keep the guest-name field and RSVP action on the same compact control height. */
+        /* DEV 073: normalize the RSVP action to the same 42px control height and compact typography used by the other page buttons. */
         body:not(.staff-mode) #rsvpForm #guestName,
         body:not(.staff-mode) #rsvpForm > #submitBtn {
             box-sizing:border-box !important;
@@ -904,11 +904,14 @@
             line-height:1.2 !important;
         }
         body:not(.staff-mode) #rsvpForm > #submitBtn {
-            padding:.45rem 1rem !important;
-            line-height:1.15 !important;
+            padding:0 1.15rem !important;
+            font-size:.72rem !important;
+            line-height:1 !important;
+            white-space:nowrap !important;
             display:flex !important;
             align-items:center !important;
             justify-content:center !important;
+            margin-top:0 !important;
         }
         body:not(.staff-mode) #priceOptions { display:flex !important; justify-content:center !important; align-items:center !important; gap:1.25rem !important; }
         body:not(.staff-mode) #priceOptions > div { width:auto !important; max-width:none !important; padding:0 .25rem !important; }
@@ -1381,13 +1384,11 @@
                         <p class="text-gray-400 text-[11px] mt-1 leading-snug">Quieter spaces to relax and chat</p>
                     </div>
                 </div>
-                <div class="mt-4 rounded-lg border border-gold/25 bg-black/20 px-4 py-3 flex items-start gap-3">
-                    <div class="text-gold text-lg mt-0.5"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
-                    <div>
-                        <p class="text-white text-xs font-semibold uppercase tracking-wider">Also available · paid separately</p>
-                        <p class="text-gray-300 text-[11px] leading-snug mt-1">Hamburgers, other bar food and additional drinks are available from the hotel bar at its regular prices.</p>
+                    <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
+                        <div class="text-gold text-lg mb-1"><i class="fa-solid fa-burger" aria-hidden="true"></i></div>
+                        <p class="text-white text-xs font-semibold leading-tight">Bar food available</p>
+                        <p class="text-gray-400 text-[11px] mt-1 leading-snug">Hamburgers and other bar bites · charged separately at hotel bar prices</p>
                     </div>
-                </div>
             </div>
             <div id="privateDinnerInfo" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/20 p-4 sm:p-5" aria-labelledby="privateDinnerHeading">
                 <p class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold mb-2">A LIMITED DINNER EXPERIENCE</p>
