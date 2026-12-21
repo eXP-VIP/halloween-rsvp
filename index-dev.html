@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.110">
+    <meta name="app-build-version" content="2026.12.21.111">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -2328,18 +2328,44 @@
                     });
                     if (!matches.some(item => item.id === id)) matches.push(doc);
                     if (matches.length > 450) throw new Error('Too many matching RSVP records to update safely. Please contact technical support.');
+                    const vipSelfReferral = Boolean(cleanValue && cleanValue === oldName) &&
+                        pricingSettings.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === cleanValue);
+                    if (vipSelfReferral && matches.some(item => (item.data() || {}).paid === true)) {
+                        throw new Error('This VIP self-referral is already marked as paid. Reverse the payment before applying complimentary admission.');
+                    }
                     const batch = db.batch();
-                    matches.forEach(item => batch.update(db.collection('halloween_guests').doc(item.id), {
-                        invitedBy: cleanValue,
-                        invitedByCorrection: {
-                            originalName: data.invitedBy || data.referralText || '',
-                            correctedTo: cleanValue,
-                            correctedAt: now,
-                            correctedBy: activeStaffUid || null,
-                            source: 'inline_guest_edit'
-                        },
-                        updatedAt: now
-                    }));
+                    matches.forEach(item => {
+                        const row = item.data() || {};
+                        const update = {
+                            invitedBy: cleanValue,
+                            invitedByCorrection: {
+                                originalName: row.invitedBy || row.referralText || '',
+                                correctedTo: cleanValue,
+                                correctedAt: now,
+                                correctedBy: activeStaffUid || null,
+                                source: 'inline_guest_edit'
+                            },
+                            updatedAt: now
+                        };
+                        if (vipSelfReferral && row.isComplimentary !== true) {
+                            const originalPrice = Number(row.registrationPrice ?? row.amountDue ?? pricingSettings.ticketPricing.fullPrice);
+                            const originalDue = Number(row.amountDue ?? originalPrice);
+                            update.isComplimentary = true;
+                            update.complimentaryOriginalRegistrationPrice = Number.isFinite(originalPrice) ? originalPrice : 0;
+                            update.complimentaryOriginalAmountDue = Number.isFinite(originalDue) ? originalDue : 0;
+                            update.complimentaryAt = now;
+                            update.complimentaryBy = 'self_referral';
+                            update.registrationPrice = 0;
+                            update.amountDue = 0;
+                            update.priceType = 'complimentary';
+                            update.paid = false;
+                            update.paidAt = null;
+                            update.amountPaid = null;
+                            update.checkedIn = true;
+                            update.checkedInAt = now;
+                        }
+                        batch.update(db.collection('halloween_guests').doc(item.id), update);
+                    });
                     await batch.commit();
                 } else {
                     const changes = { updatedAt: now };
@@ -4295,7 +4321,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const guestNameKey = normalizeGuestName(guest.name);
                 const isConfiguredVipSelfReferral = Boolean(invitedByKey && invitedByKey === guestNameKey) &&
                     livePricing.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === invitedByKey);
-                guest.isComplimentary = isSelfReferral;
+                guest.isComplimentary = isConfiguredVipSelfReferral;
                 guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 guest.amountDue = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 if (isConfiguredVipSelfReferral) {
@@ -6289,6 +6315,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         paid: false,
                         paidAt: null,
                         amountPaid: null,
+                        checkedIn: true,
+                        checkedInAt: now,
                         paymentStatusUpdatedAt: now
                     };
                 }
