@@ -939,18 +939,19 @@
         }
 
         async function fetchSourceVersion() {
-            let lastError;
-            for (const sourceUrl of sourceUrls) {
-                try {
-                    const html = await fetchText(sourceUrl + '?_watch=' + Date.now());
-                    const version = extractVersion(html);
-                    if (!version) throw new Error('Build identifier missing');
-                    return version;
-                } catch (error) {
-                    lastError = error;
-                }
-            }
-            throw lastError || new Error('Source unavailable');
+            // Query both GitHub raw and jsDelivr concurrently. The first valid,
+            // cache-busted response wins, avoiding two sequential 4-second waits.
+            const checks = sourceUrls.map(async (sourceUrl) => {
+                const html = await fetchText(sourceUrl + '?_watch=' + Date.now() + '-' + Math.random().toString(36).slice(2), 2500);
+                const version = extractVersion(html);
+                if (!version) throw new Error('Build identifier missing');
+                return version;
+            });
+            if (typeof Promise.any === 'function') return await Promise.any(checks);
+            const results = await Promise.allSettled(checks);
+            const success = results.find(result => result.status === 'fulfilled');
+            if (success) return success.value;
+            throw results[0]?.reason || new Error('Source unavailable');
         }
 
         async function checkPublishedUntilReady() {
@@ -1009,8 +1010,8 @@
             if (toggle) toggle.checked = Boolean(enabled);
             if (enabled) {
                 ensureStatus();
-                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub now…');
-                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 10000);
+                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub every 5 seconds…');
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 5000);
                 checkDeployment();
             } else {
                 if (pollTimer) window.clearInterval(pollTimer);
