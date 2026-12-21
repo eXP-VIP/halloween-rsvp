@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.049">
+    <meta name="app-build-version" content="2026.12.21.050">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -866,7 +866,29 @@
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child { font-size:.62rem !important; margin-bottom:.35rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 { font-size:clamp(.95rem,2.2vw,1.15rem) !important; line-height:1.2 !important; margin-bottom:.4rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) { font-size:.8rem !important; line-height:1.5 !important; margin-bottom:.75rem !important; }
-    </style>
+    
+        /* DEV 050: stronger countdown and compact side-by-side RSVP/pricing layout. */
+        body:not(.staff-mode) .hero-countdown { gap:.55rem !important; margin:.7rem auto 0 !important; }
+        body:not(.staff-mode) .hero-countdown-unit { min-width:3.55rem !important; padding:.42rem .52rem !important; border-color:rgba(228,193,111,.48) !important; box-shadow:0 0 14px rgba(212,175,55,.10); }
+        body:not(.staff-mode) .hero-countdown-value { font-size:1.2rem !important; }
+        body:not(.staff-mode) .hero-countdown-label { font-size:.55rem !important; }
+        body:not(.staff-mode) #rsvpPricingLayout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(190px,.72fr); gap:1rem; align-items:stretch; margin-bottom:1.1rem; }
+        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section { min-width:0; margin:0 !important; }
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup { min-width:0; width:100%; margin:0 !important; padding:1rem !important; display:flex; align-items:center; }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions { width:100%; display:flex !important; flex-direction:column !important; gap:1rem !important; }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions > div { width:100% !important; max-width:none !important; padding:.35rem 0 !important; }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions .price-number { font-size:clamp(1.8rem,2.7vw,2.35rem) !important; }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions .price-note { display:none !important; }
+        @media (max-width:680px) {
+            body:not(.staff-mode) #rsvpPricingLayout { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup { order:0; }
+            body:not(.staff-mode) #rsvpPricingLayout #rsvp-section { order:1; }
+            body:not(.staff-mode) #rsvpPricingLayout #priceOptions { flex-direction:row !important; gap:.6rem !important; }
+            body:not(.staff-mode) #rsvpPricingLayout #priceOptions > div { flex:1 1 0; }
+            body:not(.staff-mode) .hero-countdown-unit { min-width:3.1rem !important; padding:.38rem .35rem !important; }
+            body:not(.staff-mode) .hero-countdown-value { font-size:1.05rem !important; }
+        }
+</style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -961,10 +983,11 @@
                 if (!version) throw new Error('Build identifier missing');
                 return version;
             });
-            if (typeof Promise.any === 'function') return await Promise.any(checks);
+            // Compare all successful mirrors and use the newest build identifier.
+            // Promise.any could accept an outdated CDN mirror before GitHub Raw responds.
             const results = await Promise.allSettled(checks);
-            const success = results.find(result => result.status === 'fulfilled');
-            if (success) return success.value;
+            const versions = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+            if (versions.length) return versions.reduce((newest, version) => compareVersions(version, newest) > 0 ? version : newest);
             throw results[0]?.reason || new Error('Source unavailable');
         }
 
@@ -1201,6 +1224,7 @@
             </div>
         </section>
 
+        <div class="rsvp-pricing-layout" id="rsvpPricingLayout">
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
@@ -1279,6 +1303,7 @@
             </div>
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
         </section>
+        </div>
 
         <!-- Staff-only interface. The DEV login is Firebase Authentication backed; keep authorization enforced by Firestore rules and Cloud Functions. -->
         <!-- Staff console: reveal operational tools only after Firebase Authentication and an active role profile have been verified. -->
