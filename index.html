@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.015">
+    <meta name="app-build-version" content="2026.12.21.016">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1384,7 +1384,7 @@
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
                 <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
                 <button type="button" class="venue-lightbox-nav venue-lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
-                <figure class="venue-lightbox-stage"><img id="venueLightboxImage" src="" alt=""><figcaption id="venueLightboxCaption"></figcaption></figure>
+                <figure class="venue-lightbox-stage"><img id="venueLightboxImage" src="" alt=""></figure>
                 <button type="button" class="venue-lightbox-nav venue-lightbox-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
                 <span id="venueLightboxCounter" class="venue-lightbox-counter"></span>
             </div>
@@ -7600,7 +7600,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     const viewer = document.getElementById('venueLightbox');
     if (!gallery || !viewer) return;
     const image = document.getElementById('venueLightboxImage');
-    const caption = document.getElementById('venueLightboxCaption');
     const counter = document.getElementById('venueLightboxCounter');
     const closeButton = viewer.querySelector('.venue-lightbox-close');
     let activeIndex = 0;
@@ -7615,7 +7614,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const item = items[activeIndex];
         image.src = item.currentSrc || item.src;
         image.alt = item.alt || "";
-        caption.textContent = item.alt || "";
         counter.textContent = (activeIndex + 1) + " / " + items.length;
     }
     function openViewer(index) {
