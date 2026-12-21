@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.037">
+    <meta name="app-build-version" content="2026.12.21.038">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1058,10 +1058,8 @@
             return;
         }
         const fileName = isDev ? 'index-dev.html' : 'index.html';
-        const sourceUrls = [
-            'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName,
-            'https://cdn.jsdelivr.net/gh/eXP-VIP/halloween-rsvp@main/' + fileName
-        ];
+        // GitHub is the commit-detection authority. Do not wait for a CDN mirror.
+        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
         const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
         let status = null;
         let pollTimer = null;
@@ -1116,22 +1114,13 @@
         }
 
         async function fetchSource() {
-            const stamp = Date.now();
-            const attempts = await Promise.allSettled(sourceUrls.map(async sourceUrl => {
-                const html = await fetchText(sourceUrl + '?_watch=' + stamp + '_' + Math.random().toString(36).slice(2), 5000);
-                const version = extractVersion(html);
-                if (!version) throw new Error('Build identifier missing');
-                return { html, version, fingerprint: await fingerprint(html), sourceUrl };
-            }));
-            const successful = attempts.filter(result => result.status === 'fulfilled').map(result => result.value);
-            if (!successful.length) {
-                const failure = attempts.find(result => result.status === 'rejected');
-                throw failure?.reason || new Error('GitHub source unavailable');
-            }
-            // GitHub raw and jsDelivr can temporarily serve different cached revisions.
-            // Use the newest build identifier instead of whichever mirror answers first.
-            successful.sort((a, b) => compareVersions(b.version, a.version));
-            return successful[0];
+            // Read directly from GitHub Raw with a short timeout. A slow CDN is never
+            // part of commit detection and cannot hold up discovery of a new commit.
+            const url = sourceUrl + '?_watch=' + Date.now() + '_' + Math.random().toString(36).slice(2);
+            const html = await fetchText(url, 2500);
+            const version = extractVersion(html);
+            if (!version) throw new Error('GitHub build identifier missing');
+            return { html, version, fingerprint: await fingerprint(html), sourceUrl };
         }
 
         async function fingerprint(value) {
@@ -1166,7 +1155,8 @@
         }
 
         async function checkDeployment() {
-            if (checking || !cookieEnabled()) return;
+            // Deployment verification runs independently once a GitHub change is found.
+            if (checking || pendingVersion || !cookieEnabled()) return;
             checking = true;
             try {
                 const source = await fetchSource();
@@ -1187,7 +1177,9 @@
                     pendingVersion = source.version;
                     pendingFingerprint = source.fingerprint;
                     setStatus(watchLabel + ' · GitHub ' + source.version + ' changed · page ' + (publishedVersion || '?') + ' · waiting for deployment');
-                    await checkPublishedUntilReady();
+                    // Do not hold the GitHub polling lock while GitHub Pages deploys.
+                    // The deployment loop now verifies the published page independently.
+                    checkPublishedUntilReady();
                     return;
                 }
                 if (sourceOrder > 0) {
@@ -1215,7 +1207,7 @@
             if (enabled) {
                 ensureStatus();
                 setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub now…');
-                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 10000);
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 5000);
                 checkDeployment();
             } else {
                 if (pollTimer) window.clearInterval(pollTimer);
@@ -1832,7 +1824,7 @@
                             <h4 id="developerWatcherHeading" class="text-xs uppercase tracking-wider text-amber-100 mb-2">Developer deployment watcher</h4>
                             <label class="flex items-start gap-3 text-sm text-gray-100">
                                 <input id="devWatchEnabled" type="checkbox" class="mt-1 accent-amber-300" onchange="window.setPartybagDevWatch(this.checked)">
-                                <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub and GitHub Pages every 20 seconds. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
+                                <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub for commits every 5 seconds. Deployment is verified separately and checked every second. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
                             </label>
                             <p id="devWatchPreferenceStatus" class="text-xs text-gray-300 mt-2" role="status" aria-live="polite">Deployment watcher is off in this browser.</p>
                         </section>
