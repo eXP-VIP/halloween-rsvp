@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.026">
+    <meta name="app-build-version" content="2026.12.21.027">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1325,19 +1325,18 @@
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
-                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
-                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">INVITATION RATE</p>
+                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col items-center justify-center px-2 sm:px-4">
+                    <p id="vipPriceLabel" class="price-tier-label">PHASE 1 VIP INVITATION</p>
                     <p class="price-number">€25</p>
-                    <p class="price-note mt-2">Pay cash at the entrance.</p>
+                    <p class="price-explainer">Your invitation saves €5</p>
                 </div>
-                <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-row items-center justify-center gap-3 px-1 sm:px-3">
-                    <div class="text-left">
-                        <p class="text-[10px] uppercase tracking-[.12em] text-gray-300 font-bold">ADMISSION</p>
-                        <p class="price-note mt-1">Pay cash at the entrance.</p>
-                    </div>
+                <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-col items-center justify-center gap-1 px-2 sm:px-4">
+                    <p id="walkInPriceLabel" class="price-tier-label">PHASE 1 - EARLY BIRD</p>
                     <p class="price-number">€30</p>
+                    <p class="price-explainer">Standard price · Without invitation</p>
                 </div>
             </div>
+            <p class="price-payment-note">Both rates: Pay cash at the entrance.</p>
         </section>
 
         <!-- Public RSVP form; referral links prefill the inviter and leave only the guest name to enter. -->
@@ -3785,7 +3784,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
-                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION' : 'VIP CODE';
+                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'PHASE 1 VIP INVITATION' : 'PHASE 1 VIP CODE';
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
@@ -3825,7 +3824,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 }
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
-                const phaseLabel = document.querySelector('#walkInPrice p');
+                const phaseLabel = document.getElementById('walkInPriceLabel');
                 const vipPhaseLabel = document.getElementById('vipPriceLabel');
                 const selectedReferral = activeVipConfig || activeCodeConfig;
                 const referralOfferPrice = selectedReferral?.overrideEnabled
@@ -3835,8 +3834,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         : settings.ticketPricing.fullPrice;
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
-                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase();
-                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase() + (referralInviter ? ' VIP' : ' VIP CODE');
+                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1 - EARLY BIRD').toUpperCase();
+                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1').toUpperCase() + (referralInviter ? ' VIP INVITATION' : ' VIP CODE');
+                const standardExplainer = document.querySelector('#walkInPrice .price-explainer');
+                if (standardExplainer) standardExplainer.textContent = 'Standard price · Without invitation';
+                const vipExplainer = document.querySelector('#vipPriceOffer .price-explainer');
+                if (vipExplainer) vipExplainer.textContent = 'Your invitation saves €' + Math.max(0, settings.ticketPricing.fullPrice - referralOfferPrice).toLocaleString('de-DE');
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
@@ -6858,7 +6861,29 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:82px !important; }
         }
 `
-                + '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                + '
+        /* DEV .027: make the invitation saving and standard price equally legible. */
+        body:not(.staff-mode) #priceOptions { gap:.7rem !important; align-items:stretch !important; }
+        body:not(.staff-mode) #priceOptions > div { min-height:116px; border-radius:12px; padding:.7rem .45rem !important; }
+        body:not(.staff-mode) #vipPriceOffer { background:rgba(201,165,91,.12); border:1px solid rgba(226,190,115,.55); }
+        body:not(.staff-mode) #walkInPrice { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.17); gap:.1rem !important; }
+        body:not(.staff-mode) .price-tier-label { min-height:2.1em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(.62rem,1.3vw,.76rem); line-height:1.2; letter-spacing:.09em; font-weight:800; color:#e7cf9a; }
+        body:not(.staff-mode) #walkInPrice .price-tier-label { color:#d1d5db; }
+        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.75rem,4vw,2.25rem) !important; line-height:1.05 !important; font-weight:800; }
+        body:not(.staff-mode) #walkInPrice .price-number { color:#f3f4f6 !important; }
+        body:not(.staff-mode) .price-explainer { min-height:1.3em; margin-top:.3rem; text-align:center; font-size:.68rem; line-height:1.25; color:#d1d5db; }
+        body:not(.staff-mode) #vipPriceOffer .price-explainer { color:#f4d99e; font-weight:700; }
+        body:not(.staff-mode) .price-payment-note { margin:.6rem 0 0; text-align:center; color:#c7c7ce; font-size:.68rem; }
+        body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,440px) !important; justify-content:center !important; }
+        body:not(.staff-mode) #rsvpForm > div:first-child { width:100%; }
+        body:not(.staff-mode) #rsvpForm #guestName { width:100%; }
+        body:not(.staff-mode) #rsvpForm #submitBtn { grid-column:1 !important; width:100% !important; min-width:0 !important; justify-self:stretch !important; }
+        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1 !important; }
+        @media(max-width:540px) {
+            body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
+            body:not(.staff-mode) #rsvpForm #submitBtn { width:100% !important; }
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -7382,7 +7407,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       prices:".benefit-card:nth-child(9) p:nth-child(2)", pricesDesc:".benefit-card:nth-child(9) p:nth-child(3)",
       dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
-      vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
+      rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
       invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
