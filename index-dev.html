@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.051">
+    <meta name="app-build-version" content="2026.12.21.052">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -887,6 +887,54 @@
             body:not(.staff-mode) #rsvpPricingLayout #priceOptions > div { flex:1 1 0; }
             body:not(.staff-mode) .hero-countdown-unit { min-width:3.1rem !important; padding:.38rem .35rem !important; }
             body:not(.staff-mode) .hero-countdown-value { font-size:1.05rem !important; }
+        }
+
+
+        /* DEV 052: give the RSVP form the available desktop width; keep pricing compact. */
+        body:not(.staff-mode) #rsvpPricingLayout {
+            display:grid !important;
+            grid-template-columns:minmax(205px,245px) minmax(0,1fr) !important;
+            align-items:stretch !important;
+            gap:.85rem !important;
+        }
+        body:not(.staff-mode) #priceLockup {
+            width:100% !important;
+            max-width:245px !important;
+            margin:0 !important;
+            padding:.75rem .8rem !important;
+            align-self:start !important;
+        }
+        body:not(.staff-mode) #priceOptions {
+            display:flex !important;
+            flex-direction:column !important;
+            justify-content:center !important;
+            align-items:stretch !important;
+            gap:.65rem !important;
+        }
+        body:not(.staff-mode) #priceOptions > div {
+            width:100% !important;
+            max-width:none !important;
+            padding:0 !important;
+        }
+        body:not(.staff-mode) #rsvp-section {
+            width:100% !important;
+            min-width:0 !important;
+        }
+        @media (max-width:640px) {
+            body:not(.staff-mode) #rsvpPricingLayout {
+                grid-template-columns:minmax(0,1fr) !important;
+                gap:.65rem !important;
+            }
+            body:not(.staff-mode) #priceLockup {
+                width:100% !important;
+                max-width:none !important;
+            }
+            body:not(.staff-mode) #priceOptions {
+                flex-direction:row !important;
+                flex-wrap:wrap !important;
+                align-items:center !important;
+            }
+            body:not(.staff-mode) #priceOptions > div { width:auto !important; }
         }
 
         /* DEV 051: full-width RSVP column and navigable full-size venue image viewer. */
