@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.080">
+    <meta name="app-build-version" content="2026.12.21.081">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -891,21 +891,26 @@
         body.rsvp-no-manual-inviter #rsvpForm > p,
         body.rsvp-no-manual-inviter #rsvpForm > #referralInviterDisplay { width:min(100%,520px) !important; }
         body:not(.staff-mode) #priceLockup { width:fit-content !important; max-width:100% !important; margin:.45rem auto .7rem !important; padding:.45rem .8rem !important; border-radius:.8rem !important; }
-        /* DEV 073: normalize the RSVP action to the same 42px control height and compact typography used by the other page buttons. */
-        body:not(.staff-mode) #rsvpForm #guestName,
-        body:not(.staff-mode) #rsvpForm > #submitBtn {
+        /* DEV 081: keep the registration action compact and visually aligned with the other page buttons. */
+        body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
             height:42px !important;
             min-height:42px !important;
             max-height:42px !important;
+        }
+        body:not(.staff-mode) #rsvpForm > #submitBtn {
+            box-sizing:border-box !important;
+            height:38px !important;
+            min-height:38px !important;
+            max-height:38px !important;
         }
         body:not(.staff-mode) #rsvpForm #guestName {
             padding:.55rem .7rem !important;
             line-height:1.2 !important;
         }
         body:not(.staff-mode) #rsvpForm > #submitBtn {
-            padding:0 1.15rem !important;
-            font-size:.72rem !important;
+            padding:0 1.05rem !important;
+            font-size:.68rem !important;
             line-height:1 !important;
             white-space:nowrap !important;
             display:flex !important;
@@ -3825,7 +3830,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
-                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION · EARLY BIRD' : 'EARLY BIRD · DISCOUNT CODE';
+                document.getElementById('vipPriceLabel').textContent = referralInviter
+                    ? 'VIP INVITATION · EARLY BIRD'
+                    : 'CODE DISCOUNT · EARLY BIRD';
+                document.getElementById('vipPhaseLabel').textContent = referralInviter
+                    ? 'EARLY BIRD'
+                    : (invitationCodeLabel || requestedInvitationCode || 'DISCOUNT CODE');
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
