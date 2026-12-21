@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.107">
+    <meta name="app-build-version" content="2026.12.21.108">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4296,12 +4296,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     : hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
                 guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
                 guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
-                const isSelfReferral = Boolean(normalizeGuestName(guest.invitedBy)) &&
-                    normalizeGuestName(guest.invitedBy) === normalizeGuestName(guest.name);
+                const invitedByKey = normalizeGuestName(guest.invitedBy);
+                const guestNameKey = normalizeGuestName(guest.name);
+                const isConfiguredVipSelfReferral = Boolean(invitedByKey && invitedByKey === guestNameKey) &&
+                    livePricing.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === invitedByKey);
                 guest.isComplimentary = isSelfReferral;
-                guest.registrationPrice = isSelfReferral ? 0 : registrationPrice;
-                guest.amountDue = isSelfReferral ? 0 : registrationPrice;
-                if (isSelfReferral) {
+                guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
+                guest.amountDue = isConfiguredVipSelfReferral ? 0 : registrationPrice;
+                if (isConfiguredVipSelfReferral) {
                     guest.complimentaryOriginalRegistrationPrice = registrationPrice;
                     guest.complimentaryOriginalAmountDue = registrationPrice;
                     guest.complimentaryAt = firebase.firestore.FieldValue.serverTimestamp();
@@ -4311,7 +4313,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
                 guest.pricePhase = livePricing.ticketPricing.phaseName;
-                guest.priceType = isSelfReferral ? 'complimentary' : referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
+                guest.priceType = isConfiguredVipSelfReferral ? 'complimentary' : referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -5340,8 +5342,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     // the imported membership list must never count as a friend referral.
                     if (getGuestTier(person.data) !== 'friends') return;
                     const name = String(person.inviter || '').trim(), key = normalizeGuestName(name);
-                    // Self-referrals are valid referrals; their admission is complimentary (€0).
-                    if (!key) return;
+                    // Only configured VIP referrers may create a valid self-referral.
+                    const isSelfReferral = Boolean(key && key === personKey);
+                    const isConfiguredVipReferrer = pricingSettings.referralConfig.vipReferrers
+                        .some(item => normalizeGuestName(item.name) === key);
+                    if (!key || (isSelfReferral && !isConfiguredVipReferrer)) return;
                     if(!referralTrackingByInviter.has(key))referralTrackingByInviter.set(key,{name,guestIds:new Set(),checkedInGuestIds:new Set(),qualifiedGuestIds:new Set(),referredPeople:[]});
                     const tr = referralTrackingByInviter.get(key);
                     tr.guestIds.add(personKey);
@@ -5762,8 +5767,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         // Name and referrer are editable inline for administrators.
                         if (currentStaffRole === 'admin') {
                             const currentPrice = Number(data.registrationPrice ?? data.amountDue ?? 0);
-                            const isSelfReferral = Boolean(normalizeGuestName(data.invitedBy)) &&
-                                normalizeGuestName(data.invitedBy) === normalizeGuestName(data.name);
+                            const invitedByKey = normalizeGuestName(data.invitedBy);
+                            const isSelfReferral = Boolean(invitedByKey && invitedByKey === normalizeGuestName(data.name)) &&
+                                pricingSettings.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === invitedByKey);
                             const priceDisplay = document.createElement('button');
                             priceDisplay.type = 'button';
                             priceDisplay.className = 'shrink-0 bg-transparent border-0 px-1 py-1 text-xs text-amber-100 hover:text-white rounded-sm hover:bg-white/5';
