@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.098">
+    <meta name="app-build-version" content="2026.12.21.099">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5762,15 +5762,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     (isPaid ? 'guest-action-btn--undo' : 'guest-action-btn--forward');
                                 const separatelyPaidUpgrade = isPaid &&
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
-                                paymentButton.textContent = data.isComplimentary === true
-                                    ? 'COMPLIMENTARY ✓'
-                                    : (separatelyPaidUpgrade ? 'UNPAY UPGRADE' : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID'));
-                                paymentButton.setAttribute('aria-pressed', String(isPaid || data.isComplimentary === true));
-                                if (data.isComplimentary === true) {
-                                    paymentButton.disabled = true;
-                                    paymentButton.title = 'This ticket has been issued at no charge. Use REVOKE COMPLIMENTARY to restore its original price.';
-                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                                } else if (isPaid && chipAlreadyIssued) {
+                                paymentButton.textContent = separatelyPaidUpgrade
+                                    ? 'UNPAY UPGRADE'
+                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
+                                paymentButton.setAttribute('aria-pressed', String(isPaid));
+                                if (isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
