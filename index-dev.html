@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.010">
+    <meta name="app-build-version" content="2026.12.21.011">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -711,6 +711,34 @@
         }
         html[dir="rtl"] .hero-copy, html[dir="rtl"] #rsvp-section { text-align: center; }
         html[dir="rtl"] .benefit-card { direction: rtl; }
+
+        /* Event Settings: modern control-room layout, while preserving all existing form IDs and behaviour. */
+        #eventSettingsPage { --settings-line:rgba(212,175,55,.16); --settings-muted:#a1a1aa; }
+        #eventSettingsPage .settings-hero { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; padding:1.35rem 1.5rem; margin-bottom:1rem; border:1px solid var(--settings-line); border-radius:18px; background:radial-gradient(ellipse at 90% 0%,rgba(212,175,55,.13),transparent 48%),linear-gradient(135deg,rgba(24,24,27,.98),rgba(9,9,11,.96)); box-shadow:0 12px 32px rgba(0,0,0,.2); }
+        #eventSettingsPage .settings-eyebrow { color:#d6b96b; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+        #eventSettingsPage .settings-title { margin-top:.3rem; color:#f8f4e9; font-family:Georgia,serif; font-size:clamp(1.35rem,3vw,1.9rem); }
+        #eventSettingsPage .settings-subtitle { margin-top:.35rem; max-width:42rem; color:#a1a1aa; font-size:12px; line-height:1.6; }
+        #eventSettingsPage .settings-nav { position:sticky; top:.5rem; z-index:20; display:flex; gap:.45rem; overflow-x:auto; padding:.55rem; margin-bottom:1rem; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:rgba(12,12,14,.94); backdrop-filter:blur(14px); }
+        #eventSettingsPage .settings-nav a { flex:0 0 auto; padding:.55rem .8rem; border:1px solid transparent; border-radius:9px; color:#c4c4c8; font-size:11px; font-weight:650; text-decoration:none; transition:.18s ease; }
+        #eventSettingsPage .settings-nav a:hover,#eventSettingsPage .settings-nav a:focus-visible { color:#f5d98b; border-color:rgba(212,175,55,.3); background:rgba(212,175,55,.09); outline:none; }
+        #eventSettingsPage .settings-group { scroll-margin-top:5rem; margin-bottom:1rem; padding:1.15rem; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:linear-gradient(145deg,rgba(24,24,27,.88),rgba(10,10,12,.82)); box-shadow:0 8px 24px rgba(0,0,0,.13); }
+        #eventSettingsPage .settings-group-heading { display:flex; align-items:center; gap:.65rem; margin:0 0 .35rem; color:#f1dfae; font-size:13px; font-weight:750; letter-spacing:.02em; }
+        #eventSettingsPage .settings-group-heading i { width:1.1rem; color:#d6b96b; text-align:center; }
+        #eventSettingsPage .settings-group-description { margin:0 0 1rem; color:#92929b; font-size:11px; line-height:1.55; }
+        #eventSettingsPage .settings-group .settings-card { height:100%; padding:1rem; border:1px solid rgba(212,175,55,.13); border-radius:12px; background:rgba(0,0,0,.22); }
+        #eventSettingsPage .form-label { display:block; margin-bottom:.4rem; color:#bdbdc4; font-size:10px; font-weight:700; letter-spacing:.075em; text-transform:uppercase; }
+        #eventSettingsPage .form-field { min-height:42px; padding:.65rem .8rem; border:1px solid rgba(255,255,255,.13); border-radius:9px; background:#111114; color:#f4f4f5; font-size:13px; transition:border-color .18s,box-shadow .18s,background .18s; }
+        #eventSettingsPage .form-field:hover { border-color:rgba(212,175,55,.35); }
+        #eventSettingsPage .form-field:focus { border-color:#c9a84e; background:#151518; box-shadow:0 0 0 3px rgba(201,168,78,.13); outline:none; }
+        #eventSettingsPage input[type="checkbox"] { width:17px; height:17px; accent-color:#d6b96b; cursor:pointer; }
+        #eventSettingsPage .settings-toggle { display:flex; align-items:flex-start; gap:.8rem; padding:.9rem 1rem; border:1px solid rgba(212,175,55,.15); border-radius:12px; background:rgba(0,0,0,.22); }
+        #eventSettingsPage .settings-toggle strong { color:#f4ead0; font-size:12px; }
+        #eventSettingsPage .settings-toggle span span { display:block; margin-top:.25rem; color:#92929b; font-size:11px; line-height:1.5; }
+        #eventSettingsPage .settings-savebar { position:sticky; bottom:.5rem; z-index:15; padding:.7rem 1rem; border:1px solid rgba(212,175,55,.2); border-radius:12px; background:rgba(12,12,14,.96); backdrop-filter:blur(12px); }
+        #eventSettingsPage #adminPricingGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+        #eventSettingsPage #adminPricingGrid > div { border:1px solid rgba(212,175,55,.16); border-radius:12px; background:rgba(0,0,0,.22); padding:1rem; }
+        @media(max-width:640px) { #eventSettingsPage .settings-group { padding:.85rem; } #eventSettingsPage #adminPricingGrid { grid-template-columns:1fr; } #eventSettingsPage .settings-hero { padding:1.1rem; } }
+
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -1457,6 +1485,13 @@
                     </section>
                     </div>
                     <div id="eventSettingsPage" class="hidden">
+                        <header class="settings-hero">
+                            <div><p class="settings-eyebrow">Admin control centre</p><h2 class="settings-title">Event settings</h2><p class="settings-subtitle">Configure admission, pricing, invitations and door operations. Changes are saved to the event configuration.</p></div>
+                            <div class="text-right"><span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>Configuration</span></div>
+                        </header>
+                        <nav class="settings-nav" aria-label="Event settings sections">
+                            <a href="#settings-general">General</a><a href="#settings-ticketing">Ticketing</a><a href="#settings-invitations">VIPs &amp; codes</a><a href="#settings-operations">Door operations</a><a href="#settings-member-rules">Member rules</a>
+                        </nav>
                         <section id="developerWatcherPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4 hidden" aria-labelledby="developerWatcherHeading">
                             <h4 id="developerWatcherHeading" class="text-xs uppercase tracking-wider text-amber-100 mb-2">Developer deployment watcher</h4>
                             <label class="flex items-start gap-3 text-sm text-gray-100">
@@ -1466,13 +1501,20 @@
                             <p id="devWatchPreferenceStatus" class="text-xs text-gray-300 mt-2" role="status" aria-live="polite">Deployment watcher is off in this browser.</p>
                         </section>
                         <section id="adminPricingPanel" class="staff-panel">
+                        <div id="settings-general" class="settings-group">
+                            <h3 class="settings-group-heading"><i class="fa-solid fa-sliders"></i>General configuration</h3>
+                            <p class="settings-group-description">Set the event type and control whether operational changes are persistent or temporary.</p>
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <label class="flex items-start gap-3 text-sm text-gray-100"><input id="officialInterNationsEvent" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Official InterNations event</strong><span class="block text-xs text-gray-400 mt-1">Off: every registration is a standard RSVP; Albatross, Basics and member-specific rules are not used. On: InterNations member categories and workflows remain available.</span></span></label>
                         </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
+                        </div>
+                        <div id="settings-ticketing" class="settings-group">
+                            <h3 class="settings-group-heading"><i class="fa-solid fa-ticket"></i>Ticket pricing</h3>
+                            <p class="settings-group-description">Default admission prices applied to new registrations.</p>
+                            <div class="settings-card">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Standard RSVP pricing</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
                                 <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
@@ -1480,22 +1522,35 @@
                             </div>
                             <p class="text-xs text-gray-400 mt-2">These are the default prices for all RSVPs. VIPs and codes can be configured below to use the discounted rate or an individual price override. Each RSVP stores its final price and phase at registration.</p>
                         </div>
-                        <div id="referralManagementPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                        </div>
+                        <div id="settings-invitations" class="settings-group">
+                            <h3 class="settings-group-heading"><i class="fa-solid fa-user-tag"></i>Invitations &amp; discount codes</h3>
+                            <p class="settings-group-description">Manage personal invitation links, promotional codes and their individual pricing rules.</p>
+                        <div id="referralManagementPanel" class="settings-card">
                             <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
                             <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
                             <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="text-xs text-amber-200 underline">+ Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
                             <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="text-xs text-amber-200 underline">+ Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
                             <p id="referralManagementStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite"></p>
                         </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
+                        </div>
+                        <div id="settings-operations" class="settings-group">
+                            <h3 class="settings-group-heading"><i class="fa-solid fa-door-open"></i>Door operations</h3>
+                            <p class="settings-group-description">Choose how staff process arrivals and whether operational actions are committed permanently.</p>
+                            <div class="settings-card mb-3">
+                            <label class="settings-toggle"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
                             <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
                         </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="twoStepCheckInEnabled" type="checkbox" class="mt-1 accent-amber-300" checked><span><strong>Two-step check-in</strong><span class="block text-xs text-gray-400 mt-1">Enabled: Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disabled: InterNations sees one guest list with check-in and admission actions.</span></span></label>
+                        </div>
+                            <div class="settings-card">
+                            <label class="settings-toggle"><input id="twoStepCheckInEnabled" type="checkbox" class="mt-1 accent-amber-300" checked><span><strong>Two-step check-in</strong><span class="block text-xs text-gray-400 mt-1">Enabled: Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disabled: InterNations sees one guest list with check-in and admission actions.</span></span></label>
                             <p id="workflowSaveStatus" role="status" aria-live="polite" class="text-xs text-gray-300 mt-2">Two-step check-in is enabled by default.</p>
                         </div>
-                        <div id="adminPricingGrid"><div class="rounded-lg border border-gold/20 bg-black/30 p-3">
+                        </div>
+                        <div id="settings-member-rules" class="settings-group">
+                            <h3 class="settings-group-heading"><i class="fa-solid fa-users-gear"></i>Member categories &amp; benefits</h3>
+                            <p class="settings-group-description">Admission price, welcome-drink entitlement and referral reward thresholds for each guest category.</p>
+                            <div id="adminPricingGrid"><div>
                                 <h5 class="font-serif text-amber-100 text-xs uppercase tracking-wider mb-3">Albatross</h5>
                                 <label for="basePricePaidMembers" class="form-label">Admission price (€)</label>
                                 <input id="basePricePaidMembers" type="number" min="0" step="1" class="form-field mb-3" value="5">
@@ -1549,6 +1604,7 @@
                                     <input id="referralThresholdFriends" type="number" min="1" step="1" class="form-field" value="2">
                                 </div>
                             </div>
+                        </div>
                         </div>
                     </section>
                     </div>
