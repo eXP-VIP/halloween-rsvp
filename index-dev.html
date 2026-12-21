@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.029">
+    <meta name="app-build-version" content="2026.12.21.030">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1103,17 +1103,21 @@
 
         async function fetchSource() {
             const stamp = Date.now();
-            const attempts = sourceUrls.map(async sourceUrl => {
+            const attempts = await Promise.allSettled(sourceUrls.map(async sourceUrl => {
                 const html = await fetchText(sourceUrl + '?_watch=' + stamp + '_' + Math.random().toString(36).slice(2), 5000);
                 const version = extractVersion(html);
                 if (!version) throw new Error('Build identifier missing');
-                return { html, version, fingerprint: await fingerprint(html) };
-            });
-            try {
-                return await Promise.any(attempts);
-            } catch (error) {
-                throw error.errors?.[0] || error;
+                return { html, version, fingerprint: await fingerprint(html), sourceUrl };
+            }));
+            const successful = attempts.filter(result => result.status === 'fulfilled').map(result => result.value);
+            if (!successful.length) {
+                const failure = attempts.find(result => result.status === 'rejected');
+                throw failure?.reason || new Error('GitHub source unavailable');
             }
+            // GitHub raw and jsDelivr can temporarily serve different cached revisions.
+            // Use the newest build identifier instead of whichever mirror answers first.
+            successful.sort((a, b) => compareVersions(b.version, a.version));
+            return successful[0];
         }
 
         async function fingerprint(value) {
@@ -1154,9 +1158,10 @@
                 const source = await fetchSource();
                 const sourceOrder = compareVersions(source.version, currentVersion);
                 if (sourceOrder < 0) {
-                    pendingVersion = source.version;
-                    pendingFingerprint = source.fingerprint;
-                    setStatus(watchLabel + ' · GitHub source older (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
+                    // A stale CDN/raw mirror is not a new deployment waiting to publish.
+                    pendingVersion = null;
+                    pendingFingerprint = null;
+                    setStatus(watchLabel + ' · GitHub mirror stale (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
                     return;
                 }
                 // Compare actual file contents, not just the build label. Every GitHub
