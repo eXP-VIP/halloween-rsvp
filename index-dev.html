@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.117">
+    <meta name="app-build-version" content="2026.12.21.118">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5866,7 +5866,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         if (guestMeta.textContent) details.appendChild(guestMeta);
                         if (referralList) details.appendChild(referralList);
 
-                        const canManageAdmission = mode === 'combined' || checkedIn;
+                        const canManageAdmission = mode === 'combined' || checkedIn || (mode === 'payment' && data.isComplimentary === true);
                         if (canManageAdmission) {
                             const paidBaseWithOptionalUpgrade = isPaid && paymentComplete &&
                                 charge.drinkMode === 'upgrade' && !charge.upgradeSelected &&
@@ -5882,7 +5882,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             }
 
                             // Do not offer a misleading MARK UNPAID control for a paid base admission.
-                            if (!paidBaseWithOptionalUpgrade && data.isComplimentary !== true) {
+                            if (!paidBaseWithOptionalUpgrade) {
                                 const paymentButton = document.createElement('button');
                                 paymentButton.type = 'button';
                                 paymentButton.className = 'guest-action-btn ' +
