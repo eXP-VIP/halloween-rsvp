@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.100">
+    <meta name="app-build-version" content="2026.12.21.101">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5562,25 +5562,40 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     details.className = 'min-w-0 flex-1';
                     const titleLine = document.createElement('div');
                     titleLine.className = 'flex flex-wrap items-center gap-2';
-                    const name = document.createElement(currentStaffRole === 'admin' ? 'input' : 'p');
-                    name.className = 'font-medium text-sm text-white break-words' + (currentStaffRole === 'admin' ? ' min-w-0 max-w-full rounded bg-black/20 border border-white/10 px-2 py-1 focus:border-amber-300 outline-none' : '');
-                    if (currentStaffRole === 'admin') {
-                        name.type = 'text'; name.value = sanitizeGuestDisplayName(data.name) || '';
-                        name.setAttribute('aria-label', 'Guest name');
-                        name.addEventListener('keydown', event => { if (event.key === 'Enter') name.blur(); if (event.key === 'Escape') { name.value = data.name || ''; name.blur(); } });
-                        name.addEventListener('blur', () => { if (name.value.trim() !== String(data.name || '').trim()) saveInlineGuestField(doc.id, 'name', name.value, data); });
-                    } else name.textContent = sanitizeGuestDisplayName(data.name) || '(No name provided)';
+                    const makeInlineEditor = (field, currentValue, label, className) => {
+                        const display = document.createElement('span');
+                        display.textContent = currentValue || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)');
+                        display.className = className + (currentStaffRole === 'admin' ? ' cursor-text rounded-sm hover:bg-white/5' : '');
+                        if (currentStaffRole === 'admin') {
+                            display.title = 'Click to edit';
+                            display.addEventListener('click', () => {
+                                const input = document.createElement('input');
+                                input.type = 'text'; input.value = currentValue || '';
+                                input.setAttribute('aria-label', label);
+                                input.className = 'inline-edit-active bg-transparent border-0 border-b border-amber-300 rounded-none px-0 py-0 text-inherit outline-none focus:ring-0';
+                                input.style.width = Math.min(280, Math.max(90, (input.value.length + 2) * 8)) + 'px';
+                                let cancelled = false;
+                                input.addEventListener('keydown', event => {
+                                    if (event.key === 'Enter') input.blur();
+                                    if (event.key === 'Escape') { cancelled = true; display.textContent = currentValue || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)'); input.replaceWith(display); }
+                                });
+                                input.addEventListener('blur', () => {
+                                    if (!cancelled) {
+                                        const next = input.value.trim();
+                                        if (next !== String(currentValue || '').trim()) saveInlineGuestField(doc.id, field, next, data);
+                                        display.textContent = next || (field === 'invitedBy' ? 'Add referrer' : '(No name provided)');
+                                    }
+                                    if (input.isConnected) input.replaceWith(display);
+                                });
+                                display.replaceWith(input); input.focus(); input.select();
+                            });
+                        }
+                        return display;
+                    };
+                    const name = makeInlineEditor('name', sanitizeGuestDisplayName(data.name) || '', 'Guest name', 'font-medium text-sm text-white break-words');
                     titleLine.appendChild(name);
-                    if (currentStaffRole === 'admin') {
-                        const inviter = document.createElement('input');
-                        inviter.type = 'text'; inviter.value = String(data.invitedBy || data.referralText || '');
-                        inviter.placeholder = 'Invited by';
-                        inviter.setAttribute('aria-label', 'Invited by / Referrer');
-                        inviter.className = 'w-full max-w-[220px] mt-1 rounded bg-black/20 border border-white/10 px-2 py-1 text-xs text-amber-100 placeholder:text-gray-500 focus:border-amber-300 outline-none';
-                        inviter.addEventListener('keydown', event => { if (event.key === 'Enter') inviter.blur(); if (event.key === 'Escape') { inviter.value = String(data.invitedBy || data.referralText || ''); inviter.blur(); } });
-                        inviter.addEventListener('blur', () => { if (inviter.value.trim() !== String(data.invitedBy || data.referralText || '').trim()) saveInlineGuestField(doc.id, 'invitedBy', inviter.value, data); });
-                        details.appendChild(inviter);
-                    }
+                    const inviter = makeInlineEditor('invitedBy', String(data.invitedBy || data.referralText || ''), 'Invited by / Referrer', 'block text-xs text-amber-100/70 mt-1');
+                    details.appendChild(inviter);
                     if (data.isComplimentary === true) {
                         const complimentaryBadge = document.createElement('span');
                         complimentaryBadge.className = 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200';
