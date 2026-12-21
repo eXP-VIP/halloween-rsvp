@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.008">
+    <meta name="app-build-version" content="2026.12.21.009">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -758,6 +758,16 @@
             return match ? match[1].trim() : null;
         }
 
+        function compareVersions(left, right) {
+            const a = String(left || '').split('.').map(part => Number(part) || 0);
+            const b = String(right || '').split('.').map(part => Number(part) || 0);
+            for (let i = 0; i < Math.max(a.length, b.length); i++) {
+                const difference = (a[i] || 0) - (b[i] || 0);
+                if (difference) return difference;
+            }
+            return 0;
+        }
+
         function setStatus(message) {
             ensureStatus();
             status.textContent = message;
@@ -799,14 +809,14 @@
                 try {
                     const html = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
                     const publishedVersion = extractVersion(html);
-                    if (publishedVersion === pendingVersion) {
+                    if (publishedVersion && compareVersions(publishedVersion, pendingVersion) >= 0 && compareVersions(publishedVersion, currentVersion) > 0) {
                         setStatus('DEV WATCH · deployed ' + publishedVersion + '; refreshing…');
                         const refreshUrl = new URL(window.location.href);
                         refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                         window.location.replace(refreshUrl.href);
                         return;
                     }
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; published page is ' + (publishedVersion || 'not readable') + ' — checking every second…');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; this tab still reads ' + (publishedVersion || 'not readable') + ' — checking every second…');
                 } catch (error) {
                     setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; published-page request timed out/failed — retrying…');
                 }
