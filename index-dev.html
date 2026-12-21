@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.017">
+    <meta name="app-build-version" content="2026.12.21.018">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1019,13 +1019,7 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
-            <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
-            <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
-            <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
-            <p class="hero-time text-sm mt-2">Doors open for drinks at 20:00 <span class="text-gold">·</span> Party starts at 21:00 <span class="text-gold">·</span> Until 03:00</p>
-            <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
-            <div class="mt-5" aria-label="Countdown to midnight on New Year's Eve">
-                <p class="nye-countdown-caption">THE COUNTDOWN TO 2027</p>
+            <div class="mt-2" aria-label="Countdown to midnight on New Year's Eve">
                 <div class="nye-countdown" id="nyeCountdown" role="timer" aria-live="off">
                     <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeDays">--</span><span class="nye-countdown-label">Days</span></div>
                     <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeHours">--</span><span class="nye-countdown-label">Hours</span></div>
@@ -1033,6 +1027,11 @@
                     <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeSeconds">--</span><span class="nye-countdown-label">Seconds</span></div>
                 </div>
             </div>
+            <p class="party-pulse text-xs sm:text-sm mt-2">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
+            <div class="w-28 h-px bg-gold/70 mx-auto mb-3"></div>
+            <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
+            <p class="hero-time text-sm mt-1">Doors open for drinks at 20:00 <span class="text-gold">·</span> Party starts at 21:00 <span class="text-gold">·</span> Until 03:00</p>
+            <p class="hero-venue text-xs sm:text-sm mt-1">Steigenberger Hotel München</p>
             <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
                 <a id="heroRsvpLink" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-down-long"></i></a>
@@ -1058,7 +1057,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
                     <div>
                         <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold mb-1">THE NIGHT, TAKEN CARE OF</p>
-                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">More than a midnight countdown</h3>
+                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">Included with your admission</h3>
                     </div>
                     <span class="text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5 w-fit">Dress code · Gala Chic</span>
                 </div>
@@ -1127,10 +1126,12 @@
                     <p class="price-number">€25</p>
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
-                <div id="walkInPrice" class="min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
-                    <p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">PHASE 1 · EARLY BIRD</p>
+                <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-row items-center justify-center gap-3 px-1 sm:px-3">
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase tracking-[.12em] text-gray-300 font-bold">PHASE 1 · EARLY BIRD</p>
+                        <p class="price-note mt-1">Register to reserve · Pay cash at the entrance</p>
+                    </div>
                     <p class="price-number">€30</p>
-                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
             </div>
         </section>
@@ -6576,6 +6577,36 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body:not(.staff-mode) .venue-shot.concept { height: 82px !important; }
             body:not(.staff-mode) .benefit-grid { grid-template-columns: 1fr !important; }
         }
+
+        /* DEV .018: tighter hierarchy, countdown directly under title, compact pricing and discreet language control. */
+        body:not(.staff-mode) .hero-title { font-size:clamp(1.9rem,5vw,3.35rem) !important; line-height:1.04 !important; margin-bottom:.2rem !important; }
+        body:not(.staff-mode) .hero-copy { padding-top:clamp(8px,1.4vw,16px) !important; padding-bottom:12px !important; }
+        body:not(.staff-mode) .hero-copy [aria-label="Countdown to midnight on New Year's Eve"] { margin-top:.15rem !important; }
+        body:not(.staff-mode) .nye-countdown { margin:.25rem auto .1rem !important; max-width:390px !important; }
+        body:not(.staff-mode) .nye-countdown-unit { padding:.28rem .2rem .25rem !important; }
+        body:not(.staff-mode) .nye-countdown-value { font-size:clamp(1.1rem,3vw,1.65rem) !important; }
+        body:not(.staff-mode) .nye-countdown-label { font-size:.58rem !important; }
+        body:not(.staff-mode) .party-pulse { margin-top:.35rem !important; }
+        body:not(.staff-mode) .hero-meta { font-size:.66rem !important; }
+        body:not(.staff-mode) .hero-time { font-size:.72rem !important; }
+        body:not(.staff-mode) .hero-copy .mt-6 { margin-top:.5rem !important; }
+        body:not(.staff-mode) .language-control { gap:.25rem !important; padding:.2rem .3rem !important; border-radius:8px !important; opacity:.72; box-shadow:0 3px 12px rgba(0,0,0,.3) !important; }
+        body:not(.staff-mode) .language-control:hover, body:not(.staff-mode) .language-control:focus-within { opacity:1; }
+        body:not(.staff-mode) .language-control .language-icon { font-size:.8rem !important; }
+        body:not(.staff-mode) .language-control label { display:none !important; }
+        body:not(.staff-mode) #languageSwitcher { width:92px !important; min-height:30px !important; padding:.25rem .35rem !important; font-size:11px !important; border-radius:6px !important; }
+        body:not(.staff-mode) #priceLockup { padding:.55rem .8rem !important; margin:.6rem 0 !important; border-radius:12px !important; }
+        body:not(.staff-mode) #walkInPrice { gap:.75rem !important; }
+        body:not(.staff-mode) #walkInPrice .price-number { font-size:clamp(1.45rem,3vw,1.9rem) !important; }
+        body:not(.staff-mode) #walkInPrice .price-note { font-size:.68rem !important; line-height:1.25 !important; margin-top:.15rem !important; }
+        body:not(.staff-mode) #walkInPrice > div { min-width:0; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t h3 { font-size:.9rem !important; }
+        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.25rem !important; }
+        @media(max-width:480px) {
+            body:not(.staff-mode) .language-control { top:.4rem !important; right:.4rem !important; }
+            body:not(.staff-mode) #languageSwitcher { width:82px !important; }
+            body:not(.staff-mode) #walkInPrice .price-note { max-width:190px; }
+        }
 </style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
@@ -6712,7 +6743,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Open hotel address in Google Maps", join:"Join the Guest List",
         date:"THURSDAY · 31 DECEMBER 2026", headline:"ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.",
         intro:"A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.",
-        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"More than a midnight countdown", dress:"Dress code · Gala Chic",
+        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"Included with your admission", dress:"Dress code · Gala Chic",
         welcome:"Welcome drink", welcomeDesc:"Lillet Wild Berry · alcoholic or alcohol-free",
         prosecco:"Midnight Prosecco", proseccoDesc:"A complimentary toast to welcome 2027",
         snacks:"Curated snacks", snacksDesc:"Bites during the evening",
@@ -6720,8 +6751,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         setting:"Upscale setting", settingDesc:"Celebrate at Steigenberger Hotel München",
         dj:"Party DJ", djDesc:"Music and dancing from 21:00",
         chill:"Chill-out areas", chillDesc:"Quieter spaces to relax and chat",
-        food:"Bar food available", foodDesc:"Hamburgers and other bar bites during the night",
-        prices:"Reasonable prices", pricesDesc:"Food and drinks at reasonable prices",
+        food:"Bar food & extra drinks", foodDesc:"Available to purchase separately throughout the night",
+        prices:"Pay as you go", pricesDesc:"Bar food and any drinks beyond the two included are paid separately",
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
