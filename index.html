@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.009">
+    <meta name="app-build-version" content="2026.12.21.010">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -810,15 +810,15 @@
                     const html = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
                     const publishedVersion = extractVersion(html);
                     if (publishedVersion && compareVersions(publishedVersion, pendingVersion) >= 0 && compareVersions(publishedVersion, currentVersion) > 0) {
-                        setStatus('DEV WATCH · deployed ' + publishedVersion + '; refreshing…');
+                        setStatus('DEV WATCH · Deployed ' + publishedVersion + ' · reloading');
                         const refreshUrl = new URL(window.location.href);
                         refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                         window.location.replace(refreshUrl.href);
                         return;
                     }
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; this tab still reads ' + (publishedVersion || 'not readable') + ' — checking every second…');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · deploying');
                 } catch (error) {
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' found; published-page request timed out/failed — retrying…');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ? · retrying');
                 }
                 await sleep(1000);
             }
@@ -829,13 +829,15 @@
             checking = true;
             try {
                 const sourceVersion = await fetchSourceVersion();
-                if (sourceVersion === currentVersion) {
-                    setStatus('DEV WATCH · loaded ' + currentVersion + ' — up to date');
+                const versionOrder = compareVersions(sourceVersion, currentVersion);
+                if (versionOrder <= 0) {
+                    pendingVersion = null;
+                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' · page ' + currentVersion + ' · current');
                     return;
                 }
 
                 pendingVersion = sourceVersion;
-                setStatus('DEV WATCH · GitHub update ' + sourceVersion + ' detected; checking published page now…');
+                setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + currentVersion + ' · deploying');
                 await checkPublishedUntilReady();
             } catch (error) {
                 setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub check failed/timed out; retrying in 10 seconds…');
