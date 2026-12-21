@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.018">
+    <meta name="app-build-version" content="2026.12.21.019">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -837,6 +837,7 @@
         let checking = false;
         let currentVersion = document.querySelector('meta[name="app-build-version"]')?.content || 'unknown';
         let pendingVersion = null;
+        let pendingFingerprint = null;
         const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
         function ensureStatus() {
@@ -883,19 +884,27 @@
             }
         }
 
-        async function fetchSourceVersion() {
+        async function fetchSource() {
             let lastError;
             for (const sourceUrl of sourceUrls) {
                 try {
                     const html = await fetchText(sourceUrl + '?_watch=' + Date.now());
                     const version = extractVersion(html);
                     if (!version) throw new Error('Build identifier missing');
-                    return version;
-                } catch (error) {
-                    lastError = error;
-                }
+                    return { html, version, fingerprint: await fingerprint(html) };
+                } catch (error) { lastError = error; }
             }
             throw lastError || new Error('Source unavailable');
+        }
+
+        async function fingerprint(value) {
+            const normalized = String(value).replace(/\\r\\n/g, '\\n').trim();
+            if (window.crypto?.subtle) {
+                const bytes = new TextEncoder().encode(normalized);
+                const digest = await crypto.subtle.digest('SHA-256', bytes);
+                return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+            }
+            return normalized;
         }
 
         async function checkPublishedUntilReady() {
@@ -903,16 +912,17 @@
                 try {
                     const html = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
                     const publishedVersion = extractVersion(html);
-                    if (publishedVersion && compareVersions(publishedVersion, pendingVersion) >= 0 && compareVersions(publishedVersion, currentVersion) > 0) {
-                        setStatus('DEV WATCH · Deployed ' + publishedVersion + ' · reloading');
+                    const publishedFingerprint = await fingerprint(html);
+                    if (publishedFingerprint === pendingFingerprint) {
+                        setStatus('DEV WATCH · GitHub ' + pendingVersion + ' · deployment confirmed; reloading');
                         const refreshUrl = new URL(window.location.href);
                         refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                         window.location.replace(refreshUrl.href);
                         return;
                     }
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · deploying');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · waiting for deployment');
                 } catch (error) {
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ? · retrying');
+                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page unavailable · retrying');
                 }
                 await sleep(1000);
             }
@@ -922,34 +932,36 @@
             if (checking || !cookieEnabled()) return;
             checking = true;
             try {
-                const sourceVersion = await fetchSourceVersion();
-                const sourceOrder = compareVersions(sourceVersion, currentVersion);
+                const source = await fetchSource();
+                const sourceOrder = compareVersions(source.version, currentVersion);
                 if (sourceOrder < 0) {
-                    pendingVersion = sourceVersion;
-                    setStatus('DEV WATCH · GitHub stale ' + sourceVersion + ' · page ' + currentVersion + ' · retrying');
+                    pendingVersion = source.version;
+                    pendingFingerprint = source.fingerprint;
+                    setStatus('DEV WATCH · GitHub source older (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
                     return;
                 }
-                // Never show green based on GitHub alone. Confirm that GitHub Pages
-                // is serving the same build before declaring the page current.
+                // Compare actual file contents, not just the build label. Every GitHub
+                // commit is detected even if someone forgets to increment app-build-version.
                 const publishedHtml = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
                 const publishedVersion = extractVersion(publishedHtml);
-                if (!publishedVersion) throw new Error('Published build identifier missing');
-                if (compareVersions(publishedVersion, sourceVersion) < 0) {
-                    pendingVersion = sourceVersion;
-                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + publishedVersion + ' · deploying');
+                const publishedFingerprint = await fingerprint(publishedHtml);
+                if (publishedFingerprint !== source.fingerprint) {
+                    pendingVersion = source.version;
+                    pendingFingerprint = source.fingerprint;
+                    setStatus('DEV WATCH · GitHub ' + source.version + ' changed · page ' + (publishedVersion || '?') + ' · waiting for deployment');
                     await checkPublishedUntilReady();
                     return;
                 }
                 if (sourceOrder > 0) {
-                    pendingVersion = sourceVersion;
-                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + publishedVersion + ' · deployed; reloading');
+                    setStatus('DEV WATCH · GitHub ' + source.version + ' deployed · reloading');
                     const refreshUrl = new URL(window.location.href);
                     refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                     window.location.replace(refreshUrl.href);
                     return;
                 }
                 pendingVersion = null;
-                setStatus('DEV WATCH · GitHub ' + sourceVersion + ' · page ' + publishedVersion + ' · current');
+                pendingFingerprint = null;
+                setStatus('DEV WATCH · GitHub ' + source.version + ' · page ' + publishedVersion + ' · current');
             } catch (error) {
                 setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub/page check failed; retrying in 10 seconds…');
             } finally {
@@ -971,6 +983,7 @@
                 if (pollTimer) window.clearInterval(pollTimer);
                 pollTimer = null;
                 pendingVersion = null;
+                pendingFingerprint = null;
                 if (status) status.remove();
                 status = null;
                 const adminStatus = document.getElementById('devWatchPreferenceStatus');
@@ -1102,11 +1115,6 @@
                         <p class="text-white text-xs font-semibold leading-tight">Bar food available</p>
                         <p class="text-gray-400 text-[11px] mt-1 leading-snug">Hamburgers and other bar bites during the night</p>
                     </div>
-                    <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
-                        <div class="text-gold text-lg mb-1"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i></div>
-                        <p class="text-white text-xs font-semibold leading-tight">Reasonable prices</p>
-                        <p class="text-gray-400 text-[11px] mt-1 leading-snug">Food and drinks at reasonable prices</p>
-                    </div>
                 </div>
                 <p class="text-center text-xs sm:text-sm text-gray-300 mt-4 leading-relaxed"></p>
             </div>
@@ -1122,14 +1130,14 @@
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
                 <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
-                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE</p>
+                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">INVITATION RATE</p>
                     <p class="price-number">€25</p>
-                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
+                    <p class="price-note mt-2">Standard rate · Same prices as throughout the year</p>
                 </div>
                 <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-row items-center justify-center gap-3 px-1 sm:px-3">
                     <div class="text-left">
-                        <p class="text-[10px] uppercase tracking-[.12em] text-gray-300 font-bold">PHASE 1 · EARLY BIRD</p>
-                        <p class="price-note mt-1">Register to reserve · Pay cash at the entrance</p>
+                        <p class="text-[10px] uppercase tracking-[.12em] text-gray-300 font-bold">ADMISSION</p>
+                        <p class="price-note mt-1">Standard rate · Same prices as throughout the year</p>
                     </div>
                     <p class="price-number">€30</p>
                 </div>
@@ -6607,6 +6615,39 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body:not(.staff-mode) #languageSwitcher { width:82px !important; }
             body:not(.staff-mode) #walkInPrice .price-note { max-width:190px; }
         }
+
+        /* DEV .019: lean public layout and compact guest registration. */
+        body:not(.staff-mode) main.container { max-width:74rem !important; padding-top:.45rem !important; padding-bottom:.25rem !important; }
+        body:not(.staff-mode) main > header.hero-copy { margin-bottom:.45rem !important; }
+        body:not(.staff-mode) .hero-title { font-size:clamp(1.7rem,4.4vw,3rem) !important; line-height:1 !important; }
+        body:not(.staff-mode) .venue-gallery { margin-bottom:.5rem !important; }
+        body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:clamp(82px,10vw,125px) !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) { padding:.7rem !important; margin-bottom:.55rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:nth-of-type(2) { margin-bottom:.45rem !important; }
+        body:not(.staff-mode) .benefit-grid { gap:.3rem !important; }
+        body:not(.staff-mode) .benefit-card { min-height:2.65rem !important; padding:.3rem .4rem !important; }
+        body:not(.staff-mode) .benefit-card > p:nth-child(2) { font-size:.65rem !important; }
+        body:not(.staff-mode) .benefit-card > p:nth-child(3) { font-size:.56rem !important; line-height:1.15 !important; }
+        body:not(.staff-mode) #priceLockup { margin:.4rem 0 !important; padding:.45rem .7rem !important; }
+        body:not(.staff-mode) #walkInPrice .price-note { font-size:.65rem !important; }
+        body:not(.staff-mode) #rsvp-section { max-width:760px !important; margin:.5rem auto .65rem !important; padding:.75rem !important; }
+        body:not(.staff-mode) #rsvpIntro { margin-bottom:.45rem !important; }
+        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.05rem !important; margin:0 !important; }
+        body:not(.staff-mode) #rsvpForm { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.45rem .65rem !important; align-items:end !important; }
+        body:not(.staff-mode) #rsvpForm > div { min-width:0; }
+        body:not(.staff-mode) #rsvpForm .form-label { margin-bottom:.2rem !important; font-size:.62rem !important; }
+        body:not(.staff-mode) #rsvpForm .form-field { padding:.52rem .65rem !important; min-height:38px !important; font-size:.82rem !important; }
+        body:not(.staff-mode) #rsvpForm #referralInviterDisplay { grid-column:1/-1; padding:.35rem .5rem !important; }
+        body:not(.staff-mode) #submitBtn { grid-column:1/-1; width:auto !important; justify-self:center !important; min-width:190px; padding:.55rem 1.5rem !important; margin:.1rem 0 0 !important; }
+        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1/-1; margin:0 !important; font-size:.62rem !important; }
+        body:not(.staff-mode) #guestInviterField { display:block; }
+        body:not(.staff-mode) footer { padding:.55rem 0 !important; }
+        @media(max-width:540px) {
+            body:not(.staff-mode) #rsvpForm { grid-template-columns:1fr !important; gap:.35rem !important; }
+            body:not(.staff-mode) #submitBtn, body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1; }
+            body:not(.staff-mode) #submitBtn { width:100% !important; }
+            body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:82px !important; }
+        }
 </style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
@@ -6751,12 +6792,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         setting:"Upscale setting", settingDesc:"Celebrate at Steigenberger Hotel München",
         dj:"Party DJ", djDesc:"Music and dancing from 21:00",
         chill:"Chill-out areas", chillDesc:"Quieter spaces to relax and chat",
-        food:"Bar food & extra drinks", foodDesc:"Available to purchase separately throughout the night",
-        prices:"Pay as you go", pricesDesc:"Bar food and any drinks beyond the two included are paid separately",
+        food:"Bar menu & drinks", foodDesc:"Available all night at the hotel’s regular prices",
+        prices:"Regular hotel prices", pricesDesc:"No special NYE surcharges on bar food or additional drinks",
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
-        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"PHASE 1 · EARLY BIRD",
+        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"ADMISSION",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
