@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.114">
+    <meta name="app-build-version" content="2026.12.21.115">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5363,15 +5363,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 });
                 const referralTrackingByInviter = new Map();
                 referralPeople.forEach((person, personKey) => {
-                    // Referral rewards are for non-member RSVP guests. A person also found in
-                    // the imported membership list must never count as a friend referral.
-                    if (getGuestTier(person.data) !== 'friends') return;
                     const name = String(person.inviter || '').trim(), key = normalizeGuestName(name);
-                    // Only configured VIP referrers may create a valid self-referral.
+                    // A self-referral is valid only for a configured VIP referrer.
                     const isSelfReferral = Boolean(key && key === personKey);
                     const isConfiguredVipReferrer = pricingSettings.referralConfig.vipReferrers
                         .some(item => normalizeGuestName(item.name) === key);
                     if (!key || (isSelfReferral && !isConfiguredVipReferrer)) return;
+                    // Configured VIP self-referrals count even if another category lookup
+                    // would classify the same person outside the ordinary friends tier.
+                    if (!isSelfReferral && getGuestTier(person.data) !== 'friends') return;
                     if(!referralTrackingByInviter.has(key))referralTrackingByInviter.set(key,{name,guestIds:new Set(),checkedInGuestIds:new Set(),qualifiedGuestIds:new Set(),referredPeople:[]});
                     const tr = referralTrackingByInviter.get(key);
                     tr.guestIds.add(personKey);
