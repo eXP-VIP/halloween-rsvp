@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.050">
+    <meta name="app-build-version" content="2026.12.21.051">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -872,8 +872,8 @@
         body:not(.staff-mode) .hero-countdown-unit { min-width:3.55rem !important; padding:.42rem .52rem !important; border-color:rgba(228,193,111,.48) !important; box-shadow:0 0 14px rgba(212,175,55,.10); }
         body:not(.staff-mode) .hero-countdown-value { font-size:1.2rem !important; }
         body:not(.staff-mode) .hero-countdown-label { font-size:.55rem !important; }
-        body:not(.staff-mode) #rsvpPricingLayout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(190px,.72fr); gap:1rem; align-items:stretch; margin-bottom:1.1rem; }
-        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section { min-width:0; margin:0 !important; }
+        body:not(.staff-mode) #rsvpPricingLayout { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,245px); gap:1rem; align-items:stretch; margin-bottom:1.1rem; }
+        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section { min-width:0; width:100%; margin:0 !important; }
         body:not(.staff-mode) #rsvpPricingLayout #priceLockup { min-width:0; width:100%; margin:0 !important; padding:1rem !important; display:flex; align-items:center; }
         body:not(.staff-mode) #rsvpPricingLayout #priceOptions { width:100%; display:flex !important; flex-direction:column !important; gap:1rem !important; }
         body:not(.staff-mode) #rsvpPricingLayout #priceOptions > div { width:100% !important; max-width:none !important; padding:.35rem 0 !important; }
@@ -888,6 +888,29 @@
             body:not(.staff-mode) .hero-countdown-unit { min-width:3.1rem !important; padding:.38rem .35rem !important; }
             body:not(.staff-mode) .hero-countdown-value { font-size:1.05rem !important; }
         }
+
+        /* DEV 051: full-width RSVP column and navigable full-size venue image viewer. */
+        body:not(.staff-mode) #rsvpPricingLayout { grid-template-columns:minmax(0,1fr) minmax(205px,245px); }
+        .venue-gallery .venue-shot img { cursor:zoom-in; }
+        .venue-lightbox { position:fixed; inset:0; z-index:100000; display:flex; align-items:center; justify-content:center; padding:4.5rem 5rem 3.5rem; background:rgba(0,0,0,.94); backdrop-filter:blur(8px); }
+        .venue-lightbox.hidden { display:none !important; }
+        .venue-lightbox-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; max-width:100%; max-height:100%; margin:0; }
+        .venue-lightbox-stage img { display:block; max-width:min(100%,1500px); max-height:calc(100vh - 8rem); width:auto; height:auto; object-fit:contain; box-shadow:0 12px 50px rgba(0,0,0,.55); }
+        .venue-lightbox-stage figcaption { margin-top:.8rem; color:#f3e5c4; text-align:center; font-size:.85rem; }
+        .venue-lightbox-close,.venue-lightbox-nav { position:fixed; z-index:2; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid rgba(255,230,180,.45); border-radius:50%; color:#fff1d2; background:rgba(15,15,20,.72); cursor:pointer; font-size:1.15rem; }
+        .venue-lightbox-close { top:1.1rem; right:1.2rem; }
+        .venue-lightbox-prev { left:1.2rem; top:50%; transform:translateY(-50%); }
+        .venue-lightbox-next { right:1.2rem; top:50%; transform:translateY(-50%); }
+        .venue-lightbox-counter { position:fixed; bottom:1.1rem; left:50%; transform:translateX(-50%); color:#e7d6b1; font-size:.8rem; letter-spacing:.12em; }
+        @media(max-width:640px) {
+            .venue-lightbox { padding:4rem 3.2rem 3rem; }
+            .venue-lightbox-stage img { max-height:calc(100vh - 8rem); }
+            .venue-lightbox-close,.venue-lightbox-nav { width:40px; height:40px; }
+            .venue-lightbox-prev { left:.45rem; }
+            .venue-lightbox-next { right:.45rem; }
+            .venue-lightbox-close { top:.65rem; right:.65rem; }
+        }
+
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -1158,6 +1181,13 @@
                 <figure class="venue-shot concept">
                     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85" alt="DJ performing to a crowd in a dramatic club setting" loading="lazy" decoding="async">
                 </figure>
+            </div>
+            <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
+                <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="venue-lightbox-nav venue-lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+                <figure class="venue-lightbox-stage"><img id="venueLightboxImage" src="" alt=""><figcaption id="venueLightboxCaption"></figcaption></figure>
+                <button type="button" class="venue-lightbox-nav venue-lightbox-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+                <span id="venueLightboxCounter" class="venue-lightbox-counter"></span>
             </div>
             <div class="border-t border-gold/25 pt-5 mt-1">
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
@@ -7181,6 +7211,57 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
+})();
+</script>
+<script>
+(function () {
+    const gallery = document.querySelector('.venue-gallery');
+    const viewer = document.getElementById('venueLightbox');
+    if (!gallery || !viewer) return;
+    const items = Array.from(gallery.querySelectorAll('.venue-shot img'));
+    const image = document.getElementById('venueLightboxImage');
+    const caption = document.getElementById('venueLightboxCaption');
+    const counter = document.getElementById('venueLightboxCounter');
+    const closeButton = viewer.querySelector('.venue-lightbox-close');
+    let activeIndex = 0;
+    let previousFocus = null;
+    function showImage(index) {
+        activeIndex = (index + items.length) % items.length;
+        const item = items[activeIndex];
+        image.src = item.currentSrc || item.src;
+        image.alt = item.alt || "";
+        caption.textContent = item.alt || "";
+        counter.textContent = (activeIndex + 1) + " / " + items.length;
+    }
+    function openViewer(index) {
+        previousFocus = document.activeElement;
+        showImage(index);
+        viewer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+    }
+    function closeViewer() {
+        viewer.classList.add('hidden');
+        document.body.style.overflow = '';
+        image.src = "";
+        if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }
+    gallery.addEventListener('click', function (event) {
+        const clicked = event.target.closest('.venue-shot img');
+        if (!clicked) return;
+        event.preventDefault();
+        openViewer(items.indexOf(clicked));
+    });
+    closeButton.addEventListener('click', closeViewer);
+    viewer.querySelector('.venue-lightbox-prev').addEventListener('click', function () { showImage(activeIndex - 1); });
+    viewer.querySelector('.venue-lightbox-next').addEventListener('click', function () { showImage(activeIndex + 1); });
+    viewer.addEventListener("click", function (event) { if (event.target === viewer) closeViewer(); });
+    document.addEventListener("keydown", function (event) {
+        if (viewer.classList.contains('hidden')) return;
+        if (event.key === "Escape") closeViewer();
+        else if (event.key === "ArrowLeft") showImage(activeIndex - 1);
+        else if (event.key === "ArrowRight") showImage(activeIndex + 1);
+    });
 })();
 </script>
 </body>
