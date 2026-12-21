@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.076">
+    <meta name="app-build-version" content="2026.12.21.077">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -913,16 +913,18 @@
             justify-content:center !important;
             margin-top:0 !important;
         }
-        body:not(.staff-mode) #priceOptions { display:flex !important; justify-content:center !important; align-items:center !important; gap:1.25rem !important; }
+        body:not(.staff-mode) #priceOptions { display:grid !important; grid-template-columns:minmax(0,1fr) !important; justify-content:center !important; align-items:stretch !important; gap:1.25rem !important; }
+        body:not(.staff-mode).rsvp-no-manual-inviter #priceOptions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+        body:not(.staff-mode) #priceOptions > div { min-width:0 !important; width:100% !important; max-width:none !important; padding:0 .25rem !important; }
         body:not(.staff-mode) #priceOptions > div { width:auto !important; max-width:none !important; padding:0 .25rem !important; }
         body:not(.staff-mode) #priceOptions p:first-child { font-size:.58rem !important; letter-spacing:.1em !important; margin-bottom:.12rem !important; }
         body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.65rem,3vw,2.25rem) !important; line-height:1 !important; }
         body:not(.staff-mode) #priceOptions .price-note { display:none !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted { opacity:1 !important; filter:none !important; }
+        body:not(.staff-mode) #walkInPrice { opacity:1 !important; filter:none !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike { position:relative !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; width:max-content !important; max-width:100% !important; margin:0 auto !important; isolation:isolate !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike > p { position:relative !important; z-index:1 !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { display:block !important; width:auto !important; text-align:center !important; color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2) !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike::after { content:""; position:absolute; z-index:2; left:-8%; right:-8%; top:50%; height:2px; background:rgba(255,215,145,.98); transform:rotate(-11deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
+        body:not(.staff-mode) #walkInPrice.has-discount .public-rate-strike::after { content:""; position:absolute; z-index:2; left:-8%; right:-8%; top:50%; height:2px; background:rgba(255,215,145,.98); transform:rotate(-11deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
         body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
@@ -3792,6 +3794,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const phaseLabel = document.getElementById('phaseLabel');
                 const vipPhaseLabel = document.getElementById('vipPhaseLabel');
                 const selectedReferral = activeVipConfig || activeCodeConfig;
+                const receivesDiscount = Boolean(selectedReferral && (selectedReferral.discountEligible ||
+                    (selectedReferral.overrideEnabled && Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))));
+                walkInPrice?.classList.toggle('has-discount', receivesDiscount);
                 const referralOfferPrice = selectedReferral?.overrideEnabled
                     ? Number(selectedReferral.overridePrice)
                     : selectedReferral?.discountEligible
@@ -6729,49 +6734,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
                 '
-        /* Management Portal is a separate workspace, not a second view of the public RSVP page. */
-        body.staff-mode .language-control,
-        body.staff-mode main > *:not(#hostessPortal) {
-            display: none !important;
-        }
-        body.staff-mode main {
-            width: 100%;
-            max-width: 56rem;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 1.5rem 1rem 2rem;
-        }
-        body.staff-mode #hostessPortal {
-            width: 100%;
-            max-width: 56rem;
-            margin: 0 auto;
-        }
-        body.staff-mode #hostessPortal > .glass-panel {
-            padding: clamp(1rem, 2.4vw, 1.5rem);
-            border-radius: 1rem;
-        }
-        body.staff-mode #hostessPortal h3 {
-            font-size: clamp(1.05rem, 2.4vw, 1.25rem);
-            line-height: 1.35;
-        }
-        body.staff-mode #adminPageNavigation {
-            gap: .5rem;
-            padding: .65rem;
-            margin-bottom: 1rem;
-            border-radius: .75rem;
-        }
-        body.staff-mode .staff-panel {
-            padding: clamp(.85rem, 2vw, 1.15rem);
-            margin-bottom: .85rem;
-            border-radius: .8rem;
-        }
-        body.staff-mode .staff-panel__header {
-            gap: .65rem;
-        }
-        @media (max-width: 640px) {
-            body.staff-mode main { padding: .75rem .65rem 1.25rem; }
-            body.staff-mode #hostessPortal > .glass-panel { padding: .9rem; }
-        }
 </style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
