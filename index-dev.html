@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.064">
+    <meta name="app-build-version" content="2026.12.21.065">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -491,6 +491,11 @@
         body.confirmation-mode main > section:not(#rsvp-section),
         body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode #rsvpIntro { display: none !important; }
+        /* DEV 065: after a successful RSVP, retain the ticket and follow-up actions only. */
+        body.confirmation-mode #priceLockup { display:none !important; }
+        body.confirmation-mode #rsvpPricingLayout { display:block !important; }
+        body.confirmation-mode #rsvp-section { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 auto !important; }
+        body.confirmation-mode #rsvpForm { display:none !important; }
         body.confirmation-mode #rsvp-section { margin-bottom: 1rem; }
         /* Respect the visitor’s reduced-motion preference. */
         @media (prefers-reduced-motion: reduce) {
