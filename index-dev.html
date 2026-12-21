@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.077">
+    <meta name="app-build-version" content="2026.12.21.078">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -3711,8 +3711,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         function applyInvitationSettings(referralConfig) {
             activeReferralConfig = referralConfig || activeReferralConfig;
-            activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
-            activeCodeConfig = activeVipConfig ? null : (activeReferralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null);
+            const configuredVip = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
+            const defaultVip = DEFAULT_PRICING.referralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
+            activeVipConfig = configuredVip || defaultVip;
+            const configuredCode = activeReferralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null;
+            const defaultCode = DEFAULT_PRICING.referralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null;
+            activeCodeConfig = activeVipConfig ? null : (configuredCode || defaultCode);
             validVip = Boolean(activeVipConfig);
             validCode = Boolean(activeCodeConfig);
             hasValidReferralParameter = validVip || validCode;
@@ -4456,6 +4460,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 activateStaffSession(currentAuthUser || auth.currentUser).catch((error) => setStaffLoginError(staffAuthErrorMessage(error)));
             }
             portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // The footer uses an inline HTML handler; explicitly expose the function from this script scope.
+        window.toggleHostessPortal = toggleHostessPortal;
+        const staffPortalTrigger = document.querySelector('footer button[onclick*="toggleHostessPortal"]');
+        if (staffPortalTrigger) {
+            staffPortalTrigger.removeAttribute('onclick');
+            staffPortalTrigger.addEventListener('click', toggleHostessPortal);
         }
 
         document.getElementById('staffLoginForm').addEventListener('submit', async function (event) {
