@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.099">
+    <meta name="app-build-version" content="2026.12.21.100">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -2316,35 +2316,51 @@
                 if (button) button.disabled = false;
             }
         }
-        async function editGuestRecord(id) {
+        async function saveInlineGuestField(id, field, value, originalData) {
             if (currentStaffRole !== 'admin' || !db) return;
             const doc = cachedGuestDocs.find(item => item.id === id);
             if (!doc) return;
             const data = doc.data() || {};
-            const name = window.prompt('Guest name:', data.name || '');
-            if (name === null) return;
-            const cleanName = sanitizeGuestDisplayName(name);
-            if (!cleanName) { window.alert('Guest name cannot be empty.'); return; }
-            const email = window.prompt('Email address:', data.email || '');
-            if (email === null) return;
-            const country = window.prompt('Country:', data.country || '');
-            if (country === null) return;
-            const nameParts = cleanName.split(/\s+/);
-            const changes = {
-                name: cleanName,
-                firstName: nameParts.shift() || cleanName,
-                lastName: nameParts.join(' '),
-                email: String(email).trim(),
-                country: sanitizeGuestDisplayName(country),
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            };
+            const cleanValue = sanitizeGuestDisplayName(value);
+            if (field === 'name' && !cleanValue) { alert('Guest name cannot be empty.'); return; }
+            const now = firebase.firestore.FieldValue.serverTimestamp();
             try {
-                await db.collection('halloween_guests').doc(id).update(changes);
-                setAdminStatus('devGuestStatus', cleanName + ' updated in the permanent guest list.', false);
+                if (field === 'invitedBy') {
+                    const oldName = normalizeGuestName(data.name || '');
+                    const matches = cachedGuestDocs.filter(item => {
+                        const row = item.data() || {};
+                        return !isImportedMemberRecord(row) && normalizeGuestName(row.name || '') === oldName;
+                    });
+                    if (!matches.some(item => item.id === id)) matches.push(doc);
+                    if (matches.length > 450) throw new Error('Too many matching RSVP records to update safely. Please contact technical support.');
+                    const batch = db.batch();
+                    matches.forEach(item => batch.update(db.collection('halloween_guests').doc(item.id), {
+                        invitedBy: cleanValue,
+                        invitedByCorrection: {
+                            originalName: data.invitedBy || data.referralText || '',
+                            correctedTo: cleanValue,
+                            correctedAt: now,
+                            correctedBy: activeStaffUid || null,
+                            source: 'inline_guest_edit'
+                        },
+                        updatedAt: now
+                    }));
+                    await batch.commit();
+                } else {
+                    const changes = { updatedAt: now };
+                    if (field === 'name') {
+                        const parts = cleanValue.split(/\s+/);
+                        changes.name = cleanValue;
+                        changes.firstName = parts.shift() || cleanValue;
+                        changes.lastName = parts.join(' ');
+                    }
+                    await db.collection('halloween_guests').doc(id).update(changes);
+                }
+                setAdminStatus('devGuestStatus', (field === 'name' ? cleanValue : (data.name || 'Guest')) + ' updated.', false);
                 loadLiveGuestlist();
             } catch (error) {
-                console.error('Persistent DEV guest edit failed:', error);
-                window.alert('Could not update this guest. Check Firestore permissions and try again.');
+                console.error('Inline guest update failed:', error);
+                alert(error.message || 'Could not update this guest. Check Firestore permissions and try again.');
             }
         }
         /** Return operational status for live mode, or a clean, non-persistent test baseline while inactive. */
@@ -5546,10 +5562,25 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     details.className = 'min-w-0 flex-1';
                     const titleLine = document.createElement('div');
                     titleLine.className = 'flex flex-wrap items-center gap-2';
-                    const name = document.createElement('p');
-                    name.className = 'font-medium text-sm text-white break-words';
-                    name.textContent = sanitizeGuestDisplayName(data.name) || '(No name provided)';
+                    const name = document.createElement(currentStaffRole === 'admin' ? 'input' : 'p');
+                    name.className = 'font-medium text-sm text-white break-words' + (currentStaffRole === 'admin' ? ' min-w-0 max-w-full rounded bg-black/20 border border-white/10 px-2 py-1 focus:border-amber-300 outline-none' : '');
+                    if (currentStaffRole === 'admin') {
+                        name.type = 'text'; name.value = sanitizeGuestDisplayName(data.name) || '';
+                        name.setAttribute('aria-label', 'Guest name');
+                        name.addEventListener('keydown', event => { if (event.key === 'Enter') name.blur(); if (event.key === 'Escape') { name.value = data.name || ''; name.blur(); } });
+                        name.addEventListener('blur', () => { if (name.value.trim() !== String(data.name || '').trim()) saveInlineGuestField(doc.id, 'name', name.value, data); });
+                    } else name.textContent = sanitizeGuestDisplayName(data.name) || '(No name provided)';
                     titleLine.appendChild(name);
+                    if (currentStaffRole === 'admin') {
+                        const inviter = document.createElement('input');
+                        inviter.type = 'text'; inviter.value = String(data.invitedBy || data.referralText || '');
+                        inviter.placeholder = 'Invited by';
+                        inviter.setAttribute('aria-label', 'Invited by / Referrer');
+                        inviter.className = 'w-full max-w-[220px] mt-1 rounded bg-black/20 border border-white/10 px-2 py-1 text-xs text-amber-100 placeholder:text-gray-500 focus:border-amber-300 outline-none';
+                        inviter.addEventListener('keydown', event => { if (event.key === 'Enter') inviter.blur(); if (event.key === 'Escape') { inviter.value = String(data.invitedBy || data.referralText || ''); inviter.blur(); } });
+                        inviter.addEventListener('blur', () => { if (inviter.value.trim() !== String(data.invitedBy || data.referralText || '').trim()) saveInlineGuestField(doc.id, 'invitedBy', inviter.value, data); });
+                        details.appendChild(inviter);
+                    }
                     if (data.isComplimentary === true) {
                         const complimentaryBadge = document.createElement('span');
                         complimentaryBadge.className = 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200';
@@ -5699,23 +5730,36 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     };
 
                     if (isPaymentCard) {
-                        if (currentStaffRole === 'admin') appendEditAction();
+                        // Name and referrer are editable inline for administrators.
                         if (currentStaffRole === 'admin') {
-                            const complimentaryButton = document.createElement('button');
-                            complimentaryButton.type = 'button';
-                            complimentaryButton.className = 'shrink-0 rounded border px-3 py-2 text-xs font-semibold tracking-wider ' +
-                                (data.isComplimentary === true ? 'border-emerald-400/50 bg-emerald-950/50 text-emerald-100' : 'border-amber-400/40 bg-amber-950/30 text-amber-100');
-                            complimentaryButton.textContent = data.isComplimentary === true ? 'REVOKE COMPLIMENTARY' : 'MAKE COMPLIMENTARY';
-                            complimentaryButton.title = data.isComplimentary === true
-                                ? 'Restore the original admission price for this guest.'
-                                : (isPaid ? 'Reverse the recorded payment before converting this ticket.' : 'Set this existing ticket to €0 without changing other guests or ticket pricing.');
-                            if (isPaid && data.isComplimentary !== true) {
-                                complimentaryButton.disabled = true;
-                                complimentaryButton.classList.add('opacity-50', 'cursor-not-allowed');
-                            } else {
-                                complimentaryButton.addEventListener('click', () => setGuestComplimentary(doc.id, data));
-                            }
-                            actions.appendChild(complimentaryButton);
+                            const priceSelect = document.createElement('select');
+                            priceSelect.className = 'shrink-0 rounded border border-amber-400/40 bg-slate-950 px-2 py-2 text-xs text-amber-100';
+                            priceSelect.setAttribute('aria-label', 'Guest ticket price');
+                            const currentPrice = Number(data.registrationPrice ?? data.amountDue ?? 0);
+                            const priceOptions = [
+                                { label: '€' + Number(data.fullPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Full', value: Number(data.fullPriceAtRegistration ?? currentPrice), key: 'full' },
+                                { label: '€' + Number(data.discountedPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Discount', value: Number(data.discountedPriceAtRegistration ?? currentPrice), key: 'discounted' }
+                            ];
+                            const uniquePrices = priceOptions.filter((option, index, list) => Number.isFinite(option.value) && list.findIndex(item => item.value === option.value) === index);
+                            uniquePrices.forEach(option => { const el=document.createElement('option'); el.value=String(option.value); el.textContent=option.label; priceSelect.appendChild(el); });
+                            const compOption=document.createElement('option'); compOption.value='complimentary'; compOption.textContent='Complimentary · €0'; priceSelect.appendChild(compOption);
+                            priceSelect.value = data.isComplimentary === true ? 'complimentary' : String(currentPrice);
+                            if (isPaid && data.isComplimentary !== true) priceSelect.disabled = true;
+                            priceSelect.addEventListener('change', async () => {
+                                if (priceSelect.value === 'complimentary') { await setGuestComplimentary(doc.id, data); return; }
+                                if (data.isComplimentary === true) { alert('Revoke complimentary status first, then select the ticket price.'); priceSelect.value='complimentary'; return; }
+                                const selected = Number(priceSelect.value);
+                                if (!Number.isFinite(selected)) return;
+                                try {
+                                    await db.collection('halloween_guests').doc(doc.id).update({
+                                        registrationPrice: selected, amountDue: selected,
+                                        priceType: selected === Number(data.discountedPriceAtRegistration) ? 'discounted' : 'full',
+                                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                                    });
+                                    loadLiveGuestlist();
+                                } catch(error) { console.error('Ticket price update failed:',error); alert('Could not update ticket price.'); }
+                            });
+                            actions.appendChild(priceSelect);
                         }
                         const separatelyPaidUpgradeSelected = isPaid &&
                             Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
