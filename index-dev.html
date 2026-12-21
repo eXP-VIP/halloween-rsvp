@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.039">
+    <meta name="app-build-version" content="2026.12.21.040">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1113,30 +1113,44 @@
             }
         }
 
-        async function fetchSource() {
-            // Query GitHub's Contents API directly. This avoids stale raw/CDN mirrors.
-            const url = sourceUrl + '?ref=main&_watch=' + Date.now() + '_' + Math.random().toString(36).slice(2);
+        async function githubApiJson(url, timeoutMs = 2500) {
             const controller = new AbortController();
-            const timeout = window.setTimeout(() => controller.abort(), 2500);
+            const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
             try {
-                const response = await fetch(url, {
+                const response = await fetch(url + (url.includes('?') ? '&' : '?') + '_watch=' + Date.now() + '_' + Math.random().toString(36).slice(2), {
                     cache: 'no-store',
                     credentials: 'omit',
-                    headers: { 'Accept': 'application/vnd.github+json' },
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Cache-Control': 'no-cache, no-store, max-age=0',
+                        'Pragma': 'no-cache'
+                    },
                     signal: controller.signal
                 });
                 if (!response.ok) throw new Error('GitHub API HTTP ' + response.status);
-                const payload = await response.json();
-                if (payload.encoding !== 'base64' || !payload.content) throw new Error('GitHub API file content unavailable');
-                const binary = atob(payload.content.replace(/\\s/g, ''));
-                const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
-                const html = new TextDecoder('utf-8').decode(bytes);
-                const version = extractVersion(html);
-                if (!version) throw new Error('GitHub build identifier missing');
-                return { html, version, fingerprint: await fingerprint(html), sourceUrl, commitBlob: payload.sha };
+                return await response.json();
             } finally {
                 window.clearTimeout(timeout);
             }
+        }
+
+        async function fetchSource() {
+            // First resolve the latest commit touching this file, then fetch the file
+            // pinned to that immutable commit SHA. This prevents a stale branch/file
+            // cache from making GitHub appear older than the deployed GitHub Pages copy.
+            const commitsUrl = 'https://api.github.com/repos/eXP-VIP/halloween-rsvp/commits?path=' + encodeURIComponent(fileName) + '&per_page=1';
+            const commits = await githubApiJson(commitsUrl, 2500);
+            const latestCommit = Array.isArray(commits) ? commits[0] : null;
+            if (!latestCommit?.sha) throw new Error('Latest GitHub file commit unavailable');
+            const pinnedUrl = 'https://api.github.com/repos/eXP-VIP/halloween-rsvp/contents/' + fileName + '?ref=' + encodeURIComponent(latestCommit.sha);
+            const payload = await githubApiJson(pinnedUrl, 2500);
+            if (payload.encoding !== 'base64' || !payload.content) throw new Error('GitHub API file content unavailable');
+            const binary = atob(payload.content.replace(/\\s/g, ''));
+            const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+            const html = new TextDecoder('utf-8').decode(bytes);
+            const version = extractVersion(html);
+            if (!version) throw new Error('GitHub build identifier missing');
+            return { html, version, fingerprint: await fingerprint(html), sourceUrl: pinnedUrl, commitBlob: payload.sha, commitSha: latestCommit.sha };
         }
 
         async function fingerprint(value) {
