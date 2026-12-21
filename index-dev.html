@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.041">
+    <meta name="app-build-version" content="2026.12.21.042">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -3725,7 +3725,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         // Referral configuration is read from the public pricing document so Admin-managed links take effect without a code release.
         const invitationParams = new URLSearchParams(window.location.search);
-        const requestedVip = String(invitationParams.get('vip') || '').normalize('NFKC').replace(/[\\u0000-\\u001F\\u007F-\\u009F]/g, '').trim().slice(0, 100);
+        const requestedVip = String(invitationParams.get('vip') || '').normalize('NFKC').replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim().slice(0, 100);
         const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
         let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
         let activeVipConfig = null;
