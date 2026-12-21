@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.112">
+    <meta name="app-build-version" content="2026.12.21.113">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4323,6 +4323,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const isConfiguredVipSelfReferral = Boolean(invitedByKey && invitedByKey === guestNameKey) &&
                     livePricing.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === invitedByKey);
                 guest.isComplimentary = isConfiguredVipSelfReferral;
+                if (isConfiguredVipSelfReferral) { guest.checkedIn = true; guest.checkedInAt = firebase.firestore.FieldValue.serverTimestamp(); }
                 guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 guest.amountDue = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 if (isConfiguredVipSelfReferral) {
