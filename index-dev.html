@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.065">
+    <meta name="app-build-version" content="2026.12.21.066">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4063,6 +4063,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 // The WhatsApp community invitation is a benefit for personal VIP invitees only.
                 document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !Boolean(referralInviter));
                 document.body.classList.add('confirmation-mode');
+                // DEV 066: explicitly switch the RSVP area to ticket-only mode after saving.
+                const pricePanel = document.getElementById('priceLockup');
+                if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
+                const pricingLayout = document.getElementById('rsvpPricingLayout');
+                if (pricingLayout) pricingLayout.style.setProperty('display', 'block', 'important');
+                const rsvpIntro = document.getElementById('rsvpIntro');
+                if (rsvpIntro) rsvpIntro.style.setProperty('display', 'none', 'important');
+                form.style.setProperty('display', 'none', 'important');
+                const rsvpSection = document.getElementById('rsvp-section');
+                if (rsvpSection) {
+                    rsvpSection.style.setProperty('background', 'transparent', 'important');
+                    rsvpSection.style.setProperty('border', '0', 'important');
+                    rsvpSection.style.setProperty('box-shadow', 'none', 'important');
+                    rsvpSection.style.setProperty('padding', '0', 'important');
+                }
                 form.reset();
                 form.classList.add('hidden');
                 document.getElementById('registerAnotherBtn').textContent = 'Register another guest';
