@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.020">
+    <meta name="app-build-version" content="2026.12.21.021">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -7285,7 +7285,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  document.addEventListener('drop',e=>{const row=e.target.closest('.event-image-order[data-order-path]');if(!row||!dragged)return;e.preventDefault();const a=config.gallery.slice(),from=a.indexOf(dragged),to=a.indexOf(row.dataset.orderPath);if(from>=0&&to>=0&&from!==to){a.splice(to,0,a.splice(from,1)[0]);config.gallery=a;}dragged='';renderManager();});
  document.getElementById('eventImagesSaveBtn')?.addEventListener('click',async()=>{const status=document.getElementById('eventImagesSaveStatus'),button=document.getElementById('eventImagesSaveBtn');if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin'||!db||!currentAuthUser){if(status)status.textContent='Admin sign-in is required.';return;}if(!libraryReady){if(status)status.textContent='Cannot save until GitHub image inventory is available. Reload the library and retry.';return;}button.disabled=true;if(status)status.textContent='Saving DEV image settings…';try{const value={background:safe(config.background)?config.background:'',gallery:config.gallery.filter(p=>library.includes(p)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentAuthUser.uid};await db.collection('event_settings').doc('public_page').set({[FIELD]:value},{merge:true});config={background:value.background,gallery:value.gallery};applyBackground();renderPublic();if(status)status.textContent='Saved. The DEV public page now uses these images.';}catch(e){if(status)status.textContent='Save failed: '+(e.message||'check Firestore permissions');console.error(e);}finally{button.disabled=false;}});
  document.getElementById('eventImagesReloadBtn')?.addEventListener('click',async()=>{try{await readConfig();await loadLibrary();renderManager();}catch(e){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Could not reload settings.';}});
- async function init(){if(!IS_DEVELOPMENT_BUILD)return;try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load DEV image settings:',e);renderPublic();}}init();
+ async function init(){try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load event image settings:',e);renderPublic();}}init();
 })();
 </script>
 <script>
