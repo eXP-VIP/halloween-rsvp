@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.032">
+    <meta name="app-build-version" content="2026.12.21.033">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -491,11 +491,20 @@
         body.staff-mode main > section:not(.staff-panel),
         body.staff-mode main > #postRegistrationActions { display: none !important; }
         body.staff-mode #hostessPortal { margin-top: 0; margin-bottom: 0; }
+        /* After a successful RSVP, replace the entire public landing page with the confirmation/ticket view. */
+        body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode main > header,
         body.confirmation-mode main > section:not(#rsvp-section),
-        body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
+        body.confirmation-mode footer { display: none !important; }
         body.confirmation-mode #rsvpIntro { display: none !important; }
-        body.confirmation-mode #rsvp-section { margin-bottom: 1rem; }
+        body.confirmation-mode #rsvp-section {
+            display: block !important;
+            width: min(100%, 760px);
+            margin: 0 auto 1rem !important;
+            padding: 1rem !important;
+        }
+        body.confirmation-mode #statusMessage { margin-top: 0 !important; }
+        body.confirmation-mode #guestSummary { display: block !important; }
         /* Respect the visitor’s reduced-motion preference. */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
