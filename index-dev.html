@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.075">
+    <meta name="app-build-version" content="2026.12.21.076">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -6728,7 +6728,51 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '
+        /* Management Portal is a separate workspace, not a second view of the public RSVP page. */
+        body.staff-mode .language-control,
+        body.staff-mode main > *:not(#hostessPortal) {
+            display: none !important;
+        }
+        body.staff-mode main {
+            width: 100%;
+            max-width: 56rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem 1rem 2rem;
+        }
+        body.staff-mode #hostessPortal {
+            width: 100%;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+        body.staff-mode #hostessPortal > .glass-panel {
+            padding: clamp(1rem, 2.4vw, 1.5rem);
+            border-radius: 1rem;
+        }
+        body.staff-mode #hostessPortal h3 {
+            font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+            line-height: 1.35;
+        }
+        body.staff-mode #adminPageNavigation {
+            gap: .5rem;
+            padding: .65rem;
+            margin-bottom: 1rem;
+            border-radius: .75rem;
+        }
+        body.staff-mode .staff-panel {
+            padding: clamp(.85rem, 2vw, 1.15rem);
+            margin-bottom: .85rem;
+            border-radius: .8rem;
+        }
+        body.staff-mode .staff-panel__header {
+            gap: .65rem;
+        }
+        @media (max-width: 640px) {
+            body.staff-mode main { padding: .75rem .65rem 1.25rem; }
+            body.staff-mode #hostessPortal > .glass-panel { padding: .9rem; }
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
