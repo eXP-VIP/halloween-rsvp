@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.067">
+    <meta name="app-build-version" content="2026.12.21.068">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1410,7 +1410,7 @@
             <form id="rsvpForm" class="space-y-5">
                 <div>
                     <label for="guestName" class="form-label">Full name</label>
-                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Name used at the entrance">
+                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter the name you want in the guest list and ticket">
                 </div>
                 <div id="guestInviterField">
                     <label for="guestInviter" class="form-label">Invited by</label>
@@ -1451,7 +1451,7 @@
                             </div>
                         </div>
                         <div class="border-t border-white/15 mt-5 pt-4">
-                            <p class="text-sm text-gray-300 leading-relaxed text-center">Add this event to your calendar.</p>
+                            <p class="text-sm text-gray-300 leading-relaxed text-center">Or simply add this event to your calendar</p>
                             <div class="grid grid-cols-2 gap-2 w-full mt-3">
                                 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T200000/20270101T030000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2F&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
                                 <button type="button" id="calendarDownloadBtn" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
@@ -3745,7 +3745,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.body.classList.remove('rsvp-no-manual-inviter');
                 vipOffer.classList.add('hidden');
                 intro.querySelector('h2').textContent = 'Join the Guest List';
-                button.textContent = 'Join the Guest List';
+                button.textContent = 'Register and get your QR Code ticket';
                 invitationDisplay.classList.add('hidden');
                 document.getElementById('guestInviterField')?.classList.remove('hidden');
             }
@@ -4079,7 +4079,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later.';
                 errorMessage.classList.remove('hidden');
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'ADD ME TO THE GUEST LIST';
+                submitBtn.textContent = 'Register and get your QR Code ticket';
                 return;
             }
 
@@ -4143,6 +4143,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         document.getElementById('registerAnotherBtn').addEventListener('click', function () {
             document.body.classList.remove('confirmation-mode');
+            // DEV 068: clear confirmation-only inline overrides so pricing and RSVP panels return.
+            ['priceLockup','rsvpIntro'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.style.removeProperty('display');
+            });
+            const pricingLayout = document.getElementById('rsvpPricingLayout');
+            if (pricingLayout) pricingLayout.style.removeProperty('display');
+            form.style.removeProperty('display');
+            const rsvpSection = document.getElementById('rsvp-section');
+            if (rsvpSection) ['background','border','box-shadow','padding'].forEach(property => rsvpSection.style.removeProperty(property));
             statusMessage.classList.add('hidden');
             errorMessage.classList.add('hidden');
             form.classList.remove('hidden');
@@ -6851,10 +6861,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Very limited availability · Advance request required",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the name you want in the guest list and ticket",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
-        submit:"Join the Guest List", privacy:"Your name is only used for the guest list.",
-        invitationPersonal:"Enter your name to download your QR Code ticket.", invitationCodeAccepted:"Enter your name to download your QR Code ticket.",
+        submit:"Register and get your QR Code ticket", privacy:"Your name is only used for the guest list.",
+        invitationPersonal:"", invitationCodeAccepted:"",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
         download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
