@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.109">
+    <meta name="app-build-version" content="2026.12.21.110">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -13,11 +13,6 @@
     <meta property="og:url" content="https://sign-up.partybag.com/" />
     <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
     <meta property="og:description" content="A private New Year’s Eve celebration at Steigenberger Hotel München. Join the guest list in advance. Limited places." />
-    <meta property="og:image" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
-    <meta property="og:image:secure_url" content="https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1689" />
-    <meta property="og:image:height" content="1399" />
 
     <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools</title>
 
@@ -1378,7 +1373,7 @@
                     <img alt="Event atmosphere" loading="lazy" decoding="async">
                 </figure>
                 <figure class="venue-shot concept">
-                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85" alt="DJ performing to a crowd in a dramatic club setting" loading="lazy" decoding="async">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
                 </figure>
             </div>
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
@@ -7215,16 +7210,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
 (() => {
  const FIELD='eventImagesDev',TREE='https://api.github.com/repos/eXP-VIP/halloween-rsvp/git/trees/main?recursive=1';
- const FALLBACK=['pics/1797467665115.jpg','pics/1797467683112.jpg'];
- const DEFAULT_BG='https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=';
  const valid=new RegExp('^pics/[A-Za-z0-9._/-]+\\.(?:jpe?g|png|webp|gif|avif)$','i');
  let library=[],libraryReady=false,config={background:'',gallery:[]},dragged='';
  const safe=p=>typeof p==='string'&&valid.test(p)&&!p.includes('..');
  const pathUrl=p=>String(p||'').split('/').map(encodeURIComponent).join('/');
  async function readConfig(){if(!db)return;const snap=await db.collection('event_settings').doc('public_page').get();const raw=snap.exists?snap.data()[FIELD]:null;if(raw&&typeof raw==='object')config={background:safe(raw.background)?raw.background:'',gallery:Array.isArray(raw.gallery)?raw.gallery.filter(safe):[]};}
  async function scan(){const res=await fetch(TREE,{cache:'no-store'});if(!res.ok)throw Error('GitHub API HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.tree))throw Error('Invalid repository tree');library=data.tree.filter(x=>x.type==='blob'&&safe(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));libraryReady=true;}
- function applyBackground(){const bg=safe(config.background)?pathUrl(config.background):DEFAULT_BG;document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%),url("'+bg+'")';}
- function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const chosen=config.gallery.filter(safe),paths=chosen.length?chosen:FALLBACK;if(!paths.length)return;el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
+  function applyBackground(){const bg=safe(config.background)?',url("'+pathUrl(config.background)+'")':'';document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+bg;}
+  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
  function renderManager(){
   const preview=document.getElementById('eventImageBackgroundPreview'),name=document.getElementById('eventImageBackgroundName'),bg=document.getElementById('eventImageBackgroundChoices'),order=document.getElementById('eventImageGalleryOrder'),choices=document.getElementById('eventImageGalleryChoices'),count=document.getElementById('eventImageGalleryCount');if(!preview||!bg||!order||!choices)return;
   const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))'+(selected?',url("'+pathUrl(selected)+'")':'');name.textContent=selected||'No background selected';
