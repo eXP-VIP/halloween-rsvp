@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.045">
+    <meta name="app-build-version" content="2026.12.21.046">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -797,6 +797,40 @@
             body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
             body:not(.staff-mode) .benefit-card { min-height:3.1rem !important; }
             body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
+        }
+
+        /* DEV 046: focused ticket confirmation screen and compact discount display. */
+        body.confirmation-mode main > header,
+        body.confirmation-mode main > section:not(#rsvp-section) { display:none !important; }
+        body.confirmation-mode main { max-width:760px !important; min-height:72vh; display:flex; flex-direction:column; justify-content:center; padding-top:1.25rem !important; padding-bottom:1.25rem !important; }
+        body.confirmation-mode #rsvp-section { width:100%; margin:0 auto !important; padding:1rem !important; }
+        body.confirmation-mode #statusMessage { margin-top:0 !important; padding:.75rem !important; }
+        body.confirmation-mode #guestSummary { margin-top:0 !important; }
+        body.confirmation-mode #postRegistrationActions { margin-top:.85rem !important; }
+        body.confirmation-mode #postRegistrationActions > section { padding:.85rem !important; }
+        body.confirmation-mode #postRegistrationActions .border-t { margin-top:.75rem !important; padding-top:.65rem !important; }
+        body.confirmation-mode #registerAnotherBtn { margin-top:.6rem !important; }
+        body.rsvp-no-manual-inviter #rsvpForm { display:flex !important; flex-direction:column !important; align-items:center !important; gap:.65rem !important; }
+        body.rsvp-no-manual-inviter #rsvpForm > div:first-child { width:min(100%,520px) !important; margin-left:auto !important; margin-right:auto !important; text-align:center !important; }
+        body.rsvp-no-manual-inviter #rsvpForm > div:first-child .form-label { text-align:center !important; }
+        body.rsvp-no-manual-inviter #rsvpForm > button,
+        body.rsvp-no-manual-inviter #rsvpForm > p,
+        body.rsvp-no-manual-inviter #rsvpForm > #referralInviterDisplay { width:min(100%,520px) !important; }
+        body:not(.staff-mode) #priceLockup { width:fit-content !important; max-width:100% !important; margin:.45rem auto .7rem !important; padding:.45rem .8rem !important; border-radius:.8rem !important; }
+        body:not(.staff-mode) #priceOptions { display:flex !important; justify-content:center !important; align-items:center !important; gap:1.25rem !important; }
+        body:not(.staff-mode) #priceOptions > div { width:auto !important; max-width:none !important; padding:0 .25rem !important; }
+        body:not(.staff-mode) #priceOptions p:first-child { font-size:.58rem !important; letter-spacing:.1em !important; margin-bottom:.12rem !important; }
+        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.65rem,3vw,2.25rem) !important; line-height:1 !important; }
+        body:not(.staff-mode) #priceOptions .price-note { display:none !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted { opacity:1 !important; filter:none !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { position:relative !important; display:inline-block !important; color:rgba(235,231,220,.62) !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number::after { content:""; position:absolute; left:-8%; top:52%; width:116%; height:2px; background:rgba(255,215,145,.9); transform:rotate(-13deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); }
+        body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
+        @media (max-width:640px) {
+            body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
+            body:not(.staff-mode) #priceOptions { gap:.8rem !important; }
+            body:not(.staff-mode) #priceOptions .price-number { font-size:1.7rem !important; }
+            body.confirmation-mode main { min-height:65vh; }
         }
     </style>
     <script>
@@ -3441,6 +3475,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const walkInPrice = document.getElementById('walkInPrice');
             const invitationDisplay = document.getElementById('referralInviterDisplay');
             if (hasValidInvitationOffer) {
+                document.body.classList.add('rsvp-no-manual-inviter');
                 vipOffer.classList.remove('hidden');
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
@@ -3457,6 +3492,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
                 invitationDisplay.classList.remove('hidden');
             } else {
+                document.body.classList.remove('rsvp-no-manual-inviter');
                 vipOffer.classList.add('hidden');
                 intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Join the Guest List';
