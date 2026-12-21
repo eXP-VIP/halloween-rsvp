@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.024">
+    <meta name="app-build-version" content="2026.12.21.025">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -994,7 +994,13 @@
         const isDev = pageTarget === 'dev';
         const watchLabel = isDev ? 'DEV WATCH' : 'LIVE WATCH';
         const cookieName = isDev ? 'partybag_devwatch_dev' : 'partybag_devwatch_live';
-        const cookieEnabled = () => document.cookie.split(';').some(part => part.trim() === cookieName + '=1');
+        const legacyCookieName = 'partybag_devwatch';
+        const readCookie = name => document.cookie.split(';').some(part => part.trim() === name + '=1');
+        // Migrate the former shared preference to the current page's independent setting.
+        if (readCookie(legacyCookieName) && !readCookie(cookieName)) {
+            document.cookie = cookieName + '=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+        }
+        const cookieEnabled = () => readCookie(cookieName);
         const cleanUrl = () => {
             params.delete('devwatch');
             const query = params.toString();
@@ -2387,14 +2393,27 @@
                 whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
                 whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
             })).filter(item => item.code && item.label);
+            const mergeApprovedDefaults = (configured, defaults, key) => {
+                const merged = [...configured];
+                defaults.forEach(fallback => {
+                    if (!merged.some(item => String(item[key] || '').toUpperCase() === String(fallback[key] || '').toUpperCase())) {
+                        merged.push({ ...fallback });
+                    }
+                });
+                return merged;
+            };
+            // Ari/Tanya and the established public codes remain valid even if an older
+            // Firestore document contains an incomplete or empty referral list.
+            const approvedVipReferrers = mergeApprovedDefaults(vipReferrers, DEFAULT_PRICING.referralConfig.vipReferrers, 'name');
+            const approvedCodes = mergeApprovedDefaults(codes, DEFAULT_PRICING.referralConfig.codes, 'code');
             const priceOverrides = {};
-            vipReferrers.filter(item => item.overrideEnabled).forEach(item => {
+            approvedVipReferrers.filter(item => item.overrideEnabled).forEach(item => {
                 priceOverrides['VIP: ' + item.name] = { enabled: true, price: item.overridePrice };
             });
-            codes.filter(item => item.overrideEnabled).forEach(item => {
+            approvedCodes.filter(item => item.overrideEnabled).forEach(item => {
                 priceOverrides['CODE: ' + item.code] = { enabled: true, price: item.overridePrice };
             });
-            return { vipReferrers, codes, priceOverrides };
+            return { vipReferrers: approvedVipReferrers, codes: approvedCodes, priceOverrides };
         }
 
         /** Normalize event pricing settings and fill supported defaults so partial or older documents remain safe to render. */
