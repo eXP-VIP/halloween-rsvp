@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.015">
+    <meta name="app-build-version" content="2026.12.21.016">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -923,25 +923,35 @@
             checking = true;
             try {
                 const sourceVersion = await fetchSourceVersion();
-                const versionOrder = compareVersions(sourceVersion, currentVersion);
-                if (versionOrder === 0) {
-                    pendingVersion = null;
-                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' · page ' + currentVersion + ' · current');
-                    return;
-                }
-                if (versionOrder < 0) {
-                    // A cached source response must never make an already newer page look current.
-                    // Keep the warning visible and retry on the next GitHub polling cycle.
+                const sourceOrder = compareVersions(sourceVersion, currentVersion);
+                if (sourceOrder < 0) {
                     pendingVersion = sourceVersion;
                     setStatus('DEV WATCH · GitHub stale ' + sourceVersion + ' · page ' + currentVersion + ' · retrying');
                     return;
                 }
-
-                pendingVersion = sourceVersion;
-                setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + currentVersion + ' · deploying');
-                await checkPublishedUntilReady();
+                // Never show green based on GitHub alone. Confirm that GitHub Pages
+                // is serving the same build before declaring the page current.
+                const publishedHtml = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
+                const publishedVersion = extractVersion(publishedHtml);
+                if (!publishedVersion) throw new Error('Published build identifier missing');
+                if (compareVersions(publishedVersion, sourceVersion) < 0) {
+                    pendingVersion = sourceVersion;
+                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + publishedVersion + ' · deploying');
+                    await checkPublishedUntilReady();
+                    return;
+                }
+                if (sourceOrder > 0) {
+                    pendingVersion = sourceVersion;
+                    setStatus('DEV WATCH · GitHub ' + sourceVersion + ' → page ' + publishedVersion + ' · deployed; reloading');
+                    const refreshUrl = new URL(window.location.href);
+                    refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
+                    window.location.replace(refreshUrl.href);
+                    return;
+                }
+                pendingVersion = null;
+                setStatus('DEV WATCH · GitHub ' + sourceVersion + ' · page ' + publishedVersion + ' · current');
             } catch (error) {
-                setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub check failed/timed out; retrying in 10 seconds…');
+                setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub/page check failed; retrying in 10 seconds…');
             } finally {
                 checking = false;
             }
@@ -6511,36 +6521,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '<script>
-(function initNyeCountdown() {
-    const target = new Date('2027-01-01T00:00:00+01:00').getTime();
-    const nodes = {
-        days: document.getElementById('nyeDays'),
-        hours: document.getElementById('nyeHours'),
-        minutes: document.getElementById('nyeMinutes'),
-        seconds: document.getElementById('nyeSeconds'),
-        root: document.getElementById('nyeCountdown')
-    };
-    if (!nodes.root || nodes.root.dataset.initialized === 'true') return;
-    nodes.root.dataset.initialized = 'true';
-    const pad = value => String(value).padStart(2, '0');
-    function update() {
-        const remaining = Math.max(0, target - Date.now());
-        const totalSeconds = Math.floor(remaining / 1000);
-        nodes.days.textContent = String(Math.floor(totalSeconds / 86400));
-        nodes.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
-        nodes.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
-        nodes.seconds.textContent = pad(totalSeconds % 60);
-        if (remaining <= 0) {
-            nodes.root.parentElement.querySelector('.nye-countdown-caption').textContent = 'WELCOME TO 2027';
-            window.clearInterval(timer);
-        }
-    }
-    update();
-    const timer = window.setInterval(update, 1000);
-})();
-</script>
-</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -7169,6 +7150,38 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
+})();
+</script>
+
+<script>
+(function initNyeCountdown() {
+    const target = new Date('2027-01-01T00:00:00+01:00').getTime();
+    const root = document.getElementById('nyeCountdown');
+    if (!root || root.dataset.initialized === 'true') return;
+    const nodes = {
+        days: document.getElementById('nyeDays'),
+        hours: document.getElementById('nyeHours'),
+        minutes: document.getElementById('nyeMinutes'),
+        seconds: document.getElementById('nyeSeconds')
+    };
+    if (Object.values(nodes).some(node => !node)) return;
+    root.dataset.initialized = 'true';
+    const caption = root.parentElement.querySelector('.nye-countdown-caption');
+    const pad = value => String(value).padStart(2, '0');
+    function update() {
+        const remaining = Math.max(0, target - Date.now());
+        const totalSeconds = Math.floor(remaining / 1000);
+        nodes.days.textContent = String(Math.floor(totalSeconds / 86400));
+        nodes.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+        nodes.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        nodes.seconds.textContent = pad(totalSeconds % 60);
+        if (remaining <= 0) {
+            if (caption) caption.textContent = 'WELCOME TO 2027';
+            window.clearInterval(timer);
+        }
+    }
+    update();
+    const timer = window.setInterval(update, 1000);
 })();
 </script>
 </body>
