@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.022">
+    <meta name="app-build-version" content="2026.12.21.023">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -946,6 +946,45 @@
             body:not(.staff-mode) .benefit-card { padding: .45rem !important; }
         }
 
+    
+        /* Low-profile language selector: visible but visually secondary. */
+        .language-control {
+            gap:.25rem !important;
+            padding:.18rem .32rem !important;
+            border:1px solid rgba(228,193,111,.22) !important;
+            border-radius:7px !important;
+            background:rgba(5,5,14,.38) !important;
+            box-shadow:0 2px 8px rgba(0,0,0,.18) !important;
+            backdrop-filter:blur(5px) !important;
+            -webkit-backdrop-filter:blur(5px) !important;
+            opacity:.62;
+            transition:opacity .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .language-control:hover, .language-control:focus-within {
+            opacity:1;
+            background:rgba(5,5,14,.82) !important;
+            border-color:rgba(228,193,111,.48) !important;
+        }
+        .language-control label { display:none !important; }
+        .language-control .language-icon { font-size:.72rem !important; color:rgba(245,219,160,.8) !important; }
+        #languageSwitcher {
+            width:104px !important;
+            min-height:27px !important;
+            padding:3px 17px 3px 5px !important;
+            border:0 !important;
+            border-radius:4px !important;
+            background:transparent !important;
+            color:rgba(255,244,213,.86) !important;
+            font-size:10px !important;
+            font-weight:500 !important;
+            letter-spacing:0 !important;
+        }
+        #languageSwitcher:focus-visible { outline:1px solid rgba(255,232,181,.8) !important; outline-offset:2px; }
+        @media (max-width:480px) {
+            .language-control { top:.45rem !important; right:.45rem !important; padding:.14rem .25rem !important; }
+            #languageSwitcher { width:92px !important; min-height:25px !important; font-size:9px !important; }
+        }
+
     </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -967,7 +1006,14 @@
             cleanUrl();
         }
 
-        const isDev = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
+        const pageTarget = document.querySelector('meta[name="app-build-target"]')?.content;
+        const isDev = pageTarget === 'dev';
+        const watchLabel = isDev ? 'DEV WATCH' : 'LIVE WATCH';
+        const expectedPath = isDev ? /\/index-dev\.html$/i : /\/(?:index\.html)?$/i;
+        if ((pageTarget !== 'dev' && pageTarget !== 'live') || !expectedPath.test(window.location.pathname)) {
+            console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
+            return;
+        }
         const fileName = isDev ? 'index-dev.html' : 'index.html';
         const sourceUrls = [
             'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName,
@@ -1011,7 +1057,7 @@
             const waitingForDeployment = Boolean(pendingVersion);
             status.style.color = waitingForDeployment ? '#f87171' : '#4ade80';
             const adminStatus = document.getElementById('devWatchPreferenceStatus');
-            if (adminStatus) adminStatus.textContent = message.replace(/^DEV WATCH · /, '');
+            if (adminStatus) adminStatus.textContent = message.replace(/^(DEV|LIVE) WATCH · /, '');
         }
 
         async function fetchText(url, timeoutMs = 4000) {
@@ -1058,15 +1104,15 @@
                     const publishedVersion = extractVersion(html);
                     const publishedFingerprint = await fingerprint(html);
                     if (publishedFingerprint === pendingFingerprint) {
-                        setStatus('DEV WATCH · GitHub ' + pendingVersion + ' · deployment confirmed; reloading');
+                        setStatus(watchLabel + ' · GitHub ' + pendingVersion + ' · deployment confirmed; reloading');
                         const refreshUrl = new URL(window.location.href);
                         refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                         window.location.replace(refreshUrl.href);
                         return;
                     }
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · waiting for deployment');
+                    setStatus(watchLabel + ' · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · waiting for deployment');
                 } catch (error) {
-                    setStatus('DEV WATCH · GitHub ' + pendingVersion + ' → page unavailable · retrying');
+                    setStatus(watchLabel + ' · GitHub ' + pendingVersion + ' → page unavailable · retrying');
                 }
                 await sleep(1000);
             }
@@ -1081,7 +1127,7 @@
                 if (sourceOrder < 0) {
                     pendingVersion = source.version;
                     pendingFingerprint = source.fingerprint;
-                    setStatus('DEV WATCH · GitHub source older (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
+                    setStatus(watchLabel + ' · GitHub source older (' + source.version + ') · loaded ' + currentVersion + ' · retrying');
                     return;
                 }
                 // Compare actual file contents, not just the build label. Every GitHub
@@ -1092,12 +1138,12 @@
                 if (publishedFingerprint !== source.fingerprint) {
                     pendingVersion = source.version;
                     pendingFingerprint = source.fingerprint;
-                    setStatus('DEV WATCH · GitHub ' + source.version + ' changed · page ' + (publishedVersion || '?') + ' · waiting for deployment');
+                    setStatus(watchLabel + ' · GitHub ' + source.version + ' changed · page ' + (publishedVersion || '?') + ' · waiting for deployment');
                     await checkPublishedUntilReady();
                     return;
                 }
                 if (sourceOrder > 0) {
-                    setStatus('DEV WATCH · GitHub ' + source.version + ' deployed · reloading');
+                    setStatus(watchLabel + ' · GitHub ' + source.version + ' deployed · reloading');
                     const refreshUrl = new URL(window.location.href);
                     refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
                     window.location.replace(refreshUrl.href);
@@ -1105,9 +1151,9 @@
                 }
                 pendingVersion = null;
                 pendingFingerprint = null;
-                setStatus('DEV WATCH · GitHub ' + source.version + ' · page ' + publishedVersion + ' · current');
+                setStatus(watchLabel + ' · GitHub ' + source.version + ' · page ' + publishedVersion + ' · current');
             } catch (error) {
-                setStatus('DEV WATCH · loaded ' + currentVersion + ' — GitHub/page check failed; retrying in 10 seconds…');
+                setStatus(watchLabel + ' · loaded ' + currentVersion + ' — GitHub/page check failed; retrying in 10 seconds…');
             } finally {
                 checking = false;
             }
@@ -1120,7 +1166,7 @@
             if (toggle) toggle.checked = Boolean(enabled);
             if (enabled) {
                 ensureStatus();
-                setStatus('DEV WATCH · loaded build ' + currentVersion + ' — checking GitHub now…');
+                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub now…');
                 if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 10000);
                 checkDeployment();
             } else {
