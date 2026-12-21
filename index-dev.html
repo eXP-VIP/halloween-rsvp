@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.086">
+    <meta name="app-build-version" content="2026.12.21.087">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4213,13 +4213,20 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             try {
-                const livePricing = IS_DEVELOPMENT_BUILD
-                    ? normalizePricingSettings(pricingSettings)
-                    : await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
-                        normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
-                const hasDiscount = Boolean(activeVipConfig?.discountEligible || activeCodeConfig?.discountEligible);
-                const referralOverride = activeVipConfig?.overrideEnabled ? activeVipConfig
-                    : activeCodeConfig?.overrideEnabled ? activeCodeConfig : null;
+                // Public RSVP records are written to the shared guest list. Use the server-side
+                // pricing document for the immutable price snapshot so Firestore rules validate
+                // DEV submissions against the same authoritative settings as LIVE.
+                const livePricing = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
+                    normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
+                const liveVipConfig = referralInviter
+                    ? livePricing.referralConfig.vipReferrers.find(item => item.name.toLowerCase() === referralInviter.toLowerCase())
+                    : null;
+                const liveCodeConfig = invitationCode
+                    ? livePricing.referralConfig.codes.find(item => item.code === invitationCode.toUpperCase())
+                    : null;
+                const hasDiscount = Boolean(liveVipConfig?.discountEligible || liveCodeConfig?.discountEligible);
+                const referralOverride = liveVipConfig?.overrideEnabled ? liveVipConfig
+                    : liveCodeConfig?.overrideEnabled ? liveCodeConfig : null;
                 const registrationPrice = referralOverride
                     ? Number(referralOverride.overridePrice)
                     : hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
