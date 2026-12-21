@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.027">
+    <meta name="app-build-version" content="2026.12.21.028">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -986,6 +986,29 @@
         }
 
     </style>
+/* DEV .027: make the invitation saving and standard price equally legible. */
+        body:not(.staff-mode) #priceOptions { gap:.7rem !important; align-items:stretch !important; }
+        body:not(.staff-mode) #priceOptions > div { min-height:116px; border-radius:12px; padding:.7rem .45rem !important; }
+        body:not(.staff-mode) #vipPriceOffer { background:rgba(201,165,91,.12); border:1px solid rgba(226,190,115,.55); }
+        body:not(.staff-mode) #walkInPrice { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.17); gap:.1rem !important; }
+        body:not(.staff-mode) .price-tier-label { min-height:2.1em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(.62rem,1.3vw,.76rem); line-height:1.2; letter-spacing:.09em; font-weight:800; color:#e7cf9a; }
+        body:not(.staff-mode) #walkInPrice .price-tier-label { color:#d1d5db; }
+        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.75rem,4vw,2.25rem) !important; line-height:1.05 !important; font-weight:800; }
+        body:not(.staff-mode) #walkInPrice .price-number { color:#f3f4f6 !important; }
+        body:not(.staff-mode) .price-explainer { min-height:1.3em; margin-top:.3rem; text-align:center; font-size:.68rem; line-height:1.25; color:#d1d5db; }
+        body:not(.staff-mode) #vipPriceOffer .price-explainer { color:#f4d99e; font-weight:700; }
+        body:not(.staff-mode) .price-payment-note { margin:.6rem 0 0; text-align:center; color:#c7c7ce; font-size:.68rem; }
+        body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,440px) !important; justify-content:center !important; }
+        body:not(.staff-mode) #rsvpForm > div:first-child { width:100%; }
+        body:not(.staff-mode) #rsvpForm #guestName { width:100%; }
+        body:not(.staff-mode) #rsvpForm #submitBtn { grid-column:1 !important; width:100% !important; min-width:0 !important; justify-self:stretch !important; }
+        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1 !important; }
+        @media(max-width:540px) {
+            body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
+            body:not(.staff-mode) #rsvpForm #submitBtn { width:100% !important; }
+        }
+
+
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -6861,29 +6884,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:82px !important; }
         }
 `
-                + '
-        /* DEV .027: make the invitation saving and standard price equally legible. */
-        body:not(.staff-mode) #priceOptions { gap:.7rem !important; align-items:stretch !important; }
-        body:not(.staff-mode) #priceOptions > div { min-height:116px; border-radius:12px; padding:.7rem .45rem !important; }
-        body:not(.staff-mode) #vipPriceOffer { background:rgba(201,165,91,.12); border:1px solid rgba(226,190,115,.55); }
-        body:not(.staff-mode) #walkInPrice { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.17); gap:.1rem !important; }
-        body:not(.staff-mode) .price-tier-label { min-height:2.1em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(.62rem,1.3vw,.76rem); line-height:1.2; letter-spacing:.09em; font-weight:800; color:#e7cf9a; }
-        body:not(.staff-mode) #walkInPrice .price-tier-label { color:#d1d5db; }
-        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.75rem,4vw,2.25rem) !important; line-height:1.05 !important; font-weight:800; }
-        body:not(.staff-mode) #walkInPrice .price-number { color:#f3f4f6 !important; }
-        body:not(.staff-mode) .price-explainer { min-height:1.3em; margin-top:.3rem; text-align:center; font-size:.68rem; line-height:1.25; color:#d1d5db; }
-        body:not(.staff-mode) #vipPriceOffer .price-explainer { color:#f4d99e; font-weight:700; }
-        body:not(.staff-mode) .price-payment-note { margin:.6rem 0 0; text-align:center; color:#c7c7ce; font-size:.68rem; }
-        body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,440px) !important; justify-content:center !important; }
-        body:not(.staff-mode) #rsvpForm > div:first-child { width:100%; }
-        body:not(.staff-mode) #rsvpForm #guestName { width:100%; }
-        body:not(.staff-mode) #rsvpForm #submitBtn { grid-column:1 !important; width:100% !important; min-width:0 !important; justify-self:stretch !important; }
-        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1 !important; }
-        @media(max-width:540px) {
-            body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
-            body:not(.staff-mode) #rsvpForm #submitBtn { width:100% !important; }
-        }
-</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                + '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -7408,7 +7409,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
       rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
-      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p",
+      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p:last-child",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
@@ -7451,8 +7452,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
       });
-      const phaseLabel = document.querySelector("#walkInPrice > p:first-child");
-      if (phaseLabel && phaseLabel.textContent !== dict.phaseLabel) phaseLabel.textContent = dict.phaseLabel;
       const vipOffer = document.getElementById("vipPriceOffer");
       if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
       const mapLink = document.querySelector(".hero-venue + p a");
