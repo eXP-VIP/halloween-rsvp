@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.007">
+    <meta name="app-build-version" content="2026.12.21.008">
+    <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -749,7 +750,7 @@
             if (status) return;
             status = document.createElement('div');
             status.id = 'devWatchStatus';
-            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#facc15;color:#171717;text-align:center;font:600 13px system-ui;padding:7px 10px;border-top:2px solid #eab308;box-shadow:0 -2px 10px rgba(0,0,0,.22);pointer-events:none;';
+            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#08080a;color:#4ade80;text-align:center;font:600 13px system-ui;padding:7px 10px;border-top:1px solid #303036;box-shadow:0 -2px 10px rgba(0,0,0,.22);pointer-events:none;';
             document.body.appendChild(status);
         }
 
@@ -761,6 +762,8 @@
         function setStatus(message) {
             ensureStatus();
             status.textContent = message;
+            const waitingForDeployment = Boolean(pendingVersion);
+            status.style.color = waitingForDeployment ? '#f87171' : '#4ade80';
             const adminStatus = document.getElementById('devWatchPreferenceStatus');
             if (adminStatus) adminStatus.textContent = message.replace(/^DEV WATCH · /, '');
         }
