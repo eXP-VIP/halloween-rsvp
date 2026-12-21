@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.084">
+    <meta name="app-build-version" content="2026.12.21.085">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -3850,7 +3850,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
                 document.getElementById('vipPriceLabel').textContent = referralInviter
-                    ? 'VIP INVITATION · EARLY BIRD'
+                    ? 'VIP · EARLY BIRD'
                     : 'CODE DISCOUNT · EARLY BIRD';
                 document.getElementById('vipPhaseLabel').textContent = referralInviter
                     ? 'EARLY BIRD'
@@ -3911,7 +3911,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     phaseLabel.textContent = 'PUBLIC RATE';
                     phaseLabel.classList.toggle('hidden', !receivesDiscount);
                 }
-                if (vipPhaseLabel) vipPhaseLabel.textContent = referralInviter ? 'by ' + referralInviter : 'EARLY BIRD';
+                if (vipPhaseLabel) vipPhaseLabel.textContent = referralInviter ? 'Invited by ' + referralInviter : 'EARLY BIRD';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
@@ -7425,7 +7425,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (referralPriceLabel && hasValidInvitationOffer) {
         const referralPriceText = validCode
           ? "CODE DISCOUNT · EARLY BIRD"
-          : "VIP INVITATION · EARLY BIRD";
+          : "VIP · EARLY BIRD";
         if (referralPriceLabel.textContent !== referralPriceText) {
           referralPriceLabel.textContent = referralPriceText;
         }
@@ -7499,22 +7499,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       requestAnimationFrame(() => applyLanguage(selectedLanguage));
     }, { once: true });
 
-    // Some public-page elements are populated or replaced asynchronously by the RSVP
-    // startup code. Re-translate whenever the public page DOM changes, rather than
-    // requiring the visitor to switch languages away and back again.
-    const publicContent = document.querySelector("main");
-    if (publicContent && document.getElementById("heroRsvpLink")) {
-      let translationRefreshQueued = false;
-      const translationObserver = new MutationObserver(() => {
-        if (translationRefreshQueued) return;
-        translationRefreshQueued = true;
-        queueMicrotask(() => {
-          translationRefreshQueued = false;
-          applyLanguage(selectedLanguage);
-        });
-      });
-      translationObserver.observe(publicContent, { childList: true, subtree: true });
-    }
+    // Deliberately do not observe the entire page DOM for translation changes.
+    // The RSVP/admin scripts update many nodes asynchronously; observing those
+    // mutations caused repeated translation passes and could lock up Firefox.
+
 
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
