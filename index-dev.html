@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.016">
+    <meta name="app-build-version" content="2026.12.21.017">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -6521,7 +6521,62 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '
+        /* Public RSVP page: compact layout to reduce scrolling without hiding event information. */
+        body:not(.staff-mode) main.container { max-width: 68rem !important; padding-top: 1.15rem !important; }
+        body:not(.staff-mode) main > header.hero-copy { margin-bottom: 1.15rem !important; }
+        body:not(.staff-mode) .hero-kicker { margin-bottom: .35rem !important; font-size: .68rem !important; }
+        body:not(.staff-mode) .hero-title { font-size: clamp(2.15rem, 6vw, 4.1rem) !important; line-height: 1.02 !important; margin-bottom: .35rem !important; }
+        body:not(.staff-mode) .party-pulse { margin-top: .45rem !important; font-size: .68rem !important; }
+        body:not(.staff-mode) .hero-copy .w-28 { margin-bottom: .55rem !important; }
+        body:not(.staff-mode) .hero-meta { font-size: .72rem !important; }
+        body:not(.staff-mode) .hero-time { margin-top: .25rem !important; font-size: .78rem !important; }
+        body:not(.staff-mode) .hero-venue { margin-top: .15rem !important; }
+        body:not(.staff-mode) .hero-copy [aria-label="Countdown to midnight on New Year's Eve"] { margin-top: .65rem !important; }
+        body:not(.staff-mode) .nye-countdown { margin: .45rem auto .2rem !important; gap: .45rem !important; max-width: 440px !important; }
+        body:not(.staff-mode) .nye-countdown-unit { padding: .42rem .25rem .38rem !important; border-radius: 9px !important; }
+        body:not(.staff-mode) .nye-countdown-value { font-size: clamp(1.25rem, 3.5vw, 2rem) !important; }
+        body:not(.staff-mode) #heroRsvpLink { margin-top: .2rem !important; padding: .65rem 1.25rem !important; }
+        body:not(.staff-mode) .hero-copy .mt-6 { margin-top: .8rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) { padding: 1rem !important; margin-bottom: .85rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:first-child { margin-bottom: .35rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) h2 { font-size: 1.15rem !important; line-height: 1.25 !important; margin-bottom: .45rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:nth-of-type(2) { font-size: .84rem !important; line-height: 1.45 !important; margin-bottom: .8rem !important; }
+        body:not(.staff-mode) .venue-gallery { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: .5rem !important; margin-bottom: .85rem !important; }
+        body:not(.staff-mode) .venue-shot,
+        body:not(.staff-mode) .venue-shot.concept { grid-column: auto !important; height: clamp(105px, 15vw, 175px) !important; border-radius: 9px !important; }
+        body:not(.staff-mode) .benefit-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: .4rem !important; }
+        body:not(.staff-mode) .benefit-card { min-height: 3.25rem !important; padding: .4rem .45rem !important; column-gap: .35rem !important; }
+        body:not(.staff-mode) .benefit-card > div:first-child { font-size: .85rem !important; }
+        body:not(.staff-mode) .benefit-card > p:nth-child(2) { font-size: .67rem !important; }
+        body:not(.staff-mode) .benefit-card > p:nth-child(3) { font-size: .59rem !important; line-height: 1.18 !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t { padding-top: .75rem !important; margin-top: .65rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t h3 { font-size: 1rem !important; }
+        body:not(.staff-mode) #priceLockup { margin: .85rem 0 !important; padding: .8rem !important; }
+        body:not(.staff-mode) #priceOptions { gap: .6rem !important; }
+        body:not(.staff-mode) #priceOptions > div { padding-left: .35rem !important; padding-right: .35rem !important; }
+        body:not(.staff-mode) #priceOptions p { margin-top: .25rem !important; margin-bottom: .2rem !important; }
+        body:not(.staff-mode) #rsvp-section { padding: 1rem !important; margin-bottom: 1rem !important; }
+        body:not(.staff-mode) #rsvpIntro { margin-bottom: .8rem !important; }
+        body:not(.staff-mode) #rsvpIntro h2 { font-size: 1.45rem !important; margin-bottom: .25rem !important; }
+        body:not(.staff-mode) #rsvpForm { gap: .75rem !important; }
+        body:not(.staff-mode) #submitBtn { padding-top: .8rem !important; padding-bottom: .8rem !important; margin-top: .25rem !important; }
+        body:not(.staff-mode) footer { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+        @media (max-width: 640px) {
+            body:not(.staff-mode) main.container { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: .75rem !important; }
+            body:not(.staff-mode) .hero-title { font-size: clamp(2rem, 9vw, 3rem) !important; }
+            body:not(.staff-mode) .venue-shot,
+            body:not(.staff-mode) .venue-shot.concept { height: 100px !important; }
+            body:not(.staff-mode) .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+            body:not(.staff-mode) .benefit-card { min-height: 3.15rem !important; }
+        }
+        @media (max-width: 380px) {
+            body:not(.staff-mode) .venue-gallery { gap: .3rem !important; }
+            body:not(.staff-mode) .venue-shot,
+            body:not(.staff-mode) .venue-shot.concept { height: 82px !important; }
+            body:not(.staff-mode) .benefit-grid { grid-template-columns: 1fr !important; }
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
