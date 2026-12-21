@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.063">
+    <meta name="app-build-version" content="2026.12.21.064">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -843,9 +843,10 @@
         body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.65rem,3vw,2.25rem) !important; line-height:1 !important; }
         body:not(.staff-mode) #priceOptions .price-note { display:none !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted { opacity:1 !important; filter:none !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike { position:relative !important; display:flex !important; flex-direction:column !important; align-items:center !important; width:max-content !important; max-width:100% !important; margin:0 auto !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike { position:relative !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; width:max-content !important; max-width:100% !important; margin:0 auto !important; isolation:isolate !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike > p { position:relative !important; z-index:1 !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { display:block !important; width:auto !important; text-align:center !important; color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2) !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike::after { content:""; position:absolute; left:-7%; right:-7%; top:68%; height:2px; background:rgba(255,215,145,.95); transform:rotate(-13deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .public-rate-strike::after { content:""; position:absolute; z-index:2; left:-8%; right:-8%; top:50%; height:2px; background:rgba(255,215,145,.98); transform:rotate(-11deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
         body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
@@ -1337,8 +1338,8 @@
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
                 <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
-                    <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
                     <div class="public-rate-strike">
+                        <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
                         <p class="price-number">€30</p>
                         <p id="phaseLabel" class="text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
