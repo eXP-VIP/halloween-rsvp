@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.034">
+    <meta name="app-build-version" content="2026.12.21.035">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1375,7 +1375,7 @@
                 <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-col items-center justify-center gap-1 px-2 sm:px-4">
                     <p id="walkInPriceLabel" class="price-tier-label">PHASE 1 - EARLY BIRD</p>
                     <p class="price-number">€30</p>
-                    <p class="price-explainer">FULL PRICE</p>
+                    <p class="price-explainer">Pay cash at the entrance</p>
                 </div>
             </div>
         </section>
@@ -3875,9 +3875,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1 - EARLY BIRD').toUpperCase();
                 if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1').toUpperCase() + (referralInviter ? ' VIP INVITATION' : ' VIP CODE');
                 const standardExplainer = document.querySelector('#walkInPrice .price-explainer');
-                if (standardExplainer) standardExplainer.textContent = 'Standard price · Without invitation';
+                if (standardExplainer) standardExplainer.textContent = 'Pay cash at the entrance';
                 const vipExplainer = document.querySelector('#vipPriceOffer .price-explainer');
-                if (vipExplainer) vipExplainer.textContent = 'Your invitation saves €' + Math.max(0, settings.ticketPricing.fullPrice - referralOfferPrice).toLocaleString('de-DE');
+                if (vipExplainer) vipExplainer.textContent = 'Pay cash at the entrance';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
