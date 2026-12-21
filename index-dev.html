@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.060">
+    <meta name="app-build-version" content="2026.12.21.061">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -3672,7 +3672,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
-                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'EARLY BIRD · VIP INVITATION' : 'EARLY BIRD · DISCOUNT CODE';
+                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION · EARLY BIRD' : 'EARLY BIRD · DISCOUNT CODE';
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
@@ -3724,7 +3724,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
                 if (phaseLabel) phaseLabel.textContent = 'PUBLIC RATE';
-                if (vipPhaseLabel) vipPhaseLabel.textContent = 'EARLY BIRD';
+                if (vipPhaseLabel) vipPhaseLabel.textContent = referralInviter ? 'by ' + referralInviter : 'EARLY BIRD';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
@@ -6776,7 +6776,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
-        vipLabel:"VIP INVITATION", phaseLabel:"PUBLIC RATE",
+        vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
