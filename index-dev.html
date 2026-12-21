@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.043">
-    <meta name="theme-color" content="#08080a">
+    <meta name="app-build-version" content="2026.12.21.044">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -20,7 +19,7 @@
     <meta property="og:image:width" content="1689" />
     <meta property="og:image:height" content="1399" />
 
-    <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools (DEV)</title>
+    <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -117,9 +116,6 @@
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-option-muted { opacity:.48; filter:grayscale(.85); }
-        .price-struck { position:relative; display:inline-block; text-decoration:none !important; }
-        .price-struck::after, .price-struck::before { content:""; position:absolute; left:-9%; width:118%; height:3px; top:50%; background:linear-gradient(90deg,rgba(255,255,255,.82),#fff,rgba(255,255,255,.82)); border-radius:3px; transform:rotate(-24deg); box-shadow:0 0 5px rgba(255,255,255,.45); pointer-events:none; }
-        .price-struck::before { top:43%; height:2px; opacity:.72; }
         .price-divider { border-color:rgba(255,255,255,.16); }
         .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
 
@@ -491,22 +487,11 @@
         body.staff-mode main > section:not(.staff-panel),
         body.staff-mode main > #postRegistrationActions { display: none !important; }
         body.staff-mode #hostessPortal { margin-top: 0; margin-bottom: 0; }
-        /* After a successful RSVP, replace the entire public landing page with the confirmation/ticket view. */
-        body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode main > header,
         body.confirmation-mode main > section:not(#rsvp-section),
-        body.confirmation-mode footer { display: none !important; }
+        body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode #rsvpIntro { display: none !important; }
-        /* The compact RSVP grid overrides Tailwind's .hidden class; force the entire form off after signup. */
-        body.confirmation-mode #rsvpForm { display: none !important; }
-        body.confirmation-mode #rsvp-section {
-            display: block !important;
-            width: min(100%, 760px);
-            margin: 0 auto 1rem !important;
-            padding: 1rem !important;
-        }
-        body.confirmation-mode #statusMessage { margin-top: 0 !important; }
-        body.confirmation-mode #guestSummary { display: block !important; }
+        body.confirmation-mode #rsvp-section { margin-bottom: 1rem; }
         /* Respect the visitor’s reduced-motion preference. */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -726,241 +711,6 @@
         html[dir="rtl"] .hero-copy, html[dir="rtl"] #rsvp-section { text-align: center; }
         html[dir="rtl"] .benefit-card { direction: rtl; }
 
-        /* Event Settings: modern control-room layout, while preserving all existing form IDs and behaviour. */
-        #eventSettingsPage { --settings-line:rgba(212,175,55,.16); --settings-muted:#a1a1aa; }
-        #eventSettingsPage .settings-hero { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; padding:1.35rem 1.5rem; margin-bottom:1rem; border:1px solid var(--settings-line); border-radius:18px; background:radial-gradient(ellipse at 90% 0%,rgba(212,175,55,.13),transparent 48%),linear-gradient(135deg,rgba(24,24,27,.98),rgba(9,9,11,.96)); box-shadow:0 12px 32px rgba(0,0,0,.2); }
-        #eventSettingsPage .settings-eyebrow { color:#d6b96b; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
-        #eventSettingsPage .settings-title { margin-top:.3rem; color:#f8f4e9; font-family:Georgia,serif; font-size:clamp(1.35rem,3vw,1.9rem); }
-        #eventSettingsPage .settings-subtitle { margin-top:.35rem; max-width:42rem; color:#a1a1aa; font-size:12px; line-height:1.6; }
-        #eventSettingsPage .settings-nav { position:sticky; top:.5rem; z-index:20; display:flex; gap:.45rem; overflow-x:auto; padding:.55rem; margin-bottom:1rem; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:rgba(12,12,14,.94); backdrop-filter:blur(14px); }
-        #eventSettingsPage .settings-nav a { flex:0 0 auto; padding:.55rem .8rem; border:1px solid transparent; border-radius:9px; color:#c4c4c8; font-size:11px; font-weight:650; text-decoration:none; transition:.18s ease; }
-        #eventSettingsPage .settings-nav a:hover,#eventSettingsPage .settings-nav a:focus-visible { color:#f5d98b; border-color:rgba(212,175,55,.3); background:rgba(212,175,55,.09); outline:none; }
-        #eventSettingsPage .settings-group { scroll-margin-top:5rem; margin-bottom:1rem; padding:1.15rem; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:linear-gradient(145deg,rgba(24,24,27,.88),rgba(10,10,12,.82)); box-shadow:0 8px 24px rgba(0,0,0,.13); }
-        #eventSettingsPage .settings-group-heading { display:flex; align-items:center; gap:.65rem; margin:0 0 .35rem; color:#f1dfae; font-size:13px; font-weight:750; letter-spacing:.02em; }
-        #eventSettingsPage .settings-group-heading i { width:1.1rem; color:#d6b96b; text-align:center; }
-        #eventSettingsPage .settings-group-description { margin:0 0 1rem; color:#92929b; font-size:11px; line-height:1.55; }
-        #eventSettingsPage .settings-group .settings-card { height:100%; padding:1rem; border:1px solid rgba(212,175,55,.13); border-radius:12px; background:rgba(0,0,0,.22); }
-        #eventSettingsPage .form-label { display:block; margin-bottom:.4rem; color:#bdbdc4; font-size:10px; font-weight:700; letter-spacing:.075em; text-transform:uppercase; }
-        #eventSettingsPage .form-field { min-height:42px; padding:.65rem .8rem; border:1px solid rgba(255,255,255,.13); border-radius:9px; background:#111114; color:#f4f4f5; font-size:13px; transition:border-color .18s,box-shadow .18s,background .18s; }
-        #eventSettingsPage .form-field:hover { border-color:rgba(212,175,55,.35); }
-        #eventSettingsPage .form-field:focus { border-color:#c9a84e; background:#151518; box-shadow:0 0 0 3px rgba(201,168,78,.13); outline:none; }
-        #eventSettingsPage input[type="checkbox"] { width:17px; height:17px; accent-color:#d6b96b; cursor:pointer; }
-        #eventSettingsPage .settings-toggle { display:flex; align-items:flex-start; gap:.8rem; padding:.9rem 1rem; border:1px solid rgba(212,175,55,.15); border-radius:12px; background:rgba(0,0,0,.22); }
-        #eventSettingsPage .settings-toggle strong { color:#f4ead0; font-size:12px; }
-        #eventSettingsPage .settings-toggle span span { display:block; margin-top:.25rem; color:#92929b; font-size:11px; line-height:1.5; }
-        #eventSettingsPage .settings-savebar { position:sticky; bottom:.5rem; z-index:15; padding:.7rem 1rem; border:1px solid rgba(212,175,55,.2); border-radius:12px; background:rgba(12,12,14,.96); backdrop-filter:blur(12px); }
-        #eventSettingsPage #adminPricingGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
-        #eventSettingsPage #adminPricingGrid > div { border:1px solid rgba(212,175,55,.16); border-radius:12px; background:rgba(0,0,0,.22); padding:1rem; }
-        @media(max-width:640px) { #eventSettingsPage .settings-group { padding:.85rem; } #eventSettingsPage #adminPricingGrid { grid-template-columns:1fr; } #eventSettingsPage .settings-hero { padding:1.1rem; } }
-
-
-        /* Referral editor: card-based controls, compact action buttons and progressive disclosure. */
-        #referralManagementPanel .settings-card { padding:1rem; }
-        #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
-        #referralManagementPanel .referral-editor-card { min-width:0; padding:1rem; border:1px solid rgba(255,255,255,.11); border-radius:14px; background:linear-gradient(145deg,rgba(30,30,34,.92),rgba(12,12,14,.96)); box-shadow:0 6px 18px rgba(0,0,0,.15); }
-        #referralManagementPanel .referral-editor-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.9rem; }
-        #referralManagementPanel .referral-editor-kind { display:inline-flex; align-items:center; gap:.4rem; color:#e4cc8b; font-size:10px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
-        #referralManagementPanel .referral-editor-index { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:rgba(212,175,55,.12); color:#e6cf96; font-size:10px; }
-        #referralManagementPanel .referral-remove-btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:34px; padding:.45rem .65rem; border:1px solid rgba(248,113,113,.22); border-radius:8px; background:rgba(127,29,29,.12); color:#fca5a5; font-size:10px; font-weight:700; transition:.18s ease; }
-        #referralManagementPanel .referral-remove-btn:hover { border-color:rgba(248,113,113,.55); background:rgba(127,29,29,.3); color:#fecaca; }
-        #referralManagementPanel .referral-primary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
-        #referralManagementPanel .referral-options { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.85rem; }
-        #referralManagementPanel .referral-option { display:flex; align-items:center; gap:.5rem; min-height:38px; padding:.5rem .65rem; border:1px solid rgba(255,255,255,.09); border-radius:9px; background:rgba(255,255,255,.025); color:#c8c8ce; font-size:11px; cursor:pointer; }
-        #referralManagementPanel .referral-option:has(input:checked) { border-color:rgba(212,175,55,.35); background:rgba(212,175,55,.08); color:#f1dfae; }
-        #referralManagementPanel .referral-advanced { margin-top:.85rem; border-top:1px solid rgba(255,255,255,.08); padding-top:.75rem; }
-        #referralManagementPanel .referral-advanced summary { display:flex; align-items:center; justify-content:space-between; gap:.5rem; color:#b6b6bf; font-size:11px; font-weight:650; cursor:pointer; list-style:none; }
-        #referralManagementPanel .referral-advanced summary::-webkit-details-marker { display:none; }
-        #referralManagementPanel .referral-advanced[open] summary { margin-bottom:.8rem; color:#e4cc8b; }
-        #referralManagementPanel .referral-advanced-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
-        #referralManagementPanel .referral-add-btn { display:inline-flex; align-items:center; gap:.5rem; min-height:36px; padding:.5rem .8rem; border:1px solid rgba(212,175,55,.3); border-radius:9px; background:rgba(212,175,55,.09); color:#f1dfae; font-size:11px; font-weight:750; transition:.18s ease; }
-        #referralManagementPanel .referral-add-btn:hover { border-color:rgba(212,175,55,.6); background:rgba(212,175,55,.16); transform:translateY(-1px); }
-        #referralManagementPanel .referral-empty { grid-column:1/-1; padding:1.1rem; border:1px dashed rgba(255,255,255,.13); border-radius:12px; color:#85858e; text-align:center; font-size:11px; }
-        @media(max-width:700px) { #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { grid-template-columns:1fr; } }
-        @media(max-width:420px) { #referralManagementPanel .referral-primary-grid,#referralManagementPanel .referral-advanced-grid { grid-template-columns:1fr; } }
-
-
-        /* Dynamic referral manager: summary cards plus native modal editing. */
-        #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
-        #referralManagementPanel .referral-summary-card { display:flex; flex-direction:column; gap:.85rem; min-width:0; padding:1rem; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:linear-gradient(145deg,rgba(30,30,34,.94),rgba(12,12,14,.98)); }
-        #referralManagementPanel .referral-summary-top { display:flex; justify-content:space-between; align-items:flex-start; gap:.6rem; }
-        #referralManagementPanel .referral-summary-name { color:#f3e7c7; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
-        #referralManagementPanel .referral-summary-sub { margin-top:.2rem; color:#92929b; font-size:10px; }
-        #referralManagementPanel .referral-badges { display:flex; flex-wrap:wrap; gap:.35rem; }
-        #referralManagementPanel .referral-badge { padding:.28rem .48rem; border:1px solid rgba(212,175,55,.18); border-radius:99px; background:rgba(212,175,55,.07); color:#d9c58f; font-size:9px; font-weight:700; }
-        #referralManagementPanel .referral-card-actions { display:flex; gap:.5rem; border-top:1px solid rgba(255,255,255,.07); padding-top:.7rem; }
-        #referralManagementPanel .referral-card-actions button { display:inline-flex; align-items:center; gap:.4rem; min-height:34px; padding:.45rem .7rem; border:1px solid rgba(255,255,255,.12); border-radius:8px; color:#dedee3; font-size:10px; font-weight:700; }
-        #referralManagementPanel .referral-card-actions [data-edit-referral] { border-color:rgba(212,175,55,.28); color:#ecd69b; background:rgba(212,175,55,.07); }
-        #referralManagementPanel .referral-card-actions [data-remove-referral] { margin-left:auto; color:#fca5a5; border-color:rgba(248,113,113,.2); }
-        #referralManagementPanel .referral-add-btn { display:inline-flex; align-items:center; gap:.5rem; min-height:36px; padding:.5rem .8rem; border:1px solid rgba(212,175,55,.3); border-radius:9px; background:rgba(212,175,55,.09); color:#f1dfae; font-size:11px; font-weight:750; transition:.18s ease; }
-        #referralManagementPanel .referral-add-btn:hover { border-color:rgba(212,175,55,.6); background:rgba(212,175,55,.16); transform:translateY(-1px); }
-        #referralManagementPanel .referral-empty { grid-column:1/-1; padding:1.2rem; border:1px dashed rgba(255,255,255,.13); border-radius:12px; color:#85858e; text-align:center; font-size:11px; }
-        #referralEditorDialog { width:min(620px,calc(100vw - 28px)); max-width:none; max-height:min(86vh,850px); padding:0; overflow:auto; border:1px solid rgba(212,175,55,.28); border-radius:18px; background:#111114; color:#f4f4f5; box-shadow:0 24px 80px rgba(0,0,0,.65); }
-        #referralEditorDialog::backdrop { background:rgba(0,0,0,.76); backdrop-filter:blur(5px); }
-        #referralEditorDialog .referral-dialog-head { padding:1.1rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08); background:radial-gradient(ellipse at 90% 0%,rgba(212,175,55,.13),transparent 55%); }
-        #referralEditorDialog .referral-dialog-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; padding:1.2rem 1.25rem; }
-        #referralEditorDialog .referral-dialog-foot { display:flex; justify-content:flex-end; gap:.6rem; padding:.9rem 1.25rem; border-top:1px solid rgba(255,255,255,.08); background:#0b0b0d; }
-        #referralEditorDialog .referral-dialog-foot button { min-height:38px; padding:.55rem .9rem; border-radius:9px; font-size:11px; font-weight:750; }
-        #referralEditorDialog .referral-dialog-save { background:#d6b96b; color:#17130a; }
-        #referralEditorDialog .referral-dialog-cancel { border:1px solid rgba(255,255,255,.14); color:#d4d4d8; }
-        #referralEditorDialog .referral-dialog-options { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.55rem; }
-        #referralEditorDialog .referral-dialog-options label { display:flex; align-items:center; gap:.5rem; padding:.65rem .75rem; border:1px solid rgba(255,255,255,.1); border-radius:9px; color:#d4d4d8; font-size:11px; }
-        #referralEditorDialog .referral-dialog-advanced { grid-column:1/-1; padding-top:.85rem; border-top:1px solid rgba(255,255,255,.08); }
-        #referralEditorDialog .referral-dialog-advanced summary { color:#d6c18a; font-size:11px; font-weight:700; cursor:pointer; }
-        #referralEditorDialog .referral-dialog-advanced-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-top:.8rem; }
-        @media(max-width:700px) { #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { grid-template-columns:1fr; } }
-        @media(max-width:480px) { #referralEditorDialog .referral-dialog-body,#referralEditorDialog .referral-dialog-advanced-grid { grid-template-columns:1fr; } }
-
-
-        .nye-countdown { display:flex; justify-content:center; gap:clamp(.45rem,2vw,1rem); margin:1.35rem auto .35rem; max-width:540px; }
-        .nye-countdown-unit { flex:1; min-width:0; padding:.7rem .35rem .6rem; border:1px solid rgba(212,175,55,.28); border-radius:12px; background:linear-gradient(145deg,rgba(212,175,55,.1),rgba(12,12,14,.62)); }
-        .nye-countdown-value { display:block; color:#f5e6b5; font-family:Georgia,serif; font-size:clamp(1.55rem,5vw,2.65rem); line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:.035em; }
-        .nye-countdown-label { display:block; margin-top:.4rem; color:#c7b98f; font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-        .nye-countdown-caption { color:#d7c58e; font-size:10px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
-        @media(prefers-reduced-motion:no-preference) { .nye-countdown-value { transition:opacity .2s ease; } }
-
-
-        /* Compact public RSVP: keep the registration action proportional to the page. */
-        body:not(.staff-mode) #rsvp-section {
-            width: min(100%, 980px);
-            margin: 1.25rem auto 1.5rem;
-            padding: 1.1rem 1.35rem !important;
-            border-radius: 1rem;
-        }
-        body:not(.staff-mode) #rsvpIntro { margin: 0 0 .85rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 {
-            margin: 0 !important;
-            font-size: clamp(1.25rem, 2.2vw, 1.7rem) !important;
-            line-height: 1.2;
-            letter-spacing: .07em;
-        }
-        body:not(.staff-mode) #rsvpForm {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            align-items: end;
-            column-gap: 1rem;
-            row-gap: .65rem;
-        }
-        body:not(.staff-mode) #rsvpForm > div { min-width: 0; }
-        body:not(.staff-mode) #rsvpForm .form-label {
-            margin-bottom: .3rem;
-            font-size: 9px;
-            letter-spacing: .1em;
-        }
-        body:not(.staff-mode) #rsvpForm .form-field {
-            min-height: 42px;
-            height: 42px;
-            padding: 8px 11px;
-            font-size: 14px;
-            line-height: 1.2;
-        }
-        body:not(.staff-mode) #rsvpForm #referralInviterDisplay { grid-column: 1 / -1; }
-        body:not(.staff-mode) #rsvpForm #submitBtn {
-            grid-column: 1 / -1;
-            justify-self: center;
-            width: auto;
-            min-width: 230px;
-            min-height: 42px;
-            padding: 10px 24px !important;
-            margin: .15rem 0 0 !important;
-            font-size: 11px;
-            letter-spacing: .1em;
-        }
-        body:not(.staff-mode) #rsvpForm > p:last-child {
-            grid-column: 1 / -1;
-            margin: 0;
-            font-size: 10px;
-            line-height: 1.35;
-        }
-        @media (max-width: 640px) {
-            body:not(.staff-mode) #rsvp-section { padding: .95rem !important; margin: 1rem auto 1.2rem; }
-            body:not(.staff-mode) #rsvpForm { grid-template-columns: minmax(0, 1fr); row-gap: .6rem; }
-            body:not(.staff-mode) #rsvpForm #submitBtn { width: 100%; min-width: 0; }
-        }
-
-    
-        /* Compact the complete public landing page, not only the registration panel. */
-        body:not(.staff-mode) main {
-            max-width: 1080px;
-            padding-top: 1.15rem !important;
-            padding-bottom: .75rem !important;
-        }
-        body:not(.staff-mode) .hero-copy {
-            padding: 8px 8px 10px !important;
-            margin-bottom: 1rem !important;
-        }
-        body:not(.staff-mode) .hero-kicker { margin-bottom: .35rem !important; font-size: .65rem !important; letter-spacing: .18em !important; }
-        body:not(.staff-mode) .hero-title {
-            font-size: clamp(2rem, 5vw, 3.65rem) !important;
-            line-height: 1.04 !important;
-            margin-bottom: .35rem !important;
-            letter-spacing: .035em !important;
-        }
-        body:not(.staff-mode) .hero-copy [aria-label="Countdown to midnight on New Year's Eve"] { margin-top: .25rem !important; }
-        body:not(.staff-mode) .nye-countdown { gap: .45rem !important; }
-        body:not(.staff-mode) .party-pulse { margin-top: .35rem !important; font-size: .62rem !important; letter-spacing: .12em !important; }
-        body:not(.staff-mode) .hero-copy .w-28 { margin-bottom: .35rem !important; }
-        body:not(.staff-mode) .hero-meta,
-        body:not(.staff-mode) .hero-time,
-        body:not(.staff-mode) .hero-venue { font-size: .7rem !important; line-height: 1.35 !important; }
-        body:not(.staff-mode) .hero-copy .mt-6 { margin-top: .65rem !important; }
-        body:not(.staff-mode) #heroRsvpLink { min-height: 38px; padding: 8px 19px !important; font-size: 10px !important; }
-        body:not(.staff-mode) main > section:not(#rsvp-section) {
-            margin-bottom: 1rem !important;
-        }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) {
-            padding: 1rem 1.15rem !important;
-            border-radius: 1rem !important;
-        }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:first-child { margin-bottom: .35rem !important; font-size: .62rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) h2 {
-            margin-bottom: .45rem !important;
-            font-size: clamp(1.05rem, 2vw, 1.45rem) !important;
-            line-height: 1.2 !important;
-        }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:nth-of-type(2) {
-            margin-bottom: .8rem !important;
-            font-size: .78rem !important;
-            line-height: 1.5 !important;
-        }
-        body:not(.staff-mode) .venue-gallery {
-            gap: 8px !important;
-            margin-bottom: .85rem !important;
-        }
-        body:not(.staff-mode) .venue-shot { height: 150px !important; border-radius: 9px !important; }
-        body:not(.staff-mode) .venue-shot.concept { height: 190px !important; }
-        body:not(.staff-mode) .venue-shot figcaption { padding: 18px 10px 8px; font-size: 9px; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t {
-            padding-top: .75rem !important;
-            margin-top: .5rem !important;
-        }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t h3 {
-            font-size: 1rem !important;
-            line-height: 1.2 !important;
-        }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t .mb-4 { margin-bottom: .6rem !important; }
-        body:not(.staff-mode) .benefit-grid { gap: .45rem !important; }
-        body:not(.staff-mode) .benefit-card {
-            min-height: 0 !important;
-            padding: .55rem .65rem !important;
-            gap: .25rem !important;
-        }
-        body:not(.staff-mode) .benefit-card > div { font-size: .85rem !important; margin: 0 !important; }
-        body:not(.staff-mode) .benefit-card p { margin-top: .1rem !important; font-size: .65rem !important; line-height: 1.3 !important; }
-        body:not(.staff-mode) #priceLockup { margin: .85rem auto 1rem !important; padding: .7rem 1rem !important; }
-        body:not(.staff-mode) #priceLockup .price-number { font-size: 1.5rem !important; }
-        body:not(.staff-mode) #priceLockup .price-note { font-size: .7rem !important; }
-        @media (max-width: 640px) {
-            body:not(.staff-mode) main { padding-top: .7rem !important; }
-            body:not(.staff-mode) .hero-copy { margin-bottom: .65rem !important; }
-            body:not(.staff-mode) .hero-title { font-size: clamp(1.75rem, 8vw, 2.6rem) !important; }
-            body:not(.staff-mode) .venue-shot { height: 125px !important; }
-            body:not(.staff-mode) .venue-shot.concept { height: 150px !important; }
-            body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) { padding: .8rem !important; }
-            body:not(.staff-mode) .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            body:not(.staff-mode) .benefit-card { padding: .45rem !important; }
-        }
-
-    
         /* Low-profile language selector: visible but visually secondary. */
         .language-control {
             gap:.25rem !important;
@@ -999,30 +749,7 @@
             #languageSwitcher { width:92px !important; min-height:25px !important; font-size:9px !important; }
         }
 
-    /* DEV .027: make the invitation saving and standard price equally legible. */
-        body:not(.staff-mode) #priceOptions { gap:.7rem !important; align-items:stretch !important; }
-        body:not(.staff-mode) #priceOptions > div { min-height:116px; border-radius:12px; padding:.7rem .45rem !important; }
-        body:not(.staff-mode) #vipPriceOffer { background:rgba(201,165,91,.12); border:1px solid rgba(226,190,115,.55); }
-        body:not(.staff-mode) #walkInPrice { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.17); gap:.1rem !important; }
-        body:not(.staff-mode) .price-tier-label { min-height:2.1em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(.62rem,1.3vw,.76rem); line-height:1.2; letter-spacing:.09em; font-weight:800; color:#e7cf9a; }
-        body:not(.staff-mode) #walkInPrice .price-tier-label { color:#d1d5db; }
-        body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.75rem,4vw,2.25rem) !important; line-height:1.05 !important; font-weight:800; }
-        body:not(.staff-mode) #walkInPrice .price-number { color:#f3f4f6 !important; }
-        body:not(.staff-mode) .price-explainer { min-height:1.3em; margin-top:.3rem; text-align:center; font-size:.68rem; line-height:1.25; color:#d1d5db; }
-        body:not(.staff-mode) #vipPriceOffer .price-explainer { color:#f4d99e; font-weight:700; }
-        body:not(.staff-mode) .price-payment-note { margin:.6rem 0 0; text-align:center; color:#c7c7ce; font-size:.68rem; }
-        body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,440px) !important; justify-content:center !important; }
-        body:not(.staff-mode) #rsvpForm > div:first-child { width:100%; }
-        body:not(.staff-mode) #rsvpForm #guestName { width:100%; }
-        body:not(.staff-mode) #rsvpForm #submitBtn { grid-column:1 !important; width:100% !important; min-width:0 !important; justify-self:stretch !important; }
-        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1 !important; }
-        @media(max-width:540px) {
-            body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
-            body:not(.staff-mode) #rsvpForm #submitBtn { width:100% !important; }
-        }
-
     </style>
-
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -1234,19 +961,11 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
-            <div class="mt-2" aria-label="Countdown to midnight on New Year's Eve">
-                <div class="nye-countdown" id="nyeCountdown" role="timer" aria-live="off">
-                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeDays">--</span><span class="nye-countdown-label">Days</span></div>
-                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeHours">--</span><span class="nye-countdown-label">Hours</span></div>
-                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeMinutes">--</span><span class="nye-countdown-label">Minutes</span></div>
-                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeSeconds">--</span><span class="nye-countdown-label">Seconds</span></div>
-                </div>
-            </div>
-            <p class="party-pulse text-xs sm:text-sm mt-2">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
-            <div class="w-28 h-px bg-gold/70 mx-auto mb-3"></div>
+            <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
+            <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
-            <p class="hero-time text-sm mt-1">Doors open for drinks at 20:00 <span class="text-gold">·</span> Party starts at 21:00 <span class="text-gold">·</span> Until 03:00</p>
-            <p class="hero-venue text-xs sm:text-sm mt-1">Steigenberger Hotel München</p>
+            <p class="hero-time text-sm mt-2">Doors open for drinks at 20:00 <span class="text-gold">·</span> Party starts at 21:00 <span class="text-gold">·</span> Until 03:00</p>
+            <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
             <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
                 <a id="heroRsvpLink" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-down-long"></i></a>
@@ -1272,7 +991,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
                     <div>
                         <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold mb-1">THE NIGHT, TAKEN CARE OF</p>
-                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">Included with your admission</h3>
+                        <h3 class="font-serif text-xl text-white uppercase tracking-wider">More than a midnight countdown</h3>
                     </div>
                     <span class="text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5 w-fit">Dress code · Gala Chic</span>
                 </div>
@@ -1314,8 +1033,13 @@
                     </div>
                     <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
                         <div class="text-gold text-lg mb-1"><i class="fa-solid fa-burger" aria-hidden="true"></i></div>
-                        <p class="text-white text-xs font-semibold leading-tight">Bar menu & drinks</p>
-                        <p class="text-gray-400 text-[11px] mt-1 leading-snug">Available all night at regular hotel prices — no special NYE surcharge.</p>
+                        <p class="text-white text-xs font-semibold leading-tight">Bar food available</p>
+                        <p class="text-gray-400 text-[11px] mt-1 leading-snug">Hamburgers and other bar bites during the night</p>
+                    </div>
+                    <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
+                        <div class="text-gold text-lg mb-1"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i></div>
+                        <p class="text-white text-xs font-semibold leading-tight">Reasonable prices</p>
+                        <p class="text-gray-400 text-[11px] mt-1 leading-snug">Food and drinks at reasonable prices</p>
                     </div>
                 </div>
                 <p class="text-center text-xs sm:text-sm text-gray-300 mt-4 leading-relaxed"></p>
@@ -1331,15 +1055,15 @@
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
-                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col items-center justify-center px-2 sm:px-4">
-                    <p id="vipPriceLabel" class="price-tier-label">PHASE 1 · EARLY BIRD VIP INVITATION</p>
+                <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
+                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE</p>
                     <p class="price-number">€25</p>
-                    <p class="price-explainer">Pay cash at the entrance</p>
+                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
-                <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-col items-center justify-center gap-1 px-2 sm:px-4">
-                    <p id="walkInPriceLabel" class="price-tier-label">PHASE 1 - EARLY BIRD</p>
+                <div id="walkInPrice" class="min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
+                    <p class="text-xs uppercase tracking-[.16em] text-gray-300 font-bold mb-2">PHASE 1 · EARLY BIRD</p>
                     <p class="price-number">€30</p>
-                    <p class="price-explainer">Pay cash at the entrance</p>
+                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
             </div>
         </section>
@@ -1360,7 +1084,7 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Join the Guest List</button>
-                <p class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
+                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
                 <p id="statusText" class="hidden"></p>
@@ -1395,7 +1119,7 @@
                         <div class="border-t border-white/15 mt-5 pt-4">
                             <p class="text-sm text-gray-300 leading-relaxed text-center">Add this event to your calendar.</p>
                             <div class="grid grid-cols-2 gap-2 w-full mt-3">
-                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T210000/20270101T050000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2Findex-dev.html&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T200000/20270101T030000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2F&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
                                 <button type="button" id="calendarDownloadBtn" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-solid fa-calendar-plus"></i> Other calendars (.ics)</button>
                             </div>
                             <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
@@ -1785,36 +1509,22 @@
                     </section>
                     </div>
                     <div id="eventSettingsPage" class="hidden">
-                        <header class="settings-hero">
-                            <div><p class="settings-eyebrow">Admin control centre</p><h2 class="settings-title">Event settings</h2><p class="settings-subtitle">Configure admission, pricing, invitations and door operations. Changes are saved to the event configuration.</p></div>
-                            <div class="text-right"><span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>Configuration</span></div>
-                        </header>
-                        <nav class="settings-nav" aria-label="Event settings sections">
-                            <a href="#settings-general">General</a><a href="#settings-ticketing">Ticketing</a><a href="#settings-invitations">VIPs &amp; codes</a><a href="#settings-operations">Door operations</a><a href="#settings-member-rules">Member rules</a>
-                        </nav>
                         <section id="developerWatcherPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4 hidden" aria-labelledby="developerWatcherHeading">
                             <h4 id="developerWatcherHeading" class="text-xs uppercase tracking-wider text-amber-100 mb-2">Developer deployment watcher</h4>
                             <label class="flex items-start gap-3 text-sm text-gray-100">
                                 <input id="devWatchEnabled" type="checkbox" class="mt-1 accent-amber-300" onchange="window.setPartybagDevWatch(this.checked)">
-                                <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub for commits every 5 seconds. Deployment is verified separately and checked every second. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
+                                <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub and GitHub Pages every 20 seconds. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
                             </label>
                             <p id="devWatchPreferenceStatus" class="text-xs text-gray-300 mt-2" role="status" aria-live="polite">Deployment watcher is off in this browser.</p>
                         </section>
                         <section id="adminPricingPanel" class="staff-panel">
-                        <div id="settings-general" class="settings-group">
-                            <h3 class="settings-group-heading"><i class="fa-solid fa-sliders"></i>General configuration</h3>
-                            <p class="settings-group-description">Set the event type and control whether operational changes are persistent or temporary.</p>
                         <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
                         <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
                         <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <label class="flex items-start gap-3 text-sm text-gray-100"><input id="officialInterNationsEvent" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Official InterNations event</strong><span class="block text-xs text-gray-400 mt-1">Off: every registration is a standard RSVP; Albatross, Basics and member-specific rules are not used. On: InterNations member categories and workflows remain available.</span></span></label>
                         </div>
-                        </div>
-                        <div id="settings-ticketing" class="settings-group">
-                            <h3 class="settings-group-heading"><i class="fa-solid fa-ticket"></i>Ticket pricing</h3>
-                            <p class="settings-group-description">Default admission prices applied to new registrations.</p>
-                            <div class="settings-card">
-                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Standard RSVP pricing</h4>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
                                 <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
@@ -1822,56 +1532,22 @@
                             </div>
                             <p class="text-xs text-gray-400 mt-2">These are the default prices for all RSVPs. VIPs and codes can be configured below to use the discounted rate or an individual price override. Each RSVP stores its final price and phase at registration.</p>
                         </div>
-                        </div>
-                        <div id="settings-invitations" class="settings-group">
-                            <h3 class="settings-group-heading"><i class="fa-solid fa-user-tag"></i>Invitations &amp; discount codes</h3>
-                            <p class="settings-group-description">Manage personal invitation links, promotional codes and their individual pricing rules.</p>
-                        <div id="referralManagementPanel" class="settings-card">
-                            <dialog id="referralEditorDialog" aria-labelledby="referralEditorTitle">
-                                <form id="referralEditorForm">
-                                    <div class="referral-dialog-head"><p class="settings-eyebrow">Referral configuration</p><h3 id="referralEditorTitle" class="mt-1 text-lg font-semibold text-amber-100">Edit invitation</h3><p class="mt-1 text-xs text-gray-400">Changes are saved to the event settings when you confirm.</p></div>
-                                    <div class="referral-dialog-body">
-                                        <div id="referralPrimaryField"><label id="referralPrimaryLabel" class="form-label" for="referralPrimaryInput">Name</label><input id="referralPrimaryInput" class="form-field w-full" required></div>
-                                        <div id="referralLabelField" hidden><label class="form-label" for="referralLabelInput">Internal display name</label><input id="referralLabelInput" class="form-field w-full" maxlength="60"></div>
-                                        <div class="referral-dialog-options">
-                                            <label><input id="referralDiscountEligible" type="checkbox" checked> Discount applies</label>
-                                            <label><input id="referralOverrideEnabled" type="checkbox"> Custom ticket price</label>
-                                        </div>
-                                        <div id="referralOverrideField" hidden><label class="form-label" for="referralOverridePrice">Custom ticket price (€)</label><input id="referralOverridePrice" type="number" min="0" step="0.01" class="form-field w-full" value="0"></div>
-                                        <details class="referral-dialog-advanced">
-                                            <summary><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp contact settings</summary>
-                                            <div class="referral-dialog-advanced-grid">
-                                                <div><label class="form-label" for="referralWhatsapp">WhatsApp number</label><input id="referralWhatsapp" class="form-field w-full" inputmode="tel" placeholder="+49…"></div>
-                                                <div><label class="form-label" for="referralWhatsappName">Contact name</label><input id="referralWhatsappName" class="form-field w-full" maxlength="60" placeholder="Event Team"></div>
-                                            </div>
-                                        </details>
-                                    </div>
-                                    <div class="referral-dialog-foot"><button type="button" class="referral-dialog-cancel" id="referralEditorCancel">Cancel</button><button type="submit" class="referral-dialog-save"><i class="fa-solid fa-check mr-1"></i>Save changes</button></div>
-                                </form>
-                            </dialog>
+                        <div id="referralManagementPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
                             <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
                             <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
-                            <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="referral-add-btn"><i class="fa-solid fa-plus"></i> Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
-                            <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="referral-add-btn"><i class="fa-solid fa-plus"></i> Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
+                            <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="text-xs text-amber-200 underline">+ Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
+                            <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="text-xs text-amber-200 underline">+ Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
                             <p id="referralManagementStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite"></p>
                         </div>
-                        </div>
-                        <div id="settings-operations" class="settings-group">
-                            <h3 class="settings-group-heading"><i class="fa-solid fa-door-open"></i>Door operations</h3>
-                            <p class="settings-group-description">Choose how staff process arrivals and whether operational actions are committed permanently.</p>
-                            <div class="settings-card mb-3">
-                            <label class="settings-toggle"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
                             <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
                         </div>
-                            <div class="settings-card">
-                            <label class="settings-toggle"><input id="twoStepCheckInEnabled" type="checkbox" class="mt-1 accent-amber-300" checked><span><strong>Two-step check-in</strong><span class="block text-xs text-gray-400 mt-1">Enabled: Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disabled: InterNations sees one guest list with check-in and admission actions.</span></span></label>
+                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
+                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="twoStepCheckInEnabled" type="checkbox" class="mt-1 accent-amber-300" checked><span><strong>Two-step check-in</strong><span class="block text-xs text-gray-400 mt-1">Enabled: Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disabled: InterNations sees one guest list with check-in and admission actions.</span></span></label>
                             <p id="workflowSaveStatus" role="status" aria-live="polite" class="text-xs text-gray-300 mt-2">Two-step check-in is enabled by default.</p>
                         </div>
-                        </div>
-                        <div id="settings-member-rules" class="settings-group">
-                            <h3 class="settings-group-heading"><i class="fa-solid fa-users-gear"></i>Member categories &amp; benefits</h3>
-                            <p class="settings-group-description">Admission price, welcome-drink entitlement and referral reward thresholds for each guest category.</p>
-                            <div id="adminPricingGrid"><div>
+                        <div id="adminPricingGrid"><div class="rounded-lg border border-gold/20 bg-black/30 p-3">
                                 <h5 class="font-serif text-amber-100 text-xs uppercase tracking-wider mb-3">Albatross</h5>
                                 <label for="basePricePaidMembers" class="form-label">Admission price (€)</label>
                                 <input id="basePricePaidMembers" type="number" min="0" step="1" class="form-field mb-3" value="5">
@@ -1926,7 +1602,6 @@
                                 </div>
                             </div>
                         </div>
-                        </div>
                     </section>
                     </div>
 
@@ -1939,6 +1614,10 @@
         <div id="whatsapp-contact" class="text-center mb-6 px-2 hidden">
             <a id="whatsapp-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn"><i class="fa-brands fa-whatsapp"></i> <span id="whatsapp-contact-label">Questions? Contact your event organiser on WhatsApp</span></a>
         </div>
+        <p class="font-serif tracking-wider">THE GRAND COUNTDOWN 2027</p>
+        <p class="mt-1">Steigenberger Hotel München</p>
+        <p class="mt-1 text-gray-400"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
+        <p class="mt-2 text-gray-400">Thursday, 31 December 2026 <span class="text-gold">·</span> Aperitif 20:00 <span class="text-gold">·</span> Party 21:00–03:00</p>
         <div class="text-center mt-8 pt-6 border-t border-gold/20">
             <button type="button" onclick="toggleHostessPortal()" class="text-[10px] font-serif text-gray-400 hover:text-gold uppercase tracking-[0.18em] transition-colors"><i class="fa-solid fa-clipboard-check mr-2"></i>Check-in</button>
         </div>
@@ -2382,7 +2061,7 @@
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
                 whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
-                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
+                whatsappName: String(item.whatsappName || (String(item.name || '').trim().toLowerCase() === 'ari' ? 'Ari' : '')).trim().slice(0, 60)
             })).filter(item => item.name);
             const codes = (Array.isArray(raw.codes) ? raw.codes : DEFAULT_PRICING.referralConfig.codes).map(item => ({
                 code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
@@ -2391,32 +2070,16 @@
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
                 whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
-                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
+                whatsappName: String(item.whatsappName || (String(item.code || '').trim().toUpperCase() === 'INTERNATIONS' ? 'Ari' : '')).trim().slice(0, 60)
             })).filter(item => item.code && item.label);
-            const mergeApprovedDefaults = (configured, defaults, key) => {
-                const merged = [...configured];
-                defaults.forEach(fallback => {
-                    if (!merged.some(item => String(item[key] || '').toUpperCase() === String(fallback[key] || '').toUpperCase())) {
-                        merged.push({ ...fallback });
-                    }
-                });
-                return merged;
-            };
-            // Ari/Tanya and the established public codes remain valid even if an older
-            // Firestore document contains an incomplete or empty referral list.
-            const approvedVipReferrers = mergeApprovedDefaults(vipReferrers, DEFAULT_PRICING.referralConfig.vipReferrers, 'name');
-            // Ari's personal invitation is always eligible for the €25 invitation rate.
-            const ariInvitation = approvedVipReferrers.find(item => String(item.name || '').trim().toUpperCase() === 'ARI');
-            if (ariInvitation && !ariInvitation.overrideEnabled) ariInvitation.discountEligible = true;
-            const approvedCodes = mergeApprovedDefaults(codes, DEFAULT_PRICING.referralConfig.codes, 'code');
             const priceOverrides = {};
-            approvedVipReferrers.filter(item => item.overrideEnabled).forEach(item => {
+            vipReferrers.filter(item => item.overrideEnabled).forEach(item => {
                 priceOverrides['VIP: ' + item.name] = { enabled: true, price: item.overridePrice };
             });
-            approvedCodes.filter(item => item.overrideEnabled).forEach(item => {
+            codes.filter(item => item.overrideEnabled).forEach(item => {
                 priceOverrides['CODE: ' + item.code] = { enabled: true, price: item.overridePrice };
             });
-            return { vipReferrers: approvedVipReferrers, codes: approvedCodes, priceOverrides };
+            return { vipReferrers, codes, priceOverrides };
         }
 
         /** Normalize event pricing settings and fill supported defaults so partial or older documents remain safe to render. */
@@ -2739,49 +2402,54 @@
             const row = (type, item, index) => {
                 const vip = type === 'vip';
                 const key = vip ? 'name' : 'code';
-                const title = item[key] || (vip ? 'Unnamed VIP' : 'Untitled code');
-                const sub = vip ? 'Personal invitation' : (item.label || 'Discount code');
-                const badges = [
-                    item.discountEligible !== false ? '<span class="referral-badge">Discount enabled</span>' : '<span class="referral-badge">No discount</span>',
-                    item.overrideEnabled ? '<span class="referral-badge">Custom price €' + Number(item.overridePrice || 0).toFixed(2) + '</span>' : '',
-                    item.whatsapp ? '<span class="referral-badge"><i class="fa-brands fa-whatsapp mr-1"></i>Contact configured</span>' : ''
-                ].filter(Boolean).join('');
-                return '<article class="referral-summary-card" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
-                    '<div class="referral-summary-top"><div class="min-w-0"><div class="referral-summary-name">' + escapeReferralText(title) + '</div><div class="referral-summary-sub">' + escapeReferralText(sub) + '</div></div><span class="referral-editor-index">' + (index + 1) + '</span></div>' +
-                    '<div class="referral-badges">' + badges + '</div>' +
-                    '<div class="referral-card-actions"><button type="button" data-edit-referral><i class="fa-solid fa-pen"></i>Edit details</button><button type="button" data-remove-referral><i class="fa-regular fa-trash-can"></i>Remove</button></div>' +
-                    '</article>';
+                const title = vip ? 'VIP name' : 'Code';
+                const value = item[key] || '';
+                const label = vip ? '' : (item.label || '');
+                return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
+                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
+                    '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
+                    '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
+                    '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
+                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
+                    '<div class="sm:col-span-2"><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Ari or Alona"></div>' +
+                    '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
             };
-            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<div class="referral-empty"><i class="fa-regular fa-user mb-2 block text-lg"></i>No VIP invitations yet.</div>';
-            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<div class="referral-empty"><i class="fa-solid fa-ticket mb-2 block text-lg"></i>No discount codes yet.</div>';
+            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
+            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<p class="text-xs text-gray-500">No discount codes configured.</p>';
         }
+
         function collectReferralManagement() {
-            const config = pricingSettings.referralConfig || {};
-            const vipReferrers = (config.vipReferrers || []).map(item => ({
-                name: String(item.name || '').trim().slice(0, 100),
-                discountEligible: item.discountEligible !== false,
-                overrideEnabled: Boolean(item.overrideEnabled),
-                overridePrice: Number(item.overridePrice || 0),
-                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
-                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
-            })).filter(item => item.name);
-            const codes = (config.codes || []).map(item => ({
-                code: String(item.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20),
-                label: String(item.label || '').trim().slice(0, 60),
-                discountEligible: item.discountEligible !== false,
-                overrideEnabled: Boolean(item.overrideEnabled),
-                overridePrice: Number(item.overridePrice || 0),
-                whatsapp: String(item.whatsapp || '').replace(/[^0-9]/g, '').slice(0, 20),
-                whatsappName: String(item.whatsappName || '').trim().slice(0, 60)
-            })).filter(item => item.code && item.label);
-            if (vipReferrers.some(item => item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) ||
-                codes.some(item => item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0))) {
-                throw new Error('Override prices must be zero or a positive amount.');
-            }
+            const collect = (hostId, type) => Array.from(document.querySelectorAll('#' + hostId + ' [data-referral-type="' + type + '"]')).map(card => {
+                const get = field => card.querySelector('[data-field="' + field + '"]');
+                const value = field => get(field)?.value || '';
+                const checked = field => Boolean(get(field)?.checked);
+                const item = {
+                    discountEligible: checked('discountEligible'),
+                    overrideEnabled: checked('overrideEnabled'),
+                    overridePrice: Number(value('overridePrice') || 0),
+                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20),
+                    whatsappName: value('whatsappName').trim().slice(0, 60)
+                };
+                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
+                else {
+                    item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
+                    item.label = value('label').trim().slice(0, 60);
+                }
+                if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
+                return item;
+            }).filter(item => type === 'vip' ? item.name : item.code && item.label);
+            const vipReferrers = collect('vipReferrerRows', 'vip');
+            const codes = collect('referralCodeRows', 'code');
             if (new Set(vipReferrers.map(x => x.name.toUpperCase())).size !== vipReferrers.length) throw new Error('VIP names must be unique.');
             if (new Set(codes.map(x => x.code)).size !== codes.length) throw new Error('Discount codes must be unique.');
             return { vipReferrers, codes };
         }
+
         function renderPricingForm() {
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
@@ -2961,93 +2629,33 @@
             }
         }
 
-        // Referral records are managed through a native dialog and summary cards.
-        let referralEditorType = null;
-        let referralEditorIndex = -1;
-        function openReferralEditor(type, index = -1) {
-            const dialog = document.getElementById('referralEditorDialog');
-            const vip = type === 'vip';
-            const list = vip ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
-            const item = index >= 0 ? list[index] : null;
-            referralEditorType = type;
-            referralEditorIndex = index;
-            document.getElementById('referralEditorTitle').textContent = (item ? 'Edit ' : 'Add ') + (vip ? 'VIP invitation' : 'discount code');
-            document.getElementById('referralPrimaryLabel').textContent = vip ? 'VIP name' : 'Discount code';
-            document.getElementById('referralPrimaryInput').value = item ? (vip ? item.name : item.code) : '';
-            document.getElementById('referralPrimaryInput').maxLength = vip ? 100 : 20;
-            document.getElementById('referralPrimaryInput').placeholder = vip ? 'e.g. Alex' : 'e.g. NYE2027';
-            document.getElementById('referralLabelField').hidden = vip;
-            document.getElementById('referralLabelInput').value = item?.label || '';
-            document.getElementById('referralDiscountEligible').checked = item ? item.discountEligible !== false : true;
-            document.getElementById('referralOverrideEnabled').checked = Boolean(item?.overrideEnabled);
-            document.getElementById('referralOverridePrice').value = Number(item?.overridePrice || 0);
-            document.getElementById('referralOverrideField').hidden = !item?.overrideEnabled;
-            document.getElementById('referralWhatsapp').value = item?.whatsapp || '';
-            document.getElementById('referralWhatsappName').value = item?.whatsappName || '';
-            dialog.showModal();
-            window.setTimeout(() => document.getElementById('referralPrimaryInput')?.focus(), 0);
-        }
-        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => openReferralEditor('vip'));
-        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => openReferralEditor('code'));
-        document.getElementById('referralEditorCancel')?.addEventListener('click', () => document.getElementById('referralEditorDialog')?.close());
-        document.getElementById('referralOverrideEnabled')?.addEventListener('change', event => {
-            document.getElementById('referralOverrideField').hidden = !event.target.checked;
-        });
-        document.getElementById('referralEditorForm')?.addEventListener('submit', event => {
-            event.preventDefault();
-            const vip = referralEditorType === 'vip';
-            const primary = document.getElementById('referralPrimaryInput').value.trim();
-            const item = {
-                discountEligible: document.getElementById('referralDiscountEligible').checked,
-                overrideEnabled: document.getElementById('referralOverrideEnabled').checked,
-                overridePrice: Number(document.getElementById('referralOverridePrice').value || 0),
-                whatsapp: document.getElementById('referralWhatsapp').value.replace(/[^0-9]/g, '').slice(0, 20),
-                whatsappName: document.getElementById('referralWhatsappName').value.trim().slice(0, 60)
-            };
-            if (!primary) return;
-            if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) {
-                document.getElementById('pricingSaveStatus').textContent = 'Custom ticket price must be zero or a positive amount.';
-                return;
-            }
-            if (vip) item.name = primary.slice(0, 100);
-            else {
-                item.code = primary.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
-                item.label = document.getElementById('referralLabelInput').value.trim().slice(0, 60);
-                if (!item.code || !item.label) {
-                    document.getElementById('pricingSaveStatus').textContent = 'Enter a valid discount code and internal display name.';
-                    return;
-                }
-            }
-            const list = vip ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
-            const duplicate = list.some((existing, i) => i !== referralEditorIndex &&
-                String(vip ? existing.name : existing.code).toUpperCase() === String(vip ? item.name : item.code).toUpperCase());
-            if (duplicate) {
-                document.getElementById('pricingSaveStatus').textContent = vip ? 'VIP names must be unique.' : 'Discount codes must be unique.';
-                return;
-            }
-            if (referralEditorIndex >= 0) list[referralEditorIndex] = item;
-            else list.push(item);
-            document.getElementById('referralEditorDialog').close();
+        // Referral controls must be registered during page initialization, not inside
+        // the pricing-save verification error branch.
+        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.vipReferrers.push({
+                name: '', discountEligible: true, overrideEnabled: false,
+                overridePrice: 0, whatsapp: '', whatsappName: ''
+            });
             renderReferralManagement();
-            void savePricingSettings();
         });
-        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
+            pricingSettings.referralConfig = collectReferralManagement();
+            pricingSettings.referralConfig.codes.push({
+                code: '', label: '', discountEligible: true, overrideEnabled: false,
+                overridePrice: 0, whatsapp: '', whatsappName: ''
+            });
+            renderReferralManagement();
+        });
+        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
             const card = event.target.closest('[data-referral-type]');
             if (!card) return;
-            const type = card.dataset.referralType;
-            const index = Number(card.dataset.referralIndex);
-            if (!Number.isInteger(index)) return;
-            if (event.target.closest('[data-edit-referral]')) {
-                openReferralEditor(type, index);
-                return;
+            const field = event.target.dataset.field;
+            if (field === 'overrideEnabled') {
+                const price = card.querySelector('[data-field="overridePrice"]');
+                if (price) price.disabled = !event.target.checked;
             }
-            if (event.target.closest('[data-remove-referral]')) {
-                const list = type === 'vip' ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
-                if (index < 0 || index >= list.length) return;
-                list.splice(index, 1);
-                renderReferralManagement();
-                void savePricingSettings();
-            }
+            void savePricingSettings();
         });
 
         ['officialInterNationsEvent','ticketDiscountedPrice','ticketFullPrice','ticketPhaseName',
@@ -3662,7 +3270,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function downloadCalendarFile() {
             const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
             const location = escapeIcsText('Steigenberger Hotel München, Berliner Straße 85, 80805 München, Germany');
-            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, doors open for drinks at 20:00, party from 21:00 until Friday 1 January 2027, 03:00. Dress code: Gala Chic. VIP list: https://sign-up.partybag.com/index-dev.html');
+            const description = escapeIcsText('THE GRAND COUNTDOWN 2027 – New Year’s Eve celebration. Thursday 31 December 2026, doors open for drinks at 20:00, party from 21:00 until Friday 1 January 2027, 03:00. Dress code: Gala Chic. VIP list: https://sign-up.partybag.com/');
             const lines = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
@@ -3690,12 +3298,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 'BEGIN:VEVENT',
                 'UID:midnight-2027-20261231@partybag.com',
                 'DTSTAMP:' + timestamp,
-                'DTSTART;TZID=Europe/Berlin:20261231T210000',
-                'DTEND;TZID=Europe/Berlin:20270101T050000',
+                'DTSTART;TZID=Europe/Berlin:20261231T200000',
+                'DTEND;TZID=Europe/Berlin:20270101T030000',
                 'SUMMARY:THE GRAND COUNTDOWN 2027 - New Year’s Eve',
                 'LOCATION:' + location,
                 'DESCRIPTION:' + description,
-                'URL:https://sign-up.partybag.com/index-dev.html',
+                'URL:https://sign-up.partybag.com/',
                 'STATUS:CONFIRMED',
                 'BEGIN:VALARM',
                 'ACTION:DISPLAY',
@@ -3728,7 +3336,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         // Referral configuration is read from the public pricing document so Admin-managed links take effect without a code release.
         const invitationParams = new URLSearchParams(window.location.search);
-        const requestedVip = String(invitationParams.get('vip') || '').normalize('NFKC').replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim().slice(0, 100);
+        const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || '').normalize('NFKC').trim().slice(0, 100);
         const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
         let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
         let activeVipConfig = null;
@@ -3747,10 +3355,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         function applyInvitationSettings(referralConfig) {
             activeReferralConfig = referralConfig || activeReferralConfig;
-            const vipMatches = item => String(item?.name || '').normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase();
-            activeVipConfig = (Array.isArray(activeReferralConfig?.vipReferrers) ? activeReferralConfig.vipReferrers.find(vipMatches) : null)
-                || DEFAULT_PRICING.referralConfig.vipReferrers.find(vipMatches)
-                || null;
+            activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
             activeCodeConfig = activeVipConfig ? null : (activeReferralConfig.codes.find(item => item.code.toUpperCase() === requestedCode) || null);
             validVip = Boolean(activeVipConfig);
             validCode = Boolean(activeCodeConfig);
@@ -3768,9 +3373,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const contactLink = document.getElementById('whatsapp-contact-link');
             const contactLabel = document.getElementById('whatsapp-contact-label');
             const organiserWhatsapp = (activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
-            const whatsappContactName = String(activeVipConfig?.whatsappName || activeCodeConfig?.whatsappName || '').trim();
             if (hasValidInvitationOffer && organiserWhatsapp) {
                 contactLink.href = 'https://wa.me/' + organiserWhatsapp;
+                const whatsappContactName = String(activeVipConfig?.whatsappName || activeCodeConfig?.whatsappName || '').trim();
                 contactLabel.textContent = whatsappContactName
                     ? 'Questions? Contact ' + whatsappContactName + ' on WhatsApp'
                     : referralInviter ? 'Questions? Contact ' + referralInviter + ' on WhatsApp' : 'Questions? Contact the event team on WhatsApp';
@@ -3791,18 +3396,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
-                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'PHASE 1 VIP INVITATION' : 'PHASE 1 VIP CODE';
+                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION' : 'VIP CODE';
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
                 walkInPrice.classList.add('price-option-muted');
-                walkInPrice.querySelector('.price-number')?.classList.add('price-struck');
-                const inviterField = document.getElementById('guestInviterField');
-                inviterField?.querySelector('input')?.setAttribute('disabled', 'disabled');
-                inviterField?.remove();
+                document.getElementById('guestInviterField')?.remove();
                 invitationDisplay.textContent = referralInviter
-                    ? 'This is your personal VIP invitation from ' + referralInviter + '. Enter your name above to generate and download your PDF ticket.'
-                    : 'Your InterNations discount code is valid. Enter your name above to generate and download your PDF ticket.';
+                    ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
+                    : 'Your ' + invitationCodeLabel + ' code is valid.';
                 invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
                 invitationDisplay.classList.remove('hidden');
             } else {
@@ -3834,7 +3436,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 }
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
-                const phaseLabel = document.getElementById('walkInPriceLabel');
+                const phaseLabel = document.querySelector('#walkInPrice p');
                 const vipPhaseLabel = document.getElementById('vipPriceLabel');
                 const selectedReferral = activeVipConfig || activeCodeConfig;
                 const referralOfferPrice = selectedReferral?.overrideEnabled
@@ -3844,19 +3446,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         : settings.ticketPricing.fullPrice;
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
-                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1 - EARLY BIRD').toUpperCase();
-                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'PHASE 1').toUpperCase() + (referralInviter ? ' VIP INVITATION' : ' VIP CODE');
-                const standardExplainer = document.querySelector('#walkInPrice .price-explainer');
-                const vipExplainer = document.querySelector('#vipPriceOffer .price-explainer');
-                // Show the payment instruction only beneath the price the guest will actually pay.
-                if (standardExplainer) {
-                    standardExplainer.textContent = 'Pay cash at the entrance';
-                    standardExplainer.style.display = hasValidInvitationOffer ? 'none' : '';
-                }
-                if (vipExplainer) {
-                    vipExplainer.textContent = 'Pay cash at the entrance';
-                    vipExplainer.style.display = hasValidInvitationOffer ? '' : 'none';
-                }
+                if (phaseLabel) phaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase();
+                if (vipPhaseLabel) vipPhaseLabel.textContent = String(settings.ticketPricing.phaseName || 'Current phase').toUpperCase() + (referralInviter ? ' VIP' : ' VIP CODE');
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
@@ -6759,175 +6350,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                `
-        /* Public RSVP page: compact layout to reduce scrolling without hiding event information. */
-        body:not(.staff-mode) main.container { max-width: 68rem !important; padding-top: 1.15rem !important; }
-        body:not(.staff-mode) main > header.hero-copy { margin-bottom: 1.15rem !important; }
-        body:not(.staff-mode) .hero-kicker { margin-bottom: .35rem !important; font-size: .68rem !important; }
-        body:not(.staff-mode) .hero-title { font-size: clamp(2.15rem, 6vw, 4.1rem) !important; line-height: 1.02 !important; margin-bottom: .35rem !important; }
-        body:not(.staff-mode) .party-pulse { margin-top: .45rem !important; font-size: .68rem !important; }
-        body:not(.staff-mode) .hero-copy .w-28 { margin-bottom: .55rem !important; }
-        body:not(.staff-mode) .hero-meta { font-size: .72rem !important; }
-        body:not(.staff-mode) .hero-time { margin-top: .25rem !important; font-size: .78rem !important; }
-        body:not(.staff-mode) .hero-venue { margin-top: .15rem !important; }
-        body:not(.staff-mode) .hero-copy [aria-label="Countdown to midnight on New Year's Eve"] { margin-top: .65rem !important; }
-        body:not(.staff-mode) .nye-countdown { margin: .45rem auto .2rem !important; gap: .45rem !important; max-width: 440px !important; }
-        body:not(.staff-mode) .nye-countdown-unit { padding: .42rem .25rem .38rem !important; border-radius: 9px !important; }
-        body:not(.staff-mode) .nye-countdown-value { font-size: clamp(1.25rem, 3.5vw, 2rem) !important; }
-        body:not(.staff-mode) #heroRsvpLink { margin-top: .2rem !important; padding: .65rem 1.25rem !important; }
-        body:not(.staff-mode) .hero-copy .mt-6 { margin-top: .8rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) { padding: 1rem !important; margin-bottom: .85rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:first-child { margin-bottom: .35rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) h2 { font-size: 1.15rem !important; line-height: 1.25 !important; margin-bottom: .45rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:nth-of-type(2) { font-size: .84rem !important; line-height: 1.45 !important; margin-bottom: .8rem !important; }
-        body:not(.staff-mode) .venue-gallery { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: .5rem !important; margin-bottom: .85rem !important; }
-        body:not(.staff-mode) .venue-shot,
-        body:not(.staff-mode) .venue-shot.concept { grid-column: auto !important; height: clamp(105px, 15vw, 175px) !important; border-radius: 9px !important; }
-        body:not(.staff-mode) .benefit-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: .4rem !important; }
-        body:not(.staff-mode) .benefit-card { min-height: 3.25rem !important; padding: .4rem .45rem !important; column-gap: .35rem !important; }
-        body:not(.staff-mode) .benefit-card > div:first-child { font-size: .85rem !important; }
-        body:not(.staff-mode) .benefit-card > p:nth-child(2) { font-size: .67rem !important; }
-        body:not(.staff-mode) .benefit-card > p:nth-child(3) { font-size: .59rem !important; line-height: 1.18 !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t { padding-top: .75rem !important; margin-top: .65rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t h3 { font-size: 1rem !important; }
-        body:not(.staff-mode) #priceLockup { margin: .85rem 0 !important; padding: .8rem !important; }
-        body:not(.staff-mode) #priceOptions { gap: .6rem !important; }
-        body:not(.staff-mode) #priceOptions > div { padding-left: .35rem !important; padding-right: .35rem !important; }
-        body:not(.staff-mode) #priceOptions p { margin-top: .25rem !important; margin-bottom: .2rem !important; }
-        body:not(.staff-mode) #rsvp-section { padding: 1rem !important; margin-bottom: 1rem !important; }
-        body:not(.staff-mode) #rsvpIntro { margin-bottom: .8rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 { font-size: 1.45rem !important; margin-bottom: .25rem !important; }
-        body:not(.staff-mode) #rsvpForm { gap: .75rem !important; }
-        body:not(.staff-mode) #submitBtn { padding-top: .8rem !important; padding-bottom: .8rem !important; margin-top: .25rem !important; }
-        body:not(.staff-mode) footer { padding-top: 1rem !important; padding-bottom: 1rem !important; }
-        @media (max-width: 640px) {
-            body:not(.staff-mode) main.container { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: .75rem !important; }
-            body:not(.staff-mode) .hero-title { font-size: clamp(2rem, 9vw, 3rem) !important; }
-            body:not(.staff-mode) .venue-shot,
-            body:not(.staff-mode) .venue-shot.concept { height: 100px !important; }
-            body:not(.staff-mode) .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
-            body:not(.staff-mode) .benefit-card { min-height: 3.15rem !important; }
-        }
-        @media (max-width: 380px) {
-            body:not(.staff-mode) .venue-gallery { gap: .3rem !important; }
-            body:not(.staff-mode) .venue-shot,
-            body:not(.staff-mode) .venue-shot.concept { height: 82px !important; }
-            body:not(.staff-mode) .benefit-grid { grid-template-columns: 1fr !important; }
-        }
-
-        /* DEV .018: tighter hierarchy, countdown directly under title, compact pricing and discreet language control. */
-        body:not(.staff-mode) .hero-title { font-size:clamp(1.9rem,5vw,3.35rem) !important; line-height:1.04 !important; margin-bottom:.2rem !important; }
-        body:not(.staff-mode) .hero-copy { padding-top:clamp(8px,1.4vw,16px) !important; padding-bottom:12px !important; }
-        body:not(.staff-mode) .hero-copy [aria-label="Countdown to midnight on New Year's Eve"] { margin-top:.15rem !important; }
-        body:not(.staff-mode) .nye-countdown { margin:.25rem auto .1rem !important; max-width:390px !important; }
-        body:not(.staff-mode) .nye-countdown-unit { padding:.28rem .2rem .25rem !important; }
-        body:not(.staff-mode) .nye-countdown-value { font-size:clamp(1.1rem,3vw,1.65rem) !important; }
-        body:not(.staff-mode) .nye-countdown-label { font-size:.58rem !important; }
-        body:not(.staff-mode) .party-pulse { margin-top:.35rem !important; }
-        body:not(.staff-mode) .hero-meta { font-size:.66rem !important; }
-        body:not(.staff-mode) .hero-time { font-size:.72rem !important; }
-        body:not(.staff-mode) .hero-copy .mt-6 { margin-top:.5rem !important; }
-        body:not(.staff-mode) .language-control { gap:.25rem !important; padding:.2rem .3rem !important; border-radius:8px !important; opacity:.72; box-shadow:0 3px 12px rgba(0,0,0,.3) !important; }
-        body:not(.staff-mode) .language-control:hover, body:not(.staff-mode) .language-control:focus-within { opacity:1; }
-        body:not(.staff-mode) .language-control .language-icon { font-size:.8rem !important; }
-        body:not(.staff-mode) .language-control label { display:none !important; }
-        body:not(.staff-mode) #languageSwitcher { width:92px !important; min-height:30px !important; padding:.25rem .35rem !important; font-size:11px !important; border-radius:6px !important; }
-        body:not(.staff-mode) #priceLockup { padding:.55rem .8rem !important; margin:.6rem 0 !important; border-radius:12px !important; }
-        body:not(.staff-mode) #walkInPrice { gap:.75rem !important; }
-        body:not(.staff-mode) #walkInPrice .price-number { font-size:clamp(1.45rem,3vw,1.9rem) !important; }
-        body:not(.staff-mode) #walkInPrice .price-note { font-size:.68rem !important; line-height:1.25 !important; margin-top:.15rem !important; }
-        body:not(.staff-mode) #walkInPrice > div { min-width:0; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) .border-t h3 { font-size:.9rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.25rem !important; }
-        @media(max-width:480px) {
-            body:not(.staff-mode) .language-control { top:.4rem !important; right:.4rem !important; }
-            body:not(.staff-mode) #languageSwitcher { width:82px !important; }
-            body:not(.staff-mode) #walkInPrice .price-note { max-width:190px; }
-        }
-
-        /* DEV .019: lean public layout and compact guest registration. */
-        body:not(.staff-mode) main.container { max-width:74rem !important; padding-top:.45rem !important; padding-bottom:.25rem !important; }
-        body:not(.staff-mode) main > header.hero-copy { margin-bottom:.45rem !important; }
-        body:not(.staff-mode) .hero-title { font-size:clamp(1.7rem,4.4vw,3rem) !important; line-height:1 !important; }
-        body:not(.staff-mode) .venue-gallery { margin-bottom:.5rem !important; }
-        body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:clamp(82px,10vw,125px) !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) { padding:.7rem !important; margin-bottom:.55rem !important; }
-        body:not(.staff-mode) main > section.glass-panel:not(#rsvp-section) > p:nth-of-type(2) { margin-bottom:.45rem !important; }
-        body:not(.staff-mode) .benefit-grid { gap:.3rem !important; }
-        body:not(.staff-mode) .benefit-card { min-height:2.65rem !important; padding:.3rem .4rem !important; }
-        body:not(.staff-mode) .benefit-card > p:nth-child(2) { font-size:.65rem !important; }
-        body:not(.staff-mode) .benefit-card > p:nth-child(3) { font-size:.56rem !important; line-height:1.15 !important; }
-        body:not(.staff-mode) #priceLockup { margin:.4rem 0 !important; padding:.45rem .7rem !important; }
-        body:not(.staff-mode) #walkInPrice .price-note { font-size:.65rem !important; }
-        body:not(.staff-mode) #rsvp-section { max-width:760px !important; margin:.5rem auto .65rem !important; padding:.75rem !important; }
-        body:not(.staff-mode) #rsvpIntro { margin-bottom:.45rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.05rem !important; margin:0 !important; }
-        body:not(.staff-mode) #rsvpForm { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.45rem .65rem !important; align-items:end !important; }
-        body:not(.staff-mode) #rsvpForm > div { min-width:0; }
-        body:not(.staff-mode) #rsvpForm .form-label { margin-bottom:.2rem !important; font-size:.62rem !important; }
-        body:not(.staff-mode) #rsvpForm .form-field { padding:.52rem .65rem !important; min-height:38px !important; font-size:.82rem !important; }
-        body:not(.staff-mode) #rsvpForm #referralInviterDisplay { grid-column:1/-1; padding:.35rem .5rem !important; }
-        body:not(.staff-mode) #submitBtn { grid-column:1/-1; width:auto !important; justify-self:center !important; min-width:190px; padding:.55rem 1.5rem !important; margin:.1rem 0 0 !important; }
-        body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1/-1; margin:0 !important; font-size:.62rem !important; }
-        body:not(.staff-mode) #guestInviterField { display:block; }
-        body:not(.staff-mode) footer { padding:.55rem 0 !important; }
-        @media(max-width:540px) {
-            body:not(.staff-mode) #rsvpForm { grid-template-columns:1fr !important; gap:.35rem !important; }
-            body:not(.staff-mode) #submitBtn, body:not(.staff-mode) #rsvpForm > p:last-child { grid-column:1; }
-            body:not(.staff-mode) #submitBtn { width:100% !important; }
-            body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:82px !important; }
-        }
-`
-                + '
-        /* Keep the post-registration follow-up compact without removing its useful links. */
-        body:not(.staff-mode) #postRegistrationActions {
-            padding: .85rem 1rem !important;
-            margin-top: .65rem !important;
-            margin-bottom: .15rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationWhatsApp > p:first-child {
-            margin-bottom: .2rem !important;
-            font-size: .58rem !important;
-        }
-        body:not(.staff-mode) #futurePartyHeading {
-            margin-bottom: .25rem !important;
-            font-size: .9rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationWhatsApp > p:not(:first-child) {
-            font-size: .72rem !important;
-            line-height: 1.4 !important;
-        }
-        body:not(.staff-mode) #postRegistrationWhatsApp > div {
-            margin-top: .6rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationWhatsApp .whatsapp-contact-btn {
-            padding: .55rem 1rem !important;
-            font-size: .68rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationActions > div + div {
-            margin-top: .7rem !important;
-            padding-top: .65rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationActions > div + div > p:first-child {
-            font-size: .72rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationActions .grid {
-            margin-top: .5rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationActions .calendar-option-btn {
-            padding-top: .55rem !important;
-            padding-bottom: .55rem !important;
-            font-size: .68rem !important;
-        }
-        body:not(.staff-mode) #postRegistrationActions > div + div > p:last-child {
-            margin-top: .35rem !important;
-            font-size: .62rem !important;
-        }
-        body:not(.staff-mode) #registerAnotherBtn {
-            margin-top: .1rem !important;
-            padding: .25rem .4rem !important;
-        }
-</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -7063,7 +6486,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Open hotel address in Google Maps", join:"Join the Guest List",
         date:"THURSDAY · 31 DECEMBER 2026", headline:"ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.",
         intro:"A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.",
-        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"Included with your admission", dress:"Dress code · Gala Chic",
+        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"More than a midnight countdown", dress:"Dress code · Gala Chic",
         welcome:"Welcome drink", welcomeDesc:"Lillet Wild Berry · alcoholic or alcohol-free",
         prosecco:"Midnight Prosecco", proseccoDesc:"A complimentary toast to welcome 2027",
         snacks:"Curated snacks", snacksDesc:"Bites during the evening",
@@ -7071,16 +6494,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         setting:"Upscale setting", settingDesc:"Celebrate at Steigenberger Hotel München",
         dj:"Party DJ", djDesc:"Music and dancing from 21:00",
         chill:"Chill-out areas", chillDesc:"Quieter spaces to relax and chat",
-        food:"Bar menu & drinks", foodDesc:"Available all night at regular hotel prices — no special NYE surcharge.",
-        prices:"Regular hotel prices", pricesDesc:"No special NYE surcharges on bar food or additional drinks",
+        food:"Bar food available", foodDesc:"Hamburgers and other bar bites during the night",
+        prices:"Reasonable prices", pricesDesc:"Food and drinks at reasonable prices",
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
-        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"ADMISSION",
-        priceNote:"Pay cash at the entrance.",
+        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"PHASE 1 · EARLY BIRD",
+        priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Join the Guest List", privacy:"Your name is only used to confirm your identity and grant access to the party.",
+        invitationPersonal:"This is your personal VIP invitation from {name}. Enter your name above to generate and download your PDF ticket.", invitationCodeAccepted:"Your InterNations discount code is valid. Enter your name above to generate and download your PDF ticket.",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
         download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
@@ -7110,6 +6534,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Auf die Gästeliste", fullName:"Vor- und Nachname", namePlaceholder:"Name wie am Einlass",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
         submit:"Auf die Gästeliste", privacy:"Dein Name wird nur zur Identitätsprüfung und für den Einlass zur Party verwendet.",
+        invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
         ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang",
         dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
         download:"Ticket herunterladen (PDF)", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
@@ -7139,6 +6564,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Unirme a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Nombre que usarás en la entrada",
         invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
         submit:"Unirme a la lista", privacy:"Tu nombre solo se utilizará para confirmar tu identidad y permitirte el acceso a la fiesta.",
+        invitationPersonal:"Esta es tu invitación VIP personal de {name}. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.", invitationCodeAccepted:"Tu código de descuento de InterNations es válido. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.",
         ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada",
         dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
         download:"Descargar entrada (PDF)", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
@@ -7168,6 +6594,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Entra nella lista degli ospiti", fullName:"Nome e cognome", namePlaceholder:"Nome da usare all’ingresso",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
         submit:"Entra nella lista", privacy:"Il tuo nome sarà utilizzato solo per verificare la tua identità e consentire l’accesso alla festa.",
+        invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
         ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso",
         dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
         download:"Scarica il biglietto (PDF)", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
@@ -7197,6 +6624,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Ім’я, яке ви назвете на вході",
         invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
         submit:"До списку гостей", privacy:"Ваше ім’я використовується лише для підтвердження особи та надання доступу до вечірки.",
+        invitationPersonal:"Це твоє персональне VIP-запрошення від {name}. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.", invitationCodeAccepted:"Твій код знижки InterNations дійсний. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.",
         ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході",
         dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
         download:"Завантажити квиток (PDF)", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
@@ -7226,6 +6654,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Имя, которое вы назовёте на входе",
         invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
         submit:"В список гостей", privacy:"Ваше имя используется только для подтверждения личности и предоставления доступа на вечеринку.",
+        invitationPersonal:"Это ваше персональное VIP-приглашение от {name}. Введите своё имя выше, чтобы создать и скачать PDF-билет.", invitationCodeAccepted:"Ваш код скидки InterNations действителен. Введите своё имя выше, чтобы создать и скачать PDF-билет.",
         ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе",
         dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
         download:"Скачать билет (PDF)", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
@@ -7255,6 +6684,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Înscrie-te pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Numele folosit la intrare",
         invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
         submit:"Înscrie-te pe listă", privacy:"Numele tău este folosit doar pentru confirmarea identității și accesul la petrecere.",
+        invitationPersonal:"Aceasta este invitația ta VIP personală din partea lui {name}. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.", invitationCodeAccepted:"Codul tău de reducere InterNations este valid. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.",
         ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare",
         dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
         download:"Descarcă biletul (PDF)", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
@@ -7284,6 +6714,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Nom à présenter à l’entrée",
         invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
         submit:"Rejoindre la liste", privacy:"Votre nom sert uniquement à confirmer votre identité et à vous donner accès à la soirée.",
+        invitationPersonal:"Voici votre invitation VIP personnelle de la part de {name}. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.", invitationCodeAccepted:"Votre code de réduction InterNations est valide. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.",
         ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée",
         dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
         download:"Télécharger le billet (PDF)", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
@@ -7313,6 +6744,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"الاسم المستخدم عند الدخول",
         invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
         submit:"انضم إلى القائمة", privacy:"يُستخدم اسمك فقط لتأكيد هويتك والسماح لك بدخول الحفلة.",
+        invitationPersonal:"هذه دعوتك الشخصية لكبار الشخصيات من {name}. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.", invitationCodeAccepted:"رمز خصم InterNations الخاص بك صالح. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.",
         ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل",
         dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
         download:"تنزيل التذكرة (PDF)", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
@@ -7342,6 +6774,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"השם שבו תשתמשו בכניסה",
         invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
         submit:"הצטרפות לרשימה", privacy:"השם שלכם משמש רק לאימות זהותכם ולאישור הכניסה למסיבה.",
+        invitationPersonal:"זוהי הזמנת ה-VIP האישית שלך מאת {name}. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.", invitationCodeAccepted:"קוד ההנחה של InterNations שלך תקף. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.",
         ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה",
         dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
         download:"הורדת כרטיס (PDF)", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
@@ -7371,6 +6804,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Nome a apresentar à entrada",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
         submit:"Entrar na lista", privacy:"O seu nome será utilizado apenas para confirmar a sua identidade e permitir a entrada na festa.",
+        invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
         ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada",
         dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
         download:"Descarregar bilhete (PDF)", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
@@ -7400,6 +6834,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Girişte kullanacağınız ad",
         invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
         submit:"Listeye katıl", privacy:"Adınız yalnızca kimliğinizi doğrulamak ve partiye girişinizi sağlamak için kullanılır.",
+        invitationPersonal:"Bu, {name} tarafından size gönderilen kişisel VIP davetinizdir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.", invitationCodeAccepted:"InterNations indirim kodunuz geçerlidir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.",
         ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme",
         dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
         download:"Bileti indir (PDF)", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
@@ -7429,6 +6864,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Το όνομα που θα δηλώσετε στην είσοδο",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
         submit:"Εγγραφή στη λίστα", privacy:"Το όνομά σας χρησιμοποιείται μόνο για την επιβεβαίωση της ταυτότητάς σας και την είσοδο στο πάρτι.",
+        invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
         ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο",
         dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
         download:"Λήψη εισιτηρίου (PDF)", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
@@ -7451,8 +6887,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       prices:".benefit-card:nth-child(9) p:nth-child(2)", pricesDesc:".benefit-card:nth-child(9) p:nth-child(3)",
       dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
-      rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
-      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpForm > p:last-child",
+      vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
+      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
@@ -7487,6 +6923,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const referralMessage = document.getElementById("referralInviterDisplay");
+      if (referralMessage && !referralMessage.classList.contains("hidden")) {
+        const template = referralInviter ? dict.invitationPersonal : dict.invitationCodeAccepted;
+        if (template) {
+          const value = referralInviter
+            ? template.replace("{name}", referralInviter)
+            : template.replace("{code}", invitationCodeLabel || requestedInvitationCode || "");
+          if (referralMessage.textContent !== value) {
+            referralMessage.textContent = value;
+          }
+        }
+      }
       const name = document.getElementById("guestName");
       const inviter = document.getElementById("guestInviter");
       if (name) name.placeholder = dict.namePlaceholder;
@@ -7495,6 +6943,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
       });
+      const phaseLabel = document.querySelector("#walkInPrice > p:first-child");
+      if (phaseLabel && phaseLabel.textContent !== dict.phaseLabel) phaseLabel.textContent = dict.phaseLabel;
       const vipOffer = document.getElementById("vipPriceOffer");
       if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
       const mapLink = document.querySelector(".hero-venue + p a");
@@ -7554,38 +7004,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
     window.partybagApplyLanguage = applyLanguage;
     window.partybagCurrentLanguage = () => selectedLanguage;
-})();
-</script>
-
-<script>
-(function initNyeCountdown() {
-    const target = new Date('2027-01-01T00:00:00+01:00').getTime();
-    const root = document.getElementById('nyeCountdown');
-    if (!root || root.dataset.initialized === 'true') return;
-    const nodes = {
-        days: document.getElementById('nyeDays'),
-        hours: document.getElementById('nyeHours'),
-        minutes: document.getElementById('nyeMinutes'),
-        seconds: document.getElementById('nyeSeconds')
-    };
-    if (Object.values(nodes).some(node => !node)) return;
-    root.dataset.initialized = 'true';
-    const caption = root.parentElement.querySelector('.nye-countdown-caption');
-    const pad = value => String(value).padStart(2, '0');
-    function update() {
-        const remaining = Math.max(0, target - Date.now());
-        const totalSeconds = Math.floor(remaining / 1000);
-        nodes.days.textContent = String(Math.floor(totalSeconds / 86400));
-        nodes.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
-        nodes.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
-        nodes.seconds.textContent = pad(totalSeconds % 60);
-        if (remaining <= 0) {
-            if (caption) caption.textContent = 'WELCOME TO 2027';
-            window.clearInterval(timer);
-        }
-    }
-    update();
-    const timer = window.setInterval(update, 1000);
 })();
 </script>
 </body>
