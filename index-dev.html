@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.083">
+    <meta name="app-build-version" content="2026.12.21.084">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -892,6 +892,25 @@
         body.rsvp-no-manual-inviter #rsvpForm > #referralInviterDisplay { width:min(100%,520px) !important; }
         body:not(.staff-mode) #priceLockup { width:fit-content !important; max-width:100% !important; margin:.45rem auto .7rem !important; padding:.45rem .8rem !important; border-radius:.8rem !important; }
         /* DEV 081: keep the registration action compact and visually aligned with the other page buttons. */
+        body:not(.staff-mode) #rsvpForm > .rsvp-field {
+            display:block !important;
+            width:100% !important;
+            min-width:0 !important;
+            text-align:left !important;
+            margin:0 !important;
+        }
+        body:not(.staff-mode) #rsvpForm > .rsvp-field .form-label {
+            display:block !important;
+            width:100% !important;
+            margin:0 0 8px !important;
+            text-align:left !important;
+        }
+        body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field {
+            display:block !important;
+            box-sizing:border-box !important;
+            width:100% !important;
+            margin:0 !important;
+        }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
             height:42px !important;
@@ -1423,7 +1442,7 @@
                     <div class="public-rate-strike">
                         <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
                         <p class="price-number">€30</p>
-                        <p id="phaseLabel" class="text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
+                        <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
@@ -1436,11 +1455,11 @@
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
                             </div>
             <form id="rsvpForm" class="space-y-5">
-                <div>
+                <div class="rsvp-field">
                     <label for="guestName" class="form-label">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter the name you want in the guest list and ticket">
                 </div>
-                <div id="guestInviterField">
+                <div id="guestInviterField" class="rsvp-field">
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
@@ -3888,7 +3907,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         : settings.ticketPricing.fullPrice;
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
-                if (phaseLabel) phaseLabel.textContent = 'PUBLIC RATE';
+                if (phaseLabel) {
+                    phaseLabel.textContent = 'PUBLIC RATE';
+                    phaseLabel.classList.toggle('hidden', !receivesDiscount);
+                }
                 if (vipPhaseLabel) vipPhaseLabel.textContent = referralInviter ? 'by ' + referralInviter : 'EARLY BIRD';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
