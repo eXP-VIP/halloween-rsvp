@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.017">
+    <meta name="app-build-version" content="2026.12.21.018">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -2702,6 +2702,12 @@
         /** Calculate the amount due from the guest tier, configured drink rules and earned-drink status. */
         function calculateGuestCharge(data, welcomeDrinkEarned) {
             const tier = getGuestTier(data);
+            if (data && data.isComplimentary === true) {
+                const drinkRule = pricingSettings.officialInterNationsEvent
+                    ? (pricingSettings.drinkRules[tier] || { mode: 'not_allowed', price: 0 })
+                    : { mode: 'not_allowed', price: 0 };
+                return { tier, basePrice: 0, drinkMode: drinkRule.mode, upgradePrice: Number(drinkRule.price || 0), upgradeSelected: false, upgradeCharge: 0, total: 0 };
+            }
             const hasLockedRegistrationPrice = data && Number.isFinite(Number(data.registrationPrice));
             const basePrice = hasLockedRegistrationPrice ? Number(data.registrationPrice) : Number(pricingSettings.basePrices[tier] || 0);
             const drinkRule = pricingSettings.officialInterNationsEvent
@@ -5012,7 +5018,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (!inviterKey || !guestKey || inviterKey === guestKey) return;
                 const priceFields = [data.amountDue, data.registrationPrice, data.fullPriceAtRegistration, data.discountedPriceAtRegistration];
                 const rawPrice = priceFields.find(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)));
-                const bookingValue = rawPrice !== undefined ? Number(rawPrice) : Number(pricingSettings.basePrices[getGuestTier(data)] || 0);
+                const bookingValue = data.isComplimentary === true ? 0 : (rawPrice !== undefined ? Number(rawPrice) : Number(pricingSettings.basePrices[getGuestTier(data)] || 0));
                 const paid = data.paid === true;
                 const parsedPaid = Number(data.amountPaid);
                 const paidValue = paid ? (data.amountPaid != null && data.amountPaid !== '' && Number.isFinite(parsedPaid) ? parsedPaid : bookingValue) : 0;
@@ -5434,6 +5440,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 /** Determine whether a guest has completed the payment/admission steps required by the active workflow. */
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
+                    if (data.isComplimentary === true) return true;
                     if (!Boolean(data.paid)) return false;
                     // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
                     // workflows remain independently testable, but must not block payment reversal/movement.
@@ -5544,6 +5551,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     name.className = 'font-medium text-sm text-white break-words';
                     name.textContent = sanitizeGuestDisplayName(data.name) || '(No name provided)';
                     titleLine.appendChild(name);
+                    if (data.isComplimentary === true) {
+                        const complimentaryBadge = document.createElement('span');
+                        complimentaryBadge.className = 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200';
+                        complimentaryBadge.textContent = 'COMPLIMENTARY';
+                        titleLine.appendChild(complimentaryBadge);
+                    }
                     const memberCountry = [memberDetails.country, data.country]
                         .map((value) => sanitizeGuestDisplayName(value).trim())
                         .find((value) => !isMissingCountryValue(value)) || '';
@@ -5686,6 +5699,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     };
 
                     if (isPaymentCard) {
+                        if (currentStaffRole === 'admin') {
+                            const complimentaryButton = document.createElement('button');
+                            complimentaryButton.type = 'button';
+                            complimentaryButton.className = 'shrink-0 rounded border px-3 py-2 text-xs font-semibold tracking-wider ' +
+                                (data.isComplimentary === true ? 'border-emerald-400/50 bg-emerald-950/50 text-emerald-100' : 'border-amber-400/40 bg-amber-950/30 text-amber-100');
+                            complimentaryButton.textContent = data.isComplimentary === true ? 'REVOKE COMPLIMENTARY' : 'MAKE COMPLIMENTARY';
+                            complimentaryButton.title = data.isComplimentary === true
+                                ? 'Restore the original admission price for this guest.'
+                                : (isPaid ? 'Reverse the recorded payment before converting this ticket.' : 'Set this existing ticket to €0 without changing other guests or ticket pricing.');
+                            if (isPaid && data.isComplimentary !== true) {
+                                complimentaryButton.disabled = true;
+                                complimentaryButton.classList.add('opacity-50', 'cursor-not-allowed');
+                            } else {
+                                complimentaryButton.addEventListener('click', () => setGuestComplimentary(doc.id, data));
+                            }
+                            actions.appendChild(complimentaryButton);
+                        }
                         const separatelyPaidUpgradeSelected = isPaid &&
                             Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
                         if (charge.drinkMode === 'upgrade' && !welcomeDrinkEarned && !chipAlreadyIssued &&
@@ -5731,11 +5761,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     (isPaid ? 'guest-action-btn--undo' : 'guest-action-btn--forward');
                                 const separatelyPaidUpgrade = isPaid &&
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
-                                paymentButton.textContent = separatelyPaidUpgrade
-                                    ? 'UNPAY UPGRADE'
-                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
-                                paymentButton.setAttribute('aria-pressed', String(isPaid));
-                                if (isPaid && chipAlreadyIssued) {
+                                paymentButton.textContent = data.isComplimentary === true
+                                    ? 'COMPLIMENTARY ✓'
+                                    : (separatelyPaidUpgrade ? 'UNPAY UPGRADE' : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID'));
+                                paymentButton.setAttribute('aria-pressed', String(isPaid || data.isComplimentary === true));
+                                if (data.isComplimentary === true) {
+                                    paymentButton.disabled = true;
+                                    paymentButton.title = 'This ticket has been issued at no charge. Use REVOKE COMPLIMENTARY to restore its original price.';
+                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
+                                } else if (isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
@@ -6124,6 +6158,70 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        /** Convert one existing unpaid guest record to/from complimentary without changing duplicate-name records. */
+        async function setGuestComplimentary(id, data) {
+            if (currentStaffRole !== 'admin' || !db || !id || !data) return;
+            const currentlyComplimentary = data.isComplimentary === true;
+            if (!currentlyComplimentary && data.paid === true) {
+                alert('This ticket is already marked as paid. Reverse the payment first, then make it complimentary.');
+                return;
+            }
+            const guestName = sanitizeGuestDisplayName(data.name) || 'this guest';
+            const prompt = currentlyComplimentary
+                ? 'Revoke complimentary status for ' + guestName + ' and restore the original ticket price?'
+                : 'Make the existing ticket for ' + guestName + ' complimentary (€0)? The original price will be retained for audit and can be restored later.';
+            if (!confirm(prompt)) return;
+            const actor = currentAuthUser ? (currentAuthUser.email || currentAuthUser.uid || 'admin') : 'admin';
+            const now = guestActionTimestamp();
+            try {
+                let update;
+                if (currentlyComplimentary) {
+                    const originalRegistrationPrice = Number(data.complimentaryOriginalRegistrationPrice ?? data.registrationPrice ?? data.amountDue ?? 0);
+                    const originalAmountDue = Number(data.complimentaryOriginalAmountDue ?? data.amountDue ?? originalRegistrationPrice);
+                    update = {
+                        isComplimentary: false,
+                        registrationPrice: Number.isFinite(originalRegistrationPrice) ? originalRegistrationPrice : 0,
+                        amountDue: Number.isFinite(originalAmountDue) ? originalAmountDue : 0,
+                        complimentaryRevokedAt: now,
+                        complimentaryRevokedBy: actor,
+                        paid: false,
+                        paidAt: null,
+                        amountPaid: null,
+                        paymentStatusUpdatedAt: now
+                    };
+                } else {
+                    const originalRegistrationPrice = Number(data.registrationPrice ?? data.amountDue ?? calculateGuestCharge(data, false).basePrice);
+                    const originalAmountDue = Number(data.amountDue ?? originalRegistrationPrice);
+                    update = {
+                        isComplimentary: true,
+                        complimentaryOriginalRegistrationPrice: Number.isFinite(originalRegistrationPrice) ? originalRegistrationPrice : 0,
+                        complimentaryOriginalAmountDue: Number.isFinite(originalAmountDue) ? originalAmountDue : 0,
+                        complimentaryAt: now,
+                        complimentaryBy: actor,
+                        registrationPrice: 0,
+                        amountDue: 0,
+                        paid: false,
+                        paidAt: null,
+                        amountPaid: null,
+                        paymentStatusUpdatedAt: now
+                    };
+                }
+                if (!eventCheckInActive) {
+                    sessionGuestOverrides[id] = { ...(sessionGuestOverrides[id] || {}), ...update };
+                    refreshGuestlistView();
+                } else {
+                    await db.collection('halloween_guests').doc(id).update(update);
+                }
+            } catch (error) {
+                console.error('Complimentary ticket update failed:', error);
+                const listError = document.getElementById('guestlistError');
+                if (listError) {
+                    listError.textContent = 'Could not update the complimentary ticket. Check database permissions and try again.';
+                    listError.classList.remove('hidden');
+                }
+            }
         }
 
         /** Record or undo payment and refresh dependent admission, referral reward and chip state. */
