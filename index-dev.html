@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.038">
+    <meta name="app-build-version" content="2026.12.21.039">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -1058,8 +1058,8 @@
             return;
         }
         const fileName = isDev ? 'index-dev.html' : 'index.html';
-        // GitHub is the commit-detection authority. Do not wait for a CDN mirror.
-        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
+        // GitHub's Contents API is authoritative. Raw/CDN mirrors can serve stale revisions.
+        const sourceUrl = 'https://api.github.com/repos/eXP-VIP/halloween-rsvp/contents/' + fileName;
         const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
         let status = null;
         let pollTimer = null;
@@ -1114,13 +1114,29 @@
         }
 
         async function fetchSource() {
-            // Read directly from GitHub Raw with a short timeout. A slow CDN is never
-            // part of commit detection and cannot hold up discovery of a new commit.
-            const url = sourceUrl + '?_watch=' + Date.now() + '_' + Math.random().toString(36).slice(2);
-            const html = await fetchText(url, 2500);
-            const version = extractVersion(html);
-            if (!version) throw new Error('GitHub build identifier missing');
-            return { html, version, fingerprint: await fingerprint(html), sourceUrl };
+            // Query GitHub's Contents API directly. This avoids stale raw/CDN mirrors.
+            const url = sourceUrl + '?ref=main&_watch=' + Date.now() + '_' + Math.random().toString(36).slice(2);
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 2500);
+            try {
+                const response = await fetch(url, {
+                    cache: 'no-store',
+                    credentials: 'omit',
+                    headers: { 'Accept': 'application/vnd.github+json' },
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error('GitHub API HTTP ' + response.status);
+                const payload = await response.json();
+                if (payload.encoding !== 'base64' || !payload.content) throw new Error('GitHub API file content unavailable');
+                const binary = atob(payload.content.replace(/\\s/g, ''));
+                const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+                const html = new TextDecoder('utf-8').decode(bytes);
+                const version = extractVersion(html);
+                if (!version) throw new Error('GitHub build identifier missing');
+                return { html, version, fingerprint: await fingerprint(html), sourceUrl, commitBlob: payload.sha };
+            } finally {
+                window.clearTimeout(timeout);
+            }
         }
 
         async function fingerprint(value) {
