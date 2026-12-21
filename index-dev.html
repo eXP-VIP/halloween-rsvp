@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.101">
+    <meta name="app-build-version" content="2026.12.21.102">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5747,35 +5747,43 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (isPaymentCard) {
                         // Name and referrer are editable inline for administrators.
                         if (currentStaffRole === 'admin') {
-                            const priceSelect = document.createElement('select');
-                            priceSelect.className = 'shrink-0 rounded border border-amber-400/40 bg-slate-950 px-2 py-2 text-xs text-amber-100';
-                            priceSelect.setAttribute('aria-label', 'Guest ticket price');
                             const currentPrice = Number(data.registrationPrice ?? data.amountDue ?? 0);
-                            const priceOptions = [
-                                { label: '€' + Number(data.fullPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Full', value: Number(data.fullPriceAtRegistration ?? currentPrice), key: 'full' },
-                                { label: '€' + Number(data.discountedPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Discount', value: Number(data.discountedPriceAtRegistration ?? currentPrice), key: 'discounted' }
-                            ];
-                            if (!priceOptions.some(option => Number(option.value) === currentPrice)) priceOptions.unshift({ label: '€' + currentPrice.toFixed(2) + ' · Current', value: currentPrice, key: 'current' });
-                            const uniquePrices = priceOptions.filter((option, index, list) => Number.isFinite(option.value) && list.findIndex(item => item.value === option.value) === index);
-                            uniquePrices.forEach(option => { const el=document.createElement('option'); el.value=String(option.value); el.textContent=option.label; priceSelect.appendChild(el); });
-                            const compOption=document.createElement('option'); compOption.value='complimentary'; compOption.textContent='Complimentary · €0'; priceSelect.appendChild(compOption);
-                            priceSelect.value = data.isComplimentary === true ? 'complimentary' : String(currentPrice);
-                            if (isPaid && data.isComplimentary !== true) priceSelect.disabled = true;
-                            priceSelect.addEventListener('change', async () => {
-                                if (priceSelect.value === 'complimentary') { await setGuestComplimentary(doc.id, data); return; }
-                                if (data.isComplimentary === true) { await setGuestComplimentary(doc.id, data); return; }
-                                const selected = Number(priceSelect.value);
-                                if (!Number.isFinite(selected)) return;
-                                try {
-                                    await db.collection('halloween_guests').doc(doc.id).update({
-                                        registrationPrice: selected, amountDue: selected,
-                                        priceType: selected === Number(data.discountedPriceAtRegistration) ? 'discounted' : 'full',
-                                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                                    });
-                                    loadLiveGuestlist();
-                                } catch(error) { console.error('Ticket price update failed:',error); alert('Could not update ticket price.'); }
+                            const priceDisplay = document.createElement('button');
+                            priceDisplay.type = 'button';
+                            priceDisplay.className = 'shrink-0 bg-transparent border-0 px-1 py-1 text-xs text-amber-100 hover:text-white rounded-sm hover:bg-white/5';
+                            priceDisplay.textContent = data.isComplimentary === true ? 'Complimentary · €0' : '€' + currentPrice.toFixed(2);
+                            priceDisplay.title = isPaid && data.isComplimentary !== true ? 'Reverse payment before changing the ticket price.' : 'Click to change ticket price';
+                            if (!(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', () => {
+                                const priceSelect = document.createElement('select');
+                                priceSelect.className = 'shrink-0 bg-slate-950 border-0 border-b border-amber-300 rounded-none px-1 py-1 text-xs text-amber-100 outline-none';
+                                priceSelect.setAttribute('aria-label', 'Guest ticket price');
+                                const priceOptions = [
+                                    { label: '€' + Number(data.fullPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Full', value: Number(data.fullPriceAtRegistration ?? currentPrice) },
+                                    { label: '€' + Number(data.discountedPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Discount', value: Number(data.discountedPriceAtRegistration ?? currentPrice) }
+                                ];
+                                if (!priceOptions.some(option => option.value === currentPrice)) priceOptions.unshift({ label: '€' + currentPrice.toFixed(2) + ' · Current', value: currentPrice });
+                                priceOptions.filter((option,index,list) => Number.isFinite(option.value) && list.findIndex(item => item.value === option.value) === index)
+                                    .forEach(option => { const el=document.createElement('option'); el.value=String(option.value); el.textContent=option.label; priceSelect.appendChild(el); });
+                                const compOption=document.createElement('option'); compOption.value='complimentary'; compOption.textContent='Complimentary · €0'; priceSelect.appendChild(compOption);
+                                priceSelect.value = data.isComplimentary === true ? 'complimentary' : String(currentPrice);
+                                const cancel = () => priceSelect.replaceWith(priceDisplay);
+                                priceSelect.addEventListener('keydown', event => { if (event.key === 'Escape') cancel(); });
+                                priceSelect.addEventListener('change', async () => {
+                                    if (priceSelect.value === 'complimentary' || data.isComplimentary === true) { await setGuestComplimentary(doc.id, data); return; }
+                                    const selected = Number(priceSelect.value);
+                                    if (!Number.isFinite(selected)) return;
+                                    try {
+                                        await db.collection('halloween_guests').doc(doc.id).update({
+                                            registrationPrice: selected, amountDue: selected,
+                                            priceType: selected === Number(data.discountedPriceAtRegistration) ? 'discounted' : 'full',
+                                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                                        });
+                                        loadLiveGuestlist();
+                                    } catch(error) { console.error('Ticket price update failed:',error); alert('Could not update ticket price.'); cancel(); }
+                                });
+                                priceDisplay.replaceWith(priceSelect); priceSelect.focus();
                             });
-                            actions.appendChild(priceSelect);
+                            actions.appendChild(priceDisplay);
                         }
                         const separatelyPaidUpgradeSelected = isPaid &&
                             Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
