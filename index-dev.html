@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.082">
+    <meta name="app-build-version" content="2026.12.21.083">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -7401,12 +7401,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       const referralPriceLabel = document.getElementById("vipPriceLabel");
       const referralPhaseLabel = document.getElementById("vipPhaseLabel");
       if (referralPriceLabel && hasValidInvitationOffer) {
-        referralPriceLabel.textContent = validCode
+        const referralPriceText = validCode
           ? "CODE DISCOUNT · EARLY BIRD"
           : "VIP INVITATION · EARLY BIRD";
+        if (referralPriceLabel.textContent !== referralPriceText) {
+          referralPriceLabel.textContent = referralPriceText;
+        }
       }
       if (referralPhaseLabel && validCode) {
-        referralPhaseLabel.textContent = invitationCodeLabel || requestedInvitationCode || "DISCOUNT CODE";
+        const referralPhaseText = invitationCodeLabel || requestedInvitationCode || "DISCOUNT CODE";
+        if (referralPhaseLabel.textContent !== referralPhaseText) {
+          referralPhaseLabel.textContent = referralPhaseText;
+        }
       }
       const referralMessage = document.getElementById("referralInviterDisplay");
       if (referralMessage && !referralMessage.classList.contains("hidden")) {
