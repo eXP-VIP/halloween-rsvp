@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.113">
+    <meta name="app-build-version" content="2026.12.21.114">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5345,13 +5345,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (!person) {
                         person = { name: String(data.name || '').trim(), inviter: '', checkedIn: false, paid: false, qualifiedReferral: false, data };
                         referralPeople.set(personKey, person);
-                    } else if (isImportedMemberRecord(data) && !isImportedMemberRecord(person.data)) {
-                        // When the same person has an imported membership and an RSVP record,
-                        // use the membership record for all referral/category calculations.
+                    } else if (isImportedMemberRecord(person.data) && !isImportedMemberRecord(data)) {
+                        // Prefer the actual RSVP record for referral eligibility and category.
                         person.data = data;
                     }
                     const inviter = String(data.invitedBy || '').trim();
-                    if (inviter && !person.inviter) person.inviter = inviter;
+                    const inviterKey = normalizeGuestName(inviter);
+                    const isVipSelfReferral = Boolean(inviterKey && inviterKey === personKey) &&
+                        pricingSettings.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === inviterKey);
+                    if (isVipSelfReferral || (inviter && !person.inviter)) person.inviter = inviter;
                     person.checkedIn = person.checkedIn || Boolean(data.checkedIn);
                     person.paid = person.paid || Boolean(data.paid);
                     // A referral qualifies only when the same RSVP record is both checked in and paid.
@@ -5800,7 +5802,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             priceDisplay.title = isSelfReferral
                                 ? 'Self-referrals are always complimentary (€0).'
                                 : isPaid && data.isComplimentary !== true ? 'Reverse payment before changing the ticket price.' : 'Click to change ticket price';
-                            if (!isSelfReferral && !(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', () => {
+                            if (!(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', async () => {
+                                if (isSelfReferral && data.isComplimentary !== true) {
+                                    await setGuestComplimentary(doc.id, data);
+                                    return;
+                                }
                                 const priceSelect = document.createElement('select');
                                 priceSelect.className = 'shrink-0 bg-slate-950 border-0 border-b border-amber-300 rounded-none px-1 py-1 text-xs text-amber-100 outline-none';
                                 priceSelect.setAttribute('aria-label', 'Guest ticket price');
