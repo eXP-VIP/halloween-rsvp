@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.116">
+    <meta name="app-build-version" content="2026.12.21.117">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5891,7 +5891,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
                                 paymentButton.textContent = separatelyPaidUpgrade
                                     ? 'UNPAY UPGRADE'
-                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
+                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓')
+                                        : (data.isComplimentary === true ? 'CHECK IN · €0' : 'MARK PAID'));
                                 paymentButton.setAttribute('aria-pressed', String(isPaid));
                                 if (isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
@@ -6329,8 +6330,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         paid: false,
                         paidAt: null,
                         amountPaid: null,
-                        checkedIn: true,
-                        checkedInAt: now,
                         paymentStatusUpdatedAt: now
                     };
                 }
@@ -6379,6 +6378,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     amountPaid: nextPaid ? charge.total : null,
                     paymentStatusUpdatedAt: guestActionTimestamp()
                 };
+                // A complimentary admission is settled at €0; marking it paid is
+                // the explicit check-in action, rather than checking it in on conversion.
+                if (data.isComplimentary === true && nextPaid) {
+                    update.checkedIn = true;
+                    update.checkedInAt = guestActionTimestamp();
+                }
                 if (IS_DEVELOPMENT_BUILD && !nextPaid) {
                     update.referralRewardResolved = false;
                     update.referralRewardResolvedForPaidAt = null;
