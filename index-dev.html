@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.066">
+    <meta name="app-build-version" content="2026.12.21.067">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -835,6 +835,55 @@
         body.confirmation-mode #postRegistrationActions > section { padding:.85rem !important; }
         body.confirmation-mode #postRegistrationActions .border-t { margin-top:.75rem !important; padding-top:.65rem !important; }
         body.confirmation-mode #registerAnotherBtn { margin-top:.6rem !important; }
+        /* DEV 067: bring the post-registration confirmation UI into scale with the compact RSVP panel. */
+        body.confirmation-mode #statusMessage { padding:.75rem !important; margin-top:.5rem !important; }
+        body.confirmation-mode #guestSummary { margin-top:.35rem !important; }
+        body.confirmation-mode #guestTicketActions { margin-top:.55rem !important; }
+        body.confirmation-mode #downloadGuestTicketBtn {
+            min-height:38px !important; padding:.55rem .9rem !important;
+            border-radius:.55rem !important; font-size:.68rem !important; letter-spacing:.09em !important;
+        }
+        body.confirmation-mode #guestTicketActions > p { font-size:.68rem !important; line-height:1.4 !important; }
+        body.confirmation-mode #guestTicketActions > p:nth-child(1) { margin-top:.45rem !important; }
+        body.confirmation-mode #guestTicketActions > p:nth-child(2) { margin-top:.6rem !important; }
+        body.confirmation-mode #postRegistrationActions {
+            padding:.8rem !important; border-radius:.75rem !important; margin-top:.65rem !important;
+        }
+        body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+            margin-bottom:.35rem !important; font-size:.58rem !important; letter-spacing:.16em !important;
+        }
+        body.confirmation-mode #futurePartyHeading {
+            margin-bottom:.4rem !important; font-size:.9rem !important; line-height:1.25 !important; letter-spacing:.055em !important;
+        }
+        body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+            font-size:.75rem !important; line-height:1.45 !important;
+        }
+        body.confirmation-mode #postRegistrationActions #groupInviteLink {
+            min-height:36px !important; padding:.5rem .85rem !important; font-size:.62rem !important;
+        }
+        body.confirmation-mode #postRegistrationActions .border-t {
+            margin-top:.75rem !important; padding-top:.65rem !important;
+        }
+        body.confirmation-mode #postRegistrationActions .border-t > p:first-child {
+            font-size:.75rem !important; line-height:1.35 !important;
+        }
+        body.confirmation-mode #postRegistrationActions .border-t > p:last-child {
+            margin-top:.4rem !important; font-size:.62rem !important; line-height:1.35 !important;
+        }
+        body.confirmation-mode #postRegistrationActions .grid { margin-top:.55rem !important; gap:.45rem !important; }
+        body.confirmation-mode #postRegistrationActions .calendar-option-btn {
+            min-width:0 !important; min-height:36px !important; padding:.45rem .4rem !important;
+            gap:.4rem !important; border-radius:.5rem !important; font-size:.58rem !important; letter-spacing:.055em !important;
+        }
+        body.confirmation-mode #postRegistrationActions .calendar-option-btn i { font-size:.8rem !important; }
+        body.confirmation-mode #registerAnotherBtn { margin-top:.15rem !important; font-size:.65rem !important; }
+        body.confirmation-mode #statusMessage > .flex { gap:.65rem !important; margin-top:.65rem !important; }
+        @media (max-width:640px) {
+            body.confirmation-mode #postRegistrationActions { padding:.7rem !important; }
+            body.confirmation-mode #postRegistrationActions .grid { grid-template-columns:minmax(0,1fr) !important; }
+            body.confirmation-mode #postRegistrationActions .calendar-option-btn { width:100% !important; }
+        }
+
         body.rsvp-no-manual-inviter #rsvpForm { display:flex !important; flex-direction:column !important; align-items:center !important; gap:.65rem !important; }
         body.rsvp-no-manual-inviter #rsvpForm > div:first-child { width:min(100%,520px) !important; margin-left:auto !important; margin-right:auto !important; text-align:center !important; }
         body.rsvp-no-manual-inviter #rsvpForm > div:first-child .form-label { text-align:center !important; }
