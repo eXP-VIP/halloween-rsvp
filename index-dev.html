@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.111">
+    <meta name="app-build-version" content="2026.12.21.112">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -2328,8 +2328,9 @@
                     });
                     if (!matches.some(item => item.id === id)) matches.push(doc);
                     if (matches.length > 450) throw new Error('Too many matching RSVP records to update safely. Please contact technical support.');
-                    const vipSelfReferral = Boolean(cleanValue && cleanValue === oldName) &&
-                        pricingSettings.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === cleanValue);
+                    const cleanReferrerKey = normalizeGuestName(cleanValue);
+                    const vipSelfReferral = Boolean(cleanReferrerKey && cleanReferrerKey === oldName) &&
+                        pricingSettings.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === cleanReferrerKey);
                     if (vipSelfReferral && matches.some(item => (item.data() || {}).paid === true)) {
                         throw new Error('This VIP self-referral is already marked as paid. Reverse the payment before applying complimentary admission.');
                     }
