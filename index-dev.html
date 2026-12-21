@@ -4311,7 +4311,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
                 guest.pricePhase = livePricing.ticketPricing.phaseName;
-                guest.priceType = referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
+                guest.priceType = isSelfReferral ? 'complimentary' : referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
