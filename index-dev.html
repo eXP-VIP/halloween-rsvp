@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.061">
+    <meta name="app-build-version" content="2026.12.21.062">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -843,8 +843,8 @@
         body:not(.staff-mode) #priceOptions .price-number { font-size:clamp(1.65rem,3vw,2.25rem) !important; line-height:1 !important; }
         body:not(.staff-mode) #priceOptions .price-note { display:none !important; }
         body:not(.staff-mode) #walkInPrice.price-option-muted { opacity:1 !important; filter:none !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { position:relative !important; display:inline-block !important; color:rgba(235,231,220,.62) !important; }
-        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number::after { content:""; position:absolute; left:-8%; top:52%; width:116%; height:2px; background:rgba(255,215,145,.9); transform:rotate(-13deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { position:relative !important; display:inline-block !important; width:max-content !important; color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2) !important; }
+        body:not(.staff-mode) #walkInPrice.price-option-muted .price-number::after { content:""; position:absolute; left:-7%; top:52%; width:114%; height:2px; background:rgba(255,215,145,.95); transform:rotate(-13deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
         body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
@@ -1338,7 +1338,7 @@
                 <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
                     <p class="price-number">€30</p>
-                    <p id="phaseLabel" class="text-[10px] uppercase tracking-[.14em] text-gray-300/80 font-semibold mt-1">PUBLIC RATE</p>
+                    <p id="phaseLabel" class="text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
             </div>
@@ -1360,7 +1360,7 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Join the Guest List</button>
-                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used to confirm your identity and grant access to the party.</p>
+                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used for the guest list.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
                 <p id="statusText" class="hidden"></p>
@@ -6780,8 +6780,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
-        submit:"Join the Guest List", privacy:"Your name is only used to confirm your identity and grant access to the party.",
-        invitationPersonal:"This is your personal VIP invitation from {name}.\nEnter your name to download your QR Code ticket.", invitationCodeAccepted:"Your InterNations discount code is valid.\nEnter your name to download your QR Code ticket.",
+        submit:"Join the Guest List", privacy:"Your name is only used for the guest list.",
+        invitationPersonal:"Enter your name to download your QR Code ticket.", invitationCodeAccepted:"Enter your name to download your QR Code ticket.",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
         download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
