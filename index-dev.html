@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.014">
+    <meta name="app-build-version" content="2026.12.21.015">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -796,6 +796,14 @@
         @media(max-width:700px) { #referralManagementPanel #vipReferrerRows,#referralManagementPanel #referralCodeRows { grid-template-columns:1fr; } }
         @media(max-width:480px) { #referralEditorDialog .referral-dialog-body,#referralEditorDialog .referral-dialog-advanced-grid { grid-template-columns:1fr; } }
 
+
+        .nye-countdown { display:flex; justify-content:center; gap:clamp(.45rem,2vw,1rem); margin:1.35rem auto .35rem; max-width:540px; }
+        .nye-countdown-unit { flex:1; min-width:0; padding:.7rem .35rem .6rem; border:1px solid rgba(212,175,55,.28); border-radius:12px; background:linear-gradient(145deg,rgba(212,175,55,.1),rgba(12,12,14,.62)); }
+        .nye-countdown-value { display:block; color:#f5e6b5; font-family:Georgia,serif; font-size:clamp(1.55rem,5vw,2.65rem); line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:.035em; }
+        .nye-countdown-label { display:block; margin-top:.4rem; color:#c7b98f; font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+        .nye-countdown-caption { color:#d7c58e; font-size:10px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+        @media(prefers-reduced-motion:no-preference) { .nye-countdown-value { transition:opacity .2s ease; } }
+
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -1006,6 +1014,15 @@
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
             <p class="hero-time text-sm mt-2">Doors open for drinks at 20:00 <span class="text-gold">·</span> Party starts at 21:00 <span class="text-gold">·</span> Until 03:00</p>
             <p class="hero-venue text-xs sm:text-sm mt-2">Steigenberger Hotel München</p>
+            <div class="mt-5" aria-label="Countdown to midnight on New Year's Eve">
+                <p class="nye-countdown-caption">THE COUNTDOWN TO 2027</p>
+                <div class="nye-countdown" id="nyeCountdown" role="timer" aria-live="off">
+                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeDays">--</span><span class="nye-countdown-label">Days</span></div>
+                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeHours">--</span><span class="nye-countdown-label">Hours</span></div>
+                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeMinutes">--</span><span class="nye-countdown-label">Minutes</span></div>
+                    <div class="nye-countdown-unit"><span class="nye-countdown-value" id="nyeSeconds">--</span><span class="nye-countdown-label">Seconds</span></div>
+                </div>
+            </div>
             <p class="text-xs sm:text-sm text-gray-300 mt-1"><a href="https://www.google.com/maps/search/?api=1&amp;query=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" aria-label="Open Steigenberger Hotel München address in Google Maps">Berliner Straße 85, 80805 München <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1" aria-hidden="true"></i></a></p>
             <div class="flex items-center justify-center mt-6">
                 <a id="heroRsvpLink" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-down-long"></i></a>
@@ -6494,7 +6511,36 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '<script>
+(function initNyeCountdown() {
+    const target = new Date('2027-01-01T00:00:00+01:00').getTime();
+    const nodes = {
+        days: document.getElementById('nyeDays'),
+        hours: document.getElementById('nyeHours'),
+        minutes: document.getElementById('nyeMinutes'),
+        seconds: document.getElementById('nyeSeconds'),
+        root: document.getElementById('nyeCountdown')
+    };
+    if (!nodes.root || nodes.root.dataset.initialized === 'true') return;
+    nodes.root.dataset.initialized = 'true';
+    const pad = value => String(value).padStart(2, '0');
+    function update() {
+        const remaining = Math.max(0, target - Date.now());
+        const totalSeconds = Math.floor(remaining / 1000);
+        nodes.days.textContent = String(Math.floor(totalSeconds / 86400));
+        nodes.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+        nodes.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        nodes.seconds.textContent = pad(totalSeconds % 60);
+        if (remaining <= 0) {
+            nodes.root.parentElement.querySelector('.nye-countdown-caption').textContent = 'WELCOME TO 2027';
+            window.clearInterval(timer);
+        }
+    }
+    update();
+    const timer = window.setInterval(update, 1000);
+})();
+</script>
+</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
