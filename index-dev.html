@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.031">
+    <meta name="app-build-version" content="2026.12.21.032">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -117,7 +117,9 @@
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-option-muted { opacity:.48; filter:grayscale(.85); }
-        .price-struck { text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:rgba(255,255,255,.9); }
+        .price-struck { position:relative; display:inline-block; text-decoration:none !important; }
+        .price-struck::after, .price-struck::before { content:""; position:absolute; left:-9%; width:118%; height:3px; top:50%; background:linear-gradient(90deg,rgba(255,255,255,.82),#fff,rgba(255,255,255,.82)); border-radius:3px; transform:rotate(-24deg); box-shadow:0 0 5px rgba(255,255,255,.45); pointer-events:none; }
+        .price-struck::before { top:43%; height:2px; opacity:.72; }
         .price-divider { border-color:rgba(255,255,255,.16); }
         .party-callout { background:linear-gradient(100deg,rgba(0,175,220,.13),rgba(196,0,112,.14)); border:1px solid rgba(180,150,255,.3); }
 
@@ -1355,9 +1357,9 @@
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
                 <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col items-center justify-center px-2 sm:px-4">
-                    <p id="vipPriceLabel" class="price-tier-label">PHASE 1 VIP INVITATION</p>
+                    <p id="vipPriceLabel" class="price-tier-label">PHASE 1 · EARLY BIRD VIP INVITATION</p>
                     <p class="price-number">€25</p>
-                    
+                    <p class="price-explainer">Pay cash at the entrance</p>
                 </div>
                 <div id="walkInPrice" class="min-w-0 w-full mx-auto flex flex-col items-center justify-center gap-1 px-2 sm:px-4">
                     <p id="walkInPriceLabel" class="price-tier-label">PHASE 1 - EARLY BIRD</p>
@@ -1365,7 +1367,6 @@
                     <p class="price-explainer">FULL PRICE</p>
                 </div>
             </div>
-            <p class="price-payment-note">Both rates: Pay cash at the entrance.</p>
         </section>
 
         <!-- Public RSVP form; referral links prefill the inviter and leave only the guest name to enter. -->
@@ -3817,8 +3818,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 walkInPrice.querySelector('.price-number')?.classList.add('price-struck');
                 document.getElementById('guestInviterField')?.remove();
                 invitationDisplay.textContent = referralInviter
-                    ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
-                    : 'Your ' + invitationCodeLabel + ' code is valid.';
+                    ? 'This is your personal VIP invitation from ' + referralInviter + '. Enter your name above to generate and download your PDF ticket.'
+                    : 'Your InterNations discount code is valid. Enter your name above to generate and download your PDF ticket.';
                 invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
                 invitationDisplay.classList.remove('hidden');
             } else {
