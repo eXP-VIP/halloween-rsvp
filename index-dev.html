@@ -5740,6 +5740,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 { label: '€' + Number(data.fullPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Full', value: Number(data.fullPriceAtRegistration ?? currentPrice), key: 'full' },
                                 { label: '€' + Number(data.discountedPriceAtRegistration ?? currentPrice).toFixed(2) + ' · Discount', value: Number(data.discountedPriceAtRegistration ?? currentPrice), key: 'discounted' }
                             ];
+                            if (!priceOptions.some(option => Number(option.value) === currentPrice)) priceOptions.unshift({ label: '€' + currentPrice.toFixed(2) + ' · Current', value: currentPrice, key: 'current' });
                             const uniquePrices = priceOptions.filter((option, index, list) => Number.isFinite(option.value) && list.findIndex(item => item.value === option.value) === index);
                             uniquePrices.forEach(option => { const el=document.createElement('option'); el.value=String(option.value); el.textContent=option.label; priceSelect.appendChild(el); });
                             const compOption=document.createElement('option'); compOption.value='complimentary'; compOption.textContent='Complimentary · €0'; priceSelect.appendChild(compOption);
