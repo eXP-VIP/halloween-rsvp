@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.036">
+    <meta name="app-build-version" content="2026.12.21.037">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -6906,7 +6906,56 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body:not(.staff-mode) .venue-shot, body:not(.staff-mode) .venue-shot.concept { height:82px !important; }
         }
 `
-                + '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                + '
+        /* Keep the post-registration follow-up compact without removing its useful links. */
+        body:not(.staff-mode) #postRegistrationActions {
+            padding: .85rem 1rem !important;
+            margin-top: .65rem !important;
+            margin-bottom: .15rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationWhatsApp > p:first-child {
+            margin-bottom: .2rem !important;
+            font-size: .58rem !important;
+        }
+        body:not(.staff-mode) #futurePartyHeading {
+            margin-bottom: .25rem !important;
+            font-size: .9rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationWhatsApp > p:not(:first-child) {
+            font-size: .72rem !important;
+            line-height: 1.4 !important;
+        }
+        body:not(.staff-mode) #postRegistrationWhatsApp > div {
+            margin-top: .6rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationWhatsApp .whatsapp-contact-btn {
+            padding: .55rem 1rem !important;
+            font-size: .68rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationActions > div + div {
+            margin-top: .7rem !important;
+            padding-top: .65rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationActions > div + div > p:first-child {
+            font-size: .72rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationActions .grid {
+            margin-top: .5rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationActions .calendar-option-btn {
+            padding-top: .55rem !important;
+            padding-bottom: .55rem !important;
+            font-size: .68rem !important;
+        }
+        body:not(.staff-mode) #postRegistrationActions > div + div > p:last-child {
+            margin-top: .35rem !important;
+            font-size: .62rem !important;
+        }
+        body:not(.staff-mode) #registerAnotherBtn {
+            margin-top: .1rem !important;
+            padding: .25rem .4rem !important;
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
