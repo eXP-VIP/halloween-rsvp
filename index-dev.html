@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.104">
+    <meta name="app-build-version" content="2026.12.21.105">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5608,7 +5608,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         'invitedBy',
                         String(data.invitedBy || data.referralText || ''),
                         'Invited by / Referrer',
-                        'inline-flex items-center rounded-full border border-amber-300/70 bg-amber-950/60 px-2 py-1 text-[9px] font-semibold tracking-wider text-amber-100'
+                        'inline-flex items-center rounded-full border border-fuchsia-300/60 bg-fuchsia-950/50 px-2 py-1 text-[9px] font-semibold tracking-wider text-fuchsia-100'
                     );
                     titleLine.appendChild(inviter);
                     if (data.isComplimentary === true) {
@@ -5737,16 +5737,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         checkInButton.addEventListener('click', () => toggleCheckIn(doc.id, checkedIn));
                         actions.appendChild(checkInButton);
                     };
-                    const appendEditAction = () => {
-                        if (currentStaffRole !== 'admin') return;
-                        const editButton = document.createElement('button');
-                        editButton.type = 'button';
-                        editButton.className = 'shrink-0 rounded border border-sky-400/40 bg-sky-950/40 px-3 py-2 text-xs text-sky-100 hover:bg-sky-900/60 transition-colors';
-                        editButton.textContent = 'EDIT';
-                        editButton.setAttribute('aria-label', 'Edit guest ' + sanitizeGuestDisplayName(data.name));
-                        editButton.addEventListener('click', () => editGuestRecord(doc.id));
-                        actions.appendChild(editButton);
-                    };
                     const appendDeleteAction = () => {
                         const deleteButton = document.createElement('button');
                         deleteButton.type = 'button';
@@ -5764,7 +5754,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             const priceDisplay = document.createElement('button');
                             priceDisplay.type = 'button';
                             priceDisplay.className = 'shrink-0 bg-transparent border-0 px-1 py-1 text-xs text-amber-100 hover:text-white rounded-sm hover:bg-white/5';
-                            priceDisplay.textContent = data.isComplimentary === true ? 'Complimentary · €0' : '€' + currentPrice.toFixed(2);
+                            priceDisplay.textContent = '€' + currentPrice.toFixed(2);
                             priceDisplay.title = isPaid && data.isComplimentary !== true ? 'Reverse payment before changing the ticket price.' : 'Click to change ticket price';
                             if (!(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', () => {
                                 const priceSelect = document.createElement('select');
@@ -5827,7 +5817,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 !welcomeDrinkEarned && !chipAlreadyIssued;
                             // Once the base admission is complete, show only the optional upgrade's
                             // actual price, not the already-paid base admission total.
-                            if (!paidBaseWithOptionalUpgrade) {
+                            if (!paidBaseWithOptionalUpgrade && !(currentStaffRole === 'admin' && isPaymentCard)) {
                                 const amount = document.createElement('span');
                                 amount.className = 'text-sm font-semibold text-white tabular-nums whitespace-nowrap';
                                 const paidAmount = data.amountPaid != null ? Number(data.amountPaid) : charge.total;
@@ -5898,7 +5888,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         if (guestMeta.textContent) details.appendChild(guestMeta);
                         // The separate Check In control belongs only to the two-step workflow.
                         if (twoStepCheckInEnabled && !singleTeamCombinedMode && mode === 'hotel') appendCheckInAction();
-                        if (currentStaffRole === 'admin') { appendEditAction(); appendDeleteAction(); }
+                        if (currentStaffRole === 'admin') appendDeleteAction();
                     }
 
                     card.append(details, actions);
