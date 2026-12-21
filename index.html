@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.21.018">
+    <meta name="app-build-version" content="2026.12.21.019">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -2316,8 +2316,8 @@
                 if (button) button.disabled = false;
             }
         }
-        async function editDevSessionGuest(id) {
-            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin' || !db) return;
+        async function editGuestRecord(id) {
+            if (currentStaffRole !== 'admin' || !db) return;
             const doc = cachedGuestDocs.find(item => item.id === id);
             if (!doc) return;
             const data = doc.data() || {};
@@ -5440,7 +5440,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 /** Determine whether a guest has completed the payment/admission steps required by the active workflow. */
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
-                    if (data.isComplimentary === true) return true;
                     if (!Boolean(data.paid)) return false;
                     // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
                     // workflows remain independently testable, but must not block payment reversal/movement.
@@ -5679,16 +5678,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         checkInButton.addEventListener('click', () => toggleCheckIn(doc.id, checkedIn));
                         actions.appendChild(checkInButton);
                     };
+                    const appendEditAction = () => {
+                        if (currentStaffRole !== 'admin') return;
+                        const editButton = document.createElement('button');
+                        editButton.type = 'button';
+                        editButton.className = 'shrink-0 rounded border border-sky-400/40 bg-sky-950/40 px-3 py-2 text-xs text-sky-100 hover:bg-sky-900/60 transition-colors';
+                        editButton.textContent = 'EDIT';
+                        editButton.setAttribute('aria-label', 'Edit guest ' + sanitizeGuestDisplayName(data.name));
+                        editButton.addEventListener('click', () => editGuestRecord(doc.id));
+                        actions.appendChild(editButton);
+                    };
                     const appendDeleteAction = () => {
-                        if (IS_DEVELOPMENT_BUILD && currentStaffRole === 'admin') {
-                            const editButton = document.createElement('button');
-                            editButton.type = 'button';
-                            editButton.className = 'shrink-0 rounded border border-sky-400/40 bg-sky-950/40 px-3 py-2 text-xs text-sky-100 hover:bg-sky-900/60 transition-colors';
-                            editButton.textContent = 'EDIT';
-                            editButton.setAttribute('aria-label', 'Edit guest ' + sanitizeGuestDisplayName(data.name));
-                            editButton.addEventListener('click', () => editDevSessionGuest(doc.id));
-                            actions.appendChild(editButton);
-                        }
                         const deleteButton = document.createElement('button');
                         deleteButton.type = 'button';
                         deleteButton.className = 'shrink-0 rounded border border-red-500/40 bg-red-950/50 px-3 py-2 text-xs text-red-200 hover:bg-red-900/70 transition-colors';
@@ -5699,6 +5699,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     };
 
                     if (isPaymentCard) {
+                        if (currentStaffRole === 'admin') appendEditAction();
                         if (currentStaffRole === 'admin') {
                             const complimentaryButton = document.createElement('button');
                             complimentaryButton.type = 'button';
@@ -5754,22 +5755,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             }
 
                             // Do not offer a misleading MARK UNPAID control for a paid base admission.
-                            if (!paidBaseWithOptionalUpgrade) {
+                            if (!paidBaseWithOptionalUpgrade && data.isComplimentary !== true) {
                                 const paymentButton = document.createElement('button');
                                 paymentButton.type = 'button';
                                 paymentButton.className = 'guest-action-btn ' +
                                     (isPaid ? 'guest-action-btn--undo' : 'guest-action-btn--forward');
                                 const separatelyPaidUpgrade = isPaid &&
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
-                                paymentButton.textContent = data.isComplimentary === true
-                                    ? 'COMPLIMENTARY ✓'
-                                    : (separatelyPaidUpgrade ? 'UNPAY UPGRADE' : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID'));
-                                paymentButton.setAttribute('aria-pressed', String(isPaid || data.isComplimentary === true));
-                                if (data.isComplimentary === true) {
-                                    paymentButton.disabled = true;
-                                    paymentButton.title = 'This ticket has been issued at no charge. Use REVOKE COMPLIMENTARY to restore its original price.';
-                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                                } else if (isPaid && chipAlreadyIssued) {
+                                paymentButton.textContent = separatelyPaidUpgrade
+                                    ? 'UNPAY UPGRADE'
+                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓') : 'MARK PAID');
+                                paymentButton.setAttribute('aria-pressed', String(isPaid));
+                                if (isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
@@ -5820,7 +5817,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         if (guestMeta.textContent) details.appendChild(guestMeta);
                         // The separate Check In control belongs only to the two-step workflow.
                         if (twoStepCheckInEnabled && !singleTeamCombinedMode && mode === 'hotel') appendCheckInAction();
-                        if (currentStaffRole === 'admin') appendDeleteAction();
+                        if (currentStaffRole === 'admin') { appendEditAction(); appendDeleteAction(); }
                     }
 
                     card.append(details, actions);
