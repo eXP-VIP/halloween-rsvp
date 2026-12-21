@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.108">
+    <meta name="app-build-version" content="2026.12.21.109">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -64,7 +64,7 @@
                     rgba(8, 8, 10, 0.56) 0%,
                     rgba(8, 8, 10, 0.38) 36%,
                     rgba(8, 8, 10, 0.46) 100%),
-                url('https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=');
+                none;
             background-size: cover;
             background-position: center 35%;
             background-repeat: no-repeat;
@@ -98,7 +98,7 @@
             background-image:
                 linear-gradient(180deg, rgba(5, 5, 14, .58) 0%, rgba(7, 7, 17, .72) 48%, rgba(5, 5, 12, .88) 100%),
                 radial-gradient(ellipse at 50% 12%, rgba(116, 55, 190, .34), transparent 58%),
-                url('https://assets.hrewards.com/assets/jpg.xxlarge_022_SHR_muenchen_restaurant_Valentinum_Bar_5dead2a39b.jpg?optimize=');
+                none;
             background-size: cover; background-position: center 38%; background-repeat: no-repeat; background-attachment: fixed;
         }
         .glass-panel { background: rgba(8, 8, 17, .78); border-color: rgba(228, 193, 111, .32); box-shadow: 0 18px 55px rgba(0,0,0,.28); }
@@ -1372,10 +1372,10 @@
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and celebrate right through until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room">
-                    <img src="pics/1797467665115.jpg" alt="Young guests dancing and celebrating with the DJ at the hotel bar" loading="lazy" decoding="async">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
                 </figure>
                 <figure class="venue-shot lobby">
-                    <img src="pics/1797467683112.jpg" alt="Guests celebrating together with champagne in the hotel lounge" loading="lazy" decoding="async">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
                 </figure>
                 <figure class="venue-shot concept">
                     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85" alt="DJ performing to a crowd in a dramatic club setting" loading="lazy" decoding="async">
@@ -7227,13 +7227,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const chosen=config.gallery.filter(safe),paths=chosen.length?chosen:FALLBACK;if(!paths.length)return;el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
  function renderManager(){
   const preview=document.getElementById('eventImageBackgroundPreview'),name=document.getElementById('eventImageBackgroundName'),bg=document.getElementById('eventImageBackgroundChoices'),order=document.getElementById('eventImageGalleryOrder'),choices=document.getElementById('eventImageGalleryChoices'),count=document.getElementById('eventImageGalleryCount');if(!preview||!bg||!order||!choices)return;
-  const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("'+(selected?pathUrl(selected):DEFAULT_BG)+'")';name.textContent=selected||'Current hotel image (default)';
+  const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))'+(selected?',url("'+pathUrl(selected)+'")':'');name.textContent=selected||'No background selected';
   bg.innerHTML=library.map(p=>'<div class="event-image-card"><img src="'+pathUrl(p)+'" alt=""><div class="px-2 pt-2 text-[10px] break-all">'+p+'</div><div class="event-image-card-actions"><button data-bg="'+p+'" aria-pressed="'+(p===selected)+'">'+(p===selected?'Selected':'Use as background')+'</button></div></div>').join('')||'<p>No images found in pics/.</p>';
   config.gallery=config.gallery.filter(p=>library.includes(p));count.textContent=config.gallery.length+' selected';
   order.innerHTML=config.gallery.map((p,i)=>'<div class="event-image-order" draggable="true" data-order-path="'+p+'"><img src="'+pathUrl(p)+'" alt=""><span class="min-w-0 flex-1 text-[10px] break-all">'+p+'</span><div class="flex flex-col gap-1"><button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button><button data-remove="'+p+'">×</button></div></div>').join('')||'<p>No gallery images selected.</p>';
   choices.innerHTML=library.map(p=>'<div class="event-image-card"><img src="'+pathUrl(p)+'" alt=""><div class="px-2 pt-2 text-[10px] break-all">'+p+'</div><div class="event-image-card-actions"><button data-toggle="'+p+'" aria-pressed="'+config.gallery.includes(p)+'">'+(config.gallery.includes(p)?'Added to gallery':'Add to gallery')+'</button></div></div>').join('')||'<p>No images found in pics/.</p>';
  }
- async function loadLibrary(){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Scanning pics/ and subdirectories…';try{await scan();if(status)status.textContent=library.length+' images found.';}catch(e){console.warn(e);libraryReady=false;library=FALLBACK.slice();if(status)status.textContent='GitHub inventory unavailable; showing known images only. Saving is disabled until the library can be scanned.';}renderManager();renderPublic();}
+ async function loadLibrary(){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Scanning pics/ and subdirectories…';try{await scan();if(status)status.textContent=library.length+' images found.';}catch(e){console.warn(e);libraryReady=false;library=[];if(status)status.textContent='GitHub inventory unavailable. Saving is disabled until the library can be scanned.';}renderManager();renderPublic();}
  window.loadDevEventImageManager=async()=>{if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin')return;try{await Promise.all([loadLibrary(),readConfig()]);renderManager();}catch(e){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Could not load saved image settings.';console.error(e);}};
  document.addEventListener('click',e=>{const bg=e.target.closest('[data-bg]');if(bg){config.background=bg.dataset.bg;renderManager();return;}const add=e.target.closest('[data-toggle]');if(add){const p=add.dataset.toggle;config.gallery=config.gallery.includes(p)?config.gallery.filter(x=>x!==p):config.gallery.concat(p);renderManager();return;}const rm=e.target.closest('[data-remove]');if(rm){config.gallery=config.gallery.filter(x=>x!==rm.dataset.remove);renderManager();return;}const up=e.target.closest('[data-up]'),down=e.target.closest('[data-down]');if(up||down){const i=Number((up||down).dataset[up?'up':'down']),j=i+(up?-1:1);if(j>=0&&j<config.gallery.length){const a=config.gallery.slice();[a[i],a[j]]=[a[j],a[i]];config.gallery=a;renderManager();}}});
  document.addEventListener('dragstart',e=>{const row=e.target.closest('.event-image-order[data-order-path]');if(!row)return;dragged=row.dataset.orderPath;row.classList.add('dragging');e.dataTransfer.setData('text/plain',dragged);});
@@ -7242,7 +7242,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  document.addEventListener('drop',e=>{const row=e.target.closest('.event-image-order[data-order-path]');if(!row||!dragged)return;e.preventDefault();const a=config.gallery.slice(),from=a.indexOf(dragged),to=a.indexOf(row.dataset.orderPath);if(from>=0&&to>=0&&from!==to){a.splice(to,0,a.splice(from,1)[0]);config.gallery=a;}dragged='';renderManager();});
  document.getElementById('eventImagesSaveBtn')?.addEventListener('click',async()=>{const status=document.getElementById('eventImagesSaveStatus'),button=document.getElementById('eventImagesSaveBtn');if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin'||!db||!currentAuthUser){if(status)status.textContent='Admin sign-in is required.';return;}if(!libraryReady){if(status)status.textContent='Cannot save until GitHub image inventory is available. Reload the library and retry.';return;}button.disabled=true;if(status)status.textContent='Saving DEV image settings…';try{const value={background:safe(config.background)?config.background:'',gallery:config.gallery.filter(p=>library.includes(p)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentAuthUser.uid};await db.collection('event_settings').doc('public_page').set({[FIELD]:value},{merge:true});config={background:value.background,gallery:value.gallery};applyBackground();renderPublic();if(status)status.textContent='Saved. The DEV public page now uses these images.';}catch(e){if(status)status.textContent='Save failed: '+(e.message||'check Firestore permissions');console.error(e);}finally{button.disabled=false;}});
  document.getElementById('eventImagesReloadBtn')?.addEventListener('click',async()=>{try{await readConfig();await loadLibrary();renderManager();}catch(e){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Could not reload settings.';}});
- async function init(){if(!IS_DEVELOPMENT_BUILD)return;try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Using default DEV images:',e);renderPublic();}}init();
+ async function init(){if(!IS_DEVELOPMENT_BUILD)return;try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load DEV image settings:',e);renderPublic();}}init();
 })();
 </script>
 <script>
