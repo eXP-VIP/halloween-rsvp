@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.046">
+    <meta name="app-build-version" content="2026.12.21.047">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -106,7 +106,7 @@
         .gold-border-glow { border-color: rgba(228,193,111,.62); box-shadow: 0 0 36px rgba(129,74,190,.2); }
         .gold-btn, .calendar-option-btn { background: linear-gradient(110deg,#f7dfa0 0%,#d7ad52 58%,#b78ad9 100%); box-shadow: 0 8px 26px rgba(130,77,183,.18); }
         .hero-copy::before { background: radial-gradient(ellipse at center,rgba(5,5,12,.82) 0%,rgba(5,5,12,.56) 58%,rgba(5,5,12,.08) 100%); }
-        .hero-title { font-size: clamp(2.55rem,8vw,5.25rem); letter-spacing: .045em; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,.98),0 0 34px rgba(121,71,186,.42); }
+        .hero-title { font-size: clamp(2.4rem,7.2vw,4.7rem); letter-spacing: .045em; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,.98),0 0 34px rgba(121,71,186,.42); }
         .hero-kicker, .hero-host { color: #f5dba0 !important; }
         .venue-shot { border-color: rgba(228,193,111,.4); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
 
@@ -791,12 +791,32 @@
         body:not(.staff-mode) #rsvpForm > p { margin-top:0 !important; }
         @media (max-width:640px) {
             body:not(.staff-mode) main { padding-left:.65rem !important; padding-right:.65rem !important; }
-            body:not(.staff-mode) .hero-title { font-size:clamp(1.9rem,8vw,2.7rem) !important; }
+            body:not(.staff-mode) .hero-title { font-size:clamp(1.8rem,7.4vw,2.5rem) !important; }
             body:not(.staff-mode) .venue-shot,
             body:not(.staff-mode) .venue-shot.concept { height:92px !important; }
             body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
             body:not(.staff-mode) .benefit-card { min-height:3.1rem !important; }
             body:not(.staff-mode) #rsvpForm { grid-template-columns:minmax(0,1fr) !important; }
+        }
+
+
+        /* DEV 047: compact countdown and RSVP panel aligned with the event-benefits panel. */
+        .hero-countdown { display:flex; justify-content:center; align-items:center; gap:.45rem; margin:.55rem auto 0; }
+        .hero-countdown-unit { min-width:2.9rem; padding:.28rem .38rem; border:1px solid rgba(228,193,111,.3); border-radius:.45rem; background:rgba(5,7,18,.62); }
+        .hero-countdown-value { display:block; color:#ffe6a1; font:700 .95rem/1.05 'Montserrat',sans-serif; font-variant-numeric:tabular-nums; }
+        .hero-countdown-label { display:block; margin-top:.12rem; color:#d5c7a6; font-size:.48rem; letter-spacing:.1em; text-transform:uppercase; }
+        body:not(.staff-mode) #rsvp-section { padding:1rem !important; margin-bottom:1rem !important; border-radius:1rem !important; }
+        body:not(.staff-mode) #rsvpIntro { margin-bottom:.45rem !important; }
+        body:not(.staff-mode) #rsvpIntro h2 { font-size:1rem !important; line-height:1.2 !important; margin:0 !important; }
+        body:not(.staff-mode) #rsvpForm { gap:.55rem !important; }
+        body:not(.staff-mode) #rsvpForm > button { min-height:42px !important; height:42px !important; padding:.62rem 1.15rem !important; font-size:.72rem !important; margin-top:0 !important; }
+        body:not(.staff-mode) #rsvpForm > p { font-size:.68rem !important; line-height:1.35 !important; }
+        body:not(.staff-mode) #referralInviterDisplay { padding:.45rem .7rem !important; margin-bottom:.1rem !important; }
+        @media (max-width:640px) {
+            .hero-countdown { gap:.3rem; }
+            .hero-countdown-unit { min-width:2.55rem; padding:.25rem .3rem; }
+            .hero-countdown-value { font-size:.85rem; }
+            body:not(.staff-mode) #rsvp-section { padding:.85rem !important; }
         }
 
         /* DEV 046: focused ticket confirmation screen and compact discount display. */
@@ -1044,6 +1064,37 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
+            <div class="hero-countdown" id="newYearCountdown" role="timer" aria-label="Countdown to 2027">
+                <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
+                <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
+                <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownMinutes">--</span><span class="hero-countdown-label">Minutes</span></div>
+                <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownSeconds">--</span><span class="hero-countdown-label">Seconds</span></div>
+            </div>
+            <script>
+                (function () {
+                    const target = new Date('2027-01-01T00:00:00+01:00').getTime();
+                    const fields = {
+                        days: document.getElementById('countdownDays'),
+                        hours: document.getElementById('countdownHours'),
+                        minutes: document.getElementById('countdownMinutes'),
+                        seconds: document.getElementById('countdownSeconds')
+                    };
+                    function updateCountdown() {
+                        const remaining = Math.max(0, target - Date.now());
+                        const values = {
+                            days: Math.floor(remaining / 86400000),
+                            hours: Math.floor((remaining % 86400000) / 3600000),
+                            minutes: Math.floor((remaining % 3600000) / 60000),
+                            seconds: Math.floor((remaining % 60000) / 1000)
+                        };
+                        Object.keys(fields).forEach(key => {
+                            if (fields[key]) fields[key].textContent = String(values[key]).padStart(2, '0');
+                        });
+                    }
+                    updateCountdown();
+                    window.setInterval(updateCountdown, 1000);
+                })();
+            </script>
             <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
@@ -1139,7 +1190,7 @@
         <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
                 <div id="vipPriceOffer" class="hidden min-w-0 flex flex-col justify-center px-1 sm:px-4">
-                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 VIP CODE</p>
+                    <p id="vipPriceLabel" class="text-xs uppercase tracking-[.14em] text-amber-200 font-bold mb-2">PHASE 1 · VIP EARLY BIRD</p>
                     <p class="price-number">€25</p>
                     <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
                 </div>
@@ -3480,7 +3531,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Join the VIP List';
-                document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP INVITATION' : 'VIP CODE';
+                document.getElementById('vipPriceLabel').textContent = 'PHASE 1 · VIP EARLY BIRD';
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
@@ -6584,7 +6635,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
-        vipLabel:"PHASE 1 VIP CODE", phaseLabel:"PHASE 1 · EARLY BIRD",
+        vipLabel:"PHASE 1 · VIP EARLY BIRD", phaseLabel:"PHASE 1 · EARLY BIRD",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
