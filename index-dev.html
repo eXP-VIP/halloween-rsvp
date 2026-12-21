@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.105">
+    <meta name="app-build-version" content="2026.12.21.106">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5330,7 +5330,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     // the imported membership list must never count as a friend referral.
                     if (getGuestTier(person.data) !== 'friends') return;
                     const name = String(person.inviter || '').trim(), key = normalizeGuestName(name);
-                    if (!key) return;
+                    // A guest cannot refer themselves. Compare normalized names so case and spacing
+                    // differences (for example "Tanya" vs "TANYA") do not create a false referral.
+                    if (!key || key === personKey) return;
                     if(!referralTrackingByInviter.has(key))referralTrackingByInviter.set(key,{name,guestIds:new Set(),checkedInGuestIds:new Set(),qualifiedGuestIds:new Set(),referredPeople:[]});
                     const tr = referralTrackingByInviter.get(key);
                     tr.guestIds.add(personKey);
