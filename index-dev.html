@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.106">
+    <meta name="app-build-version" content="2026.12.21.107">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4296,8 +4296,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     : hasDiscount ? livePricing.ticketPricing.discountedPrice : livePricing.ticketPricing.fullPrice;
                 guest.officialInterNationsEvent = livePricing.officialInterNationsEvent;
                 guest.guestType = livePricing.officialInterNationsEvent ? 'friend' : 'rsvp';
-                guest.registrationPrice = registrationPrice;
-                guest.amountDue = registrationPrice;
+                const isSelfReferral = Boolean(normalizeGuestName(guest.invitedBy)) &&
+                    normalizeGuestName(guest.invitedBy) === normalizeGuestName(guest.name);
+                guest.isComplimentary = isSelfReferral;
+                guest.registrationPrice = isSelfReferral ? 0 : registrationPrice;
+                guest.amountDue = isSelfReferral ? 0 : registrationPrice;
+                if (isSelfReferral) {
+                    guest.complimentaryOriginalRegistrationPrice = registrationPrice;
+                    guest.complimentaryOriginalAmountDue = registrationPrice;
+                    guest.complimentaryAt = firebase.firestore.FieldValue.serverTimestamp();
+                    guest.complimentaryBy = 'self_referral';
+                    guest.priceType = 'complimentary';
+                }
                 guest.fullPriceAtRegistration = livePricing.ticketPricing.fullPrice;
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
                 guest.pricePhase = livePricing.ticketPricing.phaseName;
@@ -5330,9 +5340,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     // the imported membership list must never count as a friend referral.
                     if (getGuestTier(person.data) !== 'friends') return;
                     const name = String(person.inviter || '').trim(), key = normalizeGuestName(name);
-                    // A guest cannot refer themselves. Compare normalized names so case and spacing
-                    // differences (for example "Tanya" vs "TANYA") do not create a false referral.
-                    if (!key || key === personKey) return;
+                    // Self-referrals are valid referrals; their admission is complimentary (€0).
+                    if (!key) return;
                     if(!referralTrackingByInviter.has(key))referralTrackingByInviter.set(key,{name,guestIds:new Set(),checkedInGuestIds:new Set(),qualifiedGuestIds:new Set(),referredPeople:[]});
                     const tr = referralTrackingByInviter.get(key);
                     tr.guestIds.add(personKey);
@@ -5753,12 +5762,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         // Name and referrer are editable inline for administrators.
                         if (currentStaffRole === 'admin') {
                             const currentPrice = Number(data.registrationPrice ?? data.amountDue ?? 0);
+                            const isSelfReferral = Boolean(normalizeGuestName(data.invitedBy)) &&
+                                normalizeGuestName(data.invitedBy) === normalizeGuestName(data.name);
                             const priceDisplay = document.createElement('button');
                             priceDisplay.type = 'button';
                             priceDisplay.className = 'shrink-0 bg-transparent border-0 px-1 py-1 text-xs text-amber-100 hover:text-white rounded-sm hover:bg-white/5';
                             priceDisplay.textContent = '€' + currentPrice.toFixed(2);
-                            priceDisplay.title = isPaid && data.isComplimentary !== true ? 'Reverse payment before changing the ticket price.' : 'Click to change ticket price';
-                            if (!(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', () => {
+                            priceDisplay.title = isSelfReferral
+                                ? 'Self-referrals are always complimentary (€0).'
+                                : isPaid && data.isComplimentary !== true ? 'Reverse payment before changing the ticket price.' : 'Click to change ticket price';
+                            if (!isSelfReferral && !(isPaid && data.isComplimentary !== true)) priceDisplay.addEventListener('click', () => {
                                 const priceSelect = document.createElement('select');
                                 priceSelect.className = 'shrink-0 bg-slate-950 border-0 border-b border-amber-300 rounded-none px-1 py-1 text-xs text-amber-100 outline-none';
                                 priceSelect.setAttribute('aria-label', 'Guest ticket price');
