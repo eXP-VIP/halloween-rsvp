@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.068">
+    <meta name="app-build-version" content="2026.12.21.069">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -3736,11 +3736,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
                 walkInPrice.classList.add('price-option-muted');
                 document.getElementById('guestInviterField')?.remove();
-                invitationDisplay.textContent = referralInviter
-                    ? 'Your personal VIP invitation from ' + referralInviter + ' is confirmed.'
-                    : 'Your ' + invitationCodeLabel + ' code is valid.';
-                invitationDisplay.className = 'text-center text-sm sm:text-base text-amber-100 leading-relaxed mb-5';
-                invitationDisplay.classList.remove('hidden');
+                invitationDisplay.textContent = '';
+                invitationDisplay.classList.add('hidden');
             } else {
                 document.body.classList.remove('rsvp-no-manual-inviter');
                 vipOffer.classList.add('hidden');
@@ -6861,7 +6858,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Very limited availability · Advance request required",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the name you want in the guest list and ticket",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the name for the guest list",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Register and get your QR Code ticket", privacy:"Your name is only used for the guest list.",
         invitationPersonal:"", invitationCodeAccepted:"",
