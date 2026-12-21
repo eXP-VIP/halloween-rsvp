@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.047">
+    <meta name="app-build-version" content="2026.12.21.048">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -6486,7 +6486,49 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '
+        /* Build 048: harmonize the hero and event introduction with the compact RSVP panel. */
+        body:not(.staff-mode) main > .hero-copy {
+            margin-bottom: .7rem !important;
+            padding-top: .15rem !important;
+        }
+        body:not(.staff-mode) .hero-kicker {
+            font-size: .62rem !important;
+            letter-spacing: .2em !important;
+            margin-bottom: .25rem !important;
+        }
+        body:not(.staff-mode) .hero-title {
+            font-size: clamp(1.85rem, 4.5vw, 3.35rem) !important;
+            line-height: 1.03 !important;
+            margin-bottom: .2rem !important;
+        }
+        body:not(.staff-mode) .hero-meta,
+        body:not(.staff-mode) .hero-time,
+        body:not(.staff-mode) .hero-venue {
+            font-size: .78rem !important;
+        }
+        body:not(.staff-mode) .hero-meta { margin-top: .25rem !important; }
+        body:not(.staff-mode) #heroRsvpLink { padding: .52rem 1rem !important; }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel {
+            padding: 1rem !important;
+            margin-bottom: 1rem !important;
+            border-radius: 1rem !important;
+        }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child {
+            font-size: .62rem !important;
+            margin-bottom: .35rem !important;
+        }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 {
+            font-size: clamp(.95rem, 2.2vw, 1.15rem) !important;
+            line-height: 1.2 !important;
+            margin-bottom: .4rem !important;
+        }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) {
+            font-size: .8rem !important;
+            line-height: 1.5 !important;
+            margin-bottom: .75rem !important;
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -6640,7 +6682,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Join the Guest List", privacy:"Your name is only used to confirm your identity and grant access to the party.",
-        invitationPersonal:"This is your personal VIP invitation from {name}. Enter your name above to generate and download your PDF ticket.", invitationCodeAccepted:"Your InterNations discount code is valid. Enter your name above to generate and download your PDF ticket.",
+        invitationPersonal:"This is your personal VIP invitation from {name}.\nEnter your name to download your QR Code ticket.", invitationCodeAccepted:"Your InterNations discount code is valid.\nEnter your name to download your QR Code ticket.",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
         download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
@@ -7066,6 +7108,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
           const value = referralInviter
             ? template.replace("{name}", referralInviter)
             : template.replace("{code}", invitationCodeLabel || requestedInvitationCode || "");
+          referralMessage.style.whiteSpace = "pre-line";
           if (referralMessage.textContent !== value) {
             referralMessage.textContent = value;
           }
