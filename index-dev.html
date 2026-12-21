@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.023">
+    <meta name="app-build-version" content="2026.12.21.024">
     <meta name="theme-color" content="#08080a">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
@@ -990,7 +990,10 @@
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
         const params = new URLSearchParams(window.location.search);
-        const cookieName = 'partybag_devwatch';
+        const pageTarget = document.querySelector('meta[name="app-build-target"]')?.content;
+        const isDev = pageTarget === 'dev';
+        const watchLabel = isDev ? 'DEV WATCH' : 'LIVE WATCH';
+        const cookieName = isDev ? 'partybag_devwatch_dev' : 'partybag_devwatch_live';
         const cookieEnabled = () => document.cookie.split(';').some(part => part.trim() === cookieName + '=1');
         const cleanUrl = () => {
             params.delete('devwatch');
@@ -1006,9 +1009,6 @@
             cleanUrl();
         }
 
-        const pageTarget = document.querySelector('meta[name="app-build-target"]')?.content;
-        const isDev = pageTarget === 'dev';
-        const watchLabel = isDev ? 'DEV WATCH' : 'LIVE WATCH';
         const expectedPath = isDev ? /\/index-dev\.html$/i : /\/(?:index\.html)?$/i;
         if ((pageTarget !== 'dev' && pageTarget !== 'live') || !expectedPath.test(window.location.pathname)) {
             console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
