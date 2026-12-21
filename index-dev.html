@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.059">
+    <meta name="app-build-version" content="2026.12.21.060">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -6776,7 +6776,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerKicker:"A LIMITED DINNER EXPERIENCE", dinnerTitle:"3-course New Year’s Eve menu",
         dinnerDesc:"A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.",
         dinnerLimit:"Very limited availability · Advance request required",
-        vipLabel:"VIP INVITATION", phaseLabel:"EARLY BIRD · STANDARD PUBLIC RATE",
+        vipLabel:"VIP INVITATION", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Name used at the entrance",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
@@ -6806,7 +6806,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerKicker:"EIN BESONDERES DINNER-ANGEBOT", dinnerTitle:"3-Gänge-Silvestermenü",
         dinnerDesc:"Ab 19:00 steht vor Partybeginn eine begrenzte Anzahl an Dinnerplätzen zur Verfügung. Reservierungen erfolgen persönlich und müssen direkt bei Ari per WhatsApp angefragt werden. Bitte schreibe eine private Nachricht, um Verfügbarkeit und Details zu erfahren.",
         dinnerLimit:"Sehr begrenzte Plätze · Reservierung erforderlich",
-        vipLabel:"VIP-EINLADUNG", phaseLabel:"EARLY BIRD · STANDARD PUBLIC RATE",
+        vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
         rsvpTitle:"Auf die Gästeliste", fullName:"Vor- und Nachname", namePlaceholder:"Name wie am Einlass",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
@@ -7221,7 +7221,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
       });
-      const phaseLabel = document.querySelector("#walkInPrice > p:first-child");
+      const phaseLabel = document.querySelector("#walkInPrice > p:nth-child(3)");
       if (phaseLabel && phaseLabel.textContent !== dict.phaseLabel) phaseLabel.textContent = dict.phaseLabel;
       const vipOffer = document.getElementById("vipPriceOffer");
       if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
