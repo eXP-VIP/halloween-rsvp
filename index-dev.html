@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.079">
+    <meta name="app-build-version" content="2026.12.21.080">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1806,17 +1806,17 @@
                     <div id="guestManagementPage" class="hidden">
                         <section id="devSessionGuestPanel" class="staff-panel" aria-labelledby="devSessionGuestHeading">
                             <div class="staff-panel__header">
-                                <h4 id="devSessionGuestHeading" class="staff-panel__title">DEV session guest manager</h4>
-                                <span class="staff-panel__meta">Temporary · browser session only</span>
+                                <h4 id="devSessionGuestHeading" class="staff-panel__title">DEV guest manager</h4>
+                                <span class="staff-panel__meta">Permanent guest records</span>
                             </div>
-                            <p class="text-xs text-gray-300 mb-3">Add test guests here. Edit, delete, check-in, payment and drink actions are simulated in this DEV page. No guest record is written to or deleted from Firestore. Changes reset on reload or sign-out.</p>
+                            <p class="text-xs text-gray-300 mb-3">Add, edit and remove permanent guest records. These changes are saved to the shared guest list and are visible in DEV and LIVE. Check-in, payment, drink-upgrade and chip actions remain temporary in DEV and reset when you leave or reload the session.</p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div><label class="form-label" for="devGuestName">Guest name *</label><input id="devGuestName" class="form-field" maxlength="100" placeholder="Test guest"></div>
                                 <div><label class="form-label" for="devGuestEmail">Email</label><input id="devGuestEmail" type="email" class="form-field" maxlength="160" placeholder="guest@example.com"></div>
                                 <div><label class="form-label" for="devGuestCountry">Country</label><input id="devGuestCountry" class="form-field" maxlength="80" placeholder="Germany"></div>
                             </div>
                             <div class="flex flex-wrap items-center gap-3 mt-3">
-                                <button type="button" id="devAddGuestButton" class="gold-btn px-4 py-2 rounded text-xs uppercase tracking-wider">Add test guest</button>
+                                <button type="button" id="devAddGuestButton" class="gold-btn px-4 py-2 rounded text-xs uppercase tracking-wider">Add guest</button>
                                 <p id="devGuestStatus" class="text-xs text-gray-300" role="status" aria-live="polite">No changes made.</p>
                             </div>
                         </section>
@@ -1997,7 +1997,29 @@
         const STAFF_ROLES = ['admin', 'hotel', 'internations'];
         // DEV reads independent workflow settings and is always locked to session-only operational testing.
         const IS_DEVELOPMENT_BUILD = document.querySelector('meta[name="app-build-target"]')?.content === 'dev';
-        const WORKFLOW_SETTINGS_DOC_ID = IS_DEVELOPMENT_BUILD ? 'workflow_dev' : 'workflow';
+        const WORKFLOW_SETTINGS_DOC_ID = 'workflow';
+        const DEV_EVENT_SETTINGS_STORAGE_KEY = 'partybag-dev-event-settings-v1';
+        function readDevEventSettings() {
+            if (!IS_DEVELOPMENT_BUILD) return {};
+            try {
+                const value = JSON.parse(sessionStorage.getItem(DEV_EVENT_SETTINGS_STORAGE_KEY) || '{}');
+                return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+            } catch (error) {
+                console.warn('Could not read DEV event settings from this browser session:', error);
+                return {};
+            }
+        }
+        function saveDevEventSettings() {
+            if (!IS_DEVELOPMENT_BUILD) return;
+            try {
+                sessionStorage.setItem(DEV_EVENT_SETTINGS_STORAGE_KEY, JSON.stringify({
+                    pricing: pricingSettings,
+                    twoStepCheckInEnabled
+                }));
+            } catch (error) {
+                console.warn('Could not save DEV event settings to this browser session:', error);
+            }
+        }
         let currentStaffRole = null;
         let activeStaffPage = 'overview';
         let currentAuthUser = null;
@@ -2152,7 +2174,9 @@
         let cachedEstimatedWelcomeDrinkKeys = new Set();
         let pricingUnsubscribe = null;
         let workflowSettingsUnsubscribe = null;
-        let twoStepCheckInEnabled = true;
+        let twoStepCheckInEnabled = IS_DEVELOPMENT_BUILD
+            ? readDevEventSettings().twoStepCheckInEnabled !== false
+            : true;
         // Fail safe: the real event workflow is inactive until an Admin explicitly activates it.
         const EVENT_CHECKIN_MODE_VERSION = '2026.10.18.10';
         let eventCheckInActive = false;
@@ -2160,53 +2184,74 @@
         let operationalStateBaselineVersion = null;
         // Test operational states live only in this page session's memory; reload/sign-out clears them.
         let sessionGuestOverrides = {};
-        // DEV-only guest CRUD simulation. These maps never write to Firestore and are cleared on sign-out/reload.
-        let devSessionAddedGuests = new Map();
-        let devSessionDeletedGuestIds = new Set();
-        let devSessionGuestSequence = 0;
+        // Guest identity records are persistent in both DEV and LIVE. Only operational status overrides are session-only.
         let singleTeamCombinedMode = false;
         let cachedUnaccountedReferrals = [];
         /** Test changes are memory-only and disappear on reload, sign-out or mode change. */
         function clearSessionGuestOverrides() {
             sessionGuestOverrides = {};
-            devSessionAddedGuests.clear();
-            devSessionDeletedGuestIds.clear();
-            devSessionGuestSequence = 0;
         }
-        /** Build the DEV guest list from the latest real snapshot plus ephemeral additions, edits and removals. */
+        /** Guest identities are always read from the shared persistent collection; only operational fields are overlaid in DEV. */
         function getDevSessionGuestDocs(realDocs) {
-            if (!IS_DEVELOPMENT_BUILD) return realDocs.map(makeEffectiveGuestDoc);
-            const visible = realDocs
-                .filter(doc => !devSessionDeletedGuestIds.has(doc.id))
-                .map(makeEffectiveGuestDoc);
-            devSessionAddedGuests.forEach((data, id) => {
-                visible.push({ id, ref: null, data: () => ({ ...data, ...(sessionGuestOverrides[id] || {}) }) });
-            });
-            return visible;
+            return realDocs.map(makeEffectiveGuestDoc);
         }
-        function addDevSessionGuest() {
-            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+        async function addDevSessionGuest() {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin' || !db) return;
             const name = sanitizeGuestDisplayName(document.getElementById('devGuestName')?.value || '');
             const email = String(document.getElementById('devGuestEmail')?.value || '').trim();
             const country = sanitizeGuestDisplayName(document.getElementById('devGuestCountry')?.value || '');
             if (!name) { setAdminStatus('devGuestStatus', 'Enter a guest name.', true); return; }
-            const id = 'dev-session-' + (++devSessionGuestSequence);
-            const now = new Date().toISOString();
-            devSessionAddedGuests.set(id, {
-                name, email, country, guestType: 'rsvp', guestCategory: 'standard',
-                registrationChannel: 'dev-test', createdAt: now, registeredAt: now,
-                checkedIn: false, checkedInAt: null, paid: false, paidAt: null, amountPaid: null,
-                welcomeDrinkChipIssued: false, welcomeDrinkChipIssuedAt: null,
-                welcomeDrinkUpgradeSelected: false, welcomeDrinkUpgradePrice: null,
-                invitedBy: '', referralText: '', amountDue: Number(pricingSettings.fullPrice || 0),
-                registrationPrice: Number(pricingSettings.fullPrice || 0), priceType: 'full'
-            });
-            ['devGuestName','devGuestEmail','devGuestCountry'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
-            setAdminStatus('devGuestStatus', name + ' added to this DEV session only.', false);
-            refreshGuestlistView();
+            const nameParts = name.split(/\s+/);
+            const fullPrice = Number(pricingSettings.ticketPricing?.fullPrice ?? 30);
+            const discountedPrice = Number(pricingSettings.ticketPricing?.discountedPrice ?? 25);
+            const guest = {
+                name,
+                firstName: nameParts.shift() || name,
+                lastName: nameParts.join(' '),
+                email,
+                country,
+                guestType: 'rsvp',
+                guestCategory: 'standard',
+                source: 'admin_manual',
+                registrationChannel: 'admin_manual',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
+                checkedIn: false,
+                checkedInAt: null,
+                paid: false,
+                paidAt: null,
+                amountPaid: null,
+                welcomeDrinkChipIssued: false,
+                welcomeDrinkChipIssuedAt: null,
+                welcomeDrinkUpgradeSelected: false,
+                welcomeDrinkUpgradePrice: null,
+                invitedBy: '',
+                referralText: '',
+                invitationCode: '',
+                officialInterNationsEvent: pricingSettings.officialInterNationsEvent === true,
+                registrationPrice: fullPrice,
+                amountDue: fullPrice,
+                fullPriceAtRegistration: fullPrice,
+                discountedPriceAtRegistration: discountedPrice,
+                pricePhase: pricingSettings.ticketPricing?.phaseName || 'DEV test',
+                priceType: 'full'
+            };
+            const button = document.getElementById('devAddGuestButton');
+            if (button) button.disabled = true;
+            try {
+                await db.collection('halloween_guests').add(guest);
+                ['devGuestName','devGuestEmail','devGuestCountry'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+                setAdminStatus('devGuestStatus', name + ' added to the permanent guest list.', false);
+                loadLiveGuestlist();
+            } catch (error) {
+                console.error('Persistent DEV guest creation failed:', error);
+                setAdminStatus('devGuestStatus', 'Could not add this guest. Check Firestore permissions and try again.', true);
+            } finally {
+                if (button) button.disabled = false;
+            }
         }
-        function editDevSessionGuest(id) {
-            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
+        async function editDevSessionGuest(id) {
+            if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin' || !db) return;
             const doc = cachedGuestDocs.find(item => item.id === id);
             if (!doc) return;
             const data = doc.data() || {};
@@ -2218,10 +2263,23 @@
             if (email === null) return;
             const country = window.prompt('Country:', data.country || '');
             if (country === null) return;
-            const changes = { name: cleanName, email: String(email).trim(), country: sanitizeGuestDisplayName(country) };
-            if (devSessionAddedGuests.has(id)) devSessionAddedGuests.set(id, { ...devSessionAddedGuests.get(id), ...changes });
-            else sessionGuestOverrides[id] = { ...(sessionGuestOverrides[id] || {}), ...changes };
-            refreshGuestlistView();
+            const nameParts = cleanName.split(/\s+/);
+            const changes = {
+                name: cleanName,
+                firstName: nameParts.shift() || cleanName,
+                lastName: nameParts.join(' '),
+                email: String(email).trim(),
+                country: sanitizeGuestDisplayName(country),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            try {
+                await db.collection('halloween_guests').doc(id).update(changes);
+                setAdminStatus('devGuestStatus', cleanName + ' updated in the permanent guest list.', false);
+                loadLiveGuestlist();
+            } catch (error) {
+                console.error('Persistent DEV guest edit failed:', error);
+                window.alert('Could not update this guest. Check Firestore permissions and try again.');
+            }
         }
         /** Return operational status for live mode, or a clean, non-persistent test baseline while inactive. */
         function getEffectiveGuestData(guestDoc) {
@@ -2403,7 +2461,9 @@
                 ]
             }
         };
-        let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
+        let pricingSettings = IS_DEVELOPMENT_BUILD
+            ? normalizePricingSettings(readDevEventSettings().pricing || DEFAULT_PRICING)
+            : JSON.parse(JSON.stringify(DEFAULT_PRICING));
 
         function normalizeReferralConfig(rawConfig) {
             const raw = rawConfig || {};
@@ -2729,6 +2789,11 @@
         function saveExtraDrinkModeOnly() {
             if (!db) return;
             const status = document.getElementById('pricingSaveStatus');
+            if (IS_DEVELOPMENT_BUILD) {
+                saveDevEventSettings();
+                if (status) status.textContent = 'DEV event settings saved for this browser session only.';
+                return;
+            }
             db.collection('event_settings').doc('pricing').set({
                 extraDrinkMode: pricingSettings.extraDrinkMode || '1',
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -2908,6 +2973,13 @@
                     }
                     if (Object.values(next.drinkRules).some(rule => !['included', 'upgrade', 'not_allowed'].includes(rule.mode))) {
                         if (status) status.textContent = 'Select a valid welcome-drink rule for each category.';
+                        continue;
+                    }
+                    if (IS_DEVELOPMENT_BUILD) {
+                        pricingSettings = normalizePricingSettings(next);
+                        saveDevEventSettings();
+                        updateExtraDrinkForecastDisplay();
+                        if (status) status.textContent = 'DEV event settings saved for this browser session only.';
                         continue;
                     }
                     if (status) status.textContent = 'Saving pricing settings…';
@@ -3782,8 +3854,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             try {
-                const snapshot = await db.collection('event_settings').doc('pricing').get();
-                const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                const settings = IS_DEVELOPMENT_BUILD
+                    ? normalizePricingSettings(pricingSettings)
+                    : await db.collection('event_settings').doc('pricing').get().then(snapshot =>
+                        normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
                 applyInvitationSettings(settings.referralConfig);
                 if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
@@ -4107,8 +4181,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             try {
-                const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
-                const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
+                const livePricing = IS_DEVELOPMENT_BUILD
+                    ? normalizePricingSettings(pricingSettings)
+                    : await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
+                        normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
                 const hasDiscount = Boolean(activeVipConfig?.discountEligible || activeCodeConfig?.discountEligible);
                 const referralOverride = activeVipConfig?.overrideEnabled ? activeVipConfig
                     : activeCodeConfig?.overrideEnabled ? activeCodeConfig : null;
@@ -4899,7 +4975,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
                 return;
             }
-            if (!workflowSettingsUnsubscribe) {
+            if (!workflowSettingsUnsubscribe && IS_DEVELOPMENT_BUILD) {
+                workflowSettingsUnsubscribe = () => {};
+                eventCheckInActive = false;
+                updateEventCheckInModeUI();
+                const workflowInput = document.getElementById('twoStepCheckInEnabled');
+                if (workflowInput) workflowInput.checked = twoStepCheckInEnabled;
+                applyWorkflowRoleVisibility();
+            } else if (!workflowSettingsUnsubscribe) {
                 workflowSettingsUnsubscribe = db.collection('event_settings').doc(WORKFLOW_SETTINGS_DOC_ID).onSnapshot((doc) => {
                     const value = doc.exists ? doc.data() || {} : {};
                     const previousWorkflowSetting = twoStepCheckInEnabled;
@@ -4930,7 +5013,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (status) status.textContent = 'Workflow setting could not be read. The default two-step workflow remains selected; event actions stay in safe test mode.';
                 });
             }
-            if (!pricingUnsubscribe) {
+            if (!pricingUnsubscribe && IS_DEVELOPMENT_BUILD) {
+                pricingUnsubscribe = () => {};
+                renderPricingForm();
+                updateExtraDrinkForecastDisplay();
+            } else if (!pricingUnsubscribe) {
                 pricingUnsubscribe = db.collection('event_settings').doc('pricing').onSnapshot((doc) => {
                     // Do not let an older/in-flight Firestore snapshot overwrite fields while
                     // the admin is saving pricing. savePricingSettings applies the committed
@@ -6007,17 +6094,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
                 return;
             }
-            if (!eventCheckInActive) {
-                if (!IS_DEVELOPMENT_BUILD || currentStaffRole !== 'admin') return;
-                const displayGuestName = sanitizeGuestDisplayName(guestName) || 'this guest';
-                if (!window.confirm('Remove ' + displayGuestName + ' from this DEV session? The real database record will remain untouched.')) return;
-                if (devSessionAddedGuests.has(id)) devSessionAddedGuests.delete(id);
-                else { devSessionDeletedGuestIds.add(id); delete sessionGuestOverrides[id]; }
-                bulkGuestSelectedIds.delete(id);
-                refreshGuestlistView();
-                setAdminStatus('bulkGuestDeleteStatus', displayGuestName + ' removed from this DEV session.', false);
-                return;
-            }
             const selected = cachedGuestDocs.find((doc) => doc.id === id);
             const selectedName = selected ? (selected.data() || {}).name : guestName;
             const key = normalizeGuestName(selectedName);
@@ -6106,19 +6182,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const targets = cachedGuestDocs.filter(doc => bulkGuestSelectedIds.has(doc.id));
             if (!eventCheckInActive && !IS_DEVELOPMENT_BUILD) {
                 setAdminStatus('bulkGuestDeleteStatus', 'Bulk deletion is unavailable while event check-in is inactive.', true);
-                return;
-            }
-            if (!eventCheckInActive && IS_DEVELOPMENT_BUILD) {
-                if (!targets.length) return;
-                if (!window.confirm('Remove ' + targets.length + ' selected record(s) from this DEV session only? Firestore records will remain untouched.')) return;
-                targets.forEach(doc => {
-                    if (devSessionAddedGuests.has(doc.id)) devSessionAddedGuests.delete(doc.id);
-                    else { devSessionDeletedGuestIds.add(doc.id); delete sessionGuestOverrides[doc.id]; }
-                    bulkGuestSelectedIds.delete(doc.id);
-                });
-                setAdminStatus('bulkGuestDeleteStatus', targets.length + ' record(s) removed from this DEV session. Database unchanged.', false);
-                refreshGuestlistView();
-                renderBulkGuestManager();
                 return;
             }
             if (!targets.length) return;
@@ -6833,6 +6896,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             const requested = workflowCheckbox.checked;
+            if (IS_DEVELOPMENT_BUILD) {
+                twoStepCheckInEnabled = requested;
+                saveDevEventSettings();
+                applyWorkflowRoleVisibility();
+                if (status) status.textContent = requested
+                    ? 'DEV workflow setting saved for this browser session only.'
+                    : 'DEV single-team workflow saved for this browser session only.';
+                return;
+            }
             workflowCheckbox.disabled = true;
             if (status) status.textContent = 'Saving workflow setting…';
             try {
