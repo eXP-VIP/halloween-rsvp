@@ -2699,10 +2699,11 @@
             const index = Number(card.dataset.referralIndex);
             if (!Number.isInteger(index)) return;
             try {
-                const current = collectReferralManagement();
-                const list = type === 'vip' ? current.vipReferrers : current.codes;
+                const list = type === 'vip'
+                    ? pricingSettings.referralConfig.vipReferrers
+                    : pricingSettings.referralConfig.codes;
+                if (!Array.isArray(list) || index < 0 || index >= list.length) return;
                 list.splice(index, 1);
-                pricingSettings.referralConfig = current;
                 renderReferralManagement();
                 void savePricingSettings();
             } catch (error) {
