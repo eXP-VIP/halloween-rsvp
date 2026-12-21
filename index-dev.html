@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.048">
+    <meta name="app-build-version" content="2026.12.21.049">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -852,6 +852,20 @@
             body:not(.staff-mode) #priceOptions .price-number { font-size:1.7rem !important; }
             body.confirmation-mode main { min-height:65vh; }
         }
+
+        /* DEV 049: compact hero and event introduction without affecting script output. */
+        body:not(.staff-mode) main > .hero-copy { margin-bottom:.7rem !important; padding-top:.15rem !important; }
+        body:not(.staff-mode) .hero-kicker { font-size:.62rem !important; letter-spacing:.2em !important; margin-bottom:.25rem !important; }
+        body:not(.staff-mode) .hero-title { font-size:clamp(1.85rem,4.5vw,3.35rem) !important; line-height:1.03 !important; margin-bottom:.2rem !important; }
+        body:not(.staff-mode) .hero-meta,
+        body:not(.staff-mode) .hero-time,
+        body:not(.staff-mode) .hero-venue { font-size:.78rem !important; }
+        body:not(.staff-mode) .hero-meta { margin-top:.25rem !important; }
+        body:not(.staff-mode) #heroRsvpLink { padding:.52rem 1rem !important; }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel { padding:1rem !important; margin-bottom:1rem !important; border-radius:1rem !important; }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child { font-size:.62rem !important; margin-bottom:.35rem !important; }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 { font-size:clamp(.95rem,2.2vw,1.15rem) !important; line-height:1.2 !important; margin-bottom:.4rem !important; }
+        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) { font-size:.8rem !important; line-height:1.5 !important; margin-bottom:.75rem !important; }
     </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -6487,49 +6501,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '
-        /* Build 048: harmonize the hero and event introduction with the compact RSVP panel. */
-        body:not(.staff-mode) main > .hero-copy {
-            margin-bottom: .7rem !important;
-            padding-top: .15rem !important;
-        }
-        body:not(.staff-mode) .hero-kicker {
-            font-size: .62rem !important;
-            letter-spacing: .2em !important;
-            margin-bottom: .25rem !important;
-        }
-        body:not(.staff-mode) .hero-title {
-            font-size: clamp(1.85rem, 4.5vw, 3.35rem) !important;
-            line-height: 1.03 !important;
-            margin-bottom: .2rem !important;
-        }
-        body:not(.staff-mode) .hero-meta,
-        body:not(.staff-mode) .hero-time,
-        body:not(.staff-mode) .hero-venue {
-            font-size: .78rem !important;
-        }
-        body:not(.staff-mode) .hero-meta { margin-top: .25rem !important; }
-        body:not(.staff-mode) #heroRsvpLink { padding: .52rem 1rem !important; }
-        body:not(.staff-mode) main > .hero-copy + section.glass-panel {
-            padding: 1rem !important;
-            margin-bottom: 1rem !important;
-            border-radius: 1rem !important;
-        }
-        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child {
-            font-size: .62rem !important;
-            margin-bottom: .35rem !important;
-        }
-        body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 {
-            font-size: clamp(.95rem, 2.2vw, 1.15rem) !important;
-            line-height: 1.2 !important;
-            margin-bottom: .4rem !important;
-        }
-        body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) {
-            font-size: .8rem !important;
-            line-height: 1.5 !important;
-            margin-bottom: .75rem !important;
-        }
-</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
