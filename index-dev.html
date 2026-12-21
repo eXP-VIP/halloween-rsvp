@@ -5748,7 +5748,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                             if (isPaid && data.isComplimentary !== true) priceSelect.disabled = true;
                             priceSelect.addEventListener('change', async () => {
                                 if (priceSelect.value === 'complimentary') { await setGuestComplimentary(doc.id, data); return; }
-                                if (data.isComplimentary === true) { alert('Revoke complimentary status first, then select the ticket price.'); priceSelect.value='complimentary'; return; }
+                                if (data.isComplimentary === true) { await setGuestComplimentary(doc.id, data); return; }
                                 const selected = Number(priceSelect.value);
                                 if (!Number.isFinite(selected)) return;
                                 try {
