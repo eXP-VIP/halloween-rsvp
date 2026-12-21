@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.21.087">
+    <meta name="app-build-version" content="2026.12.21.088">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1086,6 +1086,24 @@
             .venue-lightbox-close { top:.65rem; right:.65rem; }
         }
 
+
+        /* After staff authentication, render only the management portal. Keep public event,
+           pricing, RSVP, gallery, language selector and public footer out of the staff view. */
+        body.staff-authenticated > main > :not(#hostessPortal),
+        body.staff-authenticated > .language-control,
+        body.staff-authenticated > footer {
+            display: none !important;
+        }
+        body.staff-authenticated > main {
+            width: 100%;
+            max-width: 100%;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+        body.staff-authenticated #hostessPortal {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -4477,6 +4495,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Return the interface to the staff login state and hide role-protected tools. */
         function showStaffLogin() {
+            document.body.classList.remove('staff-authenticated');
             activeStaffUid = null;
             currentStaffRole = null;
             activeStaffPage = 'overview';
@@ -4524,6 +4543,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     throw denied;
                 }
                 applyStaffRole(profile.role);
+                document.body.classList.add('staff-authenticated');
                 activeStaffUid = user.uid;
                 beginSignupAlertSession(user.uid);
                 const staffIdentity = document.getElementById('staffIdentity');
