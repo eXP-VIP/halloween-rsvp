@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.22.124">
+    <meta name="app-build-version" content="2026.12.22.125">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -912,26 +912,32 @@
             width:100% !important;
             margin:0 !important;
         }
+        /* Keep the public RSVP input and submit action on one consistent compact control scale. */
+        body:not(.staff-mode) #rsvpForm > .rsvp-field,
+        body:not(.staff-mode) #rsvpForm > #submitBtn {
+            width:min(100%, 460px) !important;
+            max-width:460px !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
+            width:100% !important;
             height:42px !important;
             min-height:42px !important;
             max-height:42px !important;
-        }
-        body:not(.staff-mode) #rsvpForm > #submitBtn {
-            box-sizing:border-box !important;
-            height:38px !important;
-            min-height:38px !important;
-            max-height:38px !important;
-        }
-        body:not(.staff-mode) #rsvpForm #guestName {
             padding:.55rem .7rem !important;
             line-height:1.2 !important;
         }
         body:not(.staff-mode) #rsvpForm > #submitBtn {
-            padding:0 1.05rem !important;
+            box-sizing:border-box !important;
+            height:42px !important;
+            min-height:42px !important;
+            max-height:42px !important;
+            padding:0 1rem !important;
             font-size:.68rem !important;
             line-height:1 !important;
+            letter-spacing:.09em !important;
             white-space:nowrap !important;
             display:flex !important;
             align-items:center !important;
@@ -967,11 +973,54 @@
         body:not(.staff-mode) .hero-venue { font-size:.78rem !important; }
         body:not(.staff-mode) .hero-meta { margin-top:.25rem !important; }
         body:not(.staff-mode) #heroRsvpLink { padding:.52rem 1rem !important; }
+        /* LIVE 035: reduce the oversized VIP hero CTA without changing the RSVP submit button. */
+        body:not(.staff-mode) #heroRsvpLink {
+            height:34px !important;
+            min-height:34px !important;
+            max-height:34px !important;
+            padding:0 .85rem !important;
+            font-size:.62rem !important;
+            line-height:1 !important;
+        }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel { padding:1rem !important; margin-bottom:1rem !important; border-radius:1rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child { font-size:.62rem !important; margin-bottom:.35rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 { font-size:clamp(.95rem,2.2vw,1.15rem) !important; line-height:1.2 !important; margin-bottom:.4rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) { font-size:.8rem !important; line-height:1.5 !important; margin-bottom:.75rem !important; }
     
+        /* LIVE 041: projector countdown mode. */
+        #newYearCountdown { cursor:pointer; }
+        #newYearCountdown:focus-visible { outline:2px solid #ffe6a1; outline-offset:6px; border-radius:.5rem; }
+        #projectorCountdown {
+            position:fixed; inset:0; z-index:99999; display:flex; justify-content:center;
+            align-items:flex-start; padding:clamp(1.5rem,5vh,4rem) 2vw 2rem;
+            background:#000; cursor:pointer; overflow:auto;
+        }
+        #projectorCountdown .hero-countdown {
+            display:flex; flex-wrap:nowrap; justify-content:center; align-items:flex-start;
+            gap:clamp(.45rem,2vw,2rem); width:100%; margin:0 !important;
+        }
+        #projectorCountdown .hero-countdown-unit {
+            min-width:0 !important; flex:1 1 0; max-width:22vw;
+            padding:clamp(.6rem,2vw,1.5rem) clamp(.25rem,1vw,.8rem) !important;
+            border:1px solid rgba(228,193,111,.55) !important; border-radius:.8rem;
+            background:#080808 !important; box-shadow:0 0 24px rgba(212,175,55,.12);
+            text-align:center;
+        }
+        #projectorCountdown .hero-countdown-value {
+            display:block; font-size:clamp(2.5rem,11vw,12rem) !important;
+            line-height:1 !important; font-weight:800; color:#ffe6a1;
+        }
+        #projectorCountdown .hero-countdown-label {
+            margin-top:clamp(.35rem,1.2vw,.9rem); font-size:clamp(.55rem,1.5vw,1.35rem) !important;
+            letter-spacing:.12em;
+        }
+        @media (max-width:520px) {
+            #projectorCountdown { padding-left:1vw; padding-right:1vw; }
+            #projectorCountdown .hero-countdown { gap:1.2vw; }
+            #projectorCountdown .hero-countdown-unit { padding:.65rem .1rem !important; }
+            #projectorCountdown .hero-countdown-value { font-size:clamp(2rem,10vw,3.5rem) !important; }
+            #projectorCountdown .hero-countdown-label { font-size:.48rem !important; }
+        }
         /* DEV 050: stronger countdown and compact side-by-side RSVP/pricing layout. */
         body:not(.staff-mode) .hero-countdown { gap:.55rem !important; margin:.7rem auto 0 !important; }
         body:not(.staff-mode) .hero-countdown-unit { min-width:3.55rem !important; padding:.42rem .52rem !important; border-color:rgba(228,193,111,.48) !important; box-shadow:0 0 14px rgba(212,175,55,.10); }
@@ -1105,7 +1154,114 @@
             margin-top: 0;
             margin-bottom: 0;
         }
-</style>
+
+        /* One compact size for every public-facing action button; staff controls are excluded. */
+        body:not(.staff-mode) footer #whatsapp-contact-link,
+        body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #rsvpForm > #submitBtn,
+        body:not(.staff-mode) .whatsapp-contact-btn,
+        body:not(.staff-mode) .calendar-option-btn,
+        body:not(.staff-mode) #groupInviteLink {
+            box-sizing: border-box !important;
+            height: 34px !important;
+            min-height: 34px !important;
+            max-height: 34px !important;
+            padding: 0 .85rem !important;
+            font-size: .62rem !important;
+            line-height: 1 !important;
+            letter-spacing: .06em !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        body:not(.staff-mode) .whatsapp-contact-btn i,
+        body:not(.staff-mode) .calendar-option-btn i,
+        body:not(.staff-mode) #heroRsvpLink i,
+        body:not(.staff-mode) #groupInviteLink i {
+            font-size: 14px !important;
+        }
+        body:not(.staff-mode) .calendar-option-btn {
+            min-width: 0 !important;
+        }
+
+        /* Bring public RSVP fields and the invitation payment note into the same compact visual scale. */
+        body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field {
+            box-sizing: border-box !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            max-height: 36px !important;
+            padding: 0 .7rem !important;
+            font-size: .72rem !important;
+            line-height: 1.2 !important;
+        }
+        body:not(.staff-mode) #rsvpForm #guestName {
+            height: 36px !important;
+            min-height: 36px !important;
+            max-height: 36px !important;
+        }
+        body:not(.staff-mode) #paymentInstructions {
+            font-size: .64rem !important;
+            line-height: 1.35 !important;
+            margin-top: .2rem !important;
+        }
+
+        /* LIVE 039: align public actions and tighten the invitation-to-details transition. */
+        body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #rsvpForm > #submitBtn,
+        body.confirmation-mode #downloadGuestTicketBtn,
+        body.confirmation-mode #postRegistrationActions #groupInviteLink,
+        body.confirmation-mode #postRegistrationActions .calendar-option-btn {
+            min-height:34px !important;
+            height:34px !important;
+            padding:.45rem .85rem !important;
+            border-radius:.5rem !important;
+            font-size:.62rem !important;
+            line-height:1 !important;
+            letter-spacing:.06em !important;
+        }
+        body:not(.staff-mode) #heroRsvpLink { margin-top:0 !important; }
+        body:not(.staff-mode) main > header.hero-copy { margin-bottom:.45rem !important; padding-bottom:10px !important; }
+        body:not(.staff-mode) main > header.hero-copy .party-pulse { margin-top:.2rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .hero-meta { margin-top:.25rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .hero-time,
+        body:not(.staff-mode) main > header.hero-copy .hero-venue,
+        body:not(.staff-mode) main > header.hero-copy .hero-venue + p { margin-top:.12rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .flex.items-center.justify-center.mt-6 { margin-top:.45rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:first-of-type { margin-top:.15rem !important; }
+        body:not(.staff-mode) footer { padding-top:.85rem !important; padding-bottom:.85rem !important; }
+        body:not(.staff-mode) footer #whatsapp-contact { margin-bottom:.55rem !important; }
+        body:not(.staff-mode) footer > p.mt-1 { margin-top:.12rem !important; }
+        body:not(.staff-mode) footer > div.text-center.mt-8 { margin-top:.55rem !important; padding-top:.45rem !important; }
+        body.confirmation-mode #downloadGuestTicketBtn { min-height:34px !important; height:34px !important; }
+
+    
+        /* LIVE 040: remove excess vertical whitespace from the ticket-download confirmation view. */
+        body.confirmation-mode main {
+            min-height:0 !important;
+            justify-content:flex-start !important;
+            padding-top:.35rem !important;
+            padding-bottom:.35rem !important;
+        }
+        body.confirmation-mode #rsvp-section {
+            padding:.45rem !important;
+        }
+        body.confirmation-mode #statusMessage {
+            margin-top:0 !important;
+            padding:.4rem !important;
+        }
+        body.confirmation-mode #guestTicketActions {
+            margin-top:.25rem !important;
+            padding-bottom:0 !important;
+        }
+        body.confirmation-mode #guestTicketActions > p:nth-child(1),
+        body.confirmation-mode #guestTicketActions > p:nth-child(2) {
+            margin-top:.3rem !important;
+        }
+        body.confirmation-mode #postRegistrationActions {
+            margin-top:.4rem !important;
+        }
+
+    </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -1319,7 +1475,7 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
-            <div class="hero-countdown" id="newYearCountdown" role="timer" aria-label="Countdown to 2027">
+            <div class="hero-countdown" id="newYearCountdown" role="button" tabindex="0" aria-label="Open projector countdown" title="Click to open projector countdown">
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownMinutes">--</span><span class="hero-countdown-label">Minutes</span></div>
@@ -1334,6 +1490,52 @@
                         minutes: document.getElementById('countdownMinutes'),
                         seconds: document.getElementById('countdownSeconds')
                     };
+                    const countdown = document.getElementById('newYearCountdown');
+                    let projector = null;
+                    function closeProjector() {
+                        if (!projector) return;
+                        projector.remove();
+                        projector = null;
+                        document.body.classList.remove('projector-mode');
+                        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+                    }
+                    function openProjector() {
+                        if (projector) return;
+                        projector = document.createElement('div');
+                        projector.id = 'projectorCountdown';
+                        projector.setAttribute('role', 'button');
+                        projector.setAttribute('tabindex', '0');
+                        projector.setAttribute('aria-label', 'Close projector countdown');
+                        projector.title = 'Click or press Escape to return';
+                        projector.appendChild(countdown.cloneNode(true));
+                        projector.querySelector('#newYearCountdown').removeAttribute('id');
+                        projector.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+                        document.body.appendChild(projector);
+                        projector.addEventListener('click', closeProjector);
+                        projector.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                closeProjector();
+                            }
+                        });
+                        document.body.classList.add('projector-mode');
+                        if (projector.requestFullscreen) projector.requestFullscreen().catch(() => {});
+                    }
+                    if (countdown) {
+                        countdown.addEventListener('click', openProjector);
+                        countdown.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                openProjector();
+                            }
+                        });
+                    }
+                    document.addEventListener('keydown', event => {
+                        if (event.key === 'Escape' && projector) closeProjector();
+                    });
+                    document.addEventListener('fullscreenchange', () => {
+                        if (projector && !document.fullscreenElement) closeProjector();
+                    });
                     function updateCountdown() {
                         const remaining = Math.max(0, target - Date.now());
                         const values = {
@@ -1342,17 +1544,17 @@
                             minutes: Math.floor((remaining % 3600000) / 60000),
                             seconds: Math.floor((remaining % 60000) / 1000)
                         };
-                        Object.keys(fields).forEach(key => {
-                            if (fields[key]) fields[key].textContent = String(values[key]).padStart(2, '0');
+                        Object.keys(fields).forEach((key, index) => {
+                            const value = String(values[key]).padStart(2, '0');
+                            if (fields[key]) fields[key].textContent = value;
+                            const projected = projector && projector.querySelectorAll('.hero-countdown-value')[index];
+                            if (projected) projected.textContent = value;
                         });
                     }
                     updateCountdown();
                     window.setInterval(updateCountdown, 1000);
                 })();
             </script>
-            <p id="privateInviteNotice" class="mx-auto mt-3 max-w-2xl text-center text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-gold-light leading-relaxed">
-                <span id="privateInviteTitle" class="block font-semibold">A PRIVATE NEW YEAR’S EVE CELEBRATION</span>
-            </p>
             <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
@@ -1458,7 +1660,7 @@
                     <p id="vipPriceLabel" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD · VIP INVITATION</p>
                     <p class="price-number">€25</p>
                     <p id="vipPhaseLabel" class="text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">EARLY BIRD</p>
-                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
+                    <p class="price-note mt-2">Register now to reserve your place.</p>
                 </div>
                 <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
@@ -1466,7 +1668,7 @@
                         <p class="price-number">€30</p>
                         <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
-                    <p class="price-note mt-2">This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.</p>
+                    <p class="price-note mt-2">Register now to reserve your place.</p>
                 </div>
             </div>
         </section>
@@ -1479,19 +1681,17 @@
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field">
                     <label for="guestName" class="form-label">Full name</label>
-                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter the name you want in the guest list and ticket">
+                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your name for the guest list">
+                    <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
                 </div>
                 <div id="guestInviterField" class="rsvp-field">
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
-                <div id="rsvpPaymentNotice" class="hidden mb-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite">
-                    <span id="rsvpPaymentLine1" class="block">Your QR code is your ticket for admission. No advance payment required.</span>
-                    <span id="rsvpPaymentLine2" class="block mt-1">Pay in cash at the entrance on the event night.</span>
-                </div>
-                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR Code ticket</button>
-                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used for admission at the event.</p>
+                
+                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR code ticket</button>
+                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Names are used only for admission.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
                 <p id="statusText" class="hidden"></p>
@@ -1507,7 +1707,7 @@
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
-                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download Ticket (PDF)</button>
+                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
                         <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
                     </div>
@@ -3914,7 +4114,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
-            document.getElementById("rsvpPaymentNotice")?.classList.toggle("hidden", !hasValidInvitationOffer);
 
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
@@ -3938,12 +4137,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const priceOptions = document.getElementById('priceOptions');
             const walkInPrice = document.getElementById('walkInPrice');
             const invitationDisplay = document.getElementById('referralInviterDisplay');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            paymentInstructions?.classList.toggle('hidden', !hasValidInvitationOffer);
             if (hasValidInvitationOffer) {
                 document.body.classList.add('rsvp-no-manual-inviter');
                 vipOffer.classList.remove('hidden');
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
-                button.textContent = 'Join the VIP List';
+                button.textContent = 'Register and get your QR code ticket';
                 document.getElementById('vipPriceLabel').textContent = referralInviter
                     ? 'VIP · EARLY BIRD'
                     : 'CODE DISCOUNT · EARLY BIRD';
@@ -3961,7 +4162,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.body.classList.remove('rsvp-no-manual-inviter');
                 vipOffer.classList.add('hidden');
                 intro.querySelector('h2').textContent = 'Join the Guest List';
-                button.textContent = 'Register and get your QR Code ticket';
+                button.textContent = 'Register and get your QR code ticket';
                 invitationDisplay.classList.add('hidden');
                 document.getElementById('guestInviterField')?.classList.remove('hidden');
             }
@@ -4303,7 +4504,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later.';
                 errorMessage.classList.remove('hidden');
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR Code ticket';
+                submitBtn.textContent = 'Register and get your QR code ticket';
                 return;
             }
 
@@ -4331,8 +4532,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const guestNameKey = normalizeGuestName(guest.name);
                 const isConfiguredVipSelfReferral = Boolean(invitedByKey && invitedByKey === guestNameKey) &&
                     livePricing.referralConfig.vipReferrers.some(item => normalizeGuestName(item.name) === invitedByKey);
-                guest.isComplimentary = isConfiguredVipSelfReferral;
-                if (isConfiguredVipSelfReferral) { guest.checkedIn = true; guest.checkedInAt = firebase.firestore.FieldValue.serverTimestamp(); }
+                // Keep the anonymous RSVP payload inside the Firestore public-create allowlist.
+                // A false isComplimentary field is not permitted by the current rules and caused
+                // every otherwise-valid public registration to be rejected.
+                if (isConfiguredVipSelfReferral) {
+                    guest.checkedIn = true;
+                    guest.checkedInAt = firebase.firestore.FieldValue.serverTimestamp();
+                }
                 guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 guest.amountDue = isConfiguredVipSelfReferral ? 0 : registrationPrice;
                 if (isConfiguredVipSelfReferral) {
@@ -4383,7 +4589,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR Code ticket';
+                submitBtn.textContent = 'Register and get your QR code ticket';
             }
         });
 
@@ -5515,6 +5721,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
                     if (!Boolean(data.paid)) return false;
+                    // This is a private, non-InterNations event: welcome drinks are provided
+                    // operationally to everyone and are not tracked as per-guest chip actions.
+                    // Payment alone therefore completes admission for the Paid list.
+                    if (!pricingSettings.officialInterNationsEvent) return true;
                     // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
                     // workflows remain independently testable, but must not block payment reversal/movement.
                     if (IS_DEVELOPMENT_BUILD) return true;
@@ -5902,18 +6112,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
                                 paymentButton.textContent = separatelyPaidUpgrade
                                     ? 'UNPAY UPGRADE'
-                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓')
+                                    : (isPaid ? 'MARK UNPAID'
                                         : (data.isComplimentary === true ? 'CHECK IN · €0' : 'MARK PAID'));
                                 paymentButton.setAttribute('aria-pressed', String(isPaid));
-                                if (isPaid && chipAlreadyIssued) {
+                                if (pricingSettings.officialInterNationsEvent && isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
                                         : 'Undo the issued drink chip before marking the admission unpaid.';
-                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                                } else if (isPaid && !paymentComplete) {
-                                    paymentButton.disabled = true;
-                                    paymentButton.title = 'Payment recorded. Complete the outstanding drink-chip action.';
                                     paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
                                 } else {
                                     paymentButton.addEventListener('click', () => {
@@ -5927,7 +6133,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 actions.appendChild(paymentButton);
                             }
 
-                            if (drinkEntitled) {
+                            if (pricingSettings.officialInterNationsEvent && drinkEntitled) {
                                 const chipButton = document.createElement('button');
                                 chipButton.type = 'button';
                                 chipButton.className = 'guest-action-btn ' +
@@ -6368,7 +6574,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 await toggleGuestDrinkUpgrade(id, data, welcomeDrinkEarned);
                 return;
             }
-            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
+            if (pricingSettings.officialInterNationsEvent && !IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Undo the issued drink chip before marking the admission unpaid.';
                 listError.classList.remove('hidden');
@@ -7293,7 +7499,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  document.addEventListener('drop',e=>{const row=e.target.closest('.event-image-order[data-order-path]');if(!row||!dragged)return;e.preventDefault();const a=config.gallery.slice(),from=a.indexOf(dragged),to=a.indexOf(row.dataset.orderPath);if(from>=0&&to>=0&&from!==to){a.splice(to,0,a.splice(from,1)[0]);config.gallery=a;}dragged='';renderManager();});
  document.getElementById('eventImagesSaveBtn')?.addEventListener('click',async()=>{const status=document.getElementById('eventImagesSaveStatus'),button=document.getElementById('eventImagesSaveBtn');if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin'||!db||!currentAuthUser){if(status)status.textContent='Admin sign-in is required.';return;}if(!libraryReady){if(status)status.textContent='Cannot save until GitHub image inventory is available. Reload the library and retry.';return;}button.disabled=true;if(status)status.textContent='Saving DEV image settings…';try{const value={background:safe(config.background)?config.background:'',gallery:config.gallery.filter(p=>library.includes(p)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentAuthUser.uid};await db.collection('event_settings').doc('public_page').set({[FIELD]:value},{merge:true});config={background:value.background,gallery:value.gallery};applyBackground();renderPublic();if(status)status.textContent='Saved. The DEV public page now uses these images.';}catch(e){if(status)status.textContent='Save failed: '+(e.message||'check Firestore permissions');console.error(e);}finally{button.disabled=false;}});
  document.getElementById('eventImagesReloadBtn')?.addEventListener('click',async()=>{try{await readConfig();await loadLibrary();renderManager();}catch(e){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Could not reload settings.';}});
- async function init(){if(!IS_DEVELOPMENT_BUILD)return;try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load DEV image settings:',e);renderPublic();}}init();
+ async function init(){try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load event image settings:',e);renderPublic();}}init();
 })();
 </script>
 <script>
@@ -7320,13 +7526,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Very limited availability · Advance request required",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the name for the guest list",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your name for the guest list",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
-        submit:"Register and get your QR Code ticket", privacy:"Your name is only used for admission at the event.",
+        submit:"Register and get your QR code ticket", privacy:"Names are used only for admission.",
         invitationPersonal:"", invitationCodeAccepted:"",
-        ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance",
+        ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance", paymentInstructions:"No advance payment required. Pay in cash at the entrance.",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
-        download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
+        download:"Download ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
         lost:"Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance."
       },
       de: {
@@ -7350,11 +7556,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Sehr begrenzte Plätze · Reservierung erforderlich",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
-        rsvpTitle:"Auf die Gästeliste", fullName:"Vor- und Nachname", namePlaceholder:"Name wie am Einlass",
+        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die Gästeliste ein",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
-        submit:"Auf die Gästeliste", privacy:"Dein Name wird nur zur Identitätsprüfung und für den Einlass zur Party verwendet.",
+        submit:"Registrieren und dein QR-Code-Ticket erhalten", privacy:"Namen werden ausschließlich für den Einlass verwendet.",
         invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
-        ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang",
+        ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang", paymentInstructions:"Keine Vorauszahlung erforderlich. Bitte bezahle am Eingang bar.",
         dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
         download:"Ticket herunterladen (PDF)", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
         lost:"Ticket verloren? Deine Reservierung, dein registrierter Name und dein Preis stehen weiterhin auf der Gästeliste. Nenne am Eingang einfach deinen Namen."
@@ -7380,11 +7586,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Plazas muy limitadas · Se requiere reserva previa",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
-        rsvpTitle:"Unirme a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Nombre que usarás en la entrada",
+        rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce tu nombre para la lista de invitados",
         invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
-        submit:"Unirme a la lista", privacy:"Tu nombre solo se utilizará para confirmar tu identidad y permitirte el acceso a la fiesta.",
+        submit:"Regístrate y recibe tu entrada con código QR", privacy:"Los nombres se utilizan únicamente para permitir el acceso.",
         invitationPersonal:"Esta es tu invitación VIP personal de {name}. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.", invitationCodeAccepted:"Tu código de descuento de InterNations es válido. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.",
-        ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada",
+        ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada", paymentInstructions:"No se requiere pago por adelantado. Paga en efectivo en la entrada.",
         dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
         download:"Descargar entrada (PDF)", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
         lost:"¿Has perdido tu entrada? Tu reserva, nombre registrado y precio siguen en nuestra lista. Solo tienes que decir tu nombre en la entrada."
@@ -7410,11 +7616,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Posti molto limitati · Prenotazione anticipata richiesta",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
-        rsvpTitle:"Entra nella lista degli ospiti", fullName:"Nome e cognome", namePlaceholder:"Nome da usare all’ingresso",
+        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista degli ospiti",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
-        submit:"Entra nella lista", privacy:"Il tuo nome sarà utilizzato solo per verificare la tua identità e consentire l’accesso alla festa.",
+        submit:"Registrati e ricevi il tuo biglietto con codice QR", privacy:"I nomi vengono utilizzati esclusivamente per l’ingresso.",
         invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
-        ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso",
+        ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso", paymentInstructions:"Non è richiesto alcun pagamento anticipato. Paga in contanti all’ingresso.",
         dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
         download:"Scarica il biglietto (PDF)", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
         lost:"Hai perso il biglietto? La prenotazione, il nome registrato e il prezzo sono ancora nella lista degli ospiti. Comunica il tuo nome all’ingresso."
@@ -7440,11 +7646,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Дуже мало місць · Потрібне попереднє бронювання",
         vipLabel:"VIP-ЗАПРОШЕННЯ", phaseLabel:"СТАНДАРТНИЙ РАННІЙ ТАРИФ",
         priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
-        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Ім’я, яке ви назвете на вході",
+        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть своє ім’я до списку гостей",
         invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
-        submit:"До списку гостей", privacy:"Ваше ім’я використовується лише для підтвердження особи та надання доступу до вечірки.",
+        submit:"Зареєструйтеся та отримайте квиток із QR-кодом", privacy:"Імена використовуються лише для допуску на захід.",
         invitationPersonal:"Це твоє персональне VIP-запрошення від {name}. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.", invitationCodeAccepted:"Твій код знижки InterNations дійсний. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.",
-        ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході",
+        ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході", paymentInstructions:"Попередня оплата не потрібна. Оплатіть готівкою на вході.",
         dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
         download:"Завантажити квиток (PDF)", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
         lost:"Загубили квиток? Ваше бронювання, зареєстроване ім’я та ціна залишаються у списку гостей. Просто назвіть своє ім’я на вході."
@@ -7470,11 +7676,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Мест очень мало · Требуется предварительное бронирование",
         vipLabel:"ПРИГЛАШЕНИЕ VIP", phaseLabel:"СТАНДАРТНЫЙ РАННИЙ ТАРИФ",
         priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
-        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Имя, которое вы назовёте на входе",
+        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите своё имя для списка гостей",
         invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
-        submit:"В список гостей", privacy:"Ваше имя используется только для подтверждения личности и предоставления доступа на вечеринку.",
+        submit:"Зарегистрируйтесь и получите билет с QR-кодом", privacy:"Имена используются только для допуска на мероприятие.",
         invitationPersonal:"Это ваше персональное VIP-приглашение от {name}. Введите своё имя выше, чтобы создать и скачать PDF-билет.", invitationCodeAccepted:"Ваш код скидки InterNations действителен. Введите своё имя выше, чтобы создать и скачать PDF-билет.",
-        ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе",
+        ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе", paymentInstructions:"Предварительная оплата не требуется. Оплатите наличными при входе.",
         dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
         download:"Скачать билет (PDF)", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
         lost:"Потеряли билет? Ваша бронь, зарегистрированное имя и цена остаются в списке гостей. Просто назовите своё имя на входе."
@@ -7500,11 +7706,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Locuri foarte limitate · Rezervare în avans necesară",
         vipLabel:"INVITAȚIE VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
         priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
-        rsvpTitle:"Înscrie-te pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Numele folosit la intrare",
+        rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele tău pentru lista invitaților",
         invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
-        submit:"Înscrie-te pe listă", privacy:"Numele tău este folosit doar pentru confirmarea identității și accesul la petrecere.",
+        submit:"Înregistrează-te și primește biletul cu cod QR", privacy:"Numele sunt folosite exclusiv pentru acces.",
         invitationPersonal:"Aceasta este invitația ta VIP personală din partea lui {name}. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.", invitationCodeAccepted:"Codul tău de reducere InterNations este valid. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.",
-        ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare",
+        ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare", paymentInstructions:"Nu este necesară plata în avans. Plătiți în numerar la intrare.",
         dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
         download:"Descarcă biletul (PDF)", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
         lost:"Ai pierdut biletul? Rezervarea, numele înregistrat și prețul rămân pe lista invitaților. Spune-ți numele la intrare."
@@ -7530,11 +7736,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Places très limitées · Réservation à l’avance requise",
         vipLabel:"INVITATION VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
         priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
-        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Nom à présenter à l’entrée",
+        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez votre nom pour la liste des invités",
         invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
-        submit:"Rejoindre la liste", privacy:"Votre nom sert uniquement à confirmer votre identité et à vous donner accès à la soirée.",
+        submit:"Inscrivez-vous et recevez votre billet avec code QR", privacy:"Les noms sont utilisés uniquement pour l’accès à l’événement.",
         invitationPersonal:"Voici votre invitation VIP personnelle de la part de {name}. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.", invitationCodeAccepted:"Votre code de réduction InterNations est valide. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.",
-        ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée",
+        ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée", paymentInstructions:"Aucun paiement à l’avance n’est nécessaire. Payez en espèces à l’entrée.",
         dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
         download:"Télécharger le billet (PDF)", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
         lost:"Billet perdu ? Votre réservation, votre nom et votre tarif restent sur la liste des invités. Indiquez simplement votre nom à l’entrée."
@@ -7560,11 +7766,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"الأماكن محدودة جداً · الحجز المسبق مطلوب",
         vipLabel:"دعوة VIP", phaseLabel:"السعر المبكر القياسي",
         priceNote:"هذا السعر المبكر متاح لفترة محدودة. احجز الآن وادفع نقداً عند المدخل.",
-        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"الاسم المستخدم عند الدخول",
+        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"أدخل اسمك في قائمة الضيوف",
         invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
-        submit:"انضم إلى القائمة", privacy:"يُستخدم اسمك فقط لتأكيد هويتك والسماح لك بدخول الحفلة.",
+        submit:"سجّل واحصل على تذكرتك التي تحتوي على رمز QR", privacy:"تُستخدم الأسماء فقط للسماح بالدخول إلى الفعالية.",
         invitationPersonal:"هذه دعوتك الشخصية لكبار الشخصيات من {name}. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.", invitationCodeAccepted:"رمز خصم InterNations الخاص بك صالح. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.",
-        ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل",
+        ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل", paymentInstructions:"لا يلزم الدفع مقدمًا. يُرجى الدفع نقدًا عند المدخل.",
         dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
         download:"تنزيل التذكرة (PDF)", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
         lost:"هل فقدت تذكرتك؟ سيظل حجزك واسمك المسجل والسعر محفوظاً في قائمة الضيوف. اذكر اسمك عند المدخل."
@@ -7590,11 +7796,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"מספר המקומות מוגבל מאוד · נדרשת הזמנה מראש",
         vipLabel:"הזמנת VIP", phaseLabel:"מחיר מוקדם רגיל",
         priceNote:"מחיר ההזמנה המוקדמת תקף לזמן מוגבל. הזמינו עכשיו ושלמו במזומן בכניסה.",
-        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"השם שבו תשתמשו בכניסה",
+        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"הזינו את שמכם לרשימת האורחים",
         invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
-        submit:"הצטרפות לרשימה", privacy:"השם שלכם משמש רק לאימות זהותכם ולאישור הכניסה למסיבה.",
+        submit:"הירשמו וקבלו כרטיס עם קוד QR", privacy:"השמות משמשים לצורך הכניסה לאירוע בלבד.",
         invitationPersonal:"זוהי הזמנת ה-VIP האישית שלך מאת {name}. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.", invitationCodeAccepted:"קוד ההנחה של InterNations שלך תקף. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.",
-        ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה",
+        ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה", paymentInstructions:"אין צורך בתשלום מראש. יש לשלם במזומן בכניסה.",
         dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
         download:"הורדת כרטיס (PDF)", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
         lost:"איבדתם את הכרטיס? ההזמנה, השם והמחיר שלכם עדיין מופיעים ברשימת האורחים. פשוט מסרו את שמכם בכניסה."
@@ -7620,11 +7826,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Lugares muito limitados · Reserva antecipada necessária",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
-        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Nome a apresentar à entrada",
+        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista de convidados",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
-        submit:"Entrar na lista", privacy:"O seu nome será utilizado apenas para confirmar a sua identidade e permitir a entrada na festa.",
+        submit:"Registe-se e receba o seu bilhete com código QR", privacy:"Os nomes são utilizados apenas para permitir a entrada no evento.",
         invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
-        ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada",
+        ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada", paymentInstructions:"Não é necessário pagar antecipadamente. Pague em dinheiro à entrada.",
         dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
         download:"Descarregar bilhete (PDF)", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
         lost:"Perdeu o bilhete? A sua reserva, nome registado e preço continuam na lista de convidados. Basta indicar o seu nome à entrada."
@@ -7650,11 +7856,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Çok sınırlı yer · Önceden rezervasyon gerekir",
         vipLabel:"VIP DAVETİ", phaseLabel:"STANDART ERKEN KAYIT",
         priceNote:"Bu erken rezervasyon fiyatı kısa süre geçerlidir. Şimdi yerinizi ayırtın, girişte nakit ödeyin.",
-        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Girişte kullanacağınız ad",
+        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Misafir listesi için adınızı girin",
         invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
-        submit:"Listeye katıl", privacy:"Adınız yalnızca kimliğinizi doğrulamak ve partiye girişinizi sağlamak için kullanılır.",
+        submit:"Kaydolun ve QR kodlu biletinizi alın", privacy:"İsimler yalnızca etkinliğe giriş için kullanılır.",
         invitationPersonal:"Bu, {name} tarafından size gönderilen kişisel VIP davetinizdir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.", invitationCodeAccepted:"InterNations indirim kodunuz geçerlidir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.",
-        ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme",
+        ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme", paymentInstructions:"Önceden ödeme gerekmez. Girişte nakit ödeme yapın.",
         dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
         download:"Bileti indir (PDF)", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
         lost:"Biletinizi mi kaybettiniz? Rezervasyonunuz, kayıtlı adınız ve fiyatınız misafir listesinde kalır. Girişte adınızı söylemeniz yeterlidir."
@@ -7680,16 +7886,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Πολύ περιορισμένες θέσεις · Απαιτείται κράτηση εκ των προτέρων",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
-        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Το όνομα που θα δηλώσετε στην είσοδο",
+        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα καλεσμένων",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
-        submit:"Εγγραφή στη λίστα", privacy:"Το όνομά σας χρησιμοποιείται μόνο για την επιβεβαίωση της ταυτότητάς σας και την είσοδο στο πάρτι.",
+        submit:"Εγγραφείτε και λάβετε το εισιτήριό σας με κωδικό QR", privacy:"Τα ονόματα χρησιμοποιούνται μόνο για την είσοδο στην εκδήλωση.",
         invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
-        ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο",
+        ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο", paymentInstructions:"Δεν απαιτείται προκαταβολή. Πληρώστε με μετρητά στην είσοδο.",
         dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
         download:"Λήψη εισιτηρίου (PDF)", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
         lost:"Χάσατε το εισιτήριό σας; Η κράτηση, το καταχωρισμένο όνομα και η τιμή σας παραμένουν στη λίστα καλεσμένων. Απλώς πείτε το όνομά σας στην είσοδο."
       }
     };
+    const postRegistrationTranslations = {"en":["Stay in the loop","Party reminders & future invitations","Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.","Join eXP Exclusive Parties","Or simply add this event to your calendar","Google Calendar","Other calendars (.ics)","Includes event details and a reminder three days before."],"de":["Auf dem Laufenden bleiben","Party-Erinnerungen & zukünftige Einladungen","Tritt unserer WhatsApp-Gruppe bei und erhalte gelegentlich Party-Einladungen, Neuigkeiten und Erinnerungen. Nur Admin-Ankündigungen, kein Chat und sehr wenige Nachrichten. Du kannst jederzeit austreten.","eXP Exclusive Parties beitreten","Oder füge diese Veranstaltung einfach zu deinem Kalender hinzu","Google Kalender","Andere Kalender (.ics)","Enthält alle Veranstaltungsdetails und eine Erinnerung drei Tage vorher."],"es":["Mantente al día","Recordatorios e invitaciones futuras","Únete a nuestro grupo de WhatsApp para recibir invitaciones ocasionales, novedades y recordatorios. Solo anuncios de administradores, sin chat y muy pocos mensajes. Puedes salir cuando quieras.","Unirme a eXP Exclusive Parties","O simplemente añade este evento a tu calendario","Google Calendar","Otros calendarios (.ics)","Incluye los detalles del evento y un recordatorio tres días antes."],"it":["Resta aggiornato","Promemoria e inviti futuri","Unisciti al nostro gruppo WhatsApp per ricevere occasionalmente inviti, aggiornamenti e promemoria. Solo annunci degli amministratori, nessuna chat e pochissimi messaggi. Puoi uscire quando vuoi.","Unisciti a eXP Exclusive Parties","Oppure aggiungi semplicemente l'evento al tuo calendario","Google Calendar","Altri calendari (.ics)","Include i dettagli dell'evento e un promemoria tre giorni prima."],"uk":["Будьте в курсі","Нагадування про вечірки та майбутні запрошення","Приєднуйтеся до нашої групи WhatsApp, щоб час від часу отримувати запрошення, новини та нагадування. Лише оголошення адміністраторів, без чату та зайвих повідомлень. Ви можете вийти будь-коли.","Приєднатися до eXP Exclusive Parties","Або просто додайте цю подію до свого календаря","Google Calendar","Інші календарі (.ics)","Містить деталі події та нагадування за три дні до неї."],"ru":["Будьте в курсе","Напоминания о вечеринках и будущие приглашения","Присоединяйтесь к нашей группе WhatsApp, чтобы время от времени получать приглашения, новости и напоминания. Только объявления администраторов, без чата и лишних сообщений. Вы можете выйти в любой момент.","Вступить в eXP Exclusive Parties","Или просто добавьте это событие в календарь","Google Calendar","Другие календари (.ics)","Включает сведения о событии и напоминание за три дня до него."],"ro":["Fii la curent","Mementouri despre petreceri și invitații viitoare","Alătură-te grupului nostru WhatsApp pentru invitații ocazionale, noutăți și mementouri. Doar anunțuri de la administratori, fără chat și cu foarte puține mesaje. Poți ieși oricând.","Alătură-te eXP Exclusive Parties","Sau pur și simplu adaugă acest eveniment în calendar","Google Calendar","Alte calendare (.ics)","Include detaliile evenimentului și un memento cu trei zile înainte."],"fr":["Restez informé","Rappels de soirées et prochaines invitations","Rejoignez notre groupe WhatsApp pour recevoir occasionnellement des invitations, des actualités et des rappels. Annonces des administrateurs uniquement, sans discussion et avec très peu de messages. Vous pouvez partir à tout moment.","Rejoindre eXP Exclusive Parties","Ou ajoutez simplement cet événement à votre calendrier","Google Agenda","Autres calendriers (.ics)","Comprend les détails de l'événement et un rappel trois jours avant."],"ar":["ابقَ على اطلاع","تذكيرات الحفلات والدعوات القادمة","انضم إلى مجموعة WhatsApp لتلقي دعوات وتحديثات وتذكيرات من حين لآخر. إعلانات من المشرفين فقط، دون دردشة ورسائل قليلة جدًا. يمكنك المغادرة في أي وقت.","انضم إلى eXP Exclusive Parties","أو أضف هذا الحدث ببساطة إلى تقويمك","تقويم Google","تقويمات أخرى (.ics)","يتضمن تفاصيل الحدث وتذكيرًا قبل ثلاثة أيام."],"he":["הישארו מעודכנים","תזכורות למסיבות והזמנות עתידיות","הצטרפו לקבוצת WhatsApp שלנו לקבלת הזמנות, עדכונים ותזכורות מדי פעם. הודעות מנהלים בלבד, ללא צ'אט ומעט מאוד הודעות. אפשר לעזוב בכל עת.","הצטרפו ל־eXP Exclusive Parties","או פשוט הוסיפו את האירוע ליומן שלכם","יומן Google","יומנים אחרים (.ics)","כולל את פרטי האירוע ותזכורת שלושה ימים מראש."],"pt":["Fique por dentro","Lembretes de festas e futuros convites","Junte-se ao nosso grupo de WhatsApp para receber convites ocasionais, novidades e lembretes. Apenas anúncios dos administradores, sem conversa e com poucas mensagens. Pode sair quando quiser.","Juntar-me a eXP Exclusive Parties","Ou simplesmente adicione este evento ao seu calendário","Google Calendar","Outros calendários (.ics)","Inclui os detalhes do evento e um lembrete três dias antes."],"tr":["Gelişmelerden haberdar olun","Parti hatırlatmaları ve gelecek davetler","Ara sıra parti davetleri, güncellemeler ve hatırlatmalar almak için WhatsApp grubumuza katılın. Yalnızca yöneticiler duyuru yapar; sohbet yoktur ve çok az mesaj gönderilir. İstediğiniz zaman ayrılabilirsiniz.","eXP Exclusive Parties grubuna katıl","Ya da bu etkinliği takviminize ekleyin","Google Takvim","Diğer takvimler (.ics)","Etkinlik ayrıntılarını ve üç gün öncesinden bir hatırlatmayı içerir."],"el":["Μείνετε ενημερωμένοι","Υπενθυμίσεις πάρτι και μελλοντικές προσκλήσεις","Γίνετε μέλος της ομάδας WhatsApp για περιστασιακές προσκλήσεις, ενημερώσεις και υπενθυμίσεις. Μόνο ανακοινώσεις διαχειριστών, χωρίς συνομιλία και με ελάχιστα μηνύματα. Μπορείτε να αποχωρήσετε όποτε θέλετε.","Συμμετοχή στο eXP Exclusive Parties","Ή απλώς προσθέστε αυτή την εκδήλωση στο ημερολόγιό σας","Ημερολόγιο Google","Άλλα ημερολόγια (.ics)","Περιλαμβάνει τις λεπτομέρειες της εκδήλωσης και υπενθύμιση τρεις ημέρες πριν."]};
+
     const selectors = {
       kicker:".hero-kicker", pulse:".party-pulse", meta:".hero-meta", time:".hero-time",
       join:"#heroRsvpLink", date:".glass-panel > p.font-serif.text-xs", headline:".glass-panel > h2",
@@ -7707,7 +7915,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
-      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice",
+      invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice", paymentInstructions:"#paymentInstructions",
       download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
@@ -7739,49 +7947,26 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
-      const paymentNotice = document.getElementById("rsvpPaymentNotice");
-      const paymentNoticeLines = {
-        en: ["Your QR code is your ticket for admission. No advance payment required.", "Pay in cash at the entrance on the event night."],
-        de: ["Dein QR-Code ist dein Ticket für den Einlass. Eine Vorauszahlung ist nicht erforderlich.", "Bezahle am Veranstaltungsabend bar am Eingang."],
-        es: ["Tu código QR es tu entrada. No es necesario pagar por adelantado.", "Paga en efectivo en la entrada la noche del evento."],
-        it: ["Il tuo codice QR è il biglietto d’ingresso. Non è richiesto alcun pagamento anticipato.", "Paga in contanti all’ingresso la sera dell’evento."],
-        uk: ["Ваш QR-код є квитком для входу. Передоплата не потрібна.", "Оплатіть готівкою на вході в день заходу."],
-        ru: ["Ваш QR-код является билетом для входа. Предоплата не требуется.", "Оплатите наличными на входе в день мероприятия."],
-        ro: ["Codul QR este biletul tău de intrare. Nu este necesară plata în avans.", "Plătește numerar la intrare, în seara evenimentului."],
-        fr: ["Votre code QR fait office de billet d’entrée. Aucun paiement à l’avance n’est nécessaire.", "Payez en espèces à l’entrée, le soir de l’événement."],
-        ar: ["رمز QR الخاص بك هو تذكرة الدخول. لا يلزم الدفع مسبقًا.", "يُرجى الدفع نقدًا عند المدخل مساء الفعالية."],
-        he: ["קוד ה-QR שלך הוא כרטיס הכניסה. אין צורך בתשלום מראש.", "יש לשלם במזומן בכניסה בערב האירוע."],
-        pt: ["O seu código QR é o bilhete de entrada. Não é necessário pagar antecipadamente.", "Pague em dinheiro à entrada, na noite do evento."],
-        tr: ["QR kodunuz giriş biletinizdir. Önceden ödeme yapmanız gerekmez.", "Etkinlik gecesi girişte nakit ödeme yapın."],
-        el: ["Ο κωδικός QR είναι το εισιτήριό σας για την είσοδο. Δεν απαιτείται προκαταβολή.", "Πληρώστε με μετρητά στην είσοδο το βράδυ της εκδήλωσης."]
-      };
-      const paymentLines = paymentNoticeLines[selectedLanguage] || paymentNoticeLines.en;
-      const paymentLine1 = document.getElementById("rsvpPaymentLine1");
-      const paymentLine2 = document.getElementById("rsvpPaymentLine2");
-      const paymentHeadings = {
-              if (paymentLine1) paymentLine1.textContent = paymentLines[0];
-      if (paymentLine2) paymentLine2.textContent = paymentLines[1];
-
-      const privateInviteCopy = {
-        en: "A PRIVATE NEW YEAR’S EVE CELEBRATION",
-        de: "EINE PRIVATE SILVESTERFEIER",
-        es: "UNA CELEBRACIÓN PRIVADA DE FIN DE AÑO",
-        it: "UNA FESTA PRIVATA DI CAPODANNO",
-        uk: "ПРИВАТНЕ НОВОРІЧНЕ СВЯТКУВАННЯ",
-        ru: "ЧАСТНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ",
-        ro: "O PETRECERE PRIVATĂ DE REVELION",
-        fr: "UNE CÉLÉBRATION PRIVÉE DU NOUVEL AN",
-        ar: "احتفال خاص بليلة رأس السنة",
-        he: "חגיגת ערב השנה החדשה פרטית",
-        pt: "UMA CELEBRAÇÃO PRIVADA DE ANO NOVO",
-        tr: "ÖZEL YILBAŞI KUTLAMASI",
-        el: "ΙΔΙΩΤΙΚΗ ΓΙΟΡΤΗ ΠΡΩΤΟΧΡΟΝΙΑΣ"
-      };
-      const privateInviteTitle = document.getElementById("privateInviteTitle");
-      if (privateInviteTitle) privateInviteTitle.textContent = privateInviteCopy[selectedLanguage] || privateInviteCopy.en;
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const postCopy = postRegistrationTranslations[selectedLanguage] || postRegistrationTranslations.en;
+      const postHeading = document.querySelector('#postRegistrationWhatsApp > p');
+      const postTitle = document.getElementById('futurePartyHeading');
+      const postDescription = document.querySelector('#postRegistrationWhatsApp > p:nth-of-type(2)');
+      const postJoin = document.getElementById('groupInviteLink');
+      if (postHeading) { const icon = postHeading.querySelector('i'); postHeading.textContent = postCopy[0] + ' '; if (icon) postHeading.prepend(icon); }
+      if (postTitle) postTitle.textContent = postCopy[1];
+      if (postDescription) postDescription.textContent = postCopy[2];
+      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.appendChild(icon); }
+      const calendarIntro = document.querySelector('#postRegistrationActions > div.border-t > p:first-child');
+      const googleCalendar = document.getElementById('googleCalendarLink');
+      const otherCalendars = document.getElementById('calendarDownloadBtn');
+      const calendarNote = document.querySelector('#postRegistrationActions > div.border-t > p:last-child');
+      if (calendarIntro) calendarIntro.textContent = postCopy[4];
+      if (googleCalendar) { const icon = googleCalendar.querySelector('i'); googleCalendar.textContent = postCopy[5] + ' '; if (icon) googleCalendar.prepend(icon); }
+      if (otherCalendars) { const icon = otherCalendars.querySelector('i'); otherCalendars.textContent = postCopy[6] + ' '; if (icon) otherCalendars.prepend(icon); }
+      if (calendarNote) calendarNote.textContent = postCopy[7];
       // Keep referral pricing labels tied to the validated link type; generic translations
       // must not turn a discount-code offer back into a VIP invitation.
       const referralPriceLabel = document.getElementById("vipPriceLabel");
