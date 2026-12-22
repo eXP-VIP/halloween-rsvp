@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.22.120">
+    <meta name="app-build-version" content="2026.12.22.121">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1484,7 +1484,7 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR Code ticket</button>
-                <p id="rsvpPaymentNotice" class="hidden mt-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite">Your QR code is your ticket for admission. No advance payment is required. Please pay in cash at the entrance on the event night.</p>
+                <div id="rsvpPaymentNotice" class="hidden mt-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite"><span id="rsvpPaymentLine1" class="block">Your QR code is your ticket for admission. No advance payment required.</span><span id="rsvpPaymentLine2" class="block mt-1">Pay in cash at the entrance on the event night.</span></div>
                 <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used for admission at the event.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
@@ -7734,22 +7734,26 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
       const paymentNotice = document.getElementById("rsvpPaymentNotice");
-      const paymentNoticeText = {
-        en: "Your QR code is your ticket for admission. No advance payment is required. Please pay in cash at the entrance on the event night.",
-        de: "Dein QR-Code ist dein Ticket für den Einlass. Eine Vorauszahlung ist nicht erforderlich. Bitte bezahle am Veranstaltungsabend bar am Eingang.",
-        es: "Tu código QR es tu entrada. No es necesario pagar por adelantado. Paga en efectivo en la entrada la noche del evento.",
-        it: "Il tuo codice QR è il biglietto d’ingresso. Non è richiesto alcun pagamento anticipato. Paga in contanti all’ingresso la sera dell’evento.",
-        uk: "Ваш QR-код є квитком для входу. Передоплата не потрібна. Оплатіть готівкою на вході в день заходу.",
-        ru: "Ваш QR-код является билетом для входа. Предоплата не требуется. Оплатите наличными на входе в день мероприятия.",
-        ro: "Codul QR este biletul tău de intrare. Nu este necesară plata în avans. Te rugăm să plătești numerar la intrare, în seara evenimentului.",
-        fr: "Votre code QR fait office de billet d’entrée. Aucun paiement à l’avance n’est nécessaire. Le règlement se fait en espèces à l’entrée, le soir de l’événement.",
-        ar: "رمز QR الخاص بك هو تذكرة الدخول. لا يلزم الدفع مسبقًا. يُرجى الدفع نقدًا عند المدخل مساء الفعالية.",
-        he: "קוד ה-QR שלך הוא כרטיס הכניסה. אין צורך בתשלום מראש. יש לשלם במזומן בכניסה בערב האירוע.",
-        pt: "O seu código QR é o bilhete de entrada. Não é necessário pagar antecipadamente. O pagamento deve ser feito em dinheiro à entrada, na noite do evento.",
-        tr: "QR kodunuz giriş biletinizdir. Önceden ödeme yapmanız gerekmez. Etkinlik gecesi girişte nakit ödeme yapın.",
-        el: "Ο κωδικός QR είναι το εισιτήριό σας για την είσοδο. Δεν απαιτείται προκαταβολή. Παρακαλούμε πληρώστε με μετρητά στην είσοδο το βράδυ της εκδήλωσης."
+      const paymentNoticeLines = {
+        en: ["Your QR code is your ticket for admission. No advance payment required.", "Pay in cash at the entrance on the event night."],
+        de: ["Dein QR-Code ist dein Ticket für den Einlass. Eine Vorauszahlung ist nicht erforderlich.", "Bezahle am Veranstaltungsabend bar am Eingang."],
+        es: ["Tu código QR es tu entrada. No es necesario pagar por adelantado.", "Paga en efectivo en la entrada la noche del evento."],
+        it: ["Il tuo codice QR è il biglietto d’ingresso. Non è richiesto alcun pagamento anticipato.", "Paga in contanti all’ingresso la sera dell’evento."],
+        uk: ["Ваш QR-код є квитком для входу. Передоплата не потрібна.", "Оплатіть готівкою на вході в день заходу."],
+        ru: ["Ваш QR-код является билетом для входа. Предоплата не требуется.", "Оплатите наличными на входе в день мероприятия."],
+        ro: ["Codul QR este biletul tău de intrare. Nu este necesară plata în avans.", "Plătește numerar la intrare, în seara evenimentului."],
+        fr: ["Votre code QR fait office de billet d’entrée. Aucun paiement à l’avance n’est nécessaire.", "Payez en espèces à l’entrée, le soir de l’événement."],
+        ar: ["رمز QR الخاص بك هو تذكرة الدخول. لا يلزم الدفع مسبقًا.", "يُرجى الدفع نقدًا عند المدخل مساء الفعالية."],
+        he: ["קוד ה-QR שלך הוא כרטיס הכניסה. אין צורך בתשלום מראש.", "יש לשלם במזומן בכניסה בערב האירוע."],
+        pt: ["O seu código QR é o bilhete de entrada. Não é necessário pagar antecipadamente.", "Pague em dinheiro à entrada, na noite do evento."],
+        tr: ["QR kodunuz giriş biletinizdir. Önceden ödeme yapmanız gerekmez.", "Etkinlik gecesi girişte nakit ödeme yapın."],
+        el: ["Ο κωδικός QR είναι το εισιτήριό σας για την είσοδο. Δεν απαιτείται προκαταβολή.", "Πληρώστε με μετρητά στην είσοδο το βράδυ της εκδήλωσης."]
       };
-      if (paymentNotice) paymentNotice.textContent = paymentNoticeText[selectedLanguage] || paymentNoticeText.en;
+      const paymentLines = paymentNoticeLines[selectedLanguage] || paymentNoticeLines.en;
+      const paymentLine1 = document.getElementById("rsvpPaymentLine1");
+      const paymentLine2 = document.getElementById("rsvpPaymentLine2");
+      if (paymentLine1) paymentLine1.textContent = paymentLines[0];
+      if (paymentLine2) paymentLine2.textContent = paymentLines[1];
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
