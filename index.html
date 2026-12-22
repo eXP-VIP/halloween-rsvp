@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.036">
+    <meta name="app-build-version" content="2026.12.22.037">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1147,6 +1147,27 @@
         }
         body:not(.staff-mode) .calendar-option-btn {
             min-width: 0 !important;
+        }
+
+        /* Bring public RSVP fields and the invitation payment note into the same compact visual scale. */
+        body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field {
+            box-sizing: border-box !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            max-height: 36px !important;
+            padding: 0 .7rem !important;
+            font-size: .72rem !important;
+            line-height: 1.2 !important;
+        }
+        body:not(.staff-mode) #rsvpForm #guestName {
+            height: 36px !important;
+            min-height: 36px !important;
+            max-height: 36px !important;
+        }
+        body:not(.staff-mode) #paymentInstructions {
+            font-size: .64rem !important;
+            line-height: 1.35 !important;
+            margin-top: .2rem !important;
         }
 </style>
     <script>
