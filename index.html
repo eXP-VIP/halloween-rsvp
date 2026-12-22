@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.022">
+    <meta name="app-build-version" content="2026.12.22.023">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -7687,6 +7687,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         lost:"Χάσατε το εισιτήριό σας; Η κράτηση, το καταχωρισμένο όνομα και η τιμή σας παραμένουν στη λίστα καλεσμένων. Απλώς πείτε το όνομά σας στην είσοδο."
       }
     };
+    const postRegistrationTranslations = {"en":["Stay in the loop","Party reminders & future invitations","Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.","Join eXP Exclusive Parties"],"de":["Auf dem Laufenden bleiben","Party-Erinnerungen & zukünftige Einladungen","Tritt unserer WhatsApp-Gruppe bei und erhalte gelegentlich Party-Einladungen, Neuigkeiten und Erinnerungen. Nur Admin-Ankündigungen, kein Chat und sehr wenige Nachrichten. Du kannst jederzeit austreten.","eXP Exclusive Parties beitreten"],"es":["Mantente al día","Recordatorios e invitaciones futuras","Únete a nuestro grupo de WhatsApp para recibir invitaciones ocasionales, novedades y recordatorios. Solo anuncios de administradores, sin chat y muy pocos mensajes. Puedes salir cuando quieras.","Unirme a eXP Exclusive Parties"],"it":["Resta aggiornato","Promemoria e inviti futuri","Unisciti al nostro gruppo WhatsApp per ricevere occasionalmente inviti, aggiornamenti e promemoria. Solo annunci degli amministratori, nessuna chat e pochissimi messaggi. Puoi uscire quando vuoi.","Unisciti a eXP Exclusive Parties"],"uk":["Будьте в курсі","Нагадування про вечірки та майбутні запрошення","Приєднуйтеся до нашої групи WhatsApp, щоб час від часу отримувати запрошення, новини та нагадування. Лише оголошення адміністраторів, без чату та зайвих повідомлень. Ви можете вийти будь-коли.","Приєднатися до eXP Exclusive Parties"],"ru":["Будьте в курсе","Напоминания о вечеринках и будущие приглашения","Присоединяйтесь к нашей группе WhatsApp, чтобы время от времени получать приглашения, новости и напоминания. Только объявления администраторов, без чата и лишних сообщений. Вы можете выйти в любой момент.","Вступить в eXP Exclusive Parties"],"ro":["Fii la curent","Mementouri despre petreceri și invitații viitoare","Alătură-te grupului nostru WhatsApp pentru invitații ocazionale, noutăți și mementouri. Doar anunțuri de la administratori, fără chat și cu foarte puține mesaje. Poți ieși oricând.","Alătură-te eXP Exclusive Parties"],"fr":["Restez informé","Rappels de soirées et prochaines invitations","Rejoignez notre groupe WhatsApp pour recevoir occasionnellement des invitations, des actualités et des rappels. Annonces des administrateurs uniquement, sans discussion et avec très peu de messages. Vous pouvez partir à tout moment.","Rejoindre eXP Exclusive Parties"],"ar":["ابقَ على اطلاع","تذكيرات الحفلات والدعوات القادمة","انضم إلى مجموعة WhatsApp لتلقي دعوات وتحديثات وتذكيرات من حين لآخر. إعلانات من المشرفين فقط، دون دردشة ورسائل قليلة جدًا. يمكنك المغادرة في أي وقت.","انضم إلى eXP Exclusive Parties"],"he":["הישארו מעודכנים","תזכורות למסיבות והזמנות עתידיות","הצטרפו לקבוצת WhatsApp שלנו לקבלת הזמנות, עדכונים ותזכורות מדי פעם. הודעות מנהלים בלבד, ללא צ'אט ומעט מאוד הודעות. אפשר לעזוב בכל עת.","הצטרפו ל־eXP Exclusive Parties"],"pt":["Fique por dentro","Lembretes de festas e futuros convites","Junte-se ao nosso grupo de WhatsApp para receber convites ocasionais, novidades e lembretes. Apenas anúncios dos administradores, sem conversa e com poucas mensagens. Pode sair quando quiser.","Juntar-me a eXP Exclusive Parties"],"tr":["Gelişmelerden haberdar olun","Parti hatırlatmaları ve gelecek davetler","Ara sıra parti davetleri, güncellemeler ve hatırlatmalar almak için WhatsApp grubumuza katılın. Yalnızca yöneticiler duyuru yapar; sohbet yoktur ve çok az mesaj gönderilir. İstediğiniz zaman ayrılabilirsiniz.","eXP Exclusive Parties grubuna katıl"],"el":["Μείνετε ενημερωμένοι","Υπενθυμίσεις πάρτι και μελλοντικές προσκλήσεις","Γίνετε μέλος της ομάδας WhatsApp για περιστασιακές προσκλήσεις, ενημερώσεις και υπενθυμίσεις. Μόνο ανακοινώσεις διαχειριστών, χωρίς συνομιλία και με ελάχιστα μηνύματα. Μπορείτε να αποχωρήσετε όποτε θέλετε.","Συμμετοχή στο eXP Exclusive Parties"]};
+
     const selectors = {
       kicker:".hero-kicker", pulse:".party-pulse", meta:".hero-meta", time:".hero-time",
       join:"#heroRsvpLink", date:".glass-panel > p.font-serif.text-xs", headline:".glass-panel > h2",
@@ -7739,6 +7741,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const postCopy = postRegistrationTranslations[selectedLanguage] || postRegistrationTranslations.en;
+      const postHeading = document.querySelector('#postRegistrationWhatsApp > p');
+      const postTitle = document.getElementById('futurePartyHeading');
+      const postDescription = document.querySelector('#postRegistrationWhatsApp > p:nth-of-type(2)');
+      const postJoin = document.getElementById('groupInviteLink');
+      if (postHeading) { const icon = postHeading.querySelector('i'); postHeading.textContent = postCopy[0] + ' '; if (icon) postHeading.prepend(icon); }
+      if (postTitle) postTitle.textContent = postCopy[1];
+      if (postDescription) postDescription.textContent = postCopy[2];
+      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.appendChild(icon); }
       // Keep referral pricing labels tied to the validated link type; generic translations
       // must not turn a discount-code offer back into a VIP invitation.
       const referralPriceLabel = document.getElementById("vipPriceLabel");
