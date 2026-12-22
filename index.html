@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.037">
+    <meta name="app-build-version" content="2026.12.22.038">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1540,7 +1540,7 @@
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field">
                     <label for="guestName" class="form-label">Full name</label>
-                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter the name you want in the guest list and ticket">
+                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your name for the VIP list">
                     <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
                 </div>
                 <div id="guestInviterField" class="rsvp-field">
@@ -1549,8 +1549,8 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 
-                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR Code ticket</button>
-                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Names only used for admission.</p>
+                <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR code ticket</button>
+                <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Names are used only for admission.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
                 <p id="statusText" class="hidden"></p>
@@ -4003,7 +4003,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 vipOffer.classList.remove('hidden');
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
-                button.textContent = 'Register and get your QR Code ticket';
+                button.textContent = 'Register and get your QR code ticket';
                 document.getElementById('vipPriceLabel').textContent = referralInviter
                     ? 'VIP · EARLY BIRD'
                     : 'CODE DISCOUNT · EARLY BIRD';
@@ -4021,7 +4021,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.body.classList.remove('rsvp-no-manual-inviter');
                 vipOffer.classList.add('hidden');
                 intro.querySelector('h2').textContent = 'Join the Guest List';
-                button.textContent = 'Register and get your QR Code ticket';
+                button.textContent = 'Register and get your QR code ticket';
                 invitationDisplay.classList.add('hidden');
                 document.getElementById('guestInviterField')?.classList.remove('hidden');
             }
@@ -4363,7 +4363,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.textContent = 'Registration could not be saved because the guest database is unavailable. Please retry later.';
                 errorMessage.classList.remove('hidden');
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR Code ticket';
+                submitBtn.textContent = 'Register and get your QR code ticket';
                 return;
             }
 
@@ -4448,7 +4448,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR Code ticket';
+                submitBtn.textContent = 'Register and get your QR code ticket';
             }
         });
 
@@ -7385,9 +7385,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Very limited availability · Advance request required",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the name for the guest list",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your name for the VIP list",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
-        submit:"Register and get your QR Code ticket", privacy:"Names only used for admission.",
+        submit:"Register and get your QR code ticket", privacy:"Names are used only for admission.",
         invitationPersonal:"", invitationCodeAccepted:"",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance", paymentInstructions:"No advance payment required. Pay in cash at the entrance.",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
@@ -7415,9 +7415,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Sehr begrenzte Plätze · Reservierung erforderlich",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
-        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Name wie am Einlass",
+        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die VIP-Liste ein",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
-        submit:"Registrieren und dein QR-Code-Ticket erhalten", privacy:"Dein Name wird ausschließlich für den Einlass zur Veranstaltung verwendet.",
+        submit:"Registrieren und dein QR-Code-Ticket erhalten", privacy:"Namen werden ausschließlich für den Einlass verwendet.",
         invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
         ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang", paymentInstructions:"Keine Vorauszahlung erforderlich. Bitte bezahle am Eingang bar.",
         dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
@@ -7445,9 +7445,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Plazas muy limitadas · Se requiere reserva previa",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
-        rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Nombre que usarás en la entrada",
+        rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce tu nombre para la lista VIP",
         invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
-        submit:"Regístrate y recibe tu entrada con código QR", privacy:"Tu nombre se utiliza únicamente para acceder al evento.",
+        submit:"Regístrate y recibe tu entrada con código QR", privacy:"Los nombres se utilizan únicamente para permitir el acceso.",
         invitationPersonal:"Esta es tu invitación VIP personal de {name}. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.", invitationCodeAccepted:"Tu código de descuento de InterNations es válido. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.",
         ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada", paymentInstructions:"No se requiere pago por adelantado. Paga en efectivo en la entrada.",
         dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
@@ -7475,9 +7475,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Posti molto limitati · Prenotazione anticipata richiesta",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
-        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Nome da usare all’ingresso",
+        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista VIP",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
-        submit:"Registrati e ricevi il tuo biglietto con codice QR", privacy:"Il tuo nome viene utilizzato esclusivamente per l’accesso all’evento.",
+        submit:"Registrati e ricevi il tuo biglietto con codice QR", privacy:"I nomi vengono utilizzati esclusivamente per l’ingresso.",
         invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
         ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso", paymentInstructions:"Non è richiesto alcun pagamento anticipato. Paga in contanti all’ingresso.",
         dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
@@ -7505,9 +7505,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Дуже мало місць · Потрібне попереднє бронювання",
         vipLabel:"VIP-ЗАПРОШЕННЯ", phaseLabel:"СТАНДАРТНИЙ РАННІЙ ТАРИФ",
         priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
-        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Ім’я, яке ви назвете на вході",
+        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть своє ім’я до VIP-списку",
         invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
-        submit:"Зареєструйтеся та отримайте квиток із QR-кодом", privacy:"Ваше ім’я використовується виключно для допуску на захід.",
+        submit:"Зареєструйтеся та отримайте квиток із QR-кодом", privacy:"Імена використовуються лише для допуску на захід.",
         invitationPersonal:"Це твоє персональне VIP-запрошення від {name}. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.", invitationCodeAccepted:"Твій код знижки InterNations дійсний. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.",
         ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході", paymentInstructions:"Попередня оплата не потрібна. Оплатіть готівкою на вході.",
         dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
@@ -7535,9 +7535,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Мест очень мало · Требуется предварительное бронирование",
         vipLabel:"ПРИГЛАШЕНИЕ VIP", phaseLabel:"СТАНДАРТНЫЙ РАННИЙ ТАРИФ",
         priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
-        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Имя, которое вы назовёте на входе",
+        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите своё имя для VIP-списка",
         invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
-        submit:"Зарегистрируйтесь и получите билет с QR-кодом", privacy:"Ваше имя используется исключительно для входа на мероприятие.",
+        submit:"Зарегистрируйтесь и получите билет с QR-кодом", privacy:"Имена используются только для допуска на мероприятие.",
         invitationPersonal:"Это ваше персональное VIP-приглашение от {name}. Введите своё имя выше, чтобы создать и скачать PDF-билет.", invitationCodeAccepted:"Ваш код скидки InterNations действителен. Введите своё имя выше, чтобы создать и скачать PDF-билет.",
         ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе", paymentInstructions:"Предварительная оплата не требуется. Оплатите наличными при входе.",
         dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
@@ -7565,9 +7565,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Locuri foarte limitate · Rezervare în avans necesară",
         vipLabel:"INVITAȚIE VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
         priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
-        rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Numele folosit la intrare",
+        rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele tău pentru lista VIP",
         invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
-        submit:"Înregistrează-te și primește biletul cu cod QR", privacy:"Numele tău este folosit exclusiv pentru accesul la eveniment.",
+        submit:"Înregistrează-te și primește biletul cu cod QR", privacy:"Numele sunt folosite exclusiv pentru acces.",
         invitationPersonal:"Aceasta este invitația ta VIP personală din partea lui {name}. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.", invitationCodeAccepted:"Codul tău de reducere InterNations este valid. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.",
         ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare", paymentInstructions:"Nu este necesară plata în avans. Plătiți în numerar la intrare.",
         dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
@@ -7595,9 +7595,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Places très limitées · Réservation à l’avance requise",
         vipLabel:"INVITATION VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
         priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
-        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Nom à présenter à l’entrée",
+        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez votre nom pour la liste VIP",
         invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
-        submit:"Inscrivez-vous et recevez votre billet avec code QR", privacy:"Votre nom est utilisé uniquement pour accéder à l’événement.",
+        submit:"Inscrivez-vous et recevez votre billet avec code QR", privacy:"Les noms sont utilisés uniquement pour l’accès à l’événement.",
         invitationPersonal:"Voici votre invitation VIP personnelle de la part de {name}. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.", invitationCodeAccepted:"Votre code de réduction InterNations est valide. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.",
         ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée", paymentInstructions:"Aucun paiement à l’avance n’est nécessaire. Payez en espèces à l’entrée.",
         dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
@@ -7625,9 +7625,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"الأماكن محدودة جداً · الحجز المسبق مطلوب",
         vipLabel:"دعوة VIP", phaseLabel:"السعر المبكر القياسي",
         priceNote:"هذا السعر المبكر متاح لفترة محدودة. احجز الآن وادفع نقداً عند المدخل.",
-        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"الاسم المستخدم عند الدخول",
+        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"أدخل اسمك في قائمة كبار الشخصيات",
         invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
-        submit:"سجّل واحصل على تذكرتك التي تحتوي على رمز QR", privacy:"يُستخدم اسمك فقط للسماح لك بدخول الفعالية.",
+        submit:"سجّل واحصل على تذكرتك التي تحتوي على رمز QR", privacy:"تُستخدم الأسماء فقط للسماح بالدخول إلى الفعالية.",
         invitationPersonal:"هذه دعوتك الشخصية لكبار الشخصيات من {name}. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.", invitationCodeAccepted:"رمز خصم InterNations الخاص بك صالح. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.",
         ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل", paymentInstructions:"لا يلزم الدفع مقدمًا. يُرجى الدفع نقدًا عند المدخل.",
         dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
@@ -7655,9 +7655,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"מספר המקומות מוגבל מאוד · נדרשת הזמנה מראש",
         vipLabel:"הזמנת VIP", phaseLabel:"מחיר מוקדם רגיל",
         priceNote:"מחיר ההזמנה המוקדמת תקף לזמן מוגבל. הזמינו עכשיו ושלמו במזומן בכניסה.",
-        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"השם שבו תשתמשו בכניסה",
+        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"הזינו את שמכם לרשימת ה‑VIP",
         invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
-        submit:"הירשמו וקבלו כרטיס עם קוד QR", privacy:"השם שלכם משמש אך ורק לצורך הכניסה לאירוע.",
+        submit:"הירשמו וקבלו כרטיס עם קוד QR", privacy:"השמות משמשים לצורך הכניסה לאירוע בלבד.",
         invitationPersonal:"זוהי הזמנת ה-VIP האישית שלך מאת {name}. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.", invitationCodeAccepted:"קוד ההנחה של InterNations שלך תקף. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.",
         ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה", paymentInstructions:"אין צורך בתשלום מראש. יש לשלם במזומן בכניסה.",
         dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
@@ -7685,9 +7685,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Lugares muito limitados · Reserva antecipada necessária",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
-        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Nome a apresentar à entrada",
+        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista VIP",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
-        submit:"Registe-se e receba o seu bilhete com código QR", privacy:"O seu nome é utilizado exclusivamente para permitir a entrada no evento.",
+        submit:"Registe-se e receba o seu bilhete com código QR", privacy:"Os nomes são utilizados apenas para permitir a entrada no evento.",
         invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
         ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada", paymentInstructions:"Não é necessário pagar antecipadamente. Pague em dinheiro à entrada.",
         dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
@@ -7715,9 +7715,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Çok sınırlı yer · Önceden rezervasyon gerekir",
         vipLabel:"VIP DAVETİ", phaseLabel:"STANDART ERKEN KAYIT",
         priceNote:"Bu erken rezervasyon fiyatı kısa süre geçerlidir. Şimdi yerinizi ayırtın, girişte nakit ödeyin.",
-        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Girişte kullanacağınız ad",
+        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"VIP listesi için adınızı girin",
         invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
-        submit:"Kaydolun ve QR kodlu biletinizi alın", privacy:"Adınız yalnızca etkinliğe giriş için kullanılır.",
+        submit:"Kaydolun ve QR kodlu biletinizi alın", privacy:"İsimler yalnızca etkinliğe giriş için kullanılır.",
         invitationPersonal:"Bu, {name} tarafından size gönderilen kişisel VIP davetinizdir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.", invitationCodeAccepted:"InterNations indirim kodunuz geçerlidir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.",
         ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme", paymentInstructions:"Önceden ödeme gerekmez. Girişte nakit ödeme yapın.",
         dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
@@ -7745,9 +7745,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Πολύ περιορισμένες θέσεις · Απαιτείται κράτηση εκ των προτέρων",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
-        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Το όνομα που θα δηλώσετε στην είσοδο",
+        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα VIP",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
-        submit:"Εγγραφείτε και λάβετε το εισιτήριό σας με κωδικό QR", privacy:"Το όνομά σας χρησιμοποιείται αποκλειστικά για την είσοδο στην εκδήλωση.",
+        submit:"Εγγραφείτε και λάβετε το εισιτήριό σας με κωδικό QR", privacy:"Τα ονόματα χρησιμοποιούνται μόνο για την είσοδο στην εκδήλωση.",
         invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
         ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο", paymentInstructions:"Δεν απαιτείται προκαταβολή. Πληρώστε με μετρητά στην είσοδο.",
         dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
