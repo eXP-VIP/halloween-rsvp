@@ -1545,7 +1545,10 @@
                             seconds: Math.floor((remaining % 60000) / 1000)
                         };
                         Object.keys(fields).forEach(key => {
-                            if (fields[key]) fields[key].textContent = String(values[key]).padStart(2, '0');
+                            const value = String(values[key]).padStart(2, '0');
+                            if (fields[key]) fields[key].textContent = value;
+                            const projected = projector && projector.querySelector('.hero-countdown-' + key);
+                            if (projected) projected.textContent = value;
                         });
                     }
                     updateCountdown();
