@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.040">
+    <meta name="app-build-version" content="2026.12.22.041">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -987,6 +987,40 @@
         body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 { font-size:clamp(.95rem,2.2vw,1.15rem) !important; line-height:1.2 !important; margin-bottom:.4rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:nth-of-type(2) { font-size:.8rem !important; line-height:1.5 !important; margin-bottom:.75rem !important; }
     
+        /* LIVE 041: projector countdown mode. */
+        #newYearCountdown { cursor:pointer; }
+        #newYearCountdown:focus-visible { outline:2px solid #ffe6a1; outline-offset:6px; border-radius:.5rem; }
+        #projectorCountdown {
+            position:fixed; inset:0; z-index:99999; display:flex; justify-content:center;
+            align-items:flex-start; padding:clamp(1.5rem,5vh,4rem) 2vw 2rem;
+            background:#000; cursor:pointer; overflow:auto;
+        }
+        #projectorCountdown .hero-countdown {
+            display:flex; flex-wrap:nowrap; justify-content:center; align-items:flex-start;
+            gap:clamp(.45rem,2vw,2rem); width:100%; margin:0 !important;
+        }
+        #projectorCountdown .hero-countdown-unit {
+            min-width:0 !important; flex:1 1 0; max-width:22vw;
+            padding:clamp(.6rem,2vw,1.5rem) clamp(.25rem,1vw,.8rem) !important;
+            border:1px solid rgba(228,193,111,.55) !important; border-radius:.8rem;
+            background:#080808 !important; box-shadow:0 0 24px rgba(212,175,55,.12);
+            text-align:center;
+        }
+        #projectorCountdown .hero-countdown-value {
+            display:block; font-size:clamp(2.5rem,11vw,12rem) !important;
+            line-height:1 !important; font-weight:800; color:#ffe6a1;
+        }
+        #projectorCountdown .hero-countdown-label {
+            margin-top:clamp(.35rem,1.2vw,.9rem); font-size:clamp(.55rem,1.5vw,1.35rem) !important;
+            letter-spacing:.12em;
+        }
+        @media (max-width:520px) {
+            #projectorCountdown { padding-left:1vw; padding-right:1vw; }
+            #projectorCountdown .hero-countdown { gap:1.2vw; }
+            #projectorCountdown .hero-countdown-unit { padding:.65rem .1rem !important; }
+            #projectorCountdown .hero-countdown-value { font-size:clamp(2rem,10vw,3.5rem) !important; }
+            #projectorCountdown .hero-countdown-label { font-size:.48rem !important; }
+        }
         /* DEV 050: stronger countdown and compact side-by-side RSVP/pricing layout. */
         body:not(.staff-mode) .hero-countdown { gap:.55rem !important; margin:.7rem auto 0 !important; }
         body:not(.staff-mode) .hero-countdown-unit { min-width:3.55rem !important; padding:.42rem .52rem !important; border-color:rgba(228,193,111,.48) !important; box-shadow:0 0 14px rgba(212,175,55,.10); }
@@ -1441,7 +1475,7 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
-            <div class="hero-countdown" id="newYearCountdown" role="timer" aria-label="Countdown to 2027">
+            <div class="hero-countdown" id="newYearCountdown" role="button" tabindex="0" aria-label="Open projector countdown" title="Click to open projector countdown">
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownMinutes">--</span><span class="hero-countdown-label">Minutes</span></div>
@@ -1456,6 +1490,52 @@
                         minutes: document.getElementById('countdownMinutes'),
                         seconds: document.getElementById('countdownSeconds')
                     };
+                    const countdown = document.getElementById('newYearCountdown');
+                    let projector = null;
+                    function closeProjector() {
+                        if (!projector) return;
+                        projector.remove();
+                        projector = null;
+                        document.body.classList.remove('projector-mode');
+                        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+                    }
+                    function openProjector() {
+                        if (projector) return;
+                        projector = document.createElement('div');
+                        projector.id = 'projectorCountdown';
+                        projector.setAttribute('role', 'button');
+                        projector.setAttribute('tabindex', '0');
+                        projector.setAttribute('aria-label', 'Close projector countdown');
+                        projector.title = 'Click or press Escape to return';
+                        projector.appendChild(countdown.cloneNode(true));
+                        projector.querySelector('#newYearCountdown').removeAttribute('id');
+                        projector.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+                        document.body.appendChild(projector);
+                        projector.addEventListener('click', closeProjector);
+                        projector.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                closeProjector();
+                            }
+                        });
+                        document.body.classList.add('projector-mode');
+                        if (projector.requestFullscreen) projector.requestFullscreen().catch(() => {});
+                    }
+                    if (countdown) {
+                        countdown.addEventListener('click', openProjector);
+                        countdown.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                openProjector();
+                            }
+                        });
+                    }
+                    document.addEventListener('keydown', event => {
+                        if (event.key === 'Escape' && projector) closeProjector();
+                    });
+                    document.addEventListener('fullscreenchange', () => {
+                        if (projector && !document.fullscreenElement) closeProjector();
+                    });
                     function updateCountdown() {
                         const remaining = Math.max(0, target - Date.now());
                         const values = {
