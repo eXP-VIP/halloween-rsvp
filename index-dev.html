@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.22.123">
+    <meta name="app-build-version" content="2026.12.22.124">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -7763,25 +7763,22 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (paymentLine2) paymentLine2.textContent = paymentLines[1];
 
       const privateInviteCopy = {
-        en: ["A PRIVATE, INVITATION-ONLY NEW YEAR’S EVE CELEBRATION", "Access by invitation and advance registration only."],
-        de: ["EINE PRIVATE SILVESTERFEIER – NUR MIT EINLADUNG", "Einlass nur mit Einladung und vorheriger Anmeldung."],
-        es: ["UNA CELEBRACIÓN PRIVADA DE FIN DE AÑO, SOLO POR INVITACIÓN", "Acceso únicamente con invitación y registro previo."],
-        it: ["UNA FESTA PRIVATA DI CAPODANNO, SOLO SU INVITO", "Accesso solo su invito e previa registrazione."],
-        uk: ["ПРИВАТНЕ НОВОРІЧНЕ СВЯТКУВАННЯ — ЛИШЕ ЗА ЗАПРОШЕННЯМ", "Вхід лише за запрошенням і після попередньої реєстрації."],
-        ru: ["ЧАСТНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ — ТОЛЬКО ПО ПРИГЛАШЕНИЮ", "Вход только по приглашению и после предварительной регистрации."],
-        ro: ["O PETRECERE PRIVATĂ DE REVELION, DOAR PE BAZĂ DE INVITAȚIE", "Accesul se face doar pe bază de invitație și înregistrare prealabilă."],
-        fr: ["UNE CÉLÉBRATION PRIVÉE DU NOVEL AN, SUR INVITATION UNIQUEMENT", "Accès uniquement sur invitation et après inscription préalable."],
-        ar: ["احتفال خاص بليلة رأس السنة، بدعوة فقط", "الدخول بالدعوة والتسجيل المسبق فقط."],
-        he: ["חגיגת ערב השנה החדשה פרטית, בהזמנה בלבד", "הכניסה בהזמנה וברישום מראש בלבד."],
-        pt: ["UMA CELEBRAÇÃO PRIVADA DE ANO NOVO, APENAS POR CONVITE", "Acesso apenas por convite e mediante inscrição prévia."],
-        tr: ["ÖZEL YILBAŞI KUTLAMASI — YALNIZCA DAVETLİLERE", "Giriş yalnızca davet ve ön kayıt ile mümkündür."],
-        el: ["ΙΔΙΩΤΙΚΗ ΓΙΟΡΤΗ ΠΡΩΤΟΧΡΟΝΙΑΣ, ΜΟΝΟ ΜΕ ΠΡΟΣΚΛΗΣΗ", "Η είσοδος γίνεται μόνο με πρόσκληση και προηγούμενη εγγραφή."]
+        en: "A PRIVATE NEW YEAR’S EVE CELEBRATION",
+        de: "EINE PRIVATE SILVESTERFEIER",
+        es: "UNA CELEBRACIÓN PRIVADA DE FIN DE AÑO",
+        it: "UNA FESTA PRIVATA DI CAPODANNO",
+        uk: "ПРИВАТНЕ НОВОРІЧНЕ СВЯТКУВАННЯ",
+        ru: "ЧАСТНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ",
+        ro: "O PETRECERE PRIVATĂ DE REVELION",
+        fr: "UNE CÉLÉBRATION PRIVÉE DU NOUVEL AN",
+        ar: "احتفال خاص بليلة رأس السنة",
+        he: "חגיגת ערב השנה החדשה פרטית",
+        pt: "UMA CELEBRAÇÃO PRIVADA DE ANO NOVO",
+        tr: "ÖZEL YILBAŞI KUTLAMASI",
+        el: "ΙΔΙΩΤΙΚΗ ΓΙΟΡΤΗ ΠΡΩΤΟΧΡΟΝΙΑΣ"
       };
-      const privateInviteLines = privateInviteCopy[selectedLanguage] || privateInviteCopy.en;
       const privateInviteTitle = document.getElementById("privateInviteTitle");
-      const privateInviteDescription = document.getElementById("privateInviteDescription");
-      if (privateInviteTitle) privateInviteTitle.textContent = privateInviteLines[0];
-      if (privateInviteDescription) privateInviteDescription.textContent = privateInviteLines[1];
+      if (privateInviteTitle) privateInviteTitle.textContent = privateInviteCopy[selectedLanguage] || privateInviteCopy.en;
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
