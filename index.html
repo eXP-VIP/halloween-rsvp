@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.035">
+    <meta name="app-build-version" content="2026.12.22.036">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1119,6 +1119,34 @@
         body.staff-authenticated #hostessPortal {
             margin-top: 0;
             margin-bottom: 0;
+        }
+
+        /* One compact size for every public-facing action button; staff controls are excluded. */
+        body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #rsvpForm > #submitBtn,
+        body:not(.staff-mode) .whatsapp-contact-btn,
+        body:not(.staff-mode) .calendar-option-btn,
+        body:not(.staff-mode) #groupInviteLink {
+            box-sizing: border-box !important;
+            height: 34px !important;
+            min-height: 34px !important;
+            max-height: 34px !important;
+            padding: 0 .85rem !important;
+            font-size: .62rem !important;
+            line-height: 1 !important;
+            letter-spacing: .06em !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        body:not(.staff-mode) .whatsapp-contact-btn i,
+        body:not(.staff-mode) .calendar-option-btn i,
+        body:not(.staff-mode) #heroRsvpLink i,
+        body:not(.staff-mode) #groupInviteLink i {
+            font-size: 14px !important;
+        }
+        body:not(.staff-mode) .calendar-option-btn {
+            min-width: 0 !important;
         }
 </style>
     <script>
