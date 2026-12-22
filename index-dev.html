@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.22.122">
+    <meta name="app-build-version" content="2026.12.22.123">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1351,8 +1351,7 @@
                 })();
             </script>
             <p id="privateInviteNotice" class="mx-auto mt-3 max-w-2xl text-center text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-gold-light leading-relaxed">
-                <span id="privateInviteTitle" class="block font-semibold">A PRIVATE, INVITATION-ONLY NEW YEAR’S EVE CELEBRATION</span>
-                <span id="privateInviteDescription" class="block mt-1 text-gray-200 tracking-normal normal-case">Access by invitation and advance registration only.</span>
+                <span id="privateInviteTitle" class="block font-semibold">A PRIVATE NEW YEAR’S EVE CELEBRATION</span>
             </p>
             <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
@@ -1488,7 +1487,6 @@
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 <div id="rsvpPaymentNotice" class="hidden mb-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite">
-                    <p id="rsvpPaymentHeading" class="mb-1 font-semibold text-gold tracking-[0.12em] uppercase text-xs">Payment at the entrance</p>
                     <span id="rsvpPaymentLine1" class="block">Your QR code is your ticket for admission. No advance payment required.</span>
                     <span id="rsvpPaymentLine2" class="block mt-1">Pay in cash at the entrance on the event night.</span>
                 </div>
@@ -7758,17 +7756,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         el: ["Ο κωδικός QR είναι το εισιτήριό σας για την είσοδο. Δεν απαιτείται προκαταβολή.", "Πληρώστε με μετρητά στην είσοδο το βράδυ της εκδήλωσης."]
       };
       const paymentLines = paymentNoticeLines[selectedLanguage] || paymentNoticeLines.en;
-      const paymentHeading = document.getElementById("rsvpPaymentHeading");
       const paymentLine1 = document.getElementById("rsvpPaymentLine1");
       const paymentLine2 = document.getElementById("rsvpPaymentLine2");
       const paymentHeadings = {
-        en: "Payment at the entrance", de: "Zahlung am Eingang", es: "Pago en la entrada",
-        it: "Pagamento all’ingresso", uk: "Оплата на вході", ru: "Оплата на входе",
-        ro: "Plata la intrare", fr: "Paiement à l’entrée", ar: "الدفع عند المدخل",
-        he: "תשלום בכניסה", pt: "Pagamento à entrada", tr: "Girişte ödeme", el: "Πληρωμή στην είσοδο"
-      };
-      if (paymentHeading) paymentHeading.textContent = paymentHeadings[selectedLanguage] || paymentHeadings.en;
-      if (paymentLine1) paymentLine1.textContent = paymentLines[0];
+              if (paymentLine1) paymentLine1.textContent = paymentLines[0];
       if (paymentLine2) paymentLine2.textContent = paymentLines[1];
 
       const privateInviteCopy = {
