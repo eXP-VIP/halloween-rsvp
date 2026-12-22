@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.025"">
+    <meta name="app-build-version" content="2026.12.22.026"">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5899,7 +5899,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     Boolean(data.welcomeDrinkUpgradePaidSeparately) && charge.upgradeSelected;
                                 paymentButton.textContent = separatelyPaidUpgrade
                                     ? 'UNPAY UPGRADE'
-                                    : (isPaid ? (paymentComplete ? 'MARK UNPAID' : 'PAID ✓')
+                                    : (isPaid ? 'MARK UNPAID'
                                         : (data.isComplimentary === true ? 'CHECK IN · €0' : 'MARK PAID'));
                                 paymentButton.setAttribute('aria-pressed', String(isPaid));
                                 if (isPaid && chipAlreadyIssued) {
@@ -5907,10 +5907,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
                                         : 'Undo the issued drink chip before marking the admission unpaid.';
-                                    paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
-                                } else if (isPaid && !paymentComplete) {
-                                    paymentButton.disabled = true;
-                                    paymentButton.title = 'Payment recorded. Complete the outstanding drink-chip action.';
                                     paymentButton.classList.add('opacity-70', 'cursor-not-allowed');
                                 } else {
                                     paymentButton.addEventListener('click', () => {
