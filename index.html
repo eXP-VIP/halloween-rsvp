@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.033">
+    <meta name="app-build-version" content="2026.12.22.034">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -973,6 +973,17 @@
         body:not(.staff-mode) .hero-venue { font-size:.78rem !important; }
         body:not(.staff-mode) .hero-meta { margin-top:.25rem !important; }
         body:not(.staff-mode) #heroRsvpLink { padding:.52rem 1rem !important; }
+        /* LIVE 034: match the hero VIP CTA height to the compact RSVP submit control. */
+        body:not(.staff-mode) #heroRsvpLink {
+            box-sizing:border-box !important;
+            height:42px !important;
+            min-height:42px !important;
+            max-height:42px !important;
+            padding:0 1rem !important;
+            font-size:.68rem !important;
+            line-height:1 !important;
+            letter-spacing:.09em !important;
+        }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel { padding:1rem !important; margin-bottom:1rem !important; border-radius:1rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel > p:first-child { font-size:.62rem !important; margin-bottom:.35rem !important; }
         body:not(.staff-mode) main > .hero-copy + section.glass-panel h2 { font-size:clamp(.95rem,2.2vw,1.15rem) !important; line-height:1.2 !important; margin-bottom:.4rem !important; }
