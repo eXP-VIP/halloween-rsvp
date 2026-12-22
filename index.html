@@ -1544,10 +1544,10 @@
                             minutes: Math.floor((remaining % 3600000) / 60000),
                             seconds: Math.floor((remaining % 60000) / 1000)
                         };
-                        Object.keys(fields).forEach(key => {
+                        Object.keys(fields).forEach((key, index) => {
                             const value = String(values[key]).padStart(2, '0');
                             if (fields[key]) fields[key].textContent = value;
-                            const projected = projector && projector.querySelector('.hero-countdown-' + key);
+                            const projected = projector && projector.querySelectorAll('.hero-countdown-value')[index];
                             if (projected) projected.textContent = value;
                         });
                     }
