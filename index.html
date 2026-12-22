@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.026"">
+    <meta name="app-build-version" content="2026.12.22.027"">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -5512,6 +5512,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 function isPaymentWorkflowComplete(item) {
                     const data = item.data || {};
                     if (!Boolean(data.paid)) return false;
+                    // This is a private, non-InterNations event: welcome drinks are provided
+                    // operationally to everyone and are not tracked as per-guest chip actions.
+                    // Payment alone therefore completes admission for the Paid list.
+                    if (!pricingSettings.officialInterNationsEvent) return true;
                     // In DEV, payment status alone controls the Paid/Unpaid columns. Drink and referral
                     // workflows remain independently testable, but must not block payment reversal/movement.
                     if (IS_DEVELOPMENT_BUILD) return true;
@@ -5902,7 +5906,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                     : (isPaid ? 'MARK UNPAID'
                                         : (data.isComplimentary === true ? 'CHECK IN · €0' : 'MARK PAID'));
                                 paymentButton.setAttribute('aria-pressed', String(isPaid));
-                                if (isPaid && chipAlreadyIssued) {
+                                if (pricingSettings.officialInterNationsEvent && isPaid && chipAlreadyIssued) {
                                     paymentButton.disabled = true;
                                     paymentButton.title = separatelyPaidUpgrade
                                         ? 'Undo the issued drink chip first. The base admission will remain paid.'
@@ -5920,7 +5924,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                                 actions.appendChild(paymentButton);
                             }
 
-                            if (drinkEntitled) {
+                            if (pricingSettings.officialInterNationsEvent && drinkEntitled) {
                                 const chipButton = document.createElement('button');
                                 chipButton.type = 'button';
                                 chipButton.className = 'guest-action-btn ' +
@@ -6361,7 +6365,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 await toggleGuestDrinkUpgrade(id, data, welcomeDrinkEarned);
                 return;
             }
-            if (!IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
+            if (pricingSettings.officialInterNationsEvent && !IS_DEVELOPMENT_BUILD && currentlyPaid && isGuestDrinkChipIssued(data)) {
                 const listError = document.getElementById('guestlistError');
                 listError.textContent = 'Undo the issued drink chip before marking the admission unpaid.';
                 listError.classList.remove('hidden');
