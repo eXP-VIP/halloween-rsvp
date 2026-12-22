@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.039">
+    <meta name="app-build-version" content="2026.12.22.040">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1199,6 +1199,33 @@
         body:not(.staff-mode) footer > p.mt-1 { margin-top:.12rem !important; }
         body:not(.staff-mode) footer > div.text-center.mt-8 { margin-top:.55rem !important; padding-top:.45rem !important; }
         body.confirmation-mode #downloadGuestTicketBtn { min-height:34px !important; height:34px !important; }
+
+    
+        /* LIVE 040: remove excess vertical whitespace from the ticket-download confirmation view. */
+        body.confirmation-mode main {
+            min-height:0 !important;
+            justify-content:flex-start !important;
+            padding-top:.35rem !important;
+            padding-bottom:.35rem !important;
+        }
+        body.confirmation-mode #rsvp-section {
+            padding:.45rem !important;
+        }
+        body.confirmation-mode #statusMessage {
+            margin-top:0 !important;
+            padding:.4rem !important;
+        }
+        body.confirmation-mode #guestTicketActions {
+            margin-top:.25rem !important;
+            padding-bottom:0 !important;
+        }
+        body.confirmation-mode #guestTicketActions > p:nth-child(1),
+        body.confirmation-mode #guestTicketActions > p:nth-child(2) {
+            margin-top:.3rem !important;
+        }
+        body.confirmation-mode #postRegistrationActions {
+            margin-top:.4rem !important;
+        }
 
     </style>
     <script>
