@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.22.121">
+    <meta name="app-build-version" content="2026.12.22.122">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1350,6 +1350,10 @@
                     window.setInterval(updateCountdown, 1000);
                 })();
             </script>
+            <p id="privateInviteNotice" class="mx-auto mt-3 max-w-2xl text-center text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-gold-light leading-relaxed">
+                <span id="privateInviteTitle" class="block font-semibold">A PRIVATE, INVITATION-ONLY NEW YEAR’S EVE CELEBRATION</span>
+                <span id="privateInviteDescription" class="block mt-1 text-gray-200 tracking-normal normal-case">Access by invitation and advance registration only.</span>
+            </p>
             <p class="party-pulse text-xs sm:text-sm mt-4">ONE CITY. ONE NIGHT. ALL THE WAY INTO 2027.</p>
             <div class="w-28 h-px bg-gold/70 mx-auto mb-4"></div>
             <p class="hero-meta font-medium text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-relaxed">NEW YEAR’S EVE <span class="text-gold px-1">•</span> THURSDAY, 31 DECEMBER 2026</p>
@@ -1483,8 +1487,12 @@
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
+                <div id="rsvpPaymentNotice" class="hidden mb-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite">
+                    <p id="rsvpPaymentHeading" class="mb-1 font-semibold text-gold tracking-[0.12em] uppercase text-xs">Payment at the entrance</p>
+                    <span id="rsvpPaymentLine1" class="block">Your QR code is your ticket for admission. No advance payment required.</span>
+                    <span id="rsvpPaymentLine2" class="block mt-1">Pay in cash at the entrance on the event night.</span>
+                </div>
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR Code ticket</button>
-                <div id="rsvpPaymentNotice" class="hidden mt-3 rounded-lg border border-gold/30 bg-black/25 px-4 py-3 text-center text-sm text-amber-100 leading-relaxed" aria-live="polite"><span id="rsvpPaymentLine1" class="block">Your QR code is your ticket for admission. No advance payment required.</span><span id="rsvpPaymentLine2" class="block mt-1">Pay in cash at the entrance on the event night.</span></div>
                 <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used for admission at the event.</p>
             </form>
             <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-6 p-5 sm:p-6 rounded-lg bg-gold/10 border border-gold/40 text-center">
@@ -7750,10 +7758,39 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         el: ["Ο κωδικός QR είναι το εισιτήριό σας για την είσοδο. Δεν απαιτείται προκαταβολή.", "Πληρώστε με μετρητά στην είσοδο το βράδυ της εκδήλωσης."]
       };
       const paymentLines = paymentNoticeLines[selectedLanguage] || paymentNoticeLines.en;
+      const paymentHeading = document.getElementById("rsvpPaymentHeading");
       const paymentLine1 = document.getElementById("rsvpPaymentLine1");
       const paymentLine2 = document.getElementById("rsvpPaymentLine2");
+      const paymentHeadings = {
+        en: "Payment at the entrance", de: "Zahlung am Eingang", es: "Pago en la entrada",
+        it: "Pagamento all’ingresso", uk: "Оплата на вході", ru: "Оплата на входе",
+        ro: "Plata la intrare", fr: "Paiement à l’entrée", ar: "الدفع عند المدخل",
+        he: "תשלום בכניסה", pt: "Pagamento à entrada", tr: "Girişte ödeme", el: "Πληρωμή στην είσοδο"
+      };
+      if (paymentHeading) paymentHeading.textContent = paymentHeadings[selectedLanguage] || paymentHeadings.en;
       if (paymentLine1) paymentLine1.textContent = paymentLines[0];
       if (paymentLine2) paymentLine2.textContent = paymentLines[1];
+
+      const privateInviteCopy = {
+        en: ["A PRIVATE, INVITATION-ONLY NEW YEAR’S EVE CELEBRATION", "Access by invitation and advance registration only."],
+        de: ["EINE PRIVATE SILVESTERFEIER – NUR MIT EINLADUNG", "Einlass nur mit Einladung und vorheriger Anmeldung."],
+        es: ["UNA CELEBRACIÓN PRIVADA DE FIN DE AÑO, SOLO POR INVITACIÓN", "Acceso únicamente con invitación y registro previo."],
+        it: ["UNA FESTA PRIVATA DI CAPODANNO, SOLO SU INVITO", "Accesso solo su invito e previa registrazione."],
+        uk: ["ПРИВАТНЕ НОВОРІЧНЕ СВЯТКУВАННЯ — ЛИШЕ ЗА ЗАПРОШЕННЯМ", "Вхід лише за запрошенням і після попередньої реєстрації."],
+        ru: ["ЧАСТНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ — ТОЛЬКО ПО ПРИГЛАШЕНИЮ", "Вход только по приглашению и после предварительной регистрации."],
+        ro: ["O PETRECERE PRIVATĂ DE REVELION, DOAR PE BAZĂ DE INVITAȚIE", "Accesul se face doar pe bază de invitație și înregistrare prealabilă."],
+        fr: ["UNE CÉLÉBRATION PRIVÉE DU NOVEL AN, SUR INVITATION UNIQUEMENT", "Accès uniquement sur invitation et après inscription préalable."],
+        ar: ["احتفال خاص بليلة رأس السنة، بدعوة فقط", "الدخول بالدعوة والتسجيل المسبق فقط."],
+        he: ["חגיגת ערב השנה החדשה פרטית, בהזמנה בלבד", "הכניסה בהזמנה וברישום מראש בלבד."],
+        pt: ["UMA CELEBRAÇÃO PRIVADA DE ANO NOVO, APENAS POR CONVITE", "Acesso apenas por convite e mediante inscrição prévia."],
+        tr: ["ÖZEL YILBAŞI KUTLAMASI — YALNIZCA DAVETLİLERE", "Giriş yalnızca davet ve ön kayıt ile mümkündür."],
+        el: ["ΙΔΙΩΤΙΚΗ ΓΙΟΡΤΗ ΠΡΩΤΟΧΡΟΝΙΑΣ, ΜΟΝΟ ΜΕ ΠΡΟΣΚΛΗΣΗ", "Η είσοδος γίνεται μόνο με πρόσκληση και προηγούμενη εγγραφή."]
+      };
+      const privateInviteLines = privateInviteCopy[selectedLanguage] || privateInviteCopy.en;
+      const privateInviteTitle = document.getElementById("privateInviteTitle");
+      const privateInviteDescription = document.getElementById("privateInviteDescription");
+      if (privateInviteTitle) privateInviteTitle.textContent = privateInviteLines[0];
+      if (privateInviteDescription) privateInviteDescription.textContent = privateInviteLines[1];
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
