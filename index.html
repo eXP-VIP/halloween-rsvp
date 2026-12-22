@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.028">
+    <meta name="app-build-version" content="2026.12.22.029">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1477,13 +1477,14 @@
                 <div class="rsvp-field">
                     <label for="guestName" class="form-label">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter the name you want in the guest list and ticket">
+                    <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required, pay in cash at the entrance.</p>
                 </div>
                 <div id="guestInviterField" class="rsvp-field">
                     <label for="guestInviter" class="form-label">Invited by</label>
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
-                <div id="paymentInstructions" class="hidden text-center text-sm text-amber-100 leading-relaxed space-y-1" aria-live="polite"><p>Your QR code is your ticket for admission. No advance payment required.</p><p>Pay in cash at the entrance on the event night.</p></div>
+                
                 <button type="submit" id="submitBtn" class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR Code ticket</button>
                 <p id="rsvpPrivacyNotice" class="text-gray-400 text-xs text-center leading-relaxed">Your name is only used for admission at the event.</p>
             </form>
@@ -3938,7 +3939,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 vipOffer.classList.remove('hidden');
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
-                button.textContent = 'Join the VIP List';
+                button.textContent = 'Register and get your QR Code ticket';
                 document.getElementById('vipPriceLabel').textContent = referralInviter
                     ? 'VIP · EARLY BIRD'
                     : 'CODE DISCOUNT · EARLY BIRD';
