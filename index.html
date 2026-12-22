@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.032">
+    <meta name="app-build-version" content="2026.12.22.033">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -912,26 +912,32 @@
             width:100% !important;
             margin:0 !important;
         }
+        /* Keep the public RSVP input and submit action on one consistent compact control scale. */
+        body:not(.staff-mode) #rsvpForm > .rsvp-field,
+        body:not(.staff-mode) #rsvpForm > #submitBtn {
+            width:min(100%, 460px) !important;
+            max-width:460px !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
+            width:100% !important;
             height:42px !important;
             min-height:42px !important;
             max-height:42px !important;
-        }
-        body:not(.staff-mode) #rsvpForm > #submitBtn {
-            box-sizing:border-box !important;
-            height:38px !important;
-            min-height:38px !important;
-            max-height:38px !important;
-        }
-        body:not(.staff-mode) #rsvpForm #guestName {
             padding:.55rem .7rem !important;
             line-height:1.2 !important;
         }
         body:not(.staff-mode) #rsvpForm > #submitBtn {
-            padding:0 1.05rem !important;
+            box-sizing:border-box !important;
+            height:42px !important;
+            min-height:42px !important;
+            max-height:42px !important;
+            padding:0 1rem !important;
             font-size:.68rem !important;
             line-height:1 !important;
+            letter-spacing:.09em !important;
             white-space:nowrap !important;
             display:flex !important;
             align-items:center !important;
