@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.22.038">
+    <meta name="app-build-version" content="2026.12.22.039">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1169,7 +1169,37 @@
             line-height: 1.35 !important;
             margin-top: .2rem !important;
         }
-</style>
+
+        /* LIVE 039: align public actions and tighten the invitation-to-details transition. */
+        body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #rsvpForm > #submitBtn,
+        body.confirmation-mode #downloadGuestTicketBtn,
+        body.confirmation-mode #postRegistrationActions #groupInviteLink,
+        body.confirmation-mode #postRegistrationActions .calendar-option-btn {
+            min-height:34px !important;
+            height:34px !important;
+            padding:.45rem .85rem !important;
+            border-radius:.5rem !important;
+            font-size:.62rem !important;
+            line-height:1 !important;
+            letter-spacing:.06em !important;
+        }
+        body:not(.staff-mode) #heroRsvpLink { margin-top:0 !important; }
+        body:not(.staff-mode) main > header.hero-copy { margin-bottom:.45rem !important; padding-bottom:10px !important; }
+        body:not(.staff-mode) main > header.hero-copy .party-pulse { margin-top:.2rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .hero-meta { margin-top:.25rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .hero-time,
+        body:not(.staff-mode) main > header.hero-copy .hero-venue,
+        body:not(.staff-mode) main > header.hero-copy .hero-venue + p { margin-top:.12rem !important; }
+        body:not(.staff-mode) main > header.hero-copy .flex.items-center.justify-center.mt-6 { margin-top:.45rem !important; }
+        body:not(.staff-mode) main > section.glass-panel:first-of-type { margin-top:.15rem !important; }
+        body:not(.staff-mode) footer { padding-top:.85rem !important; padding-bottom:.85rem !important; }
+        body:not(.staff-mode) footer #whatsapp-contact { margin-bottom:.55rem !important; }
+        body:not(.staff-mode) footer > p.mt-1 { margin-top:.12rem !important; }
+        body:not(.staff-mode) footer > div.text-center.mt-8 { margin-top:.55rem !important; padding-top:.45rem !important; }
+        body.confirmation-mode #downloadGuestTicketBtn { min-height:34px !important; height:34px !important; }
+
+    </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -1566,7 +1596,7 @@
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
-                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download Ticket (PDF)</button>
+                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
                         <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
                     </div>
@@ -7385,13 +7415,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Very limited availability · Advance request required",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your name for the VIP list",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your name for the guest list",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Register and get your QR code ticket", privacy:"Names are used only for admission.",
         invitationPersonal:"", invitationCodeAccepted:"",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance", paymentInstructions:"No advance payment required. Pay in cash at the entrance.",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
-        download:"Download Ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
+        download:"Download ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
         lost:"Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance."
       },
       de: {
@@ -7415,7 +7445,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Sehr begrenzte Plätze · Reservierung erforderlich",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
-        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die VIP-Liste ein",
+        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die Gästeliste ein",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
         submit:"Registrieren und dein QR-Code-Ticket erhalten", privacy:"Namen werden ausschließlich für den Einlass verwendet.",
         invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
@@ -7475,7 +7505,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Posti molto limitati · Prenotazione anticipata richiesta",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
-        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista VIP",
+        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista degli ospiti",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
         submit:"Registrati e ricevi il tuo biglietto con codice QR", privacy:"I nomi vengono utilizzati esclusivamente per l’ingresso.",
         invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
@@ -7685,7 +7715,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Lugares muito limitados · Reserva antecipada necessária",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
-        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista VIP",
+        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista de convidados",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
         submit:"Registe-se e receba o seu bilhete com código QR", privacy:"Os nomes são utilizados apenas para permitir a entrada no evento.",
         invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
@@ -7745,7 +7775,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         dinnerLimit:"Πολύ περιορισμένες θέσεις · Απαιτείται κράτηση εκ των προτέρων",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
-        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα VIP",
+        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα καλεσμένων",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
         submit:"Εγγραφείτε και λάβετε το εισιτήριό σας με κωδικό QR", privacy:"Τα ονόματα χρησιμοποιούνται μόνο για την είσοδο στην εκδήλωση.",
         invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
