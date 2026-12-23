@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.014">
+    <meta name="app-build-version" content="2026.12.23.015">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1283,8 +1283,17 @@
             font-size:clamp(1.5rem,2.6vw,1.6rem); font-weight:700; line-height:1.02;
             letter-spacing:.075em; text-align:center; text-shadow:none;
         }
-        /* Give the VIP inviter name clear visual priority over the offer descriptor. */
-        #vipPriceEntity { font-size:clamp(2.25rem,3.9vw,2.4rem); font-weight:700; }
+        /* VIP composition sizing: stronger inviter and price, with more vertical breathing room. */
+        #vipPriceEntity { font-size:clamp(3.6rem,6vw,4.1rem); font-weight:700; line-height:.98; }
+        #vipPriceOffer .invitation-price-number {
+            font-size:clamp(2.75rem,5.5vw,3.7rem) !important;
+            margin:1.05rem 0 .22rem;
+        }
+        #vipPriceOffer .invitation-price-exclusive { margin:0 auto; font-size:.68rem; }
+        #vipPriceOffer .invitation-price-scope { margin:.025rem auto 0; font-size:.56rem; }
+        #vipPriceOffer .invitation-price-divider { margin:1rem auto .9rem; }
+        #vipPriceOffer .invitation-standard-rate { font-size:.62rem; }
+        #vipPriceOffer .invitation-price-footer { margin:.08rem auto 0; font-size:.52rem; }
         .invitation-price-qualifier,
         .invitation-price-scope {
             display:block; align-self:center; width:auto; max-width:100%; margin:.1rem auto 0;
@@ -1329,7 +1338,10 @@
         @media (max-width:420px) {
             body.invitation-price-active #priceLockup { padding:.75rem .8rem .7rem !important; }
             .invitation-price-entity { font-size:1.5rem; }
+            #vipPriceEntity { font-size:clamp(3rem,12vw,3.5rem); }
             .invitation-price-number { font-size:2.05rem !important; }
+            #vipPriceOffer .invitation-price-number { font-size:2.8rem !important; margin:1rem 0 .2rem; }
+            #vipPriceOffer .invitation-price-divider { margin:.9rem auto .8rem; }
         }
 </style>
     <script>
