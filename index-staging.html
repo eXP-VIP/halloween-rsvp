@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.029">
+    <meta name="app-build-version" content="2026.12.23.030">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4495,7 +4495,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const name = String(guest.name || '').trim();
             const amount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
             document.getElementById('ticketGuestName').textContent = name;
-            document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2});
+            document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:0, maximumFractionDigits:2});
+            const ticketCard = document.getElementById('guestTicketCard');
+            const channel = String(guest.registrationChannel || '');
+            const isVipInvitation = channel === 'personal_vip_invitation' || String(guest.referralText || '').startsWith('VIP:');
+            const isCodeOffer = channel === 'internations_code' || channel === 'promo_code' || String(guest.referralText || '').startsWith('CODE:');
+            const invitationEntity = isVipInvitation
+                ? String(guest.invitedBy || guest.referralText || '').replace(/^VIP:\\s*/i, '').trim()
+                : isCodeOffer
+                    ? String(guest.invitedBy || guest.referralText || guest.invitationCode || '').replace(/^CODE:\\s*/i, '').trim()
+                    : '';
+            ticketCard.dataset.invitationType = isVipInvitation ? 'vip' : isCodeOffer ? 'code' : '';
+            ticketCard.dataset.invitationEntity = invitationEntity.toLocaleUpperCase();
             qr.innerHTML = '';
             qr.className = '';
             if (typeof QRCode === 'function' && name) new QRCode(qr, {text:name,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
@@ -4506,6 +4517,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function buildGuestTicketCanvas() {
             const name = (document.getElementById('ticketGuestName')?.textContent || '').trim();
             const amount = (document.getElementById('ticketAmountDue')?.textContent || '').trim();
+            const ticketCard = document.getElementById('guestTicketCard');
+            const invitationType = ticketCard?.dataset.invitationType || '';
+            const invitationEntity = ticketCard?.dataset.invitationEntity || '';
             const qrCanvas = document.querySelector('#guestTicketQr canvas');
             const qrImage = document.querySelector('#guestTicketQr img');
             const qrData = qrCanvas?.toDataURL('image/png') || qrImage?.src || '';
@@ -4576,79 +4590,103 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (line) nameLines.push(line);
             const visibleNameLines = nameLines.slice(0, 2);
             visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, 485 + index * 62));
-            ctx.fillStyle = '#e8cf91';
-            ctx.font = '600 19px Arial, sans-serif';
-            ctx.letterSpacing = '2px';
-            ctx.fillText('ADMISSION CONFIRMED · YOUR PLACE IS RESERVED', 450, 570);
+            if (invitationType && invitationEntity) {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#e8cf91';
+                ctx.font = '600 27px Arial, sans-serif';
+                ctx.letterSpacing = '3px';
+                ctx.fillText(invitationEntity, 450, 535);
+                ctx.fillStyle = '#d7c6a5';
+                ctx.font = '600 20px Arial, sans-serif';
+                ctx.letterSpacing = '2px';
+                ctx.fillText(invitationType === 'vip' ? '· PERSONAL INVITATION ·' : '· MEMBER ACCESS ·', 450, 580);
+                ctx.fillStyle = '#f0d48a';
+                ctx.font = 'bold 58px Georgia, serif';
+                ctx.letterSpacing = '0px';
+                ctx.fillText(amount, 450, 655);
+                ctx.fillStyle = '#e8cf91';
+                ctx.font = '600 20px Arial, sans-serif';
+                ctx.letterSpacing = '3px';
+                ctx.fillText('EXCLUSIVE RATE', 450, 700);
+                ctx.fillStyle = '#d7c6a5';
+                ctx.font = '600 18px Arial, sans-serif';
+                ctx.letterSpacing = '2px';
+                ctx.fillText(invitationType === 'vip' ? 'GUESTS & FRIENDS' : 'MEMBERS & GUESTS', 450, 738);
+            } else {
+                ctx.fillStyle = '#e8cf91';
+                ctx.font = '600 19px Arial, sans-serif';
+                ctx.letterSpacing = '2px';
+                ctx.fillText('ADMISSION CONFIRMED · YOUR PLACE IS RESERVED', 450, 570);
+            }
 
             ctx.strokeStyle = 'rgba(217,184,107,.38)';
             ctx.beginPath();
-            ctx.moveTo(100, 625);
-            ctx.lineTo(800, 625);
+            ctx.moveTo(100, 775);
+            ctx.lineTo(800, 775);
             ctx.stroke();
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#aaa6a0';
             ctx.font = '600 20px Arial, sans-serif';
             ctx.letterSpacing = '4px';
-            ctx.fillText('DATE', 105, 690);
-            ctx.fillText('TIME', 490, 690);
+            ctx.fillText('DATE', 105, 830);
+            ctx.fillText('TIME', 490, 830);
             ctx.fillStyle = '#ffffff';
             ctx.font = '30px Arial, sans-serif';
             ctx.letterSpacing = '0px';
-            ctx.fillText('31 DEC 2026', 105, 738);
-            ctx.fillText('20:00 – 03:00', 490, 738);
+            ctx.fillText('31 DEC 2026', 105, 875);
+            ctx.fillText('20:00 – 03:00', 490, 875);
 
             ctx.fillStyle = '#aaa6a0';
             ctx.font = '600 20px Arial, sans-serif';
             ctx.letterSpacing = '4px';
-            ctx.fillText('VENUE', 105, 815);
+            ctx.fillText('VENUE', 105, 945);
             ctx.fillStyle = '#ffffff';
             ctx.font = '30px Arial, sans-serif';
             ctx.letterSpacing = '0px';
-            ctx.fillText('Steigenberger Hotel München', 105, 865);
+            ctx.fillText('Steigenberger Hotel München', 105, 995);
             ctx.font = '25px Arial, sans-serif';
             ctx.fillStyle = '#d7d2ca';
-            ctx.fillText('Berliner Straße 85 · 80805 München', 105, 910);
+            ctx.fillText('Berliner Straße 85 · 80805 München', 105, 1035);
 
             ctx.strokeStyle = 'rgba(217,184,107,.38)';
             ctx.beginPath();
-            ctx.moveTo(100, 960);
-            ctx.lineTo(800, 960);
+            ctx.moveTo(100, 1065);
+            ctx.lineTo(800, 1065);
             ctx.stroke();
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#aaa6a0';
             ctx.font = '600 18px Arial, sans-serif';
             ctx.letterSpacing = '3px';
-            ctx.fillText('PAY IN CASH AT THE ENTRANCE', 105, 1015);
+            ctx.fillText('PAY IN CASH AT THE ENTRANCE', 105, 1110);
             ctx.fillStyle = '#f0d48a';
-            ctx.font = 'bold 56px Georgia, serif';
+            ctx.font = 'bold 42px Georgia, serif';
             ctx.letterSpacing = '0px';
-            ctx.fillText(amount, 105, 1085);
+            ctx.fillText(amount, 105, 1160);
             ctx.fillStyle = '#aaa6a0';
             ctx.font = '600 18px Arial, sans-serif';
             ctx.letterSpacing = '3px';
-            ctx.fillText('DRESS CODE', 540, 1015);
+            ctx.fillText('DRESS CODE', 540, 1110);
             ctx.fillStyle = '#ffffff';
             ctx.font = '30px Arial, sans-serif';
             ctx.letterSpacing = '0px';
-            ctx.fillText('Gala Chic', 540, 1065);
+            ctx.fillText('Gala Chic', 540, 1160);
 
             const qr = new Image();
             return new Promise((resolve, reject) => {
                 qr.onload = () => {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.roundRect(280, 1120, 340, 230, 18);
+                    ctx.roundRect(280, 1180, 340, 170, 18);
                     ctx.fill();
                     const size = 190;
-                    ctx.drawImage(qr, 355, 1135, size, size);
+                    ctx.drawImage(qr, 355, 1185, size, size);
                     ctx.fillStyle = '#222222';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
                     ctx.letterSpacing = '3px';
-                    ctx.fillText('SCAN AT CHECK-IN', 450, 1340);
+                    ctx.fillText('SCAN AT CHECK-IN', 450, 1370);
                     resolve({canvas, name});
                 };
                 qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
