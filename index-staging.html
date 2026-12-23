@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.044">
+    <meta name="app-build-version" content="2026.12.23.045">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -343,6 +343,7 @@
             #guestTicketCard, #guestTicketCard * { visibility:visible !important; }
             #guestTicketCard { position:absolute !important; left:0 !important; top:0 !important; width:80mm !important; visibility:visible !important; margin:0 !important; box-shadow:none !important; color:#fff !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
             #guestTicketActions { display:none !important; }
+            #faqBackToGuestList { display:none !important; }
         }
         /* Keep Total / Live stat pairs side by side and scale values to the available card width. */
         /* Management-only stats styling. The public sign-up page shares only the footer. */
@@ -542,6 +543,8 @@
         body.confirmation-mode main > section:not(#rsvp-section),
         body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode #rsvpIntro { display: none !important; }
+        /* Keep the landing-page navigation CTA out of the ticket confirmation/download view. */
+        body.confirmation-mode #faqBackToGuestList { display: none !important; }
         /* DEV 065: after a successful RSVP, retain the ticket and follow-up actions only. */
         body.confirmation-mode #priceLockup { display:none !important; }
         body.confirmation-mode #rsvpPricingLayout { display:block !important; }
@@ -1247,6 +1250,7 @@
         /* One compact size for every public-facing action button; staff controls are excluded. */
         body:not(.staff-mode) footer #whatsapp-contact-link,
         body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #faqBackToGuestList,
         body:not(.staff-mode) #rsvpForm > #submitBtn,
         body:not(.staff-mode) .whatsapp-contact-btn,
         body:not(.staff-mode) .calendar-option-btn,
@@ -1266,6 +1270,7 @@
         body:not(.staff-mode) .whatsapp-contact-btn i,
         body:not(.staff-mode) .calendar-option-btn i,
         body:not(.staff-mode) #heroRsvpLink i,
+        body:not(.staff-mode) #faqBackToGuestList i,
         body:not(.staff-mode) #groupInviteLink i {
             font-size: 14px !important;
         }
