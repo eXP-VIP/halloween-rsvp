@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.002">
+    <meta name="app-build-version" content="2026.12.23.003">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -8054,6 +8054,34 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         if (button) node.appendChild(button);
       } else if (node.textContent !== value) node.textContent = value;
     };
+    const invitationCardCopy = {
+      en:{personal:"• PERSONAL INVITATION •",member:"• MEMBER ACCESS •",rate:"EXCLUSIVE RATE",vipScope:"GUESTS & FRIENDS",codeScope:"MEMBERS & GUESTS",standard:"Standard rate:",vipStatus:"PRIVATE ENTRY · CODE APPLIED",codeStatus:"INVITATION CODE APPLIED"},
+      de:{personal:"• PERSÖNLICHE EINLADUNG •",member:"• MITGLIEDERZUGANG •",rate:"EXKLUSIVER PREIS",vipScope:"GÄSTE & FREUNDE",codeScope:"MITGLIEDER & GÄSTE",standard:"Regulärer Preis:",vipStatus:"PRIVATER EINLASS · CODE AKTIV",codeStatus:"EINLADUNGSCODE AKTIV"},
+      es:{personal:"• INVITACIÓN PERSONAL •",member:"• ACCESO PARA MIEMBROS •",rate:"TARIFA EXCLUSIVA",vipScope:"INVITADOS Y AMIGOS",codeScope:"MIEMBROS E INVITADOS",standard:"Precio estándar:",vipStatus:"ACCESO PRIVADO · CÓDIGO APLICADO",codeStatus:"CÓDIGO DE INVITACIÓN APLICADO"},
+      it:{personal:"• INVITO PERSONALE •",member:"• ACCESSO MEMBRI •",rate:"TARIFFA ESCLUSIVA",vipScope:"OSPITI E AMICI",codeScope:"MEMBRI E OSPITI",standard:"Prezzo standard:",vipStatus:"INGRESSO PRIVATO · CODICE APPLICATO",codeStatus:"CODICE INVITO APPLICATO"},
+      uk:{personal:"• ОСОБИСТЕ ЗАПРОШЕННЯ •",member:"• ДОСТУП ДЛЯ УЧАСНИКІВ •",rate:"ЕКСКЛЮЗИВНА ЦІНА",vipScope:"ГОСТІ ТА ДРУЗІ",codeScope:"УЧАСНИКИ ТА ГОСТІ",standard:"Стандартна ціна:",vipStatus:"ПРИВАТНИЙ ВХІД · КОД ЗАСТОСОВАНО",codeStatus:"КОД ЗАПРОШЕННЯ ЗАСТОСОВАНО"},
+      ru:{personal:"• ЛИЧНОЕ ПРИГЛАШЕНИЕ •",member:"• ДОСТУП ДЛЯ УЧАСТНИКОВ •",rate:"ЭКСКЛЮЗИВНАЯ ЦЕНА",vipScope:"ГОСТИ И ДРУЗЬЯ",codeScope:"УЧАСТНИКИ И ГОСТИ",standard:"Стандартная цена:",vipStatus:"ЧАСТНЫЙ ВХОД · КОД ПРИМЕНЁН",codeStatus:"КОД-ПРИГЛАШЕНИЕ ПРИМЕНЁН"},
+      ro:{personal:"• INVITAȚIE PERSONALĂ •",member:"• ACCES PENTRU MEMBRI •",rate:"TARIF EXCLUSIV",vipScope:"INVITAȚI ȘI PRIETENI",codeScope:"MEMBRI ȘI INVITAȚI",standard:"Preț standard:",vipStatus:"INTRARE PRIVATĂ · COD APLICAT",codeStatus:"CODUL DE INVITAȚIE A FOST APLICAT"},
+      fr:{personal:"• INVITATION PERSONNELLE •",member:"• ACCÈS MEMBRES •",rate:"TARIF EXCLUSIF",vipScope:"INVITÉS ET AMIS",codeScope:"MEMBRES ET INVITÉS",standard:"Tarif standard :",vipStatus:"ENTRÉE PRIVÉE · CODE APPLIQUÉ",codeStatus:"CODE D’INVITATION APPLIQUÉ"},
+      ar:{personal:"• دعوة شخصية •",member:"• دخول الأعضاء •",rate:"سعر حصري",vipScope:"الضيوف والأصدقاء",codeScope:"الأعضاء والضيوف",standard:"السعر العادي:",vipStatus:"دخول خاص · تم تطبيق الرمز",codeStatus:"تم تطبيق رمز الدعوة"},
+      he:{personal:"• הזמנה אישית •",member:"• גישת חברים •",rate:"מחיר בלעדי",vipScope:"אורחים וחברים",codeScope:"חברים ואורחים",standard:"מחיר רגיל:",vipStatus:"כניסה פרטית · הקוד הוחל",codeStatus:"קוד ההזמנה הוחל"},
+      pt:{personal:"• CONVITE PESSOAL •",member:"• ACESSO DE MEMBROS •",rate:"TARIFA EXCLUSIVA",vipScope:"CONVIDADOS E AMIGOS",codeScope:"MEMBROS E CONVIDADOS",standard:"Preço normal:",vipStatus:"ENTRADA PRIVADA · CÓDIGO APLICADO",codeStatus:"CÓDIGO DE CONVITE APLICADO"},
+      tr:{personal:"• KİŞİYE ÖZEL DAVET •",member:"• ÜYE ERİŞİMİ •",rate:"ÖZEL FİYAT",vipScope:"MİSAFİRLER VE ARKADAŞLAR",codeScope:"ÜYELER VE MİSAFİRLER",standard:"Standart fiyat:",vipStatus:"ÖZEL GİRİŞ · KOD UYGULANDI",codeStatus:"DAVET KODU UYGULANDI"},
+      el:{personal:"• ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ •",member:"• ΠΡΟΣΒΑΣΗ ΜΕΛΩΝ •",rate:"ΑΠΟΚΛΕΙΣΤΙΚΗ ΤΙΜΗ",vipScope:"ΕΠΙΣΚΕΠΤΕΣ & ΦΙΛΟΙ",codeScope:"ΜΕΛΗ & ΕΠΙΣΚΕΠΤΕΣ",standard:"Κανονική τιμή:",vipStatus:"ΙΔΙΩΤΙΚΗ ΕΙΣΟΔΟΣ · Ο ΚΩΔΙΚΟΣ ΕΦΑΡΜΟΣΤΗΚΕ",codeStatus:"Ο ΚΩΔΙΚΟΣ ΠΡΟΣΚΛΗΣΗΣ ΕΦΑΡΜΟΣΤΗΚΕ"}
+    };
+    function updateInvitationCredentialCopy(language) {
+      const card = document.getElementById("vipPriceOffer");
+      if (!card || card.classList.contains("hidden")) return;
+      const copy = invitationCardCopy[language] || invitationCardCopy.en;
+      const isVip = card.dataset.invitationKind === "vip";
+      document.getElementById("invitationQualifier").textContent = isVip ? copy.personal : copy.member;
+      document.getElementById("invitationRateLabel").textContent = copy.rate;
+      document.getElementById("invitationScope").textContent = isVip ? copy.vipScope : copy.codeScope;
+      document.getElementById("invitationStatus").textContent = isVip ? copy.vipStatus : copy.codeStatus;
+      const standard = document.getElementById("invitationStandardRate");
+      if (standard) standard.firstChild.textContent = copy.standard + " ";
+    }
+
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
@@ -8126,6 +8154,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       document.documentElement.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
       document.body.dir = rtl.has(selectedLanguage) ? "rtl" : "ltr";
       if (languageSelect) languageSelect.value = selectedLanguage;
+      updateInvitationCredentialCopy(selectedLanguage);
     }
 
     // A manually selected language takes priority. Otherwise use the browser's
