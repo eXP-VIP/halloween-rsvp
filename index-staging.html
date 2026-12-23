@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.017">
+    <meta name="app-build-version" content="2026.12.23.018">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1286,8 +1286,8 @@
         /* VIP composition sizing: stronger inviter and price, with more vertical breathing room. */
         /* Override the more-specific legacy #priceOptions p:first-child rule. */
         body:not(.staff-mode) #priceOptions #vipPriceEntity {
-            font-size:clamp(5.4rem,9vw,6.15rem) !important;
-            font-weight:700 !important; line-height:.9 !important;
+            font-size:.82rem !important;
+            font-weight:700 !important; line-height:1.25 !important;
             letter-spacing:.075em;
         }
         #vipPriceOffer .invitation-price-number {
@@ -1343,7 +1343,7 @@
         @media (max-width:420px) {
             body.invitation-price-active #priceLockup { padding:.75rem .8rem .7rem !important; }
             .invitation-price-entity { font-size:1.5rem; }
-            body:not(.staff-mode) #priceOptions #vipPriceEntity { font-size:clamp(4.5rem,18vw,5.25rem) !important; line-height:.9 !important; }
+            body:not(.staff-mode) #priceOptions #vipPriceEntity { font-size:.82rem !important; line-height:1.25 !important; }
             .invitation-price-number { font-size:2.05rem !important; }
             #vipPriceOffer .invitation-price-number { font-size:2.8rem !important; margin:1rem 0 .2rem; }
             #vipPriceOffer .invitation-price-divider { margin:.9rem auto .8rem; }
