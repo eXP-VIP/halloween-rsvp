@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.035">
+    <meta name="app-build-version" content="2026.12.23.036">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1890,6 +1890,7 @@
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
+                        <p id="ticketDownloadFallback" class="mb-2 text-center text-xs leading-relaxed text-gray-400">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
                         <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
                         <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
@@ -7883,7 +7884,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"", invitationCodeAccepted:"",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance", paymentInstructions:"No advance payment required. Pay in cash at the entrance.",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
-        download:"Download ticket (PDF)", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
+        download:"Download ticket (PDF)",
+        downloadFallback:"Your ticket should download automatically. If it doesn’t, you can download it here:", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
         lost:"Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance."
       },
       de: {
@@ -7913,7 +7915,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
         ticket:"Ticket", confirmed:"Eintritt bestätigt · Dein Platz ist reserviert", pay:"Barzahlung am Eingang", paymentInstructions:"Keine Vorauszahlung erforderlich. Bitte bezahle am Eingang bar.",
         dateLabel:"Datum", timeLabel:"Uhrzeit", venue:"Veranstaltungsort", dressLabel:"Dresscode", scan:"BEIM EINLASS SCANNEN",
-        download:"Ticket herunterladen (PDF)", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
+        download:"Ticket herunterladen (PDF)",
+        downloadFallback:"Dein Ticket sollte automatisch heruntergeladen werden. Falls nicht, kannst du es hier herunterladen:", preferImage:"Lieber ein Bild?", saveImage:"Ticket als Bild speichern",
         lost:"Ticket verloren? Deine Reservierung, dein registrierter Name und dein Preis stehen weiterhin auf der Gästeliste. Nenne am Eingang einfach deinen Namen."
       },
       es: {
@@ -7943,7 +7946,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Esta es tu invitación VIP personal de {name}. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.", invitationCodeAccepted:"Tu código de descuento de InterNations es válido. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.",
         ticket:"Entrada", confirmed:"Acceso confirmado · Tu plaza está reservada", pay:"Paga en efectivo en la entrada", paymentInstructions:"No se requiere pago por adelantado. Paga en efectivo en la entrada.",
         dateLabel:"Fecha", timeLabel:"Horario", venue:"Lugar", dressLabel:"Vestimenta", scan:"ESCANEAR EN EL ACCESO",
-        download:"Descargar entrada (PDF)", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
+        download:"Descargar entrada (PDF)",
+        downloadFallback:"Tu entrada debería descargarse automáticamente. Si no ocurre, puedes descargarla aquí:", preferImage:"¿Prefieres una imagen?", saveImage:"Guardar entrada como imagen",
         lost:"¿Has perdido tu entrada? Tu reserva, nombre registrado y precio siguen en nuestra lista. Solo tienes que decir tu nombre en la entrada."
       },
       it: {
@@ -7973,7 +7977,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
         ticket:"Biglietto", confirmed:"Ingresso confermato · Il tuo posto è riservato", pay:"Pagamento in contanti all’ingresso", paymentInstructions:"Non è richiesto alcun pagamento anticipato. Paga in contanti all’ingresso.",
         dateLabel:"Data", timeLabel:"Orario", venue:"Luogo", dressLabel:"Abbigliamento", scan:"SCANSIONA ALL’INGRESSO",
-        download:"Scarica il biglietto (PDF)", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
+        download:"Scarica il biglietto (PDF)",
+        downloadFallback:"Il tuo biglietto dovrebbe scaricarsi automaticamente. In caso contrario, puoi scaricarlo qui:", preferImage:"Preferisci un’immagine?", saveImage:"Salva il biglietto come immagine",
         lost:"Hai perso il biglietto? La prenotazione, il nome registrato e il prezzo sono ancora nella lista degli ospiti. Comunica il tuo nome all’ingresso."
       },
       uk: {
@@ -8003,7 +8008,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Це твоє персональне VIP-запрошення від {name}. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.", invitationCodeAccepted:"Твій код знижки InterNations дійсний. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.",
         ticket:"Квиток", confirmed:"Вхід підтверджено · Ваше місце зарезервовано", pay:"Оплата готівкою на вході", paymentInstructions:"Попередня оплата не потрібна. Оплатіть готівкою на вході.",
         dateLabel:"Дата", timeLabel:"Час", venue:"Місце проведення", dressLabel:"Дрес-код", scan:"СКАНУВАТИ ПІД ЧАС РЕЄСТРАЦІЇ",
-        download:"Завантажити квиток (PDF)", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
+        download:"Завантажити квиток (PDF)",
+        downloadFallback:"Ваш квиток має завантажитися автоматично. Якщо цього не станеться, завантажте його тут:", preferImage:"Бажаєте зображення?", saveImage:"Зберегти квиток як зображення",
         lost:"Загубили квиток? Ваше бронювання, зареєстроване ім’я та ціна залишаються у списку гостей. Просто назвіть своє ім’я на вході."
       },
       ru: {
@@ -8033,7 +8039,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Это ваше персональное VIP-приглашение от {name}. Введите своё имя выше, чтобы создать и скачать PDF-билет.", invitationCodeAccepted:"Ваш код скидки InterNations действителен. Введите своё имя выше, чтобы создать и скачать PDF-билет.",
         ticket:"Билет", confirmed:"Вход подтверждён · Ваше место зарезервировано", pay:"Оплата наличными на входе", paymentInstructions:"Предварительная оплата не требуется. Оплатите наличными при входе.",
         dateLabel:"Дата", timeLabel:"Время", venue:"Место проведения", dressLabel:"Дресс-код", scan:"СКАНИРОВАТЬ ПРИ ВХОДЕ",
-        download:"Скачать билет (PDF)", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
+        download:"Скачать билет (PDF)",
+        downloadFallback:"Билет должен загрузиться автоматически. Если этого не произойдёт, скачайте его здесь:", preferImage:"Предпочитаете изображение?", saveImage:"Сохранить билет как изображение",
         lost:"Потеряли билет? Ваша бронь, зарегистрированное имя и цена остаются в списке гостей. Просто назовите своё имя на входе."
       },
       ro: {
@@ -8063,7 +8070,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Aceasta este invitația ta VIP personală din partea lui {name}. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.", invitationCodeAccepted:"Codul tău de reducere InterNations este valid. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.",
         ticket:"Bilet", confirmed:"Acces confirmat · Locul tău este rezervat", pay:"Plată în numerar la intrare", paymentInstructions:"Nu este necesară plata în avans. Plătiți în numerar la intrare.",
         dateLabel:"Data", timeLabel:"Ora", venue:"Locație", dressLabel:"Ținută", scan:"SCANEAZĂ LA INTRARE",
-        download:"Descarcă biletul (PDF)", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
+        download:"Descarcă biletul (PDF)",
+        downloadFallback:"Biletul ar trebui să se descarce automat. Dacă nu се descarcă, îl poți descărca de aici:", preferImage:"Preferi o imagine?", saveImage:"Salvează biletul ca imagine",
         lost:"Ai pierdut biletul? Rezervarea, numele înregistrat și prețul rămân pe lista invitaților. Spune-ți numele la intrare."
       },
       fr: {
@@ -8093,7 +8101,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Voici votre invitation VIP personnelle de la part de {name}. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.", invitationCodeAccepted:"Votre code de réduction InterNations est valide. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.",
         ticket:"Billet", confirmed:"Entrée confirmée · Votre place est réservée", pay:"Paiement en espèces à l’entrée", paymentInstructions:"Aucun paiement à l’avance n’est nécessaire. Payez en espèces à l’entrée.",
         dateLabel:"Date", timeLabel:"Horaires", venue:"Lieu", dressLabel:"Tenue", scan:"À SCANNER À L’ENTRÉE",
-        download:"Télécharger le billet (PDF)", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
+        download:"Télécharger le billet (PDF)",
+        downloadFallback:"Votre billet devrait se télécharger automatiquement. Si ce n’est pas le cas, vous pouvez le télécharger ici :", preferImage:"Vous préférez une image ?", saveImage:"Enregistrer le billet en image",
         lost:"Billet perdu ? Votre réservation, votre nom et votre tarif restent sur la liste des invités. Indiquez simplement votre nom à l’entrée."
       },
       ar: {
@@ -8123,7 +8132,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"هذه دعوتك الشخصية لكبار الشخصيات من {name}. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.", invitationCodeAccepted:"رمز خصم InterNations الخاص بك صالح. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.",
         ticket:"تذكرة", confirmed:"تم تأكيد الدخول · تم حجز مكانك", pay:"الدفع نقداً عند المدخل", paymentInstructions:"لا يلزم الدفع مقدمًا. يُرجى الدفع نقدًا عند المدخل.",
         dateLabel:"التاريخ", timeLabel:"الوقت", venue:"المكان", dressLabel:"الزي", scan:"امسح الرمز عند الدخول",
-        download:"تنزيل التذكرة (PDF)", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
+        download:"تنزيل التذكرة (PDF)",
+        downloadFallback:"من المفترض أن يتم تنزيل تذكرتك تلقائيًا. إذا لم يحدث ذلك، يمكنك تنزيلها من هنا:", preferImage:"هل تفضل صورة؟", saveImage:"حفظ التذكرة كصورة",
         lost:"هل فقدت تذكرتك؟ سيظل حجزك واسمك المسجل والسعر محفوظاً في قائمة الضيوف. اذكر اسمك عند المدخل."
       },
       he: {
@@ -8153,7 +8163,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"זוהי הזמנת ה-VIP האישית שלך מאת {name}. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.", invitationCodeAccepted:"קוד ההנחה של InterNations שלך תקף. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.",
         ticket:"כרטיס", confirmed:"הכניסה אושרה · המקום שלכם שמור", pay:"תשלום במזומן בכניסה", paymentInstructions:"אין צורך בתשלום מראש. יש לשלם במזומן בכניסה.",
         dateLabel:"תאריך", timeLabel:"שעה", venue:"מקום", dressLabel:"קוד לבוש", scan:"סריקה בכניסה",
-        download:"הורדת כרטיס (PDF)", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
+        download:"הורדת כרטיס (PDF)",
+        downloadFallback:"הכרטיס אמור לרדת אוטומטית. אם ההורדה לא מתבצעת, אפשר להוריד אותו כאן:", preferImage:"מעדיפים תמונה?", saveImage:"שמירת הכרטיס כתמונה",
         lost:"איבדתם את הכרטיס? ההזמנה, השם והמחיר שלכם עדיין מופיעים ברשימת האורחים. פשוט מסרו את שמכם בכניסה."
       },
       pt: {
@@ -8183,7 +8194,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
         ticket:"Bilhete", confirmed:"Entrada confirmada · O seu lugar está reservado", pay:"Pagamento em dinheiro à entrada", paymentInstructions:"Não é necessário pagar antecipadamente. Pague em dinheiro à entrada.",
         dateLabel:"Data", timeLabel:"Horário", venue:"Local", dressLabel:"Traje", scan:"LER À ENTRADA",
-        download:"Descarregar bilhete (PDF)", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
+        download:"Descarregar bilhete (PDF)",
+        downloadFallback:"O teu bilhete deverá ser descarregado automaticamente. Se isso não acontecer, podes descarregá-lo aqui:", preferImage:"Prefere uma imagem?", saveImage:"Guardar bilhete como imagem",
         lost:"Perdeu o bilhete? A sua reserva, nome registado e preço continuam na lista de convidados. Basta indicar o seu nome à entrada."
       },
       tr: {
@@ -8213,7 +8225,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Bu, {name} tarafından size gönderilen kişisel VIP davetinizdir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.", invitationCodeAccepted:"InterNations indirim kodunuz geçerlidir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.",
         ticket:"Bilet", confirmed:"Giriş onaylandı · Yeriniz ayrıldı", pay:"Girişte nakit ödeme", paymentInstructions:"Önceden ödeme gerekmez. Girişte nakit ödeme yapın.",
         dateLabel:"Tarih", timeLabel:"Saat", venue:"Mekân", dressLabel:"Kıyafet", scan:"GİRİŞTE OKUTUN",
-        download:"Bileti indir (PDF)", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
+        download:"Bileti indir (PDF)",
+        downloadFallback:"Biletiniz otomatik olarak indirilmeli. İndirilmezse buradan indirebilirsiniz:", preferImage:"Görüntü olarak mı tercih edersiniz?", saveImage:"Bileti görüntü olarak kaydet",
         lost:"Biletinizi mi kaybettiniz? Rezervasyonunuz, kayıtlı adınız ve fiyatınız misafir listesinde kalır. Girişte adınızı söylemeniz yeterlidir."
       },
       el: {
@@ -8243,9 +8256,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
         ticket:"Εισιτήριο", confirmed:"Η είσοδος επιβεβαιώθηκε · Η θέση σας έχει κρατηθεί", pay:"Πληρωμή με μετρητά στην είσοδο", paymentInstructions:"Δεν απαιτείται προκαταβολή. Πληρώστε με μετρητά στην είσοδο.",
         dateLabel:"Ημερομηνία", timeLabel:"Ώρα", venue:"Χώρος", dressLabel:"Ενδυμασία", scan:"ΣΑΡΩΣΗ ΣΤΗΝ ΕΙΣΟΔΟ",
-        download:"Λήψη εισιτηρίου (PDF)", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
+        download:"Λήψη εισιτηρίου (PDF)",
+        downloadFallback:"Το εισιτήριό σας θα πρέπει να ληφθεί αυτόματα. Αν δεν γίνει λήψη, μπορείτε να το κατεβάσετε εδώ:", preferImage:"Προτιμάτε εικόνα;", saveImage:"Αποθήκευση εισιτηρίου ως εικόνα",
         lost:"Χάσατε το εισιτήριό σας; Η κράτηση, το καταχωρισμένο όνομα και η τιμή σας παραμένουν στη λίστα καλεσμένων. Απλώς πείτε το όνομά σας στην είσοδο."
-      }
+      },
     };
     const postRegistrationTranslations = {"en":["Stay in the loop","Party reminders & future invitations","Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.","Join eXP Exclusive Parties","Or simply add this event to your calendar","Google Calendar","Other calendars (.ics)","Includes event details and a reminder three days before."],"de":["Auf dem Laufenden bleiben","Party-Erinnerungen & zukünftige Einladungen","Tritt unserer WhatsApp-Gruppe bei und erhalte gelegentlich Party-Einladungen, Neuigkeiten und Erinnerungen. Nur Admin-Ankündigungen, kein Chat und sehr wenige Nachrichten. Du kannst jederzeit austreten.","eXP Exclusive Parties beitreten","Oder füge diese Veranstaltung einfach zu deinem Kalender hinzu","Google Kalender","Andere Kalender (.ics)","Enthält alle Veranstaltungsdetails und eine Erinnerung drei Tage vorher."],"es":["Mantente al día","Recordatorios e invitaciones futuras","Únete a nuestro grupo de WhatsApp para recibir invitaciones ocasionales, novedades y recordatorios. Solo anuncios de administradores, sin chat y muy pocos mensajes. Puedes salir cuando quieras.","Unirme a eXP Exclusive Parties","O simplemente añade este evento a tu calendario","Google Calendar","Otros calendarios (.ics)","Incluye los detalles del evento y un recordatorio tres días antes."],"it":["Resta aggiornato","Promemoria e inviti futuri","Unisciti al nostro gruppo WhatsApp per ricevere occasionalmente inviti, aggiornamenti e promemoria. Solo annunci degli amministratori, nessuna chat e pochissimi messaggi. Puoi uscire quando vuoi.","Unisciti a eXP Exclusive Parties","Oppure aggiungi semplicemente l'evento al tuo calendario","Google Calendar","Altri calendari (.ics)","Include i dettagli dell'evento e un promemoria tre giorni prima."],"uk":["Будьте в курсі","Нагадування про вечірки та майбутні запрошення","Приєднуйтеся до нашої групи WhatsApp, щоб час від часу отримувати запрошення, новини та нагадування. Лише оголошення адміністраторів, без чату та зайвих повідомлень. Ви можете вийти будь-коли.","Приєднатися до eXP Exclusive Parties","Або просто додайте цю подію до свого календаря","Google Calendar","Інші календарі (.ics)","Містить деталі події та нагадування за три дні до неї."],"ru":["Будьте в курсе","Напоминания о вечеринках и будущие приглашения","Присоединяйтесь к нашей группе WhatsApp, чтобы время от времени получать приглашения, новости и напоминания. Только объявления администраторов, без чата и лишних сообщений. Вы можете выйти в любой момент.","Вступить в eXP Exclusive Parties","Или просто добавьте это событие в календарь","Google Calendar","Другие календари (.ics)","Включает сведения о событии и напоминание за три дня до него."],"ro":["Fii la curent","Mementouri despre petreceri și invitații viitoare","Alătură-te grupului nostru WhatsApp pentru invitații ocazionale, noutăți și mementouri. Doar anunțuri de la administratori, fără chat și cu foarte puține mesaje. Poți ieși oricând.","Alătură-te eXP Exclusive Parties","Sau pur și simplu adaugă acest eveniment în calendar","Google Calendar","Alte calendare (.ics)","Include detaliile evenimentului și un memento cu trei zile înainte."],"fr":["Restez informé","Rappels de soirées et prochaines invitations","Rejoignez notre groupe WhatsApp pour recevoir occasionnellement des invitations, des actualités et des rappels. Annonces des administrateurs uniquement, sans discussion et avec très peu de messages. Vous pouvez partir à tout moment.","Rejoindre eXP Exclusive Parties","Ou ajoutez simplement cet événement à votre calendrier","Google Agenda","Autres calendriers (.ics)","Comprend les détails de l'événement et un rappel trois jours avant."],"ar":["ابقَ على اطلاع","تذكيرات الحفلات والدعوات القادمة","انضم إلى مجموعة WhatsApp لتلقي دعوات وتحديثات وتذكيرات من حين لآخر. إعلانات من المشرفين فقط، دون دردشة ورسائل قليلة جدًا. يمكنك المغادرة في أي وقت.","انضم إلى eXP Exclusive Parties","أو أضف هذا الحدث ببساطة إلى تقويمك","تقويم Google","تقويمات أخرى (.ics)","يتضمن تفاصيل الحدث وتذكيرًا قبل ثلاثة أيام."],"he":["הישארו מעודכנים","תזכורות למסיבות והזמנות עתידיות","הצטרפו לקבוצת WhatsApp שלנו לקבלת הזמנות, עדכונים ותזכורות מדי פעם. הודעות מנהלים בלבד, ללא צ'אט ומעט מאוד הודעות. אפשר לעזוב בכל עת.","הצטרפו ל־eXP Exclusive Parties","או פשוט הוסיפו את האירוע ליומן שלכם","יומן Google","יומנים אחרים (.ics)","כולל את פרטי האירוע ותזכורת שלושה ימים מראש."],"pt":["Fique por dentro","Lembretes de festas e futuros convites","Junte-se ao nosso grupo de WhatsApp para receber convites ocasionais, novidades e lembretes. Apenas anúncios dos administradores, sem conversa e com poucas mensagens. Pode sair quando quiser.","Juntar-me a eXP Exclusive Parties","Ou simplesmente adicione este evento ao seu calendário","Google Calendar","Outros calendários (.ics)","Inclui os detalhes do evento e um lembrete três dias antes."],"tr":["Gelişmelerden haberdar olun","Parti hatırlatmaları ve gelecek davetler","Ara sıra parti davetleri, güncellemeler ve hatırlatmalar almak için WhatsApp grubumuza katılın. Yalnızca yöneticiler duyuru yapar; sohbet yoktur ve çok az mesaj gönderilir. İstediğiniz zaman ayrılabilirsiniz.","eXP Exclusive Parties grubuna katıl","Ya da bu etkinliği takviminize ekleyin","Google Takvim","Diğer takvimler (.ics)","Etkinlik ayrıntılarını ve üç gün öncesinden bir hatırlatmayı içerir."],"el":["Μείνετε ενημερωμένοι","Υπενθυμίσεις πάρτι και μελλοντικές προσκλήσεις","Γίνετε μέλος της ομάδας WhatsApp για περιστασιακές προσκλήσεις, ενημερώσεις και υπενθυμίσεις. Μόνο ανακοινώσεις διαχειριστών, χωρίς συνομιλία και με ελάχιστα μηνύματα. Μπορείτε να αποχωρήσετε όποτε θέλετε.","Συμμετοχή στο eXP Exclusive Parties","Ή απλώς προσθέστε αυτή την εκδήλωση στο ημερολόγιό σας","Ημερολόγιο Google","Άλλα ημερολόγια (.ics)","Περιλαμβάνει τις λεπτομέρειες της εκδήλωσης και υπενθύμιση τρεις ημέρες πριν."]};
 
@@ -8267,7 +8281,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
       invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice", paymentInstructions:"#paymentInstructions",
-      download:"#downloadGuestTicketBtn", preferImage:"#guestTicketActions > p:nth-of-type(1)",
+      download:"#downloadGuestTicketBtn", downloadFallback:"#ticketDownloadFallback", preferImage:"#guestTicketActions > p:nth-of-type(2)",
       saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
     };
     const rtl = new Set(["ar","he"]);
