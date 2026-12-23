@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.045">
+    <meta name="app-build-version" content="2026.12.23.046">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1963,7 +1963,7 @@
             </div>
             <p id="faq-footer" class="text-center text-xs text-gray-400 mt-6">Register through the guest-list form on this page to request admission.</p>
         </section>
-        <div class="flex items-center justify-center mt-6 mb-8">
+        <div id="faqBackToGuestListWrap" class="flex items-center justify-center mt-6 mb-8">
             <a id="faqBackToGuestList" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></a>
         </div>
 
@@ -4937,6 +4937,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 // The WhatsApp community invitation is a benefit for personal VIP invitees only.
                 document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !Boolean(referralInviter));
                 document.body.classList.add('confirmation-mode');
+                const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
+                if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.setProperty('display', 'none', 'important');
                 // DEV 066: explicitly switch the RSVP area to ticket-only mode after saving.
                 const pricePanel = document.getElementById('priceLockup');
                 if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
@@ -4968,6 +4970,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         document.getElementById('registerAnotherBtn').addEventListener('click', function () {
             document.body.classList.remove('confirmation-mode');
+            const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
+            if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.removeProperty('display');
             // DEV 068: clear confirmation-only inline overrides so pricing and RSVP panels return.
             ['priceLockup','rsvpIntro'].forEach(id => {
                 const element = document.getElementById(id);
