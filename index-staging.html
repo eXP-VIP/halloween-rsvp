@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.007">
+    <meta name="app-build-version" content="2026.12.23.008">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1268,8 +1268,9 @@
         const params = new URLSearchParams(window.location.search);
         const pageTarget = document.querySelector('meta[name="app-build-target"]')?.content;
         const isDev = pageTarget === 'dev';
-        const watchLabel = isDev ? 'DEV WATCH' : 'LIVE WATCH';
-        const cookieName = isDev ? 'partybag_devwatch_dev' : 'partybag_devwatch_live';
+        const isStaging = pageTarget === 'staging';
+        const watchLabel = isStaging ? 'STAGING WATCH' : (isDev ? 'DEV WATCH' : 'LIVE WATCH');
+        const cookieName = isStaging ? 'partybag_devwatch_staging' : (isDev ? 'partybag_devwatch_dev' : 'partybag_devwatch_live');
         const cookieEnabled = () => document.cookie.split(';').some(part => part.trim() === cookieName + '=1');
         const cleanUrl = () => {
             params.delete('devwatch');
@@ -1285,17 +1286,17 @@
             cleanUrl();
         }
 
-        const expectedPath = isDev ? /\/index-dev\.html$/i : /\/(?:index\.html)?$/i;
-        if ((pageTarget !== 'dev' && pageTarget !== 'live') || !expectedPath.test(window.location.pathname)) {
+        const expectedPath = isStaging ? /\/index-staging\.html$/i : (isDev ? /\/index-dev\.html$/i : /\/(?:index\.html)?$/i);
+        if (!['dev', 'live', 'staging'].includes(pageTarget) || !expectedPath.test(window.location.pathname)) {
             console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
             return;
         }
-        const fileName = isDev ? 'index-dev.html' : 'index.html';
+        const fileName = isStaging ? 'index-staging.html' : (isDev ? 'index-dev.html' : 'index.html');
         const sourceUrls = [
             'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName,
             'https://cdn.jsdelivr.net/gh/eXP-VIP/halloween-rsvp@main/' + fileName
         ];
-        const publishedUrl = new URL(isDev ? '/index-dev.html' : '/', window.location.origin).href;
+        const publishedUrl = new URL(isStaging ? '/index-staging.html' : (isDev ? '/index-dev.html' : '/'), window.location.origin).href;
         let status = null;
         let pollTimer = null;
         let checking = false;
@@ -2404,7 +2405,22 @@
                 const list = document.getElementById(id);
                 if (!list) return;
                 list.replaceChildren();
-                [...keys].map(nameForKey).sort((a, b) => a.localeCompare(b)).forEach(name => {
+                [...keys].sort((keyA, keyB) => {
+                    const getSignupTime = key => {
+                        const doc = (Array.isArray(cachedGuestDocs) ? cachedGuestDocs : []).find(item => {
+                            const data = typeof item.data === 'function' ? (item.data() || {}) : (item.data || {});
+                            return (normalizeGuestName(data.name) || item.id) === key;
+                        });
+                        if (!doc) return null;
+                        const data = typeof doc.data === 'function' ? (doc.data() || {}) : (doc.data || {});
+                        return signupAlertCreatedAt(data);
+                    };
+                    const timeA = getSignupTime(keyA), timeB = getSignupTime(keyB);
+                    if (timeA == null && timeB != null) return 1;
+                    if (timeA != null && timeB == null) return -1;
+                    if (timeA != null && timeB != null && timeA !== timeB) return timeB - timeA;
+                    return nameForKey(keyA).localeCompare(nameForKey(keyB));
+                }).map(nameForKey).forEach(name => {
                     const item = document.createElement('li');
                     item.textContent = name;
                     list.appendChild(item);
