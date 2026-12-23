@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.003">
+    <meta name="app-build-version" content="2026.12.23.004">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4257,6 +4257,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 invitationQualifier.textContent = referralInviter ? '• PERSONAL INVITATION •' : '• MEMBER ACCESS •';
                 invitationScope.textContent = referralInviter ? 'GUESTS & FRIENDS' : 'MEMBERS & GUESTS';
                 invitationStatus.textContent = referralInviter ? 'PRIVATE ENTRY · CODE APPLIED' : 'INVITATION CODE APPLIED';
+                window.partybagRefreshInvitationCardLanguage?.();
                 document.getElementById('vipPriceLabel').textContent = referralInviter ? 'VIP · EARLY BIRD' : 'CODE DISCOUNT · EARLY BIRD';
                 document.getElementById('vipPhaseLabel').textContent = referralInviter ? 'EARLY BIRD' : (invitationCodeLabel || requestedInvitationCode || 'DISCOUNT CODE');
                 priceOptions.classList.remove('grid-cols-1', 'grid-cols-2');
@@ -4311,8 +4312,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         : settings.ticketPricing.fullPrice;
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
-                const invitationStandardRate = document.getElementById('invitationStandardRate');
-                if (invitationStandardRate) invitationStandardRate.innerHTML = 'Standard rate: <s>€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE') + '</s>';
+                const invitationStandardRate = document.querySelector('#invitationStandardRate s');
+                if (invitationStandardRate) invitationStandardRate.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
                 if (phaseLabel) {
                     phaseLabel.textContent = 'PUBLIC RATE';
                     phaseLabel.classList.toggle('hidden', !receivesDiscount);
@@ -8081,6 +8082,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       const standard = document.getElementById("invitationStandardRate");
       if (standard) standard.firstChild.textContent = copy.standard + " ";
     }
+    window.partybagRefreshInvitationCardLanguage = () => updateInvitationCredentialCopy(selectedLanguage);
 
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
