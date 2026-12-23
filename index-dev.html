@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.23.132">
+    <meta name="app-build-version" content="2026.12.23.133">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -542,6 +542,7 @@
         body.confirmation-mode main > section:not(#rsvp-section),
         body.confirmation-mode main { padding-top: 1rem; padding-bottom: 1rem; }
         body.confirmation-mode #rsvpIntro { display: none !important; }
+        body.confirmation-mode #faqBackToGuestListWrap { display: none !important; }
         /* DEV 065: after a successful RSVP, retain the ticket and follow-up actions only. */
         body.confirmation-mode #priceLockup { display:none !important; }
         body.confirmation-mode #rsvpPricingLayout { display:block !important; }
@@ -1247,6 +1248,7 @@
         /* One compact size for every public-facing action button; staff controls are excluded. */
         body:not(.staff-mode) footer #whatsapp-contact-link,
         body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #faqBackToGuestList,
         body:not(.staff-mode) #rsvpForm > #submitBtn,
         body:not(.staff-mode) .whatsapp-contact-btn,
         body:not(.staff-mode) .calendar-option-btn,
@@ -1266,6 +1268,7 @@
         body:not(.staff-mode) .whatsapp-contact-btn i,
         body:not(.staff-mode) .calendar-option-btn i,
         body:not(.staff-mode) #heroRsvpLink i,
+        body:not(.staff-mode) #faqBackToGuestList i,
         body:not(.staff-mode) #groupInviteLink i {
             font-size: 14px !important;
         }
@@ -1957,6 +1960,9 @@
             </div>
             <p id="faq-footer" class="text-center text-xs text-gray-400 mt-6">Register through the guest-list form on this page to request admission.</p>
         </section>
+        <div id="faqBackToGuestListWrap" class="flex items-center justify-center mt-6 mb-8">
+            <a id="faqBackToGuestList" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></a>
+        </div>
 
         <!-- Staff-only interface. The DEV login is Firebase Authentication backed; keep authorization enforced by Firestore rules and Cloud Functions. -->
         <!-- Staff console: reveal operational tools only after Firebase Authentication and an active role profile have been verified. -->
@@ -4826,6 +4832,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 // The WhatsApp community invitation is a benefit for personal VIP invitees only.
                 document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !Boolean(referralInviter));
                 document.body.classList.add('confirmation-mode');
+                const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
+                if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.setProperty('display', 'none', 'important');
                 // DEV 066: explicitly switch the RSVP area to ticket-only mode after saving.
                 const pricePanel = document.getElementById('priceLockup');
                 if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
@@ -4857,6 +4865,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         document.getElementById('registerAnotherBtn').addEventListener('click', function () {
             document.body.classList.remove('confirmation-mode');
+            const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
+            if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.removeProperty('display');
             // DEV 068: clear confirmation-only inline overrides so pricing and RSVP panels return.
             ['priceLockup','rsvpIntro'].forEach(id => {
                 const element = document.getElementById(id);
