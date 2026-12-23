@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.030">
+    <meta name="app-build-version" content="2026.12.23.031">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4589,29 +4589,35 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             });
             if (line) nameLines.push(line);
             const visibleNameLines = nameLines.slice(0, 2);
-            visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, 485 + index * 62));
+            const nameStartY = 455;
+            visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, nameStartY + index * 45));
+            let detailsDividerY = 740;
             if (invitationType && invitationEntity) {
+                const detailsY = nameStartY + (visibleNameLines.length - 1) * 45 + 65;
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#e8cf91';
                 ctx.font = '600 27px Arial, sans-serif';
                 ctx.letterSpacing = '3px';
-                ctx.fillText(invitationEntity, 450, 535);
+                ctx.fillText(invitationEntity, 450, detailsY);
                 ctx.fillStyle = '#d7c6a5';
                 ctx.font = '600 20px Arial, sans-serif';
                 ctx.letterSpacing = '2px';
-                ctx.fillText(invitationType === 'vip' ? '· PERSONAL INVITATION ·' : '· MEMBER ACCESS ·', 450, 580);
+                ctx.fillText(invitationType === 'vip' ? '· PERSONAL INVITATION ·' : '· MEMBER ACCESS ·', 450, detailsY + 35);
                 ctx.fillStyle = '#f0d48a';
                 ctx.font = 'bold 58px Georgia, serif';
                 ctx.letterSpacing = '0px';
-                ctx.fillText(amount, 450, 655);
+                ctx.fillText(amount, 450, detailsY + 85);
                 ctx.fillStyle = '#e8cf91';
                 ctx.font = '600 20px Arial, sans-serif';
                 ctx.letterSpacing = '3px';
-                ctx.fillText('EXCLUSIVE RATE', 450, 700);
-                ctx.fillStyle = '#d7c6a5';
-                ctx.font = '600 18px Arial, sans-serif';
-                ctx.letterSpacing = '2px';
-                ctx.fillText(invitationType === 'vip' ? 'GUESTS & FRIENDS' : 'MEMBERS & GUESTS', 450, 738);
+                ctx.fillText('EXCLUSIVE RATE', 450, detailsY + 125);
+                detailsDividerY = detailsY + (invitationType === 'vip' ? 205 : 170);
+                if (invitationType === 'vip') {
+                    ctx.fillStyle = '#d7c6a5';
+                    ctx.font = '600 18px Arial, sans-serif';
+                    ctx.letterSpacing = '2px';
+                    ctx.fillText('GUESTS & FRIENDS', 450, detailsY + 160);
+                }
             } else {
                 ctx.fillStyle = '#e8cf91';
                 ctx.font = '600 19px Arial, sans-serif';
@@ -4621,8 +4627,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
             ctx.strokeStyle = 'rgba(217,184,107,.38)';
             ctx.beginPath();
-            ctx.moveTo(100, 775);
-            ctx.lineTo(800, 775);
+            ctx.moveTo(100, detailsDividerY);
+            ctx.lineTo(800, detailsDividerY);
             ctx.stroke();
 
             ctx.textAlign = 'left';
@@ -4678,15 +4684,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 qr.onload = () => {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.roundRect(280, 1180, 340, 170, 18);
+                    ctx.roundRect(315, 1175, 270, 195, 18);
                     ctx.fill();
-                    const size = 190;
-                    ctx.drawImage(qr, 355, 1185, size, size);
+                    const size = 145;
+                    ctx.drawImage(qr, 377.5, 1185, size, size);
                     ctx.fillStyle = '#222222';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
                     ctx.letterSpacing = '3px';
-                    ctx.fillText('SCAN AT CHECK-IN', 450, 1370);
+                    ctx.fillText('SCAN AT CHECK-IN', 450, 1355);
                     resolve({canvas, name});
                 };
                 qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
