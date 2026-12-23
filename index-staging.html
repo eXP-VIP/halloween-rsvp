@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.006">
+    <meta name="app-build-version" content="2026.12.23.007">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4100,6 +4100,37 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let validCode = false;
         let hasValidReferralParameter = false;
 
+        const referralPriceCopy = {
+            en: { personal: 'PERSONAL INVITATION', member: 'MEMBER ACCESS', vipScope: 'GUESTS & FRIENDS', codeScope: 'MEMBERS & GUESTS' },
+            de: { personal: 'PERSÖNLICHE EINLADUNG', member: 'MITGLIEDERZUGANG', vipScope: 'GÄSTE & FREUNDE', codeScope: 'MITGLIEDER & GÄSTE' },
+            es: { personal: 'INVITACIÓN PERSONAL', member: 'ACCESO DE MIEMBROS', vipScope: 'INVITADOS Y AMIGOS', codeScope: 'MIEMBROS E INVITADOS' },
+            it: { personal: 'INVITO PERSONALE', member: 'ACCESSO MEMBRI', vipScope: 'OSPITI & AMICI', codeScope: 'MEMBRI & OSPITI' },
+            uk: { personal: 'ОСОБИСТЕ ЗАПРОШЕННЯ', member: 'ДОСТУП ДЛЯ УЧАСНИКІВ', vipScope: 'ГОСТІ ТА ДРУЗІ', codeScope: 'УЧАСНИКИ ТА ГОСТІ' },
+            ru: { personal: 'ЛИЧНОЕ ПРИГЛАШЕНИЕ', member: 'ДОСТУП ДЛЯ УЧАСТНИКОВ', vipScope: 'ГОСТИ И ДРУЗЬЯ', codeScope: 'УЧАСТНИКИ И ГОСТИ' },
+            ro: { personal: 'INVITAȚIE PERSONALĂ', member: 'ACCES MEMBRI', vipScope: 'INVITAȚI ȘI PRIETENI', codeScope: 'MEMBRI ȘI INVITAȚI' },
+            fr: { personal: 'INVITATION PERSONNELLE', member: 'ACCÈS MEMBRES', vipScope: 'INVITÉS & AMIS', codeScope: 'MEMBRES & INVITÉS' },
+            ar: { personal: 'دعوة شخصية', member: 'دخول الأعضاء', vipScope: 'الضيوف والأصدقاء', codeScope: 'الأعضاء والضيوف' },
+            he: { personal: 'הזמנה אישית', member: 'כניסת חברים', vipScope: 'אורחים וחברים', codeScope: 'חברים ואורחים' },
+            pt: { personal: 'CONVITE PESSOAL', member: 'ACESSO DE MEMBROS', vipScope: 'CONVIDADOS E AMIGOS', codeScope: 'MEMBROS E CONVIDADOS' },
+            tr: { personal: 'KİŞİSEL DAVET', member: 'ÜYE ERİŞİMİ', vipScope: 'MİSAFİRLER VE ARKADAŞLAR', codeScope: 'ÜYELER VE MİSAFİRLER' },
+            el: { personal: 'ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ', member: 'ΠΡΟΣΒΑΣΗ ΜΕΛΩΝ', vipScope: 'ΕΠΙΣΚΕΠΤΕΣ & ΦΙΛΟΙ', codeScope: 'ΜΕΛΗ & ΕΠΙΣΚΕΠΤΕΣ' }
+        };
+        function updateReferralPriceCopy(language) {
+            if (!hasValidInvitationOffer) return;
+            const copy = referralPriceCopy[language] || referralPriceCopy.en;
+            const header = document.getElementById('vipPriceLabel');
+            const scope = document.getElementById('vipPhaseLabel');
+            if (!header || !scope) return;
+            const entity = referralInviter || invitationCodeLabel || requestedInvitationCode || '';
+            header.replaceChildren();
+            const name = document.createElement('span');
+            name.className = 'referral-price-entity font-extrabold text-amber-100';
+            name.textContent = entity.toLocaleUpperCase();
+            header.appendChild(name);
+            header.appendChild(document.createTextNode(' · ' + (validVip ? copy.personal : copy.member)));
+            scope.textContent = validVip ? copy.vipScope : copy.codeScope;
+        }
+
         function applyInvitationSettings(referralConfig) {
             activeReferralConfig = referralConfig || activeReferralConfig;
             activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
@@ -4146,12 +4177,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the VIP List';
                 button.textContent = 'Register and get your QR code ticket';
-                document.getElementById('vipPriceLabel').textContent = referralInviter
-                    ? 'VIP · EARLY BIRD'
-                    : 'CODE DISCOUNT · EARLY BIRD';
-                document.getElementById('vipPhaseLabel').textContent = referralInviter
-                    ? 'EARLY BIRD'
-                    : (invitationCodeLabel || requestedInvitationCode || 'DISCOUNT CODE');
+                updateReferralPriceCopy(selectedLanguage || 'en');
                 priceOptions.classList.remove('grid-cols-1');
                 priceOptions.classList.add('grid-cols-2');
                 walkInPrice.classList.remove('max-w-sm', 'mx-auto');
@@ -7968,24 +7994,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (googleCalendar) { const icon = googleCalendar.querySelector('i'); googleCalendar.textContent = postCopy[5] + ' '; if (icon) googleCalendar.prepend(icon); }
       if (otherCalendars) { const icon = otherCalendars.querySelector('i'); otherCalendars.textContent = postCopy[6] + ' '; if (icon) otherCalendars.prepend(icon); }
       if (calendarNote) calendarNote.textContent = postCopy[7];
-      // Keep referral pricing labels tied to the validated link type; generic translations
-      // must not turn a discount-code offer back into a VIP invitation.
-      const referralPriceLabel = document.getElementById("vipPriceLabel");
-      const referralPhaseLabel = document.getElementById("vipPhaseLabel");
-      if (referralPriceLabel && hasValidInvitationOffer) {
-        const referralPriceText = validCode
-          ? "CODE DISCOUNT · EARLY BIRD"
-          : "VIP · EARLY BIRD";
-        if (referralPriceLabel.textContent !== referralPriceText) {
-          referralPriceLabel.textContent = referralPriceText;
-        }
-      }
-      if (referralPhaseLabel && validCode) {
-        const referralPhaseText = invitationCodeLabel || requestedInvitationCode || "DISCOUNT CODE";
-        if (referralPhaseLabel.textContent !== referralPhaseText) {
-          referralPhaseLabel.textContent = referralPhaseText;
-        }
-      }
+      // Invitation pricing copy is localized while keeping the original two-column layout.
+      updateReferralPriceCopy(selectedLanguage);
       const referralMessage = document.getElementById("referralInviterDisplay");
       if (referralMessage && !referralMessage.classList.contains("hidden")) {
         const template = referralInviter ? dict.invitationPersonal : dict.invitationCodeAccepted;
