@@ -4,21 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.23.024">
+    <meta name="app-build-version" content="2026.12.23.025">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
+    <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sign-up.partybag.com/">
 
     <!-- Open Graph / WhatsApp Preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sign-up.partybag.com/" />
-    <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
-    <meta property="og:description" content="A private New Year’s Eve celebration at Steigenberger Hotel München. Join the guest list in advance. Limited places." />
-    <meta property="og:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG" />
-    <meta property="og:image:alt" content="Steigenberger Hotel München" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sign-up.partybag.com/">
+    <meta property="og:title" content="The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich">
+    <meta property="og:description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
+    <meta property="og:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG">
+    <meta property="og:image:alt" content="Steigenberger Hotel München – New Year's Eve in Munich">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich">
+    <meta name="twitter:description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. DJ music, midnight countdown and guest-list registration at Steigenberger Hotel München.">
+    <meta name="twitter:url" content="https://sign-up.partybag.com/">
+    <meta name="twitter:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG">
 
-    <title>THE GRAND COUNTDOWN 2027</title>
+    <title>The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich</title>
+
+    <!-- Search engines: one public event page; invite parameters resolve to this canonical URL. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "The Grand Countdown 2027 – Silvester Party München 2026",
+      "alternateName": "New Year's Eve Party Munich 2026",
+      "description": "A stylish New Year's Eve celebration in Munich with DJ music, a midnight countdown, welcome drink, complimentary midnight Prosecco and guest-list registration.",
+      "startDate": "2026-12-31T21:00:00+01:00",
+      "endDate": "2027-01-01T04:00:00+01:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": [
+        "https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Steigenberger Hotel München",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Berliner Straße 85",
+          "addressLocality": "München",
+          "postalCode": "80805",
+          "addressCountry": "DE"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Partybag",
+        "url": "https://partybag.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://sign-up.partybag.com/",
+        "price": "30",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -1606,6 +1652,7 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3"><span class="hero-title-line">THE GRAND</span> <span class="hero-title-line">COUNTDOWN 2027</span></h1>
+            <p class="mt-2 mb-5 text-xs sm:text-sm tracking-[0.12em] uppercase text-amber-100/90">Silvester Party München 2026 · New Year's Eve Munich</p>
             <div class="hero-countdown" id="newYearCountdown" role="button" tabindex="0" aria-label="Open projector countdown" title="Click to open projector countdown">
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
@@ -1873,6 +1920,48 @@
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
         </section>
         </div>
+
+        <!-- Static, bilingual event information for visitors and search engines. -->
+        <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
+            <div class="text-center mb-6">
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">MUNICH · 31 DECEMBER 2026</p>
+                <h2 id="event-info-title" class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider">Event Information &amp; FAQ</h2>
+                <p class="text-sm text-gray-300 mt-2">Silvester in München · New Year's Eve in Munich</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What is The Grand Countdown 2027?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">An elegant New Year's Eve celebration in Munich at the Steigenberger Hotel München, bringing guests together for DJ music, a midnight countdown and a festive start to 2027.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Was ist The Grand Countdown 2027? Eine stilvolle Silvesterfeier in München im Steigenberger Hotel München – mit DJ-Musik, gemeinsamem Countdown und einem festlichen Start ins Jahr 2027.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">When does the event take place?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">Thursday, 31 December 2026. Doors open at 20:00; the party starts at 21:00 and continues into the early hours of 1 January. Join the midnight countdown as 2027 begins, with complimentary Prosecco at midnight.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Wann findet die Veranstaltung statt? Am Donnerstag, 31. Dezember 2026. Einlass ist ab 20:00 Uhr, die Party beginnt um 21:00 Uhr und geht bis in die frühen Morgenstunden des 1. Januar. Um Mitternacht begrüßen wir 2027 mit einem gemeinsamen Countdown und kostenlosem Prosecco.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">Where is the venue and how do I get there?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">Steigenberger Hotel München, Berliner Straße 85, 80805 Munich, Germany. Take the U6 to Nordfriedhof; the hotel is a short walk from the station. Tram services stop at Am Münchner Tor. From the city centre, connect from the S-Bahn network to the U6.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Wo findet die Party statt und wie komme ich hin? Im Steigenberger Hotel München, Berliner Straße 85, 80805 München. Mit der U6 bis Nordfriedhof; von dort sind es nur wenige Gehminuten. Eine Tram-Haltestelle befindet sich am Münchner Tor. Aus der Innenstadt besteht Anschluss vom S-Bahn-Netz zur U6.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What music and dress code should I expect?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">Expect a celebratory DJ-led party in an upscale hotel setting, with space to dance and quieter areas to relax. The dress code is Gala Chic.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Welche Musik und welcher Dresscode erwarten mich? Eine festliche Party mit DJ in einem gehobenen Hotelambiente, Tanzfläche und ruhigeren Bereichen zum Unterhalten und Entspannen. Der Dresscode lautet Gala Chic.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">How does registration and partner access work?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">Register through the guest-list form on this page. If you have a personal invitation or a partner/member code, open the link you received; the valid code is applied automatically and displays the applicable rate. No advance payment is required; pay in cash at the entrance. Names are used for admission.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Wie funktionieren Anmeldung und Partnerzugang? Melde dich über das Gästelisten-Formular auf dieser Seite an. Wenn du eine persönliche Einladung oder einen Partner-/Mitgliedscode hast, öffne den erhaltenen Link. Ein gültiger Code wird automatisch erkannt und der entsprechende Preis angezeigt. Eine Vorauszahlung ist nicht erforderlich; bezahlt wird bar am Eingang. Die Namen werden für den Einlass verwendet.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What is included?</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">Your party admission includes a welcome drink, snacks and complimentary Prosecco at midnight. Additional drinks and hotel-bar food are available separately at the hotel's regular prices.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed mt-3">Was ist inklusive? Im Eintritt enthalten sind ein Welcome-Drink, Snacks und kostenloser Prosecco um Mitternacht. Weitere Getränke und Speisen an der Hotelbar sind separat zu den regulären Hotelpreisen erhältlich.</p>
+                </article>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-6">General guest-list registration and valid partner invitations are both available through this page.</p>
+        </section>
 
         <!-- Staff-only interface. The DEV login is Firebase Authentication backed; keep authorization enforced by Firestore rules and Cloud Functions. -->
         <!-- Staff console: reveal operational tools only after Firebase Authentication and an active role profile have been verified. -->
@@ -4298,13 +4387,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
-            const pageTitle = 'THE GRAND COUNTDOWN 2027';
-            const invitationTitle = validVip
-                ? (referralInviter.toLocaleUpperCase() + ' · PERSONAL INVITATION')
-                : validCode
-                    ? ((invitationCodeLabel || requestedInvitationCode || '').toLocaleUpperCase() + ' · MEMBER ACCESS')
-                    : '';
-            document.title = invitationTitle ? pageTitle + ' | ' + invitationTitle : pageTitle;
+            // Invite identity is rendered in the on-page invitation panel only.
+            // Keep the SEO title and description stable for every query-string variant.
 
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
