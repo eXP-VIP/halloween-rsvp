@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.026">
+    <meta name="app-build-version" content="2026.12.23.027">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4719,6 +4719,22 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('downloadGuestTicketImageBtn')?.addEventListener('click', downloadGuestTicketImage);
         document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', downloadGuestTicketPdf);
 
+        /** Re-issue the existing name-based PDF ticket from an admin guest record. */
+        async function downloadExistingGuestTicketPdf(guest, button) {
+            const card = document.getElementById('guestTicketCard');
+            const wasHidden = card?.classList.contains('hidden') ?? true;
+            const originalLabel = button?.textContent;
+            if (button) { button.disabled = true; button.textContent = 'PREPARING…'; }
+            try {
+                renderGuestTicket(guest, null);
+                card?.classList.add('hidden');
+                await downloadGuestTicketPdf();
+            } finally {
+                if (card && wasHidden) card.classList.add('hidden');
+                if (button) { button.disabled = false; button.textContent = originalLabel || 'TICKET PDF'; }
+            }
+        }
+
         /** Render the in-place RSVP confirmation using the submitted guest details. */
         function showSubmittedGuest(guest, documentId) {
             renderGuestTicket(guest, documentId);
@@ -6247,6 +6263,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     actions.className = mode === 'combined'
                         ? 'flex w-full min-w-0 flex-wrap items-center gap-2 self-stretch sm:w-auto sm:shrink-0 sm:self-start'
                         : 'flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-start';
+
+                    if (['admin', 'internations'].includes(currentStaffRole)) {
+                        const ticketButton = document.createElement('button');
+                        ticketButton.type = 'button';
+                        ticketButton.className = 'shrink-0 rounded border border-amber-300/50 bg-amber-300/10 px-3 py-2 text-xs font-semibold tracking-wider text-amber-100 hover:bg-amber-300/20 transition-colors';
+                        ticketButton.textContent = 'TICKET PDF';
+                        ticketButton.title = 'Generate a replacement PDF ticket for this guest';
+                        ticketButton.setAttribute('aria-label', 'Generate PDF ticket for ' + sanitizeGuestDisplayName(data.name));
+                        ticketButton.addEventListener('click', () => downloadExistingGuestTicketPdf(data, ticketButton));
+                        actions.appendChild(ticketButton);
+                    }
 
                     const appendCheckInAction = () => {
                         const checkInButton = document.createElement('button');
