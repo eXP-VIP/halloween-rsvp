@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.042">
+    <meta name="app-build-version" content="2026.12.23.043">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1958,6 +1958,12 @@
             </div>
             <p id="faq-footer" class="text-center text-xs text-gray-400 mt-6">Register through the guest-list form on this page to request admission.</p>
         </section>
+        <div class="flex justify-center mt-6 mb-8">
+            <a href="#heroRsvpLink" id="faqBackToGuestList" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">
+                <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i>
+                <span id="faqBackToGuestListText">Back to the Guest List</span>
+            </a>
+        </div>
 
         <!-- Staff-only interface. The DEV login is Firebase Authentication backed; keep authorization enforced by Firestore rules and Cloud Functions. -->
         <!-- Staff console: reveal operational tools only after Firebase Authentication and an active role profile have been verified. -->
@@ -4712,12 +4718,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const qr = new Image();
             return new Promise((resolve, reject) => {
                 qr.onload = () => {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.roundRect(60, qrTopY, 780, 780, 18);
-                    ctx.fill();
-                    const size = 660;
-                    ctx.drawImage(qr, 120, qrTopY + 60, size, size);
+                    const size = 720;
+                    ctx.drawImage(qr, 90, qrTopY + 30, size, size);
                     ctx.fillStyle = '#d7d2ca';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
@@ -8392,8 +8394,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       ar: ["ميونخ · 31 ديسمبر 2026","معلومات الفعالية والأسئلة الشائعة","ليلة رأس السنة في ميونخ · New Year's Eve Munich","ما هي فعالية The Grand Countdown 2027؟","احتفال أنيق بليلة رأس السنة في ميونخ في فندق Steigenberger Hotel München، مع موسيقى الدي جي والعدّ التنازلي عند منتصف الليل وبداية احتفالية لعام 2027.","متى تُقام الفعالية؟","الخميس 31 ديسمبر 2026. تفتح الأبواب الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 03:00 يوم 1 يناير. استقبلوا عام 2027 مع العدّ التنازلي وتقديم بروسيكو مجاناً عند منتصف الليل.","أين يقع المكان وكيف أصل إليه؟","Steigenberger Hotel München، Berliner Straße 85، 80805 ميونخ، ألمانيا. استقل خط U6 إلى محطة Nordfriedhof؛ الفندق على بُعد مسافة قصيرة سيراً.","ما نوع الموسيقى وما قواعد اللباس؟","حفلة احتفالية بموسيقى دي جي في أجواء فندق راقٍ، مع مساحة للرقص ومناطق أكثر هدوءاً للاسترخاء. قواعد اللباس هي Gala Chic.","كيف يمكنني التسجيل؟","سجّل عبر نموذج قائمة الضيوف في هذه الصفحة. لا يلزم الدفع مقدماً؛ يتم الدفع نقداً عند المدخل. تُستخدم الأسماء للتحقق من الدخول.","ماذا يشمل الدخول؟","يشمل الدخول مشروب ترحيب ووجبات خفيفة وبروسيكو مجانياً عند منتصف الليل. تُحتسب المشروبات الإضافية وأطعمة بار الفندق بشكل منفصل وفق الأسعار المعتادة للفندق.","استخدم نموذج قائمة الضيوف في هذه الصفحة لطلب الدخول."]
     };
     const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5","faq-q6","faq-a6","faq-footer"];
+    const faqBackToGuestListLabels = {
+      en:"Back to the Guest List", de:"Zur Gästeliste", es:"Volver a la lista de invitados",
+      it:"Torna alla lista degli ospiti", uk:"Повернутися до списку гостей", ru:"Вернуться к списку гостей",
+      ro:"Înapoi la lista invitaților", fr:"Retour à la liste des invités", ar:"العودة إلى قائمة الضيوف",
+      he:"חזרה לרשימת האורחים", pt:"Voltar à lista de convidados", tr:"Misafir listesine dön",
+      el:"Επιστροφή στη λίστα καλεσμένων", pl:"Wróć do listy gości", bg:"Обратно към списъка с гости",
+      nl:"Terug naar de gastenlijst", sv:"Tillbaka till gästlistan"
+    };
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
+      const backToListLabel = document.getElementById("faqBackToGuestListText");
+      if (backToListLabel) backToListLabel.textContent = faqBackToGuestListLabels[selectedLanguage] || faqBackToGuestListLabels.en;
       const dict = translations[selectedLanguage];
       const faqCopy = faqTranslations[selectedLanguage] || faqTranslations.en;
       faqNodeIds.forEach((id, index) => {
