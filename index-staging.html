@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.038">
+    <meta name="app-build-version" content="2026.12.23.039">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4547,7 +4547,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
             const canvas = document.createElement('canvas');
             canvas.width = 900;
-            canvas.height = 1400;
+            canvas.height = 1515;
             const ctx = canvas.getContext('2d');
             if (!ctx) throw new Error('Your browser could not prepare the ticket image.');
 
@@ -4714,15 +4714,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 qr.onload = () => {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.roundRect(315, qrTopY, 270, 175, 18);
+                    ctx.roundRect(315, qrTopY, 270, 290, 18);
                     ctx.fill();
-                    const size = 125;
-                    ctx.drawImage(qr, 387.5, qrTopY + 10, size, size);
+                    const size = 240;
+                    ctx.drawImage(qr, 330, qrTopY + 10, size, size);
                     ctx.fillStyle = '#222222';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
                     ctx.letterSpacing = '3px';
-                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 157);
+                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 275);
                     resolve({canvas, name});
                 };
                 qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
@@ -4779,7 +4779,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const {canvas, name} = await buildGuestTicketCanvas();
                 const jsPDF = await loadTicketPdfLibrary();
-                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,140], compress:true});
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,151.5], compress:true});
                 pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 140, undefined, 'FAST');
                 pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
             } catch (error) {
