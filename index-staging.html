@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.039">
+    <meta name="app-build-version" content="2026.12.23.040">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -334,7 +334,7 @@
         /* Keep the ticket rendered for QR generation and downloads, but never show a large preview after RSVP. */
         #guestTicketCard { position:absolute !important; left:-10000px !important; top:0 !important; width:320px !important; visibility:hidden !important; pointer-events:none !important; background:linear-gradient(145deg,#10101b 0%,#171329 58%,#101b2a 100%); border:1px solid rgba(228,193,111,.65); }
         #guestTicketQr { display:flex; justify-content:center; align-items:center; }
-        #guestTicketQr img, #guestTicketQr canvas { max-width:100%; height:auto; }
+        #guestTicketQr img, #guestTicketQr canvas { width:min(100%, 240px); max-width:100%; height:auto; }
         #guestTicketCard .ticket-detail-label { font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:#aaa6a0; }
         #guestTicketCard .ticket-detail-value { font-size:11px; color:#fff; margin-top:2px; }
         @media print {
@@ -4529,7 +4529,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     const hash = await createTicketQrHash(documentId, name);
                     payload = 'PB1|NYE2027|' + documentId + '|' + name + '|' + hash;
                 }
-                new QRCode(qr, {text:payload,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+                new QRCode(qr, {text:payload,width:720,height:720,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
             }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
@@ -4547,21 +4547,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
             const canvas = document.createElement('canvas');
             canvas.width = 900;
-            canvas.height = 1515;
+            canvas.height = 2050;
             const ctx = canvas.getContext('2d');
             if (!ctx) throw new Error('Your browser could not prepare the ticket image.');
 
-            const bg = ctx.createLinearGradient(0, 0, 900, 1400);
+            const bg = ctx.createLinearGradient(0, 0, 900, 2050);
             bg.addColorStop(0, '#10101b');
             bg.addColorStop(.55, '#171329');
             bg.addColorStop(1, '#101b2a');
             ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, 900, 1400);
+            ctx.fillRect(0, 0, 900, 2050);
 
             ctx.strokeStyle = '#d9b86b';
             ctx.lineWidth = 5;
             ctx.beginPath();
-            ctx.roundRect(24, 24, 852, 1352, 34);
+            ctx.roundRect(24, 24, 852, 2002, 34);
             ctx.stroke();
 
             const glow = ctx.createRadialGradient(450, 160, 10, 450, 160, 520);
@@ -4714,15 +4714,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 qr.onload = () => {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.roundRect(315, qrTopY, 270, 290, 18);
+                    ctx.roundRect(60, qrTopY, 780, 770, 18);
                     ctx.fill();
-                    const size = 240;
-                    ctx.drawImage(qr, 330, qrTopY + 10, size, size);
+                    const size = 720;
+                    ctx.drawImage(qr, 90, qrTopY + 15, size, size);
                     ctx.fillStyle = '#222222';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
                     ctx.letterSpacing = '3px';
-                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 275);
+                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 755);
                     resolve({canvas, name});
                 };
                 qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
@@ -4779,8 +4779,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const {canvas, name} = await buildGuestTicketCanvas();
                 const jsPDF = await loadTicketPdfLibrary();
-                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,151.5], compress:true});
-                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 140, undefined, 'FAST');
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,205], compress:true});
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 205, undefined, 'FAST');
                 pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
             } catch (error) {
                 console.error('Ticket PDF generation failed:', error);
