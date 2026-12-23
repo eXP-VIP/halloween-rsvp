@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.012">
+    <meta name="app-build-version" content="2026.12.23.013">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -1273,16 +1273,21 @@
             display:flex; flex-direction:column; align-items:center; justify-content:center;
             width:100%; text-align:center; gap:0; padding:.2rem .4rem .1rem;
         }
+        .invitation-price-card > * {
+            align-self:center !important; flex-shrink:0; text-align:center !important;
+            margin-left:auto !important; margin-right:auto !important;
+        }
         .invitation-price-entity {
             display:block; align-self:center; width:100%; margin:0 auto;
             color:#f8e9c5; font-family:'Cinzel',Georgia,serif;
-            font-size:clamp(1.65rem,3vw,1.85rem); font-weight:600; line-height:1.02;
+            font-size:clamp(1.5rem,2.6vw,1.6rem); font-weight:700; line-height:1.02;
             letter-spacing:.075em; text-align:center; text-shadow:none;
         }
-        .invitation-price-qualifier {
-            display:block; align-self:center; width:50%; margin:.1rem auto 0;
+        .invitation-price-qualifier,
+        .invitation-price-scope {
+            display:block; align-self:center; width:auto; max-width:100%; margin:.1rem auto 0;
             color:rgba(244,224,190,.78);
-            font-size:.55rem; font-weight:600; letter-spacing:.075em; line-height:1.25;
+            font-size:.6rem; font-weight:500; letter-spacing:.08em; line-height:1.25;
             text-align:center; white-space:nowrap;
         }
         .invitation-price-number {
@@ -1291,21 +1296,16 @@
             letter-spacing:-.035em; line-height:1 !important; text-shadow:none !important;
         }
         .invitation-price-exclusive {
-            display:block; align-self:center; width:44%; margin:0 auto;
-            color:#f0d79e; font-size:.68rem; font-weight:700;
+            display:block; align-self:center; width:auto; max-width:100%; margin:0 auto;
+            color:#f0d79e; font-size:.72rem; font-weight:700;
             letter-spacing:.1em; line-height:1.25; text-align:center; white-space:nowrap;
-        }
-        .invitation-price-scope {
-            display:block; align-self:center; width:36%; margin:.08rem auto 0;
-            color:rgba(244,224,190,.78); font-size:.6rem; font-weight:500;
-            letter-spacing:.08em; line-height:1.25; text-align:center; white-space:nowrap;
         }
         .invitation-price-divider {
             width:35%; height:1px; margin:.72rem auto .58rem;
             background:linear-gradient(90deg,transparent,rgba(226,197,143,.55),transparent);
         }
         .invitation-standard-rate {
-            display:block; align-self:center; width:35%; margin:0 auto;
+            display:block; align-self:center; width:auto; max-width:100%; margin:0 auto;
             color:rgba(242,229,207,.72); font-size:.66rem;
             font-weight:500; letter-spacing:0; line-height:1.3; text-align:center; white-space:nowrap;
         }
@@ -1317,7 +1317,7 @@
             background:rgba(224,190,145,.78); transform:rotate(-5deg); transform-origin:center;
         }
         .invitation-price-footer {
-            display:block; align-self:center; width:58%; margin:.62rem auto 0;
+            display:block; align-self:center; width:auto; max-width:100%; margin:.16rem auto 0;
             color:rgba(232,203,151,.76); font-size:.55rem; font-weight:600;
             letter-spacing:.075em; line-height:1.3; text-align:center; white-space:nowrap;
         }
@@ -1326,7 +1326,7 @@
         body.invitation-price-active #priceOptions .price-number { text-shadow:none !important; }
         @media (max-width:420px) {
             body.invitation-price-active #priceLockup { padding:.75rem .8rem .7rem !important; }
-            .invitation-price-entity { font-size:1.2rem; }
+            .invitation-price-entity { font-size:1.5rem; }
             .invitation-price-number { font-size:2.05rem !important; }
         }
 </style>
