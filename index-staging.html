@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.019">
+    <meta name="app-build-version" content="2026.12.23.020">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -983,6 +983,30 @@
                 font-size:clamp(1.45rem,7.4vw,2.1rem) !important;
             }
         }
+
+        /* STAGING 020 — prefer the balanced two-line title break. */
+        body:not(.staff-mode) .hero-title {
+            white-space:normal !important;
+            overflow-wrap:normal !important;
+            text-wrap:balance;
+        }
+        body:not(.staff-mode) .hero-title-line { white-space:normal; }
+        @container (max-width:820px) {
+            body:not(.staff-mode) .hero-title-line { display:block; }
+        }
+        @container (max-width:390px) {
+            body:not(.staff-mode) .hero-title-line { display:inline; }
+        }
+
+        /* Keep the gallery's three-column composition even on compact screens;
+           the final image spans all three columns. */
+        body:not(.staff-mode) .venue-gallery {
+            grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+        }
+        body:not(.staff-mode) .venue-gallery .venue-shot.concept {
+            grid-column:1 / -1 !important;
+        }
+
         body:not(.staff-mode) .hero-meta,
         body:not(.staff-mode) .hero-time,
         body:not(.staff-mode) .hero-venue { font-size:.78rem !important; }
@@ -1577,7 +1601,7 @@
         <!-- Event identity, date and primary navigation into registration. -->
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
-            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3">THE GRAND COUNTDOWN 2027</h1>
+            <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3"><span class="hero-title-line">THE GRAND</span> <span class="hero-title-line">COUNTDOWN 2027</span></h1>
             <div class="hero-countdown" id="newYearCountdown" role="button" tabindex="0" aria-label="Open projector countdown" title="Click to open projector countdown">
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
