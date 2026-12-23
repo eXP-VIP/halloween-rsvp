@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.036">
+    <meta name="app-build-version" content="2026.12.23.037">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4797,8 +4797,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             configureGroupInviteButton();
             // Automatically deliver the PDF when the successful registration confirmation appears.
             // Keep the manual PDF button available in case the browser blocks automatic downloads.
-            if (!window.partybagAutoTicketDownloadStarted) {
-                window.partybagAutoTicketDownloadStarted = true;
+            // Trigger one automatic download for each successful registration, not just once per page.
+            // The Firestore document ID uniquely identifies each guest, including repeat registrations.
+            const autoDownloadKey = String(documentId || '');
+            if (autoDownloadKey && window.partybagAutoTicketDownloadId !== autoDownloadKey) {
+                window.partybagAutoTicketDownloadId = autoDownloadKey;
                 requestAnimationFrame(() => {
                     setTimeout(() => downloadGuestTicketPdf(), 250);
                 });
@@ -8282,7 +8285,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
       invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice", paymentInstructions:"#paymentInstructions",
       download:"#downloadGuestTicketBtn", downloadFallback:"#ticketDownloadFallback", preferImage:"#guestTicketActions > p:nth-of-type(2)",
-      saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(2)"
+      saveImage:"#downloadGuestTicketImageBtn", lost:"#guestTicketActions > p:nth-of-type(3)"
     };
     const rtl = new Set(["ar","he"]);
     const supported = Object.keys(translations);
