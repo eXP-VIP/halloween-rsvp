@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.23.022">
+    <meta name="app-build-version" content="2026.12.23.023">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -4369,7 +4369,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
                 const phaseLabel = document.getElementById('phaseLabel');
-                const vipPhaseLabel = document.getElementById('vipPhaseLabel');
                 const selectedReferral = activeVipConfig || activeCodeConfig;
                 const receivesDiscount = Boolean(selectedReferral && (selectedReferral.discountEligible ||
                     (selectedReferral.overrideEnabled && Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))));
@@ -4385,7 +4384,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     phaseLabel.textContent = 'PUBLIC RATE';
                     phaseLabel.classList.toggle('hidden', !receivesDiscount);
                 }
-                if (vipPhaseLabel) vipPhaseLabel.textContent = validCode ? (invitationCodeLabel || requestedInvitationCode || 'DISCOUNT CODE') : referralInviter ? 'Invited by ' + referralInviter : 'EARLY BIRD';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
