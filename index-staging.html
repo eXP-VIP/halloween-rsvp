@@ -4663,7 +4663,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             ctx.fillStyle = '#f0d48a';
             ctx.font = 'bold 42px Georgia, serif';
             ctx.letterSpacing = '0px';
-            ctx.fillText(amount, 105, 1160);
+            if (!invitationType) ctx.fillText(amount, 105, 1160);
             ctx.fillStyle = '#aaa6a0';
             ctx.font = '600 18px Arial, sans-serif';
             ctx.letterSpacing = '3px';
