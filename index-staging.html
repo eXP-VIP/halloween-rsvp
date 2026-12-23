@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.018">
+    <meta name="app-build-version" content="2026.12.23.019">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -968,6 +968,21 @@
         body:not(.staff-mode) main > .hero-copy { margin-bottom:.7rem !important; padding-top:.15rem !important; }
         body:not(.staff-mode) .hero-kicker { font-size:.62rem !important; letter-spacing:.2em !important; margin-bottom:.25rem !important; }
         body:not(.staff-mode) .hero-title { font-size:clamp(1.85rem,4.5vw,3.35rem) !important; line-height:1.03 !important; margin-bottom:.2rem !important; }
+
+        /* STAGING 019 — fluid single-line event headline.
+           Scale against the actual hero width, not the browser viewport, and only
+           permit wrapping when the hero becomes genuinely narrow. */
+        body:not(.staff-mode) main > .hero-copy { container-type:inline-size; }
+        body:not(.staff-mode) .hero-title {
+            white-space:nowrap !important;
+            font-size:clamp(1.35rem,5.1cqi,3.35rem) !important;
+        }
+        @media (max-width:420px) {
+            body:not(.staff-mode) .hero-title {
+                white-space:normal !important;
+                font-size:clamp(1.45rem,7.4vw,2.1rem) !important;
+            }
+        }
         body:not(.staff-mode) .hero-meta,
         body:not(.staff-mode) .hero-time,
         body:not(.staff-mode) .hero-venue { font-size:.78rem !important; }
