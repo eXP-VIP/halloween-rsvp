@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.23.127">
+    <meta name="app-build-version" content="2026.12.23.128">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG" />
 
-    <title>THE GRAND COUNTDOWN 2027 | RSVP &amp; Staff Tools</title>
+    <title>THE GRAND COUNTDOWN 2027</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -4298,6 +4298,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
+            const pageTitle = 'THE GRAND COUNTDOWN 2027';
+            const invitationTitle = validVip
+                ? (referralInviter.toLocaleUpperCase() + ' · PERSONAL INVITATION')
+                : validCode
+                    ? ((invitationCodeLabel || requestedInvitationCode || '').toLocaleUpperCase() + ' · MEMBER ACCESS')
+                    : '';
+            document.title = invitationTitle ? pageTitle + ' | ' + invitationTitle : pageTitle;
 
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
