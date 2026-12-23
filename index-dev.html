@@ -4,21 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.23.128">
+    <meta name="app-build-version" content="2026.12.23.129">
     <meta name="theme-color" content="#08080a">
-    <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
+    <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sign-up.partybag.com/">
 
     <!-- Open Graph / WhatsApp Preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sign-up.partybag.com/" />
-    <meta property="og:title" content="THE GRAND COUNTDOWN 2027 | New Year’s Eve in Munich" />
-    <meta property="og:description" content="A private New Year’s Eve celebration at Steigenberger Hotel München. Join the guest list in advance. Limited places." />
-    <meta property="og:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG" />
-    <meta property="og:image:alt" content="Steigenberger Hotel München" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sign-up.partybag.com/">
+    <meta property="og:title" content="The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich">
+    <meta property="og:description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
+    <meta property="og:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG">
+    <meta property="og:image:alt" content="Steigenberger Hotel München – New Year's Eve in Munich">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich">
+    <meta name="twitter:description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. DJ music, midnight countdown and guest-list registration at Steigenberger Hotel München.">
+    <meta name="twitter:url" content="https://sign-up.partybag.com/">
+    <meta name="twitter:image" content="https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG">
 
-    <title>THE GRAND COUNTDOWN 2027</title>
+    <title>The Grand Countdown 2027 – Silvester Party München 2026 | NYE Munich</title>
+
+    <!-- Search engines: one public event page; invite parameters resolve to this canonical URL. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "The Grand Countdown 2027 – Silvester Party München 2026",
+      "alternateName": "New Year's Eve Party Munich 2026",
+      "description": "A stylish New Year's Eve celebration in Munich with DJ music, a midnight countdown, welcome drink, complimentary midnight Prosecco and guest-list registration.",
+      "startDate": "2026-12-31T20:00:00+01:00",
+      "endDate": "2027-01-01T04:00:00+01:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": [
+        "https://sign-up.partybag.com/pics/munich-steigenberger-hotel-munchen-image-37.JPEG"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Steigenberger Hotel München",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Berliner Straße 85",
+          "addressLocality": "München",
+          "postalCode": "80805",
+          "addressCountry": "DE"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Partybag",
+        "url": "https://partybag.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://sign-up.partybag.com/",
+        "price": "30",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -1606,6 +1652,7 @@
         <header class="hero-copy text-center mb-8 sm:mb-10">
             <p class="hero-kicker font-serif text-gold tracking-[0.28em] uppercase text-xs sm:text-sm mb-3">MUNICH · ONE NIGHT TO GO ALL IN</p>
             <h1 class="hero-title font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider uppercase leading-tight mb-3"><span class="hero-title-line">THE GRAND</span> <span class="hero-title-line">COUNTDOWN 2027</span></h1>
+            <p class="mt-2 mb-5 text-xs sm:text-sm tracking-[0.12em] uppercase text-amber-100/90">Silvester Party München 2026 · New Year's Eve Munich</p>
             <div class="hero-countdown" id="newYearCountdown" role="button" tabindex="0" aria-label="Open projector countdown" title="Click to open projector countdown">
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownDays">--</span><span class="hero-countdown-label">Days</span></div>
                 <div class="hero-countdown-unit"><span class="hero-countdown-value" id="countdownHours">--</span><span class="hero-countdown-label">Hours</span></div>
@@ -1873,6 +1920,42 @@
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
         </section>
         </div>
+
+        <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. -->
+        <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
+            <div class="text-center mb-6">
+                <p id="faq-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">MUNICH · 31 DECEMBER 2026</p>
+                <h2 id="event-info-title" class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider">Event Information &amp; FAQ</h2>
+                <p id="faq-subtitle" class="text-sm text-gray-300 mt-2">Silvester in München · New Year's Eve in Munich</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q1" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What is The Grand Countdown 2027?</h3>
+                    <p id="faq-a1" class="text-sm text-gray-200 leading-relaxed">An elegant New Year's Eve celebration in Munich at the Steigenberger Hotel München, bringing guests together for DJ music, a midnight countdown and a festive start to 2027.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q2" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">When does the event take place?</h3>
+                    <p id="faq-a2" class="text-sm text-gray-200 leading-relaxed">Thursday, 31 December 2026. Doors open at 20:00; the party starts at 21:00 and continues until 04:00 on 1 January. Join the midnight countdown as 2027 begins, with complimentary Prosecco at midnight.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q3" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">Where is the venue and how do I get there?</h3>
+                    <p id="faq-a3" class="text-sm text-gray-200 leading-relaxed">Steigenberger Hotel München, Berliner Straße 85, 80805 Munich, Germany. Take the U6 to Nordfriedhof; the hotel is a short walk from the station.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q4" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What music and dress code should I expect?</h3>
+                    <p id="faq-a4" class="text-sm text-gray-200 leading-relaxed">Expect a celebratory DJ-led party in an upscale hotel setting, with space to dance and quieter areas to relax. The dress code is Gala Chic.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q5" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">How do I register?</h3>
+                    <p id="faq-a5" class="text-sm text-gray-200 leading-relaxed">Register through the guest-list form on this page. No advance payment is required; pay in cash at the entrance. Names are used for admission.</p>
+                </article>
+                <article class="rounded-xl border border-gold/20 bg-black/25 p-4">
+                    <h3 id="faq-q6" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What is included?</h3>
+                    <p id="faq-a6" class="text-sm text-gray-200 leading-relaxed">Your party admission includes a welcome drink, snacks and complimentary Prosecco at midnight. Additional drinks and hotel-bar food are available separately at the hotel's regular prices.</p>
+                </article>
+            </div>
+            <p id="faq-footer" class="text-center text-xs text-gray-400 mt-6">Register through the guest-list form on this page to request admission.</p>
+        </section>
 
         <!-- Staff-only interface. The DEV login is Firebase Authentication backed; keep authorization enforced by Firestore rules and Cloud Functions. -->
         <!-- Staff console: reveal operational tools only after Firebase Authentication and an active role profile have been verified. -->
@@ -4298,13 +4381,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
-            const pageTitle = 'THE GRAND COUNTDOWN 2027';
-            const invitationTitle = validVip
-                ? (referralInviter.toLocaleUpperCase() + ' · PERSONAL INVITATION')
-                : validCode
-                    ? ((invitationCodeLabel || requestedInvitationCode || '').toLocaleUpperCase() + ' · MEMBER ACCESS')
-                    : '';
-            document.title = invitationTitle ? pageTitle + ' | ' + invitationTitle : pageTitle;
+            // Invite identity is rendered in the on-page invitation panel only.
+            // Keep the SEO title and description stable for every query-string variant.
 
             const contactSection = document.getElementById('whatsapp-contact');
             const contactLink = document.getElementById('whatsapp-contact-link');
@@ -4376,7 +4454,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
                 const phaseLabel = document.getElementById('phaseLabel');
-                const vipPhaseLabel = document.getElementById('vipPhaseLabel');
                 const selectedReferral = activeVipConfig || activeCodeConfig;
                 const receivesDiscount = Boolean(selectedReferral && (selectedReferral.discountEligible ||
                     (selectedReferral.overrideEnabled && Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))));
@@ -4392,7 +4469,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     phaseLabel.textContent = 'PUBLIC RATE';
                     phaseLabel.classList.toggle('hidden', !receivesDiscount);
                 }
-                if (vipPhaseLabel) vipPhaseLabel.textContent = validCode ? (invitationCodeLabel || requestedInvitationCode || 'DISCOUNT CODE') : referralInviter ? 'Invited by ' + referralInviter : 'EARLY BIRD';
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
@@ -8129,9 +8205,31 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         if (button) node.appendChild(button);
       } else if (node.textContent !== value) node.textContent = value;
     };
+    const faqTranslations = {
+      en: ["MUNICH · 31 DECEMBER 2026","Event Information & FAQ","Silvester in München · New Year's Eve in Munich","What is The Grand Countdown 2027?","An elegant New Year's Eve celebration in Munich at the Steigenberger Hotel München, bringing guests together for DJ music, a midnight countdown and a festive start to 2027.","When does the event take place?","Thursday, 31 December 2026. Doors open at 20:00; the party starts at 21:00 and continues until 04:00 on 1 January. Join the midnight countdown as 2027 begins, with complimentary Prosecco at midnight.","Where is the venue and how do I get there?","Steigenberger Hotel München, Berliner Straße 85, 80805 Munich, Germany. Take the U6 to Nordfriedhof; the hotel is a short walk from the station.","What music and dress code should I expect?","Expect a celebratory DJ-led party in an upscale hotel setting, with space to dance and quieter areas to relax. The dress code is Gala Chic.","How do I register?","Register through the guest-list form on this page. No advance payment is required; pay in cash at the entrance. Names are used for admission.","What is included?","Your party admission includes a welcome drink, snacks and complimentary Prosecco at midnight. Additional drinks and hotel-bar food are available separately at the hotel's regular prices.","Register through the guest-list form on this page to request admission."],
+      es: ["MÚNICH · 31 DE DICIEMBRE DE 2026","Información del evento y preguntas frecuentes","Nochevieja en Múnich · New Year's Eve Munich","¿Qué es The Grand Countdown 2027?","Una elegante celebración de Nochevieja en Múnich, en el Steigenberger Hotel München, con música de DJ, cuenta atrás a medianoche y un comienzo festivo de 2027.","¿Cuándo se celebra el evento?","Jueves, 31 de diciembre de 2026. Las puertas abren a las 20:00; la fiesta empieza a las 21:00 y continúa hasta las 04:00 del 1 de enero. Celebra la llegada de 2027 con la cuenta atrás de medianoche y Prosecco de cortesía.","¿Dónde está el lugar y cómo puedo llegar?","Steigenberger Hotel München, Berliner Straße 85, 80805 Múnich, Alemania. Toma la línea U6 hasta Nordfriedhof; el hotel está a pocos minutos a pie.","¿Qué música y código de vestimenta habrá?","Te espera una fiesta animada con DJ en un hotel elegante, con espacio para bailar y zonas más tranquilas para relajarte. El código de vestimenta es Gala Chic.","¿Cómo puedo inscribirme?","Inscríbete mediante el formulario de lista de invitados de esta página. No se requiere pago por adelantado; paga en efectivo en la entrada. Los nombres se utilizan para el acceso.","¿Qué incluye la entrada?","La entrada incluye una bebida de bienvenida, aperitivos y Prosecco gratuito a medianoche. Las bebidas adicionales y la comida del bar del hotel se cobran por separado a los precios habituales.","Utiliza el formulario de lista de invitados de esta página para solicitar acceso."],
+      fr: ["MUNICH · 31 DÉCEMBRE 2026","Informations et FAQ sur l’événement","Saint-Sylvestre à Munich · New Year's Eve Munich","Qu’est-ce que The Grand Countdown 2027 ?","Une élégante soirée du Nouvel An à Munich, au Steigenberger Hotel München, avec DJ, compte à rebours à minuit et un début festif de l’année 2027.","Quand a lieu l’événement ?","Jeudi 31 décembre 2026. Ouverture des portes à 20 h ; la fête commence à 21 h et se poursuit jusqu’à 4 h le 1er janvier. Célébrez l’arrivée de 2027 avec le compte à rebours de minuit et un Prosecco offert.","Où se trouve le lieu et comment s’y rendre ?","Steigenberger Hotel München, Berliner Straße 85, 80805 Munich, Allemagne. Prenez la ligne U6 jusqu’à Nordfriedhof ; l’hôtel se trouve à quelques minutes à pied.","Quelle musique et quelle tenue prévoir ?","Une soirée festive animée par un DJ dans un hôtel élégant, avec une piste de danse et des espaces plus calmes pour se détendre. La tenue exigée est Gala Chic.","Comment s’inscrire ?","Inscrivez-vous via le formulaire de liste des invités sur cette page. Aucun paiement à l’avance n’est nécessaire ; le règlement se fait en espèces à l’entrée. Les noms servent au contrôle d’accès.","Que comprend l’entrée ?","L’entrée comprend une boisson de bienvenue, des snacks et un Prosecco offert à minuit. Les boissons supplémentaires et la restauration du bar de l’hôtel sont facturées séparément aux tarifs habituels.","Utilisez le formulaire de liste des invités sur cette page pour demander votre admission."],
+      it: ["MONACO · 31 DICEMBRE 2026","Informazioni sull’evento e FAQ","Capodanno a Monaco · New Year's Eve Munich","Che cos’è The Grand Countdown 2027?","Un’elegante festa di Capodanno a Monaco, allo Steigenberger Hotel München, con DJ, conto alla rovescia a mezzanotte e un inizio festoso del 2027.","Quando si svolge l’evento?","Giovedì 31 dicembre 2026. Le porte aprono alle 20:00; la festa inizia alle 21:00 e continua fino alle 04:00 del 1° gennaio. Festeggia l’arrivo del 2027 con il conto alla rovescia di mezzanotte e Prosecco offerto.","Dove si trova la location e come si arriva?","Steigenberger Hotel München, Berliner Straße 85, 80805 Monaco, Germania. Prendi la U6 fino a Nordfriedhof; l’hotel è a pochi minuti a piedi.","Che musica ci sarà e come bisogna vestirsi?","Una festa vivace con DJ in un hotel elegante, con spazio per ballare e aree più tranquille per rilassarsi. Il dress code è Gala Chic.","Come posso registrarmi?","Registrati tramite il modulo della lista ospiti su questa pagina. Non è richiesto alcun pagamento anticipato; si paga in contanti all’ingresso. I nomi vengono utilizzati per l’ammissione.","Che cosa è incluso?","L’ingresso include un drink di benvenuto, snack e Prosecco gratuito a mezzanotte. Le bevande aggiuntive e il cibo del bar dell’hotel sono disponibili separatamente ai prezzi ordinari.","Usa il modulo della lista ospiti su questa pagina per richiedere l’ammissione."],
+      pt: ["MUNIQUE · 31 DE DEZEMBRO DE 2026","Informações do evento e perguntas frequentes","Passagem de Ano em Munique · New Year's Eve Munich","O que é The Grand Countdown 2027?","Uma elegante celebração de Passagem de Ano em Munique, no Steigenberger Hotel München, com música de DJ, contagem decrescente à meia-noite e um início festivo de 2027.","Quando acontece o evento?","Quinta-feira, 31 de dezembro de 2026. As portas abrem às 20:00; a festa começa às 21:00 e continua até às 04:00 de 1 de janeiro. Celebre a chegada de 2027 com a contagem decrescente da meia-noite e Prosecco oferecido.","Onde fica o local e como posso chegar?","Steigenberger Hotel München, Berliner Straße 85, 80805 Munique, Alemanha. Apanhe a linha U6 até Nordfriedhof; o hotel fica a poucos minutos a pé.","Que música e código de vestuário devo esperar?","Uma festa animada por DJ num hotel elegante, com espaço para dançar e zonas mais tranquilas para descansar. O código de vestuário é Gala Chic.","Como posso inscrever-me?","Inscreva-se através do formulário da lista de convidados nesta página. Não é necessário pagamento antecipado; o pagamento é em dinheiro à entrada. Os nomes são utilizados para controlar a entrada.","O que está incluído?","A entrada inclui uma bebida de boas-vindas, snacks e Prosecco gratuito à meia-noite. As bebidas adicionais e a comida do bar do hotel são cobradas separadamente aos preços habituais.","Utilize o formulário da lista de convidados nesta página para solicitar a entrada."],
+      ro: ["MÜNCHEN · 31 DECEMBRIE 2026","Informații despre eveniment și întrebări frecvente","Revelion în München · New Year's Eve Munich","Ce este The Grand Countdown 2027?","O elegantă petrecere de Revelion în München, la Steigenberger Hotel München, cu muzică de DJ, numărătoare inversă la miezul nopții și un început festiv al anului 2027.","Când are loc evenimentul?","Joi, 31 decembrie 2026. Ușile se deschid la 20:00; petrecerea începe la 21:00 și continuă până la 04:00 pe 1 ianuarie. Sărbătorește începutul anului 2027 cu numărătoarea inversă de la miezul nopții și Prosecco oferit din partea casei.","Unde se află locația și cum ajung acolo?","Steigenberger Hotel München, Berliner Straße 85, 80805 München, Germania. Ia linia U6 până la Nordfriedhof; hotelul este la câteva minute de mers pe jos.","Ce muzică și ce ținută sunt recomandate?","O petrecere festivă cu DJ, într-un hotel elegant, cu spațiu pentru dans și zone mai liniștite pentru relaxare. Ținuta recomandată este Gala Chic.","Cum mă pot înscrie?","Înscrie-te prin formularul listei de invitați de pe această pagină. Nu este necesară plata în avans; plata se face în numerar la intrare. Numele sunt folosite pentru acces.","Ce este inclus?","Intrarea include o băutură de bun venit, gustări și Prosecco gratuit la miezul nopții. Băuturile suplimentare și mâncarea de la barul hotelului se plătesc separat, la prețurile obișnuite.","Folosește formularul listei de invitați de pe această pagină pentru a solicita accesul."],
+      tr: ["MÜNİH · 31 ARALIK 2026","Etkinlik Bilgileri ve Sıkça Sorulan Sorular","Münih’te Yılbaşı · New Year's Eve Munich","The Grand Countdown 2027 nedir?","Münih’te Steigenberger Hotel München’de DJ müziği, gece yarısı geri sayımı ve 2027’ye coşkulu bir başlangıç sunan şık bir yılbaşı kutlamasıdır.","Etkinlik ne zaman gerçekleşiyor?","31 Aralık 2026 Perşembe. Kapılar 20:00’de açılır; parti 21:00’de başlar ve 1 Ocak 04:00’e kadar devam eder. Gece yarısı geri sayımı ve ikram edilen Prosecco ile 2027’yi karşılayın.","Mekân nerede ve nasıl ulaşabilirim?","Steigenberger Hotel München, Berliner Straße 85, 80805 Münih, Almanya. U6 hattıyla Nordfriedhof durağına gelin; otel kısa bir yürüyüş mesafesindedir.","Hangi müzik ve kıyafet tarzı bekleniyor?","Şık bir otel ortamında DJ eşliğinde kutlama, dans alanı ve dinlenmek için daha sakin bölümler. Kıyafet kodu Gala Chic’tir.","Nasıl kayıt olabilirim?","Bu sayfadaki davetli listesi formunu kullanarak kayıt olun. Ön ödeme gerekmez; girişte nakit ödeme yapılır. İsimler giriş kontrolü için kullanılır.","Giriş ücretine neler dahildir?","Girişe karşılama içeceği, atıştırmalıklar ve gece yarısı ücretsiz Prosecco dahildir. Ek içecekler ve otel barındaki yiyecekler normal otel fiyatlarıyla ayrıca ücretlendirilir.","Giriş talebinde bulunmak için bu sayfadaki davetli listesi formunu kullanın."],
+      el: ["ΜΟΝΑΧΟ · 31 ΔΕΚΕΜΒΡΙΟΥ 2026","Πληροφορίες εκδήλωσης και συχνές ερωτήσεις","Παραμονή Πρωτοχρονιάς στο Μόναχο · New Year's Eve Munich","Τι είναι το The Grand Countdown 2027;","Μια κομψή γιορτή για την παραμονή της Πρωτοχρονιάς στο Μόναχο, στο Steigenberger Hotel München, με μουσική DJ, αντίστροφη μέτρηση τα μεσάνυχτα και εορταστική υποδοχή του 2027.","Πότε πραγματοποιείται η εκδήλωση;","Πέμπτη 31 Δεκεμβρίου 2026. Οι πόρτες ανοίγουν στις 20:00· το πάρτι ξεκινά στις 21:00 και συνεχίζεται έως τις 04:00 της 1ης Ιανουαρίου. Υποδεχθείτε το 2027 με την αντίστροφη μέτρηση και δωρεάν Prosecco τα μεσάνυχτα.","Πού βρίσκεται ο χώρος και πώς θα φτάσω;","Steigenberger Hotel München, Berliner Straße 85, 80805 Μόναχο, Γερμανία. Πάρτε τη γραμμή U6 έως το Nordfriedhof· το ξενοδοχείο απέχει λίγα λεπτά με τα πόδια.","Τι μουσική και τι ενδυμασία να περιμένω;","Ένα γιορτινό πάρτι με DJ σε κομψό ξενοδοχειακό περιβάλλον, με χώρο για χορό και πιο ήσυχους χώρους για χαλάρωση. Ο ενδυματολογικός κώδικας είναι Gala Chic.","Πώς μπορώ να εγγραφώ;","Εγγραφείτε μέσω της φόρμας λίστας καλεσμένων σε αυτή τη σελίδα. Δεν απαιτείται προκαταβολή· η πληρωμή γίνεται με μετρητά στην είσοδο. Τα ονόματα χρησιμοποιούνται για τον έλεγχο εισόδου.","Τι περιλαμβάνει η είσοδος;","Η είσοδος περιλαμβάνει ποτό καλωσορίσματος, σνακ και δωρεάν Prosecco τα μεσάνυχτα. Επιπλέον ποτά και φαγητό από το μπαρ του ξενοδοχείου χρεώνονται ξεχωριστά στις κανονικές τιμές του ξενοδοχείου.","Χρησιμοποιήστε τη φόρμα λίστας καλεσμένων σε αυτή τη σελίδα για να ζητήσετε είσοδο."],
+      ru: ["МЮНХЕН · 31 ДЕКАБРЯ 2026","Информация о событии и часто задаваемые вопросы","Новый год в Мюнхене · New Year's Eve Munich","Что такое The Grand Countdown 2027?","Элегантная новогодняя вечеринка в Мюнхене в Steigenberger Hotel München с музыкой диджея, обратным отсчётом в полночь и праздничным началом 2027 года.","Когда состоится мероприятие?","В четверг, 31 декабря 2026 года. Двери открываются в 20:00, вечеринка начинается в 21:00 и продолжается до 04:00 1 января. Встретим 2027 год обратным отсчётом и бесплатным просекко в полночь.","Где находится площадка и как туда добраться?","Steigenberger Hotel München, Berliner Straße 85, 80805 Мюнхен, Германия. Доезжайте по линии U6 до станции Nordfriedhof; оттуда до отеля несколько минут пешком.","Какая музыка и какой дресс-код?","Праздничная вечеринка с диджеем в элегантной гостиничной атмосфере, с танцполом и более спокойными зонами для отдыха. Дресс-код — Gala Chic.","Как зарегистрироваться?","Зарегистрируйтесь через форму списка гостей на этой странице. Предоплата не требуется; оплата наличными при входе. Имена используются для проверки допуска.","Что входит в стоимость?","В стоимость входа входят приветственный напиток, закуски и бесплатное просекко в полночь. Дополнительные напитки и еда в баре отеля оплачиваются отдельно по обычным ценам отеля.","Используйте форму списка гостей на этой странице, чтобы запросить допуск."],
+      uk: ["МЮНХЕН · 31 ГРУДНЯ 2026","Інформація про подію та поширені запитання","Новий рік у Мюнхені · New Year's Eve Munich","Що таке The Grand Countdown 2027?","Елегантне святкування Нового року в Мюнхені у Steigenberger Hotel München із музикою від DJ, зворотним відліком опівночі та святковим початком 2027 року.","Коли відбудеться подія?","У четвер, 31 грудня 2026 року. Двері відчиняються о 20:00, вечірка починається о 21:00 і триває до 04:00 1 січня. Зустріньте 2027 рік зворотним відліком і безкоштовним просекко опівночі.","Де розташований заклад і як дістатися?","Steigenberger Hotel München, Berliner Straße 85, 80805 Мюнхен, Німеччина. Їдьте лінією U6 до станції Nordfriedhof; звідти до готелю кілька хвилин пішки.","Яка музика та дрескод?","Святкова вечірка з DJ у вишуканій атмосфері готелю, з танцмайданчиком і тихішими зонами для відпочинку. Дрескод — Gala Chic.","Як зареєструватися?","Зареєструйтеся через форму гостьового списку на цій сторінці. Попередня оплата не потрібна; оплата готівкою на вході. Імена використовуються для перевірки доступу.","Що входить у вартість?","У вхідний квиток входять вітальний напій, закуски та безкоштовне просекко опівночі. Додаткові напої та їжа в барі готелю оплачуються окремо за звичайними цінами готелю.","Скористайтеся формою гостьового списку на цій сторінці, щоб подати заявку на вхід."],
+      he: ["מינכן · 31 בדצמבר 2026","מידע על האירוע ושאלות נפוצות","ערב השנה החדשה במינכן · New Year's Eve Munich","מהו The Grand Countdown 2027?","חגיגת ערב שנה חדשה אלגנטית במינכן, במלון Steigenberger Hotel München, עם מוזיקת DJ, ספירה לאחור בחצות ופתיחה חגיגית לשנת 2027.","מתי האירוע מתקיים?","יום חמישי, 31 בדצמבר 2026. הדלתות נפתחות בשעה 20:00; המסיבה מתחילה ב-21:00 ונמשכת עד 04:00 ב-1 בינואר. נחגוג את תחילת 2027 בספירה לאחור ובפרוסקו ללא תשלום בחצות.","היכן המקום ואיך מגיעים?","Steigenberger Hotel München, Berliner Straße 85, 80805 מינכן, גרמניה. נוסעים בקו U6 לתחנת Nordfriedhof; המלון נמצא במרחק הליכה קצר.","איזו מוזיקה וקוד לבוש צפויים?","מסיבה חגיגית עם DJ במלון יוקרתי, עם רחבת ריקודים ואזורים שקטים יותר למנוחה. קוד הלבוש הוא Gala Chic.","איך נרשמים?","נרשמים באמצעות טופס רשימת האורחים בעמוד זה. אין צורך בתשלום מראש; התשלום במזומן בכניסה. השמות משמשים לבדיקת הכניסה.","מה כלול?","הכניסה כוללת משקה קבלת פנים, חטיפים ופרוסקו ללא תשלום בחצות. משקאות נוספים ואוכל בבר המלון מחויבים בנפרד לפי המחירים הרגילים של המלון.","יש להשתמש בטופס רשימת האורחים בעמוד זה כדי לבקש כניסה."],
+      ar: ["ميونخ · 31 ديسمبر 2026","معلومات الفعالية والأسئلة الشائعة","ليلة رأس السنة في ميونخ · New Year's Eve Munich","ما هي فعالية The Grand Countdown 2027؟","احتفال أنيق بليلة رأس السنة في ميونخ في فندق Steigenberger Hotel München، مع موسيقى الدي جي والعدّ التنازلي عند منتصف الليل وبداية احتفالية لعام 2027.","متى تُقام الفعالية؟","الخميس 31 ديسمبر 2026. تفتح الأبواب الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 04:00 يوم 1 يناير. استقبلوا عام 2027 مع العدّ التنازلي وتقديم بروسيكو مجاناً عند منتصف الليل.","أين يقع المكان وكيف أصل إليه؟","Steigenberger Hotel München، Berliner Straße 85، 80805 ميونخ، ألمانيا. استقل خط U6 إلى محطة Nordfriedhof؛ الفندق على بُعد مسافة قصيرة سيراً.","ما نوع الموسيقى وما قواعد اللباس؟","حفلة احتفالية بموسيقى دي جي في أجواء فندق راقٍ، مع مساحة للرقص ومناطق أكثر هدوءاً للاسترخاء. قواعد اللباس هي Gala Chic.","كيف يمكنني التسجيل؟","سجّل عبر نموذج قائمة الضيوف في هذه الصفحة. لا يلزم الدفع مقدماً؛ يتم الدفع نقداً عند المدخل. تُستخدم الأسماء للتحقق من الدخول.","ماذا يشمل الدخول؟","يشمل الدخول مشروب ترحيب ووجبات خفيفة وبروسيكو مجانياً عند منتصف الليل. تُحتسب المشروبات الإضافية وأطعمة بار الفندق بشكل منفصل وفق الأسعار المعتادة للفندق.","استخدم نموذج قائمة الضيوف في هذه الصفحة لطلب الدخول."]
+    };
+    const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5","faq-q6","faq-a6","faq-footer"];
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
+      const faqCopy = faqTranslations[selectedLanguage] || faqTranslations.en;
+      faqNodeIds.forEach((id, index) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = faqCopy[index];
+      });
+      const faqSection = document.getElementById("seo-event-info");
+      if (faqSection) faqSection.dir = (selectedLanguage === "ar" || selectedLanguage === "he") ? "rtl" : "ltr";
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
