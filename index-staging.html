@@ -4533,7 +4533,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
-        /** Build one high-resolution wallet-proportion ticket image. QR payload remains the guest name only. */
+        /** Build one high-resolution wallet-proportion ticket image using the QR currently rendered for this guest. */
         function buildGuestTicketCanvas() {
             const name = (document.getElementById('ticketGuestName')?.textContent || '').trim();
             const amount = (document.getElementById('ticketAmountDue')?.textContent || '').trim();
