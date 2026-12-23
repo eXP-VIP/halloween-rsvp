@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.037">
+    <meta name="app-build-version" content="2026.12.23.038">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4489,8 +4489,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         })();
 
-        /** QR payload intentionally contains only the guest's registered name. */
-        function renderGuestTicket(guest, documentId) {
+        /** Build a party-specific QR checksum bound to one Firestore guest record and its registered name. */
+        async function createTicketQrHash(documentId, guestName) {
+            if (!window.crypto?.subtle || typeof TextEncoder !== 'function') {
+                throw new Error('Secure QR generation is unavailable in this browser. Please use a current browser and try again.');
+            }
+            const input = 'NYE2027|' + String(documentId) + '|' + String(guestName);
+            const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+            return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+        }
+
+        /** New tickets use PB1 party/guest/name/hash payloads; legacy records can still render name-only tickets. */
+        async function renderGuestTicket(guest, documentId) {
             const qr = document.getElementById('guestTicketQr');
             if (!qr || !guest) return;
             const name = String(guest.name || '').trim();
@@ -4502,16 +4512,25 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const isVipInvitation = channel === 'personal_vip_invitation' || String(guest.referralText || '').startsWith('VIP:');
             const isCodeOffer = channel === 'internations_code' || channel === 'promo_code' || String(guest.referralText || '').startsWith('CODE:');
             const invitationEntity = isVipInvitation
-                ? String(guest.invitedBy || guest.referralText || '').replace(/^VIP:\\s*/i, '').trim()
+                ? String(guest.invitedBy || guest.referralText || '').replace(/^VIP:\s*/i, '').trim()
                 : isCodeOffer
-                    ? String(guest.invitedBy || guest.referralText || guest.invitationCode || '').replace(/^CODE:\\s*/i, '').trim()
+                    ? String(guest.invitedBy || guest.referralText || guest.invitationCode || '').replace(/^CODE:\s*/i, '').trim()
                     : '';
             ticketCard.dataset.invitationType = isVipInvitation ? 'vip' : isCodeOffer ? 'code' : '';
             ticketCard.dataset.invitationEntity = invitationEntity.toLocaleUpperCase();
             qr.innerHTML = '';
             qr.className = '';
-            if (typeof QRCode === 'function' && name) new QRCode(qr, {text:name,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-            else { qr.textContent = 'QR code unavailable. Refresh this page to retry.'; qr.className = 'text-red-700 text-xs p-4'; }
+            if (typeof QRCode !== 'function' || !name) {
+                qr.textContent = 'QR code unavailable. Refresh this page to retry.';
+                qr.className = 'text-red-700 text-xs p-4';
+            } else {
+                let payload = name;
+                if (documentId) {
+                    const hash = await createTicketQrHash(documentId, name);
+                    payload = 'PB1|NYE2027|' + documentId + '|' + name + '|' + hash;
+                }
+                new QRCode(qr, {text:payload,width:156,height:156,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+            }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
         /** Build one high-resolution wallet-proportion ticket image. QR payload remains the guest name only. */
@@ -4775,13 +4794,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', downloadGuestTicketPdf);
 
         /** Re-issue the existing name-based PDF ticket from an admin guest record. */
-        async function downloadExistingGuestTicketPdf(guest, button) {
+        async function downloadExistingGuestTicketPdf(guest, documentId, button) {
             const card = document.getElementById('guestTicketCard');
             const wasHidden = card?.classList.contains('hidden') ?? true;
             const originalLabel = button?.textContent;
             if (button) { button.disabled = true; button.textContent = 'PREPARING…'; }
             try {
-                renderGuestTicket(guest, null);
+                await renderGuestTicket(guest, documentId);
                 card?.classList.add('hidden');
                 await downloadGuestTicketPdf();
             } finally {
@@ -4791,8 +4810,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
-        function showSubmittedGuest(guest, documentId) {
-            renderGuestTicket(guest, documentId);
+        async function showSubmittedGuest(guest, documentId) {
+            await renderGuestTicket(guest, documentId);
             document.getElementById('guestSummary').classList.remove('hidden');
             configureGroupInviteButton();
             // Automatically deliver the PDF when the successful registration confirmation appears.
@@ -4901,7 +4920,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 lastSubmittedGuest = guest;
-                showSubmittedGuest(guest, registrationRef.id);
+                await showSubmittedGuest(guest, registrationRef.id);
                 statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
@@ -6337,7 +6356,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         ticketButton.textContent = 'TICKET PDF';
                         ticketButton.title = 'Generate a replacement PDF ticket for this guest';
                         ticketButton.setAttribute('aria-label', 'Generate PDF ticket for ' + sanitizeGuestDisplayName(data.name));
-                        ticketButton.addEventListener('click', () => downloadExistingGuestTicketPdf(data, ticketButton));
+                        ticketButton.addEventListener('click', () => downloadExistingGuestTicketPdf(data, doc.id, ticketButton));
                         actions.appendChild(ticketButton);
                     }
 
@@ -6798,16 +6817,62 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         async function handleGuestQrScan(decodedText) {
             if (qrCheckInPendingGuest || qrCheckInFinishing) return;
-            const key = normalizeGuestName(sanitizeGuestDisplayName(decodedText));
-            const matches = cachedGuestDocs.filter(item => getStoredGuestNameKeys(item.data() || {}).includes(key));
-            if (matches.length !== 1) {
-                document.getElementById('qrScannerStatus').textContent = matches.length > 1
-                    ? 'Duplicate guest names found. Use guest search to select the correct record.'
-                    : 'No guest found for this ticket. Try again or use guest search.';
-                return;
+            const rawValue = String(decodedText || '').trim();
+            let matchedItem = null;
+            if (/^PB\d+\|/.test(rawValue)) {
+                const parts = rawValue.split('|');
+                if (parts[0] !== 'PB1') {
+                    document.getElementById('qrScannerStatus').textContent = 'Unsupported ticket QR version. Please use the latest ticket PDF.';
+                    return;
+                }
+                if (parts[1] !== 'NYE2027') {
+                    document.getElementById('qrScannerStatus').textContent = 'This ticket belongs to another event.';
+                    return;
+                }
+                if (parts.length < 5) {
+                    document.getElementById('qrScannerStatus').textContent = 'Invalid ticket QR code. Please use the original ticket.';
+                    return;
+                }
+                const guestId = parts[2];
+                const suppliedName = parts.slice(3, -1).join('|').trim();
+                const suppliedHash = parts[parts.length - 1].toLowerCase();
+                const item = cachedGuestDocs.find(candidate => candidate.id === guestId);
+                if (!item) {
+                    document.getElementById('qrScannerStatus').textContent = 'Ticket registration not found. Please check the guest list.';
+                    return;
+                }
+                const data = item.data() || {};
+                const registeredName = String(data.name || '').trim();
+                if (!suppliedName || suppliedName !== registeredName) {
+                    document.getElementById('qrScannerStatus').textContent = 'Ticket name does not match the guest-list record.';
+                    return;
+                }
+                let expectedHash = '';
+                try { expectedHash = await createTicketQrHash(guestId, registeredName); }
+                catch (error) {
+                    console.error('Ticket QR validation failed:', error);
+                    document.getElementById('qrScannerStatus').textContent = 'Could not validate this ticket QR. Please use guest search.';
+                    return;
+                }
+                if (!/^[a-f0-9]{64}$/.test(suppliedHash) || suppliedHash !== expectedHash) {
+                    document.getElementById('qrScannerStatus').textContent = 'Invalid ticket checksum. This QR code is not valid.';
+                    return;
+                }
+                matchedItem = item;
+            } else {
+                // Backward compatibility: the 70 previously issued tickets contain only the guest name.
+                const key = normalizeGuestName(sanitizeGuestDisplayName(rawValue));
+                const matches = cachedGuestDocs.filter(item => getStoredGuestNameKeys(item.data() || {}).includes(key));
+                if (matches.length !== 1) {
+                    document.getElementById('qrScannerStatus').textContent = matches.length > 1
+                        ? 'Duplicate guest names found. Use guest search to select the correct record.'
+                        : 'No guest found for this ticket. Try again or use guest search.';
+                    return;
+                }
+                matchedItem = matches[0];
             }
             if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
-            const item = matches[0], data = item.data() || {};
+            const item = matchedItem, data = item.data() || {};
             qrCheckInPendingGuest = { id: item.id, name: sanitizeGuestDisplayName(data.name), data };
             const amount = data.paid ? 0 : Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
             document.getElementById('qrResultGuestName').textContent = qrCheckInPendingGuest.name;
