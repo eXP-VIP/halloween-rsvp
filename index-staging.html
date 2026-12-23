@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.040">
+    <meta name="app-build-version" content="2026.12.23.041">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1890,7 +1890,7 @@
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
-                        <p id="ticketDownloadFallback" class="mb-2 text-center text-xs leading-relaxed text-gray-400">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
+                        <p id="ticketDownloadFallback" class="mb-2 text-center text-sm leading-relaxed text-gray-200">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
                         <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
                         <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
@@ -4547,21 +4547,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
             const canvas = document.createElement('canvas');
             canvas.width = 900;
-            canvas.height = 2050;
+            canvas.height = 2140;
             const ctx = canvas.getContext('2d');
             if (!ctx) throw new Error('Your browser could not prepare the ticket image.');
 
-            const bg = ctx.createLinearGradient(0, 0, 900, 2050);
+            const bg = ctx.createLinearGradient(0, 0, 900, 2140);
             bg.addColorStop(0, '#10101b');
             bg.addColorStop(.55, '#171329');
             bg.addColorStop(1, '#101b2a');
             ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, 900, 2050);
+            ctx.fillRect(0, 0, 900, 2140);
 
             ctx.strokeStyle = '#d9b86b';
             ctx.lineWidth = 5;
             ctx.beginPath();
-            ctx.roundRect(24, 24, 852, 2002, 34);
+            ctx.roundRect(24, 24, 852, 2092, 34);
             ctx.stroke();
 
             const glow = ctx.createRadialGradient(450, 160, 10, 450, 160, 520);
@@ -4714,15 +4714,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 qr.onload = () => {
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.roundRect(60, qrTopY, 780, 770, 18);
+                    ctx.roundRect(60, qrTopY, 780, 780, 18);
                     ctx.fill();
                     const size = 720;
-                    ctx.drawImage(qr, 90, qrTopY + 15, size, size);
-                    ctx.fillStyle = '#222222';
+                    ctx.drawImage(qr, 90, qrTopY + 30, size, size);
+                    ctx.fillStyle = '#d7d2ca';
                     ctx.textAlign = 'center';
                     ctx.font = 'bold 16px Arial, sans-serif';
                     ctx.letterSpacing = '3px';
-                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 755);
+                    ctx.fillText('SCAN AT CHECK-IN', 450, qrTopY + 820);
                     resolve({canvas, name});
                 };
                 qr.onerror = () => reject(new Error('The QR code image could not be prepared.'));
@@ -4779,8 +4779,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const {canvas, name} = await buildGuestTicketCanvas();
                 const jsPDF = await loadTicketPdfLibrary();
-                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,205], compress:true});
-                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 205, undefined, 'FAST');
+                const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,214], compress:true});
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 214, undefined, 'FAST');
                 pdf.save('Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf');
             } catch (error) {
                 console.error('Ticket PDF generation failed:', error);
