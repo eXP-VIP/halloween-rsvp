@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.004">
+    <meta name="app-build-version" content="2026.12.23.005">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="THE GRAND COUNTDOWN 2027 – a private New Year’s Eve celebration at Steigenberger Hotel München. Guest-list registration required. Limited places.">
 
@@ -964,13 +964,13 @@
             body.confirmation-mode main { min-height:65vh; }
         }
 
-        /* STAGING: credential-style VIP and group invitation price cards. */
+        /* STAGING: compact invitation credential; retain the existing pricing area's footprint. */
         body:not(.staff-mode) #priceLockup:has(#vipPriceOffer:not(.hidden)) {
-            padding:1.15rem 1.2rem !important;
-            border:1px solid rgba(228,193,111,.78);
-            border-radius:26px;
-            background:linear-gradient(125deg,rgba(8,7,23,.98),rgba(27,8,39,.97) 56%,rgba(7,22,38,.98));
-            box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 0 28px rgba(120,75,150,.08);
+            padding:.55rem .8rem !important;
+            border:1px solid rgba(228,193,111,.72);
+            border-radius:16px;
+            background:linear-gradient(120deg,rgba(8,7,23,.97),rgba(27,8,39,.96) 56%,rgba(7,22,38,.97));
+            box-shadow:0 8px 22px rgba(0,0,0,.32);
         }
         body:not(.staff-mode) #priceOptions:has(#vipPriceOffer:not(.hidden)) {
             display:block !important;
@@ -978,85 +978,84 @@
         body:not(.staff-mode) #vipPriceOffer.invitation-price-card:not(.hidden) {
             display:flex !important;
             width:100%;
-            min-height:310px;
+            min-height:0 !important;
             align-items:center;
             justify-content:center;
             text-align:center;
-            padding:1.15rem .8rem .85rem !important;
+            padding:.25rem .25rem .15rem !important;
             color:#f4dfb1;
+            gap:0;
         }
         .invitation-entity {
-            margin:0 0 .1rem;
+            margin:0;
             color:#f1d18d;
             font-family:'Cinzel',serif;
-            font-size:clamp(1.45rem,4vw,2.25rem);
-            line-height:1.15;
+            font-size:clamp(1.05rem,2.4vw,1.45rem);
+            line-height:1.12;
             letter-spacing:.075em;
-            font-weight:600;
+            font-weight:700;
         }
         .invitation-qualifier {
-            margin:0 0 1.6rem;
+            margin:.08rem 0 .38rem;
             color:#e7c995;
-            font-size:clamp(.72rem,2vw,1.05rem);
-            line-height:1.35;
+            font-size:clamp(.58rem,1.25vw,.72rem);
+            line-height:1.2;
             letter-spacing:.065em;
             font-weight:500;
         }
         body:not(.staff-mode) #vipPriceOffer.invitation-price-card .price-number {
             color:#ffd77e !important;
-            font-size:clamp(4.1rem,12vw,6rem) !important;
-            line-height:1 !important;
+            font-size:clamp(2.35rem,5vw,3.15rem) !important;
+            line-height:.98 !important;
             letter-spacing:-.045em;
             font-weight:800;
-            text-shadow:0 0 20px rgba(255,199,92,.13);
+            text-shadow:0 0 14px rgba(255,199,92,.13);
         }
         .invitation-rate-label {
-            margin:.85rem 0 .05rem;
+            margin:.18rem 0 0;
             color:#e9c78e;
-            font-size:clamp(1.15rem,3.3vw,1.75rem);
-            line-height:1.2;
+            font-size:clamp(.76rem,1.7vw,.95rem);
+            line-height:1.15;
             letter-spacing:.045em;
             font-weight:700;
         }
         .invitation-scope {
-            margin:0;
+            margin:.04rem 0 0;
             color:#e4c895;
-            font-size:clamp(1rem,2.8vw,1.45rem);
-            line-height:1.3;
+            font-size:clamp(.7rem,1.55vw,.88rem);
+            line-height:1.15;
             letter-spacing:.035em;
             font-weight:500;
         }
         .invitation-card-divider {
-            width:min(280px,68%);
+            width:min(190px,62%);
             height:1px;
-            margin:2rem auto 1.5rem;
-            background:rgba(222,185,126,.36);
+            margin:.48rem auto .32rem;
+            background:rgba(222,185,126,.32);
         }
         .invitation-standard-rate {
             margin:0;
-            color:rgba(224,215,221,.68);
-            font-size:clamp(1rem,2.7vw,1.4rem);
-            line-height:1.3;
+            color:rgba(224,215,221,.58);
+            font-size:.68rem;
+            line-height:1.15;
             font-weight:400;
         }
-        .invitation-standard-rate s {
-            text-decoration-thickness:2px;
-            text-decoration-color:rgba(218,205,216,.85);
-        }
+        .invitation-standard-rate s { text-decoration-thickness:1px; }
         .invitation-status {
-            margin:.6rem 0 0;
+            margin:.18rem 0 0;
             color:#e8c68b;
-            font-size:clamp(.95rem,2.5vw,1.3rem);
-            line-height:1.3;
+            font-size:clamp(.66rem,1.4vw,.8rem);
+            line-height:1.15;
             letter-spacing:.035em;
-            font-weight:500;
+            font-weight:600;
         }
         body:not(.staff-mode) #priceOptions:has(#vipPriceOffer:not(.hidden)) #walkInPrice { display:none !important; }
         @media (max-width:640px) {
-            body:not(.staff-mode) #priceLockup:has(#vipPriceOffer:not(.hidden)) { padding:.65rem !important; }
-            body:not(.staff-mode) #vipPriceOffer.invitation-price-card:not(.hidden) { min-height:285px; padding:.9rem .35rem .7rem !important; }
-            .invitation-qualifier { margin-bottom:1.35rem; }
-            .invitation-card-divider { margin:1.65rem auto 1.2rem; }
+            body:not(.staff-mode) #priceLockup:has(#vipPriceOffer:not(.hidden)) { padding:.45rem .55rem !important; }
+            body:not(.staff-mode) #vipPriceOffer.invitation-price-card:not(.hidden) { padding:.2rem .15rem .1rem !important; }
+            body:not(.staff-mode) #vipPriceOffer.invitation-price-card .price-number { font-size:2.25rem !important; }
+            .invitation-qualifier { margin:.06rem 0 .3rem; }
+            .invitation-card-divider { margin:.4rem auto .27rem; }
         }
 
         /* DEV 049: compact hero and event introduction without affecting script output. */
