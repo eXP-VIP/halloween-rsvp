@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.23.046">
+    <meta name="app-build-version" content="2026.12.24.047">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3008,8 +3008,8 @@
             },
             referralConfig: {
                 vipReferrers: [
-                    { name: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
-                    { name: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                    { name: 'Ari', label: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { name: 'Tanya', label: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
                 ],
                 codes: [
                     { code: 'INTERNATIONS', label: 'InterNations', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
@@ -3029,6 +3029,7 @@
             };
             const vipReferrers = (Array.isArray(raw.vipReferrers) ? raw.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
                 name: String(item.name || '').trim().slice(0, 100),
+                label: String(item.label || item.name || '').trim().slice(0, 60),
                 discountEligible: item.discountEligible !== false,
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
@@ -3387,19 +3388,19 @@
                 const key = vip ? 'name' : 'code';
                 const title = vip ? 'VIP name' : 'Code';
                 const value = item[key] || '';
-                const label = vip ? '' : (item.label || '');
+                const label = item.label || (vip ? value : '');
                 return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                     '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
-                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
+                    '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="' + (vip ? 'e.g. Ari or Alona' : 'e.g. Summer offer') + '"></div>' +
                     '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
                     '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
                     '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
                     '</div>' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
                     '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
+                    '<div><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Ari or Alona"></div>' +
                     '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
-                    '<div class="sm:col-span-2"><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Ari or Alona"></div>' +
                     '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
             };
             vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
@@ -3419,7 +3420,8 @@
                     whatsappName: value('whatsappName').trim().slice(0, 60)
                 };
                 if (type === 'vip') item.name = value('name').trim().slice(0, 100);
-                else {
+                item.label = value('label').trim().slice(0, 60);
+                if (type !== 'vip') {
                     item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
                     item.label = value('label').trim().slice(0, 60);
                 }
@@ -3624,7 +3626,7 @@
         document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
             pricingSettings.referralConfig = collectReferralManagement();
             pricingSettings.referralConfig.vipReferrers.push({
-                name: '', discountEligible: true, overrideEnabled: false,
+                name: '', label: '', discountEligible: true, overrideEnabled: false,
                 overridePrice: 0, whatsapp: '', whatsappName: ''
             });
             renderReferralManagement();
