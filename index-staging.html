@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.054">
+    <meta name="app-build-version" content="2026.12.24.055">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -433,6 +433,8 @@
         #eventSettingsPage .settings-tab.is-active { color:#f8e6ae; border-color:rgba(212,175,55,.28); background:rgba(212,175,55,.10); }
         #eventSettingsPage .settings-panel { padding:1.35rem 1.5rem 1.6rem; }
         #eventSettingsPage .settings-panel[hidden] { display:none !important; }
+        /* Keep native hidden state authoritative over component display rules. */
+        #eventSettingsPage [hidden] { display:none !important; }
         #eventSettingsPage .settings-section-heading { display:flex; justify-content:space-between; margin:0 0 1rem; }
         #eventSettingsPage .settings-section-heading h3 { margin:0; color:#f4f4f5; font-size:1.1rem; font-weight:650; letter-spacing:-.02em; }
         #eventSettingsPage .settings-section-heading p:not(.settings-eyebrow) { margin:.35rem 0 0; color:#a1a1aa; font-size:.78rem; }
