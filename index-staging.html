@@ -3399,9 +3399,10 @@
                     '</div>' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
                     '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
                     '<div><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Ari or Alona"></div>' +
                     '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
-                    '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
+                    '</div></div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
             };
             vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
             codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<p class="text-xs text-gray-500">No discount codes configured.</p>';
@@ -3423,7 +3424,6 @@
                 item.label = value('label').trim().slice(0, 60);
                 if (type !== 'vip') {
                     item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
-                    item.label = value('label').trim().slice(0, 60);
                 }
                 if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
                 return item;
