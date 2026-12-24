@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.150">
+    <meta name="app-build-version" content="2026.12.24.151">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1927,11 +1927,27 @@
                         <p class="text-gray-400 text-[11px] mt-1 leading-snug">Food and drinks at normal hotel prices — no New Year’s Eve mark-up.</p>
                     </div>
                 </div>
-            <div id="privateDinnerInfo" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/20 p-4 sm:p-5" aria-labelledby="privateDinnerHeading">
-                <p class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold mb-2">A LIMITED DINNER EXPERIENCE</p>
-                <h4 id="privateDinnerHeading" class="font-serif text-lg text-white uppercase tracking-wider mb-2">3-course New Year’s Eve menu</h4>
-                <p class="text-sm text-gray-200 leading-relaxed">A limited number of dinner places are available from 19:00, before the party begins. Reservations are handled privately and must be requested directly from Ari on WhatsApp. Please message privately to ask about availability and details.</p>
-                <p class="text-xs text-amber-100 mt-3">Very limited availability · Advance request required</p>
+            <div id="privateDinnerInfo" class="hidden mt-5 rounded-xl border border-amber-200/30 bg-black/35 p-4 sm:p-5 shadow-lg" aria-labelledby="dinnerPreviewHeading">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold">OPTIONAL VIP DINNER · SILVESTER-DINNER</p>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10px] font-semibold tracking-wide text-amber-100"><span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,.55)]"></span>FEW SEATS REMAIN · WENIGE PLÄTZE</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
+                    <div>
+                        <h4 id="dinnerPreviewHeading" class="font-serif text-lg text-white uppercase tracking-wider mb-1">New Year’s Eve dinner · Silvester-Dinner</h4>
+                        <p class="text-xs text-amber-100/90 mb-2">31 December · 18:30 · Steigenberger Hotel München</p>
+                        <p class="text-sm text-gray-200 leading-relaxed">A three-course menu for €55. Choose beef fillet, salmon or truffle tagliatelle as your main course. Individual courses are also available à la carte.</p>
+                        <p class="text-xs text-gray-400 leading-relaxed mt-1">3-Gänge-Menü für €55. Hauptgang: Rinderfilet, Lachs oder Trüffel-Tagliatelle. Alle Gänge auch einzeln à la carte.</p>
+                    </div>
+                    <div class="sm:text-right sm:min-w-[88px]">
+                        <p class="font-serif text-2xl text-amber-200">€55</p>
+                        <p class="text-[9px] uppercase tracking-widest text-gray-400">3 courses</p>
+                    </div>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <a id="dinnerMenuLink" href="dinner.html" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-amber-100 hover:bg-amber-200/10">VIEW FULL MENU & DETAILS · MENÜ ANSEHEN <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
+                    <span class="text-[10px] text-gray-400">VIP guests and valid code holders only · Nur für VIPs und gültige Code-Gäste</span>
+                </div>
             </div>
         </section>
 
@@ -1998,6 +2014,14 @@
                         <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
                         <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
+                        <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
+                            <p class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
+                            <h4 id="dinnerPaypalHeading" class="font-serif text-lg text-white mb-2">Reserve your dinner seat</h4>
+                            <p class="text-sm text-gray-200 leading-relaxed">To secure a dinner place, pay your €25 party ticket in advance through PayPal. This is the ticket payment, not a dinner charge. Dinner and food are paid separately at the restaurant.</p>
+                            <p class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable, but transferable. Your dinner seat is confirmed after the PayPal payment has been received and verified.</p>
+                            <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 w-full min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal" aria-hidden="true"></i> PAY €25 WITH PAYPAL</a>
+                            <p class="text-[10px] text-gray-400 text-center mt-2">Please include your registered name and “NYE Dinner” in the payment reference.</p>
+                        </section>
                     </div>
 
                 </div>
@@ -4628,6 +4652,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
+            const dinnerPreview = document.getElementById('privateDinnerInfo');
+            dinnerPreview?.classList.toggle('hidden', !(validVip || validCode));
+            const dinnerMenuLink = document.getElementById('dinnerMenuLink');
+            if (dinnerMenuLink) {
+                const dinnerParams = new URLSearchParams();
+                if (validVip) dinnerParams.set('vip', activeVipConfig.name);
+                else if (validCode) dinnerParams.set('code', activeCodeConfig.code);
+                dinnerMenuLink.href = 'dinner.html' + (dinnerParams.toString() ? '?' + dinnerParams.toString() : '');
+            }
             // Invite identity is rendered in the on-page invitation panel only.
             // Keep the SEO title and description stable for every query-string variant.
 
@@ -5166,6 +5199,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 });
                 lastSubmittedGuest = guest;
                 await showSubmittedGuest(guest, registrationRef.id);
+                const dinnerReservationPanel = document.getElementById('dinnerPaypalReservation');
+                const dinnerEligible = Boolean(liveVipConfig || liveCodeConfig);
+                dinnerReservationPanel?.classList.toggle('hidden', !dinnerEligible);
+                if (dinnerEligible) {
+                    const paypalParams = new URLSearchParams({
+                        cmd: '_xclick',
+                        business: 'sinderbin@gmail.com',
+                        amount: '25.00',
+                        currency_code: 'EUR',
+                        item_name: 'NYE Dinner Reservation - Party Ticket',
+                        custom: registrationRef.id + ' | ' + guest.name,
+                        no_note: '0',
+                        cn: 'Guest name and NYE Dinner'
+                    });
+                    const paypalLink = document.getElementById('dinnerPaypalLink');
+                    if (paypalLink) paypalLink.href = 'https://www.paypal.com/cgi-bin/webscr?' + paypalParams.toString();
+                }
                 statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
@@ -8591,8 +8641,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       chill:".benefit-card:nth-child(7) p:nth-child(2)", chillDesc:".benefit-card:nth-child(7) p:nth-child(3)",
       food:".benefit-card:nth-child(8) p:nth-child(2)", foodDesc:".benefit-card:nth-child(8) p:nth-child(3)",
       prices:".benefit-card:nth-child(9) p:nth-child(2)", pricesDesc:".benefit-card:nth-child(9) p:nth-child(3)",
-      dinnerKicker:"#privateDinnerInfo > p:first-child", dinnerTitle:"#privateDinnerHeading",
-      dinnerDesc:"#privateDinnerInfo > p:nth-of-type(2)", dinnerLimit:"#privateDinnerInfo > p:last-child",
+      dinnerKicker:"#legacyPrivateDinnerKicker", dinnerTitle:"#legacyPrivateDinnerHeading",
+      dinnerDesc:"#legacyPrivateDinnerDesc", dinnerLimit:"#legacyPrivateDinnerLimit",
       vipLabel:"#vipPriceLabel", rsvpTitle:"#rsvpIntro h2", fullName:"label[for='guestName']",
       invitedBy:"label[for='guestInviter']", submit:"#submitBtn", privacy:"#rsvpPrivacyNotice", paymentInstructions:"#paymentInstructions",
       download:"#downloadGuestTicketBtn", downloadFallback:"#ticketDownloadFallback", preferImage:"#guestTicketActions > p:nth-of-type(2)",
