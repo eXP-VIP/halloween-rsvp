@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.048">
+    <meta name="app-build-version" content="2026.12.24.049">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4365,19 +4365,33 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function fitInvitationPriceEntity() {
             const node = document.getElementById('vipPriceEntity');
             if (!node) return;
-            const container = node.parentElement;
-            if (!container) return;
-            const available = Math.max(0, container.clientWidth - 8);
+            const available = node.clientWidth;
             if (!available) return;
+
+            // Measure the actual rendered display name in the browser. scrollWidth
+            // includes letter spacing and the active font, unlike canvas text metrics.
             const baseSize = 13.12;
-            const minSize = 8;
-            const canvas = fitInvitationPriceEntity.canvas || (fitInvitationPriceEntity.canvas = document.createElement('canvas'));
-            const context = canvas.getContext('2d');
-            const style = window.getComputedStyle(node);
-            context.font = style.fontWeight + ' ' + baseSize + 'px ' + style.fontFamily;
-            const measured = context.measureText(node.textContent || '').width;
-            const fitted = measured > 0 ? Math.max(minSize, Math.min(baseSize, baseSize * available / measured)) : baseSize;
-            node.style.setProperty('font-size', fitted.toFixed(2) + 'px', 'important');
+            const minSize = 6;
+            let low = minSize;
+            let high = baseSize;
+            let best = minSize;
+
+            node.style.setProperty('font-size', baseSize + 'px', 'important');
+            if (node.scrollWidth <= available) {
+                best = baseSize;
+            } else {
+                for (let i = 0; i < 12; i++) {
+                    const mid = (low + high) / 2;
+                    node.style.setProperty('font-size', mid.toFixed(2) + 'px', 'important');
+                    if (node.scrollWidth <= available) {
+                        best = mid;
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+            }
+            node.style.setProperty('font-size', best.toFixed(2) + 'px', 'important');
         }
 
         function updateReferralPriceCopy(language) {
