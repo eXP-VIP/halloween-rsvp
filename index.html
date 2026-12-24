@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.23.033">
+    <meta name="app-build-version" content="2026.12.24.034">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -416,6 +416,103 @@
         .guest-action-btn.is-disabled {
             cursor: not-allowed;
             opacity: 0.42;
+        }
+
+
+        /* Event settings workspace: compact, section-led administration UI. */
+        #eventSettingsPage .settings-workspace { padding: 0; overflow: hidden; border-color: rgba(212,175,55,.22); background: rgba(9,10,13,.82); }
+        #eventSettingsPage .settings-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:1.25rem; padding:1.5rem 1.5rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08); }
+        #eventSettingsPage .settings-eyebrow { margin:0 0 .45rem; color:#d7b85b; font-size:.65rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+        #eventSettingsPage .settings-heading { margin:0; color:#fff; font-size:clamp(1.35rem,3vw,1.8rem); font-weight:650; letter-spacing:-.035em; }
+        #eventSettingsPage .settings-intro { margin:.4rem 0 0; color:#a1a1aa; font-size:.82rem; }
+        #eventSettingsPage .settings-save-indicator { display:flex; align-items:center; gap:.55rem; color:#a1a1aa; font-size:.7rem; white-space:nowrap; }
+        #eventSettingsPage .settings-save-dot { width:.48rem; height:.48rem; border-radius:50%; background:#34d399; box-shadow:0 0 0 3px rgba(52,211,153,.12); }
+        #eventSettingsPage .settings-tabs { position:sticky; top:0; z-index:5; display:flex; gap:.35rem; padding:.7rem 1.25rem; overflow-x:auto; background:rgba(13,14,17,.97); border-bottom:1px solid rgba(255,255,255,.08); backdrop-filter:blur(14px); }
+        #eventSettingsPage .settings-tab { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:40px; padding:.55rem .85rem; border:1px solid transparent; border-radius:.55rem; color:#a1a1aa; font-size:.76rem; font-weight:600; white-space:nowrap; transition:background .16s ease,color .16s ease,border-color .16s ease; }
+        #eventSettingsPage .settings-tab:hover { color:#fff; background:rgba(255,255,255,.05); }
+        #eventSettingsPage .settings-tab.is-active { color:#f8e6ae; border-color:rgba(212,175,55,.28); background:rgba(212,175,55,.10); }
+        #eventSettingsPage .settings-panel { padding:1.35rem 1.5rem 1.6rem; }
+        #eventSettingsPage .settings-panel[hidden] { display:none !important; }
+        /* Keep native hidden state authoritative over component display rules. */
+        #eventSettingsPage [hidden] { display:none !important; }
+        #eventSettingsPage .settings-section-heading { display:flex; justify-content:space-between; margin:0 0 1rem; }
+        #eventSettingsPage .settings-section-heading h3 { margin:0; color:#f4f4f5; font-size:1.1rem; font-weight:650; letter-spacing:-.02em; }
+        #eventSettingsPage .settings-section-heading p:not(.settings-eyebrow) { margin:.35rem 0 0; color:#a1a1aa; font-size:.78rem; }
+        #eventSettingsPage .settings-card { margin:0 0 .9rem; padding:1.1rem; border:1px solid rgba(255,255,255,.09); border-radius:.8rem; background:rgba(255,255,255,.025); min-width:0; }
+        #eventSettingsPage .settings-card-title,#eventSettingsPage .settings-subheading { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+        #eventSettingsPage .settings-card-title h4,#eventSettingsPage .settings-subheading h5 { margin:0; color:#f4f4f5; font-size:.88rem; font-weight:650; }
+        #eventSettingsPage .settings-card-title p,#eventSettingsPage .settings-subheading p { margin:.25rem 0 0; color:#92929b; font-size:.72rem; }
+        #eventSettingsPage .settings-card-tag { padding:.25rem .45rem; border:1px solid rgba(212,175,55,.25); border-radius:.35rem; color:#e7cf8a; font-size:.58rem; font-weight:700; letter-spacing:.1em; }
+        #eventSettingsPage .settings-feature-card { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; }
+        #eventSettingsPage .settings-card-copy { display:flex; align-items:center; gap:.9rem; min-width:0; }
+        #eventSettingsPage .settings-icon { display:grid; place-items:center; flex:0 0 2.45rem; width:2.45rem; height:2.45rem; border:1px solid rgba(212,175,55,.2); border-radius:.65rem; background:rgba(212,175,55,.08); color:#e5ca79; }
+        #eventSettingsPage .settings-card-copy h4 { margin:0; color:#f4f4f5; font-size:.84rem; font-weight:650; }
+        #eventSettingsPage .settings-card-copy p { margin:.25rem 0 0; color:#a1a1aa; font-size:.72rem; line-height:1.5; max-width:48rem; }
+        #eventSettingsPage .settings-switch { position:relative; flex:0 0 46px; width:46px; height:26px; cursor:pointer; }
+        #eventSettingsPage .settings-switch input { position:absolute; width:1px; height:1px; opacity:0; }
+        #eventSettingsPage .settings-switch span { position:absolute; inset:0; border:1px solid #52525b; border-radius:999px; background:#27272a; transition:.18s ease; }
+        #eventSettingsPage .settings-switch span:after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#d4d4d8; transition:.18s ease; }
+        #eventSettingsPage .settings-switch input:checked + span { border-color:#b99a45; background:#80651f; }
+        #eventSettingsPage .settings-switch input:checked + span:after { transform:translateX(20px); background:#fff3c4; }
+        #eventSettingsPage .settings-switch input:focus-visible + span { outline:2px solid #facc15; outline-offset:3px; }
+        #eventSettingsPage .settings-note,#eventSettingsPage .settings-warning { display:flex; align-items:flex-start; gap:.65rem; padding:.8rem .9rem; border-radius:.65rem; color:#a1a1aa; font-size:.72rem; line-height:1.5; }
+        #eventSettingsPage .settings-note { border:1px solid rgba(96,165,250,.16); background:rgba(59,130,246,.06); }
+        #eventSettingsPage .settings-note i { color:#93c5fd; margin-top:.12rem; }
+        #eventSettingsPage .settings-warning { margin:.7rem 0 1rem; border:1px solid rgba(245,158,11,.2); background:rgba(245,158,11,.06); color:#d4b77a; }
+        #eventSettingsPage .settings-warning i { margin-top:.12rem; }
+        #eventSettingsPage .settings-status-text,#eventSettingsPage .settings-inline-status { margin:.5rem 0 1rem; color:#a1a1aa; font-size:.7rem; }
+        #eventSettingsPage .settings-field-grid { display:grid; gap:.85rem; }
+        #eventSettingsPage .settings-field-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        #eventSettingsPage .settings-help { margin:.85rem 0 0; color:#92929b; font-size:.68rem; line-height:1.5; }
+        #eventSettingsPage #adminPricingGrid { margin-top:1rem; }
+        #eventSettingsPage #adminPricingGrid.hidden { display:none !important; }
+        #eventSettingsPage #adminPricingGrid > div { padding:1rem; border:1px solid rgba(255,255,255,.09); border-radius:.8rem; background:rgba(255,255,255,.025); }
+        #eventSettingsPage #adminPricingGrid h5 { color:#e8d59b; font-family:inherit; font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+        #eventSettingsPage .settings-referral-group + .settings-referral-group { margin-top:1.3rem; padding-top:1.2rem; border-top:1px solid rgba(255,255,255,.08); }
+        #eventSettingsPage .settings-add-btn { display:inline-flex; align-items:center; gap:.45rem; padding:.5rem .7rem; border:1px solid rgba(212,175,55,.32); border-radius:.5rem; color:#f2d98e; font-size:.7rem; font-weight:650; white-space:nowrap; }
+        #eventSettingsPage .settings-add-btn:hover { background:rgba(212,175,55,.1); }
+        #eventSettingsPage .settings-directory-toolbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+        #eventSettingsPage .settings-directory-tabs { display:flex; gap:.3rem; padding:.25rem; border:1px solid rgba(255,255,255,.09); border-radius:.65rem; background:rgba(0,0,0,.24); }
+        #eventSettingsPage .settings-directory-tab { display:flex; align-items:center; gap:.5rem; padding:.55rem .8rem; border-radius:.45rem; color:#aaa7a0; font-size:.72rem; font-weight:650; }
+        #eventSettingsPage .settings-directory-tab.is-active { color:#17130a; background:linear-gradient(110deg,#f3d990,#d4af37); }
+        #eventSettingsPage .settings-directory-tab span { min-width:1.35rem; padding:.1rem .35rem; border-radius:1rem; background:rgba(0,0,0,.13); font-size:.62rem; text-align:center; }
+        #eventSettingsPage .settings-directory-search { display:flex; align-items:center; gap:.65rem; margin:1rem 0 .65rem; padding:0 .8rem; border:1px solid rgba(255,255,255,.12); border-radius:.6rem; background:rgba(0,0,0,.22); color:#999; }
+        #eventSettingsPage .settings-directory-search input { width:100%; min-width:0; padding:.7rem 0; border:0; outline:0; color:#fff; background:transparent; font-size:.75rem; }
+        #eventSettingsPage .settings-directory-search span { flex:none; color:#999; font-size:.65rem; }
+        #eventSettingsPage .settings-referral-list { display:flex; flex-direction:column; gap:0; }
+        #eventSettingsPage .settings-referral-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:.8rem; padding:.8rem .35rem; border-bottom:1px solid rgba(255,255,255,.07); }
+        #eventSettingsPage .settings-referral-row:last-child { border-bottom:0; }
+        #eventSettingsPage .settings-referral-row strong { display:block; overflow-wrap:anywhere; color:#f3eee1; font-size:.78rem; font-weight:650; }
+        #eventSettingsPage .settings-referral-row small { display:block; margin-top:.18rem; overflow-wrap:anywhere; color:#8f8d95; font-size:.65rem; }
+        #eventSettingsPage .settings-referral-meta { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; }
+        #eventSettingsPage .settings-referral-meta span { padding:.22rem .45rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; color:#bdb9ad; font-size:.59rem; white-space:nowrap; }
+        #eventSettingsPage .settings-referral-row button { padding:.4rem .55rem; border:1px solid rgba(212,175,55,.24); border-radius:.4rem; color:#e7cc83; font-size:.66rem; }
+        #eventSettingsPage .settings-referral-editor { margin-top:1rem; padding:1rem; border:1px solid rgba(212,175,55,.25); border-radius:.75rem; background:rgba(0,0,0,.23); }
+        #eventSettingsPage .settings-editor-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+        #eventSettingsPage .settings-editor-heading h5 { color:#f4e4b4; font-size:.9rem; font-weight:700; }
+        #eventSettingsPage .settings-editor-heading p:last-child { margin-top:.25rem; color:#aaa6a0; font-size:.67rem; }
+        #eventSettingsPage .settings-editor-close { color:#aaa; padding:.3rem .5rem; }
+        #eventSettingsPage .settings-editor-options { display:flex; gap:1rem; flex-wrap:wrap; margin:1rem 0; color:#ddd6c6; font-size:.7rem; }
+        #eventSettingsPage .settings-editor-options label { display:flex; align-items:center; gap:.45rem; }
+        #eventSettingsPage .settings-editor-actions { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-top:1rem; }
+        #eventSettingsPage .settings-editor-actions p { color:#fca5a5; font-size:.68rem; }
+        #eventSettingsPage .settings-referral-list [hidden],#eventSettingsPage .settings-referral-editor[hidden] { display:none !important; }
+        @media(max-width:640px) { #eventSettingsPage .settings-referral-row { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; } #eventSettingsPage .settings-referral-meta { grid-column:1 / -1; grid-row:2; } }
+        #eventSettingsPage .settings-referral-list > [data-referral-type] { padding:1rem; border:1px solid rgba(255,255,255,.09); border-radius:.7rem; background:rgba(0,0,0,.2); }
+        #eventSettingsPage .settings-referral-list [data-referral-type] .form-label { display:block; margin-bottom:.3rem; color:#b6b6bf; font-size:.65rem; }
+        #eventSettingsPage .settings-referral-list [data-referral-type] [data-field] { min-height:38px; font-size:.76rem; }
+        #eventSettingsPage .settings-referral-list [data-referral-type] [data-field="discountEligible"],#eventSettingsPage .settings-referral-list [data-referral-type] [data-field="overrideEnabled"] { min-height:0; }
+        #eventSettingsPage .settings-referral-list [data-remove-referral] { padding:.4rem .6rem; border:1px solid rgba(248,113,113,.22); border-radius:.4rem; color:#fca5a5; text-decoration:none; }
+        #eventSettingsPage .settings-referral-list [data-remove-referral]:hover { background:rgba(248,113,113,.08); }
+        @media(max-width:720px) {
+            #eventSettingsPage .settings-hero { align-items:flex-start; flex-direction:column; padding:1.15rem; }
+            #eventSettingsPage .settings-tabs { padding:.6rem .75rem; }
+            #eventSettingsPage .settings-tab { flex:1 0 auto; padding:.55rem .65rem; }
+            #eventSettingsPage .settings-panel { padding:1.1rem .85rem 1.3rem; }
+            #eventSettingsPage .settings-field-grid-3 { grid-template-columns:1fr; }
+            #eventSettingsPage #adminPricingGrid { grid-template-columns:1fr; }
+            #eventSettingsPage .settings-referral-list { grid-template-columns:1fr; }
+            #eventSettingsPage .settings-card { padding:.9rem; }
         }
 
         /* STAFF CONSOLE DESIGN SYSTEM
@@ -1380,7 +1477,9 @@
         /* VIP composition sizing: stronger inviter and price, with more vertical breathing room. */
         /* Override the more-specific legacy #priceOptions p:first-child rule. */
         body:not(.staff-mode) #priceOptions #vipPriceEntity {
-            font-size:.82rem !important;
+            display:block !important; width:100% !important; max-width:100% !important;
+            overflow:hidden; white-space:nowrap; box-sizing:border-box;
+            font-size:13.12px !important;
             font-weight:700 !important; line-height:1.25 !important;
             letter-spacing:.075em;
         }
@@ -1437,7 +1536,7 @@
         @media (max-width:420px) {
             body.invitation-price-active #priceLockup { padding:.75rem .8rem .7rem !important; }
             .invitation-price-entity { font-size:1.5rem; }
-            body:not(.staff-mode) #priceOptions #vipPriceEntity { font-size:.82rem !important; line-height:1.25 !important; }
+            body:not(.staff-mode) #priceOptions #vipPriceEntity { font-size:13.12px !important; line-height:1.25 !important; }
             .invitation-price-number { font-size:2.05rem !important; }
             #vipPriceOffer .invitation-price-number { font-size:2.8rem !important; margin:1rem 0 .2rem; }
             #vipPriceOffer .invitation-price-divider { margin:.9rem auto .8rem; }
@@ -2347,45 +2446,51 @@
                     </section>
                     </div>
                     <div id="eventSettingsPage" class="hidden">
-                        <section id="developerWatcherPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4 hidden" aria-labelledby="developerWatcherHeading">
-                            <h4 id="developerWatcherHeading" class="text-xs uppercase tracking-wider text-amber-100 mb-2">Developer deployment watcher</h4>
+                        <section id="developerWatcherPanel" class="rounded-xl border border-amber-300/20 bg-black/30 p-4 mb-5 hidden" aria-labelledby="developerWatcherHeading">
+                            <h4 id="developerWatcherHeading" class="text-sm font-semibold text-amber-100 mb-3">Developer deployment watcher</h4>
                             <label class="flex items-start gap-3 text-sm text-gray-100">
                                 <input id="devWatchEnabled" type="checkbox" class="mt-1 accent-amber-300" onchange="window.setPartybagDevWatch(this.checked)">
                                 <span><strong>Automatically refresh this browser when the latest version is deployed</strong><span class="block text-xs text-gray-400 mt-1">Checks GitHub and GitHub Pages every 20 seconds. Refreshes only after the new version is published. This preference is stored in this browser and does not affect other visitors.</span></span>
                             </label>
                             <p id="devWatchPreferenceStatus" class="text-xs text-gray-300 mt-2" role="status" aria-live="polite">Deployment watcher is off in this browser.</p>
                         </section>
-                        <section id="adminPricingPanel" class="staff-panel">
-                        <p class="text-xs text-gray-300 mb-4">Set admission prices, welcome-drink rules, referral eligibility and the admission workflow. Included drinks are already covered; a referral reward does not add a second drink. A referral counts toward the threshold only after the referred guest has checked in and paid.</p>
-                        <p id="pricingSaveStatus" class="text-xs text-gray-300 mb-3 min-h-[1rem]" role="status" aria-live="polite"></p>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="officialInterNationsEvent" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Official InterNations event</strong><span class="block text-xs text-gray-400 mt-1">Off: every registration is a standard RSVP; Albatross, Basics and member-specific rules are not used. On: InterNations member categories and workflows remain available.</span></span></label>
-                        </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Ticket pricing for all RSVPs</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
-                                <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
-                                <div><label for="ticketPhaseName" class="form-label">Phase name</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird"></div>
+                        <section id="adminPricingPanel" class="staff-panel settings-workspace">
+                            <header class="settings-hero">
+                                <div>
+                                    <p class="settings-eyebrow">ADMINISTRATION / CONFIGURATION</p>
+                                    <h2 class="settings-heading">Event settings</h2>
+                                    <p class="settings-intro">Configure how guests register, what they pay and how admission is managed.</p>
+                                </div>
+                                <div class="settings-save-indicator" aria-live="polite"><span class="settings-save-dot"></span><span id="pricingSaveStatus">Changes are saved automatically</span></div>
+                            </header>
+                            <nav class="settings-tabs" aria-label="Event settings sections">
+                                <button type="button" class="settings-tab is-active" data-settings-tab="general" aria-selected="true" onclick="selectAdminSettingsTab('general')"><i class="fa-solid fa-sliders"></i><span>General</span></button>
+                                <button type="button" class="settings-tab" data-settings-tab="pricing" aria-selected="false" onclick="selectAdminSettingsTab('pricing')"><i class="fa-solid fa-euro-sign"></i><span>Pricing</span></button>
+                                <button type="button" class="settings-tab" data-settings-tab="referrals" aria-selected="false" onclick="selectAdminSettingsTab('referrals')"><i class="fa-solid fa-users"></i><span>VIPs &amp; codes</span></button>
+                                <button type="button" class="settings-tab" data-settings-tab="admission" aria-selected="false" onclick="selectAdminSettingsTab('admission')"><i class="fa-solid fa-ticket"></i><span>Admission</span></button>
+                            </nav>
+
+                            <div class="settings-panel is-active" data-settings-panel="general">
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">01 / EVENT MODE</p><h3>General configuration</h3><p>Choose which registration model applies to this event.</p></div></div>
+                                <article class="settings-card settings-feature-card">
+                                    <div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-users"></i></span><div><h4>Official InterNations event</h4><p>Enable member categories and InterNations-specific workflows only when this event is officially listed as an InterNations event.</p></div></div>
+                                    <label class="settings-switch" aria-label="Official InterNations event"><input id="officialInterNationsEvent" type="checkbox"><span></span></label>
+                                </article>
+                                <div class="settings-note"><i class="fa-solid fa-circle-info"></i><span>When disabled, registrations use the standard RSVP model. Albatross, Basics and member-specific rules are not applied.</span></div>
                             </div>
-                            <p class="text-xs text-gray-400 mt-2">These are the default prices for all RSVPs. VIPs and codes can be configured below to use the discounted rate or an individual price override. Each RSVP stores its final price and phase at registration.</p>
-                        </div>
-                        <div id="referralManagementPanel" class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <h4 class="text-xs uppercase tracking-wider text-amber-100 mb-2">VIPs &amp; discount codes</h4>
-                            <p class="text-xs text-gray-400 mb-3">Manage personal VIP links and promotional codes. A price override replaces the standard full/discounted ticket price for that specific referral only.</p>
-                            <div class="mb-4"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">VIP referrers</h5><button type="button" id="addVipReferrerBtn" class="text-xs text-amber-200 underline">+ Add VIP</button></div><div id="vipReferrerRows" class="space-y-2"></div></div>
-                            <div class="border-t border-gold/20 pt-3"><div class="flex items-center justify-between gap-2 mb-2"><h5 class="text-xs font-semibold text-amber-100">Discount codes</h5><button type="button" id="addReferralCodeBtn" class="text-xs text-amber-200 underline">+ Add code</button></div><div id="referralCodeRows" class="space-y-2"></div></div>
-                            <p id="referralManagementStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite"></p>
-                        </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="eventCheckInActive" type="checkbox" class="mt-1 accent-amber-300"><span><strong>Event check-in active (live mode)</strong><span class="block text-xs text-gray-400 mt-1">Inactive: check-in, payment, drink-upgrade and chip actions are temporary in this tab and cleared on sign-out, reload or mode switch. The first live activation clears legacy operational test statuses but preserves every guest registration, member detail and date. Public registrations are always permanent.</span></span></label>
-                            <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="text-xs text-amber-100 mt-2">Event check-in is inactive. Testing changes are session-only.</p>
-                        </div>
-                        <div class="rounded-lg border border-gold/25 bg-black/30 p-3 mb-4">
-                            <label class="flex items-start gap-3 text-sm text-gray-100"><input id="twoStepCheckInEnabled" type="checkbox" class="mt-1 accent-amber-300" checked><span><strong>Two-step check-in</strong><span class="block text-xs text-gray-400 mt-1">Enabled: Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disabled: InterNations sees one guest list with check-in and admission actions.</span></span></label>
-                            <p id="workflowSaveStatus" role="status" aria-live="polite" class="text-xs text-gray-300 mt-2">Two-step check-in is enabled by default.</p>
-                        </div>
-                        <div id="adminPricingGrid"><div class="rounded-lg border border-gold/20 bg-black/30 p-3">
+
+                            <div class="settings-panel" data-settings-panel="pricing" hidden>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">02 / TICKET RATES</p><h3>Pricing</h3><p>Set the standard ticket prices and, when applicable, category-specific admission rules.</p></div></div>
+                                <article class="settings-card">
+                                    <div class="settings-card-title"><div><h4>Standard RSVP pricing</h4><p>Default prices used by new registrations unless a VIP or code override applies.</p></div><span class="settings-card-tag">DEFAULT</span></div>
+                                    <div class="settings-field-grid settings-field-grid-3">
+                                        <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
+                                        <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
+                                        <div><label for="ticketPhaseName" class="form-label">Price phase</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird" placeholder="e.g. Early Bird"></div>
+                                    </div>
+                                    <p class="settings-help">Each registration stores its final price and phase. Changing these values affects future registrations, not tickets already issued.</p>
+                                </article>
+                                <div id="adminPricingGrid"><div class="rounded-lg border border-gold/20 bg-black/30 p-3">
                                 <h5 class="font-serif text-amber-100 text-xs uppercase tracking-wider mb-3">Albatross</h5>
                                 <label for="basePricePaidMembers" class="form-label">Admission price (€)</label>
                                 <input id="basePricePaidMembers" type="number" min="0" step="1" class="form-field mb-3" value="5">
@@ -2440,7 +2545,60 @@
                                 </div>
                             </div>
                         </div>
-                    </section>
+                            </div>
+
+                            <div class="settings-panel" data-settings-panel="referrals" hidden>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">03 / INVITATIONS</p><h3>VIPs &amp; discount codes</h3><p>Manage personal invitation links, promotional codes and their admission prices.</p></div></div>
+                                <div id="referralManagementPanel" class="settings-card settings-directory">
+                                    <div class="settings-directory-toolbar">
+                                        <div class="settings-directory-tabs" role="tablist" aria-label="Invitation type">
+                                            <button type="button" class="settings-directory-tab is-active" data-referral-tab="vip" role="tab" aria-selected="true" onclick="selectReferralDirectory('vip')">VIPs <span id="vipReferrerCount">0</span></button>
+                                            <button type="button" class="settings-directory-tab" data-referral-tab="code" role="tab" aria-selected="false" onclick="selectReferralDirectory('code')">Discount codes <span id="referralCodeCount">0</span></button>
+                                        </div>
+                                        <button type="button" id="addVipReferrerBtn" class="settings-add-btn"><i class="fa-solid fa-plus"></i> Add VIP</button>
+                                        <button type="button" id="addReferralCodeBtn" class="settings-add-btn" hidden><i class="fa-solid fa-plus"></i> Add code</button>
+                                    </div>
+                                    <div id="referralDirectoryList">
+                                        <div class="settings-directory-search"><i class="fa-solid fa-magnifying-glass"></i><input id="referralDirectorySearch" type="search" placeholder="Search by name, code or display name..." aria-label="Search VIPs and discount codes"><span id="referralDirectoryResultCount"></span></div>
+                                        <div id="vipReferrerRows" class="settings-referral-list"></div>
+                                        <div id="referralCodeRows" class="settings-referral-list" hidden></div>
+                                    </div>
+                                    <div id="referralEditor" class="settings-referral-editor" hidden>
+                                        <div class="settings-editor-heading"><div><p class="settings-eyebrow">INVITATION DETAILS</p><h5 id="referralEditorTitle">Add VIP</h5><p>Only the identifier is used in the invitation link. The display name is shown to guests.</p></div><button type="button" id="cancelReferralEdit" class="settings-editor-close" aria-label="Close editor"><i class="fa-solid fa-xmark"></i></button></div>
+                                        <div class="settings-field-grid">
+                                            <div><label id="referralIdentifierLabel" for="referralIdentifierInput" class="form-label">VIP name</label><input id="referralIdentifierInput" class="form-field" maxlength="100" autocomplete="off"></div>
+                                            <div><label for="referralDisplayNameInput" class="form-label">Display name</label><input id="referralDisplayNameInput" class="form-field" maxlength="60" placeholder="Shown to guests"></div>
+                                        </div>
+                                        <div class="settings-editor-options">
+                                            <label><input id="referralDiscountEligibleInput" type="checkbox" checked> Discount eligible</label>
+                                            <label><input id="referralOverrideEnabledInput" type="checkbox"> Override ticket price</label>
+                                        </div>
+                                        <div class="settings-field-grid">
+                                            <div><label for="referralOverridePriceInput" class="form-label">Override price (€)</label><input id="referralOverridePriceInput" type="number" min="0" step="0.01" class="form-field" value="0" disabled></div>
+                                            <div><label for="referralWhatsAppNameInput" class="form-label">WhatsApp contact name (optional)</label><input id="referralWhatsAppNameInput" class="form-field" maxlength="60" placeholder="Contact display name"></div>
+                                            <div><label for="referralWhatsAppInput" class="form-label">WhatsApp number (optional)</label><input id="referralWhatsAppInput" class="form-field" inputmode="numeric" placeholder="International format, digits only"></div>
+                                        </div>
+                                        <div class="settings-editor-actions"><p id="referralEditorStatus" role="status" aria-live="polite"></p><button type="button" id="saveReferralEntry" class="settings-add-btn"><i class="fa-solid fa-check"></i> Save entry</button></div>
+                                    </div>
+                                    <p id="referralManagementStatus" class="settings-inline-status" role="status" aria-live="polite"></p>
+                                </div>
+                            </div>
+
+                            <div class="settings-panel" data-settings-panel="admission" hidden>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">04 / OPERATIONS</p><h3>Admission workflow</h3><p>Control when operational actions become permanent and how staff share admission responsibilities.</p></div></div>
+                                <article class="settings-card settings-feature-card">
+                                    <div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-door-open"></i></span><div><h4>Event check-in active</h4><p>Enable live operational updates. When inactive, check-in, payment, drink-upgrade and chip actions are temporary in this browser session.</p></div></div>
+                                    <label class="settings-switch" aria-label="Event check-in active"><input id="eventCheckInActive" type="checkbox"><span></span></label>
+                                </article>
+                                <p id="eventCheckInActiveStatus" role="status" aria-live="polite" class="settings-status-text">Event check-in is inactive. Testing changes are session-only.</p>
+                                <div class="settings-warning"><i class="fa-solid fa-triangle-exclamation"></i><span>The first live activation clears legacy operational test statuses but preserves guest registrations, member details and dates. Public registrations are always permanent.</span></div>
+                                <article class="settings-card settings-feature-card">
+                                    <div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-people-arrows-left-right"></i></span><div><h4>Two-step check-in</h4><p>Hotel staff verify arrivals; InterNations staff handle payment and final admission. Disable this to give InterNations staff one combined guest list.</p></div></div>
+                                    <label class="settings-switch" aria-label="Two-step check-in"><input id="twoStepCheckInEnabled" type="checkbox" checked><span></span></label>
+                                </article>
+                                <p id="workflowSaveStatus" role="status" aria-live="polite" class="settings-status-text">Two-step check-in is enabled by default.</p>
+                            </div>
+                        </section>
                     </div>
                     <div id="eventImagesPage" class="hidden">
                         <section class="staff-panel">
@@ -2460,7 +2618,6 @@
                         </section>
                     </div>
 
-                </div>
             </div>
         </div>
     </main>
@@ -3008,8 +3165,8 @@
             },
             referralConfig: {
                 vipReferrers: [
-                    { name: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
-                    { name: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
+                    { name: 'Ari', label: 'Ari', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
+                    { name: 'Tanya', label: 'Tanya', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '' }
                 ],
                 codes: [
                     { code: 'INTERNATIONS', label: 'InterNations', discountEligible: true, overrideEnabled: false, overridePrice: 0, whatsapp: '4917681117359' },
@@ -3029,6 +3186,7 @@
             };
             const vipReferrers = (Array.isArray(raw.vipReferrers) ? raw.vipReferrers : DEFAULT_PRICING.referralConfig.vipReferrers).map(item => ({
                 name: String(item.name || '').trim().slice(0, 100),
+                label: String(item.label || item.name || '').trim().slice(0, 60),
                 discountEligible: item.discountEligible !== false,
                 overrideEnabled: item.overrideEnabled === true,
                 overridePrice: amount(item.overridePrice, 0),
@@ -3376,63 +3534,135 @@
             saveExtraDrinkModeOnly();
         }
 
-        /** Render editable VIP and code rows in the admin panel. */
+        /** Scalable VIP/code directory: one compact row per entry and a single focused editor. */
+        let referralDirectoryType = 'vip';
+        let referralEditingIndex = -1;
+        function referralEscape(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+        function selectReferralDirectory(type) {
+            referralDirectoryType = type === 'code' ? 'code' : 'vip';
+            const editor = document.getElementById('referralEditor');
+            const list = document.getElementById('referralDirectoryList');
+            if (editor) editor.hidden = true;
+            if (list) list.hidden = false;
+            referralEditingIndex = -1;
+            renderReferralManagement();
+        }
         function renderReferralManagement() {
-            const escapeReferralText = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+            const config = pricingSettings.referralConfig || { vipReferrers: [], codes: [] };
+            const vips = Array.isArray(config.vipReferrers) ? config.vipReferrers : [];
+            const codes = Array.isArray(config.codes) ? config.codes : [];
             const vipHost = document.getElementById('vipReferrerRows');
             const codeHost = document.getElementById('referralCodeRows');
             if (!vipHost || !codeHost) return;
-            const row = (type, item, index) => {
-                const vip = type === 'vip';
-                const key = vip ? 'name' : 'code';
-                const title = vip ? 'VIP name' : 'Code';
-                const value = item[key] || '';
-                const label = vip ? '' : (item.label || '');
-                return '<div class="rounded border border-white/10 bg-black/25 p-2" data-referral-type="' + type + '" data-referral-index="' + index + '">' +
-                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
-                    '<div><label class="form-label">' + title + '</label><input data-field="' + key + '" class="form-field" maxlength="' + (vip ? 100 : 20) + '" value="' + escapeReferralText(value) + '" placeholder="' + (vip ? 'e.g. Alex' : 'e.g. SUMMER2027') + '"></div>' +
-                    (vip ? '' : '<div><label class="form-label">Display name</label><input data-field="label" class="form-field" maxlength="60" value="' + escapeReferralText(label) + '" placeholder="e.g. Summer offer"></div>') +
-                    '<div class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">' +
-                    '<label class="flex items-center gap-2"><input data-field="discountEligible" type="checkbox" class="accent-amber-300"' + (item.discountEligible !== false ? ' checked' : '') + '> Discount eligible</label>' +
-                    '<label class="flex items-center gap-2"><input data-field="overrideEnabled" type="checkbox" class="accent-amber-300"' + (item.overrideEnabled ? ' checked' : '') + '> Override ticket price</label>' +
-                    '</div>' +
-                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:col-span-2">' +
-                    '<div><label class="form-label">Override price (€)</label><input data-field="overridePrice" type="number" min="0" step="0.01" class="form-field" value="' + Number(item.overridePrice || 0) + '"' + (item.overrideEnabled ? '' : ' disabled') + '></div>' +
-                    '<div><label class="form-label">WhatsApp number (optional)</label><input data-field="whatsapp" class="form-field" inputmode="numeric" value="' + escapeReferralText(item.whatsapp || '') + '" placeholder="International format, digits only"></div>' +
-                    '<div class="sm:col-span-2"><label class="form-label">WhatsApp contact name (optional)</label><input data-field="whatsappName" class="form-field" maxlength="60" value="' + escapeReferralText(item.whatsappName || '') + '" placeholder="e.g. Ari or Alona"></div>' +
-                    '</div></div><div class="flex justify-end mt-2"><button type="button" data-remove-referral class="text-xs text-red-300 underline">Remove</button></div></div>';
-            };
-            vipHost.innerHTML = pricingSettings.referralConfig.vipReferrers.map((item, index) => row('vip', item, index)).join('') || '<p class="text-xs text-gray-500">No VIP referrers configured.</p>';
-            codeHost.innerHTML = pricingSettings.referralConfig.codes.map((item, index) => row('code', item, index)).join('') || '<p class="text-xs text-gray-500">No discount codes configured.</p>';
-        }
-
-        function collectReferralManagement() {
-            const collect = (hostId, type) => Array.from(document.querySelectorAll('#' + hostId + ' [data-referral-type="' + type + '"]')).map(card => {
-                const get = field => card.querySelector('[data-field="' + field + '"]');
-                const value = field => get(field)?.value || '';
-                const checked = field => Boolean(get(field)?.checked);
-                const item = {
-                    discountEligible: checked('discountEligible'),
-                    overrideEnabled: checked('overrideEnabled'),
-                    overridePrice: Number(value('overridePrice') || 0),
-                    whatsapp: value('whatsapp').replace(/[^0-9]/g, '').slice(0, 20),
-                    whatsappName: value('whatsappName').trim().slice(0, 60)
-                };
-                if (type === 'vip') item.name = value('name').trim().slice(0, 100);
-                else {
-                    item.code = value('code').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
-                    item.label = value('label').trim().slice(0, 60);
+            const search = String(document.getElementById('referralDirectorySearch')?.value || '').trim().toLowerCase();
+            const renderRows = (items, type) => {
+                const key = type === 'vip' ? 'name' : 'code';
+                const filtered = items.map((item,index)=>({item,index})).filter(({item}) =>
+                    !search || [item[key],item.label,item.whatsappName].some(value=>String(value||'').toLowerCase().includes(search)));
+                const host = type === 'vip' ? vipHost : codeHost;
+                host.innerHTML = filtered.map(({item,index}) => {
+                    const identifier = String(item[key] || '');
+                    const display = String(item.label || identifier);
+                    const flags = [
+                        item.discountEligible !== false ? '<span>Discount eligible</span>' : '<span>Standard price</span>',
+                        item.overrideEnabled ? '<span>€' + Number(item.overridePrice || 0).toFixed(2) + ' override</span>' : ''
+                    ].filter(Boolean).join('');
+                    return '<div class="settings-referral-row" data-referral-index="' + index + '">' +
+                        '<div><strong>' + referralEscape(display) + '</strong><small>' + referralEscape(identifier) + '</small></div>' +
+                        '<div class="settings-referral-meta">' + flags + '</div>' +
+                        '<div class="flex items-center gap-1"><button type="button" data-edit-referral="' + index + '" data-edit-type="' + type + '"><i class="fa-solid fa-pen"></i> Edit</button><button type="button" data-remove-referral="' + index + '" data-remove-type="' + type + '" aria-label="Remove ' + referralEscape(identifier) + '"><i class="fa-solid fa-trash"></i></button></div></div>';
+                }).join('') || '<p class="py-5 text-center text-xs text-gray-500">' + (search ? 'No matching entries.' : 'No entries configured yet.') + '</p>';
+                const count = document.getElementById(type === 'vip' ? 'vipReferrerCount' : 'referralCodeCount');
+                if (count) count.textContent = items.length;
+                if (type === referralDirectoryType) {
+                    const resultCount = document.getElementById('referralDirectoryResultCount');
+                    if (resultCount) resultCount.textContent = filtered.length + ' of ' + items.length;
                 }
-                if (item.overrideEnabled && (!Number.isFinite(item.overridePrice) || item.overridePrice < 0)) throw new Error('Override prices must be zero or a positive amount.');
-                return item;
-            }).filter(item => type === 'vip' ? item.name : item.code && item.label);
-            const vipReferrers = collect('vipReferrerRows', 'vip');
-            const codes = collect('referralCodeRows', 'code');
-            if (new Set(vipReferrers.map(x => x.name.toUpperCase())).size !== vipReferrers.length) throw new Error('VIP names must be unique.');
-            if (new Set(codes.map(x => x.code)).size !== codes.length) throw new Error('Discount codes must be unique.');
-            return { vipReferrers, codes };
+            };
+            renderRows(vips,'vip');
+            renderRows(codes,'code');
+            vipHost.hidden = referralDirectoryType !== 'vip';
+            codeHost.hidden = referralDirectoryType !== 'code';
+            document.querySelectorAll('[data-referral-tab]').forEach(button => {
+                const active = button.dataset.referralTab === referralDirectoryType;
+                button.classList.toggle('is-active',active);
+                button.setAttribute('aria-selected',String(active));
+            });
+            const addVip = document.getElementById('addVipReferrerBtn');
+            const addCode = document.getElementById('addReferralCodeBtn');
+            if (addVip) addVip.hidden = referralDirectoryType !== 'vip';
+            if (addCode) addCode.hidden = referralDirectoryType !== 'code';
         }
-
+        function openReferralEditor(type,index=-1) {
+            referralDirectoryType = type === 'code' ? 'code' : 'vip';
+            referralEditingIndex = index;
+            const list = document.getElementById('referralDirectoryList');
+            const editor = document.getElementById('referralEditor');
+            const items = referralDirectoryType === 'vip' ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+            const item = index >= 0 ? items[index] : {};
+            const vip = referralDirectoryType === 'vip';
+            document.getElementById('referralEditorTitle').textContent = (index >= 0 ? 'Edit ' : 'Add ') + (vip ? 'VIP' : 'discount code');
+            document.getElementById('referralIdentifierLabel').textContent = vip ? 'VIP name / link identifier' : 'Discount code';
+            const identifier = document.getElementById('referralIdentifierInput');
+            identifier.maxLength = vip ? 100 : 20;
+            identifier.placeholder = vip ? 'e.g. Alex' : 'e.g. SUMMER2027';
+            identifier.value = item[vip ? 'name' : 'code'] || '';
+            document.getElementById('referralDisplayNameInput').value = item.label || (vip ? item.name : '');
+            document.getElementById('referralDiscountEligibleInput').checked = item.discountEligible !== false;
+            document.getElementById('referralOverrideEnabledInput').checked = Boolean(item.overrideEnabled);
+            document.getElementById('referralOverridePriceInput').value = Number(item.overridePrice || 0);
+            document.getElementById('referralOverridePriceInput').disabled = !item.overrideEnabled;
+            document.getElementById('referralWhatsAppNameInput').value = item.whatsappName || '';
+            document.getElementById('referralWhatsAppInput').value = item.whatsapp || '';
+            list.hidden = true;
+            editor.hidden = false;
+            document.getElementById('referralEditorStatus').textContent = '';
+            identifier.focus();
+        }
+        function closeReferralEditor() {
+            document.getElementById('referralEditor').hidden = true;
+            document.getElementById('referralDirectoryList').hidden = false;
+            referralEditingIndex = -1;
+            renderReferralManagement();
+        }
+        function collectReferralManagement() {
+            const config = pricingSettings.referralConfig || { vipReferrers: [], codes: [] };
+            return {
+                vipReferrers: (config.vipReferrers || []).map(item=>({...item})),
+                codes: (config.codes || []).map(item=>({...item}))
+            };
+        }
+        function saveReferralEditorEntry() {
+            const status = document.getElementById('referralEditorStatus');
+            const vip = referralDirectoryType === 'vip';
+            const identifier = document.getElementById('referralIdentifierInput').value.trim();
+            const label = document.getElementById('referralDisplayNameInput').value.trim();
+            const overrideEnabled = document.getElementById('referralOverrideEnabledInput').checked;
+            const overridePrice = Number(document.getElementById('referralOverridePriceInput').value || 0);
+            if (!identifier) { status.textContent = vip ? 'Enter a VIP name.' : 'Enter a discount code.'; return; }
+            if (!label && !vip) { status.textContent = 'Enter a display name for this code.'; return; }
+            if (!Number.isFinite(overridePrice) || overridePrice < 0) { status.textContent = 'Override price must be zero or a positive amount.'; return; }
+            const item = {
+                label, discountEligible: document.getElementById('referralDiscountEligibleInput').checked,
+                overrideEnabled, overridePrice,
+                whatsappName: document.getElementById('referralWhatsAppNameInput').value.trim().slice(0,60),
+                whatsapp: document.getElementById('referralWhatsAppInput').value.replace(/[^0-9]/g,'').slice(0,20)
+            };
+            if (vip) item.name = identifier.slice(0,100);
+            else item.code = identifier.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,20);
+            const key = vip ? 'name' : 'code';
+            item[key] = vip ? item.name : item.code;
+            const items = vip ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+            const duplicate = items.some((entry,index)=>index!==referralEditingIndex && String(entry[key]||'').toUpperCase()===String(item[key]).toUpperCase());
+            if (duplicate) { status.textContent = (vip ? 'VIP names' : 'Discount codes') + ' must be unique.'; return; }
+            if (referralEditingIndex >= 0) items[referralEditingIndex] = item;
+            else items.push(item);
+            pricingSettings.referralConfig = normalizeReferralConfig(pricingSettings.referralConfig);
+            closeReferralEditor();
+            void savePricingSettings();
+        }
         function renderPricingForm() {
             const extraDrinkValue = document.getElementById('extraDrinkPerGuestValue');
             if (extraDrinkValue) extraDrinkValue.textContent = pricingSettings.extraDrinkMode || '1';
@@ -3621,31 +3851,32 @@
 
         // Referral controls must be registered during page initialization, not inside
         // the pricing-save verification error branch.
-        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.vipReferrers.push({
-                name: '', discountEligible: true, overrideEnabled: false,
-                overridePrice: 0, whatsapp: '', whatsappName: ''
-            });
-            renderReferralManagement();
-        });
-        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => {
-            pricingSettings.referralConfig = collectReferralManagement();
-            pricingSettings.referralConfig.codes.push({
-                code: '', label: '', discountEligible: true, overrideEnabled: false,
-                overridePrice: 0, whatsapp: '', whatsappName: ''
-            });
-            renderReferralManagement();
-        });
-        document.getElementById('referralManagementPanel')?.addEventListener('change', event => {
-            const card = event.target.closest('[data-referral-type]');
-            if (!card) return;
-            const field = event.target.dataset.field;
-            if (field === 'overrideEnabled') {
-                const price = card.querySelector('[data-field="overridePrice"]');
-                if (price) price.disabled = !event.target.checked;
+        document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => openReferralEditor('vip'));
+        document.getElementById('addReferralCodeBtn')?.addEventListener('click', () => openReferralEditor('code'));
+        document.getElementById('referralManagementPanel')?.addEventListener('click', event => {
+            const tab = event.target.closest('[data-referral-tab]');
+            if (tab) { referralDirectoryType = tab.dataset.referralTab; renderReferralManagement(); return; }
+            const edit = event.target.closest('[data-edit-referral]');
+            if (edit) { openReferralEditor(edit.dataset.editType, Number(edit.dataset.editReferral)); return; }
+            const remove = event.target.closest('[data-remove-referral]');
+            if (remove) {
+                const type = remove.dataset.removeType === 'code' ? 'code' : 'vip';
+                const index = Number(remove.dataset.removeReferral);
+                const items = type === 'vip' ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+                const entry = items[index];
+                const identifier = entry ? (type === 'vip' ? entry.name : entry.code) : '';
+                if (!entry || !window.confirm('Remove "' + identifier + '"? This affects future registrations only.')) return;
+                items.splice(index,1);
+                void savePricingSettings();
+                renderReferralManagement();
+                return;
             }
-            void savePricingSettings();
+        });
+        document.getElementById('referralDirectorySearch')?.addEventListener('input', renderReferralManagement);
+        document.getElementById('cancelReferralEdit')?.addEventListener('click', closeReferralEditor);
+        document.getElementById('saveReferralEntry')?.addEventListener('click', saveReferralEditorEntry);
+        document.getElementById('referralOverrideEnabledInput')?.addEventListener('change', event => {
+            document.getElementById('referralOverridePriceInput').disabled = !event.target.checked;
         });
 
         ['officialInterNationsEvent','ticketDiscountedPrice','ticketFullPrice','ticketPhaseName',
@@ -4358,22 +4589,64 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             tr: { personal: 'KİŞİSEL DAVET', member: 'ÜYE ERİŞİMİ', exclusive: 'ÖZEL FİYAT', vipScope: 'MİSAFİRLER VE ARKADAŞLAR', codeScope: 'ÜYELER VE MİSAFİRLER', standard: 'Standart fiyat:', footer: 'ÖZEL GİRİŞ · KOD UYGULANDI' },
             el: { personal: 'ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ', member: 'ΠΡΟΣΒΑΣΗ ΜΕΛΩΝ', exclusive: 'ΕΙΔΙΚΗ ΤΙΜΗ', vipScope: 'ΕΠΙΣΚΕΠΤΕΣ & ΦΙΛΟΙ', codeScope: 'ΜΕΛΗ & ΕΠΙΣΚΕΠΤΕΣ', standard: 'Κανονική τιμή:', footer: 'ΙΔΙΩΤΙΚΗ ΕΙΣΟΔΟΣ · Ο ΚΩΔΙΚΟΣ ΕΦΑΡΜΟΣΤΗΚΕ' }
         };
+        function fitInvitationPriceEntity() {
+            const node = document.getElementById('vipPriceEntity');
+            if (!node) return;
+            const available = node.clientWidth;
+            if (!available) return;
+
+            // Measure the actual rendered display name in the browser. scrollWidth
+            // includes letter spacing and the active font, unlike canvas text metrics.
+            const baseSize = 13.12;
+            const minSize = 6;
+            let low = minSize;
+            let high = baseSize;
+            let best = minSize;
+
+            node.style.setProperty('font-size', baseSize + 'px', 'important');
+            if (node.scrollWidth <= available) {
+                best = baseSize;
+            } else {
+                for (let i = 0; i < 12; i++) {
+                    const mid = (low + high) / 2;
+                    node.style.setProperty('font-size', mid.toFixed(2) + 'px', 'important');
+                    if (node.scrollWidth <= available) {
+                        best = mid;
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+            }
+            node.style.setProperty('font-size', best.toFixed(2) + 'px', 'important');
+        }
+
         function updateReferralPriceCopy(language) {
             if (!hasValidInvitationOffer) return;
             const copy = referralPriceCopy[language] || referralPriceCopy.en;
-            const entity = referralInviter || invitationCodeLabel || requestedInvitationCode || '';
+            const entity = validVip
+                ? (activeVipConfig?.label || activeVipConfig?.name || referralInviter)
+                : (activeCodeConfig?.label || invitationCodeLabel || requestedInvitationCode);
             const entityNode = document.getElementById('vipPriceEntity');
             const qualifier = document.getElementById('vipPriceLabel');
             const exclusive = document.getElementById('vipExclusiveLabel');
             const scope = document.getElementById('vipPhaseLabel');
             const standard = document.getElementById('vipStandardLabel');
             const footer = document.getElementById('vipFooterLabel');
-            if (entityNode) entityNode.textContent = entity.toLocaleUpperCase();
+            if (entityNode) {
+                entityNode.textContent = String(entity || '').toLocaleUpperCase();
+                fitInvitationPriceEntity();
+            }
             if (qualifier) qualifier.textContent = '· ' + (validVip ? copy.personal : copy.member) + ' ·';
             if (exclusive) exclusive.textContent = copy.exclusive;
             if (scope) scope.textContent = validVip ? copy.vipScope : copy.codeScope;
             if (standard) standard.textContent = copy.standard;
             if (footer) footer.textContent = copy.footer;
+        }
+
+        const invitationEntityNode = document.getElementById('vipPriceEntity');
+        if (invitationEntityNode && typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(fitInvitationPriceEntity).observe(invitationEntityNode.parentElement);
         }
 
         function applyInvitationSettings(referralConfig) {
@@ -5034,6 +5307,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 : (twoStepCheckInEnabled
                     ? 'Hotel staff verify arrivals; InterNations staff handle payment and final admission.'
                     : 'Check-in, payment and welcome-drink actions are available together in one list.');
+        }
+
+        /** Switch the focused section inside the event settings workspace. */
+        function selectAdminSettingsTab(tab) {
+            const allowed = ['general', 'pricing', 'referrals', 'admission'];
+            const selected = allowed.includes(tab) ? tab : 'general';
+            document.querySelectorAll('#eventSettingsPage [data-settings-tab]').forEach(button => {
+                const active = button.dataset.settingsTab === selected;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-selected', String(active));
+                button.setAttribute('tabindex', active ? '0' : '-1');
+            });
+            document.querySelectorAll('#eventSettingsPage [data-settings-panel]').forEach(panel => {
+                const active = panel.dataset.settingsPanel === selected;
+                panel.hidden = !active;
+                panel.classList.toggle('is-active', active);
+            });
         }
 
         /** Switch between the operational overview, guest-list tools, and event settings pages. */
