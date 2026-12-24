@@ -2653,28 +2653,7 @@
         const pageBuildTarget = document.querySelector('meta[name="app-build-target"]')?.content;
         const IS_DEVELOPMENT_BUILD = pageBuildTarget === 'dev' || pageBuildTarget === 'staging';
         const WORKFLOW_SETTINGS_DOC_ID = 'workflow';
-        const DEV_EVENT_SETTINGS_STORAGE_KEY = 'partybag-dev-event-settings-v1';
-        function readDevEventSettings() {
-            if (!IS_DEVELOPMENT_BUILD) return {};
-            try {
-                const value = JSON.parse(sessionStorage.getItem(DEV_EVENT_SETTINGS_STORAGE_KEY) || '{}');
-                return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-            } catch (error) {
-                console.warn('Could not read DEV event settings from this browser session:', error);
-                return {};
-            }
-        }
-        function saveDevEventSettings() {
-            if (!IS_DEVELOPMENT_BUILD) return;
-            try {
-                sessionStorage.setItem(DEV_EVENT_SETTINGS_STORAGE_KEY, JSON.stringify({
-                    pricing: pricingSettings,
-                    twoStepCheckInEnabled
-                }));
-            } catch (error) {
-                console.warn('Could not save DEV event settings to this browser session:', error);
-            }
-        }
+        // Configuration is shared across DEV, staging and LIVE. Only operational check-in overrides are session-only.
         let currentStaffRole = null;
         let activeStaffPage = 'overview';
         let currentAuthUser = null;
@@ -2844,9 +2823,7 @@
         let cachedEstimatedWelcomeDrinkKeys = new Set();
         let pricingUnsubscribe = null;
         let workflowSettingsUnsubscribe = null;
-        let twoStepCheckInEnabled = IS_DEVELOPMENT_BUILD
-            ? readDevEventSettings().twoStepCheckInEnabled !== false
-            : true;
+        let twoStepCheckInEnabled = true;
         // Fail safe: the real event workflow is inactive until an Admin explicitly activates it.
         const EVENT_CHECKIN_MODE_VERSION = '2026.10.18.10';
         let eventCheckInActive = false;
@@ -3174,9 +3151,8 @@
                 ]
             }
         };
-        let pricingSettings = IS_DEVELOPMENT_BUILD
-            ? normalizePricingSettings(readDevEventSettings().pricing || DEFAULT_PRICING)
-            : JSON.parse(JSON.stringify(DEFAULT_PRICING));
+        // LIVE is authoritative: every build loads the same persistent pricing and referral directory.
+        let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
 
         function normalizeReferralConfig(rawConfig) {
             const raw = rawConfig || {};
@@ -3509,11 +3485,6 @@
         function saveExtraDrinkModeOnly() {
             if (!db) return;
             const status = document.getElementById('pricingSaveStatus');
-            if (IS_DEVELOPMENT_BUILD) {
-                saveDevEventSettings();
-                if (status) status.textContent = 'DEV event settings saved for this browser session only.';
-                return;
-            }
             db.collection('event_settings').doc('pricing').set({
                 extraDrinkMode: pricingSettings.extraDrinkMode || '1',
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3765,13 +3736,6 @@
                     }
                     if (Object.values(next.drinkRules).some(rule => !['included', 'upgrade', 'not_allowed'].includes(rule.mode))) {
                         if (status) status.textContent = 'Select a valid welcome-drink rule for each category.';
-                        continue;
-                    }
-                    if (IS_DEVELOPMENT_BUILD) {
-                        pricingSettings = normalizePricingSettings(next);
-                        saveDevEventSettings();
-                        updateExtraDrinkForecastDisplay();
-                        if (status) status.textContent = 'DEV event settings saved for this browser session only.';
                         continue;
                     }
                     if (status) status.textContent = 'Saving pricing settings…';
@@ -4725,10 +4689,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             try {
-                const settings = IS_DEVELOPMENT_BUILD
-                    ? normalizePricingSettings(pricingSettings)
-                    : await db.collection('event_settings').doc('pricing').get().then(snapshot =>
-                        normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
+                const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
+                    normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
                 applyInvitationSettings(settings.referralConfig);
                 if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
@@ -6006,14 +5968,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
                 return;
             }
-            if (!workflowSettingsUnsubscribe && IS_DEVELOPMENT_BUILD) {
-                workflowSettingsUnsubscribe = () => {};
-                eventCheckInActive = false;
-                updateEventCheckInModeUI();
-                const workflowInput = document.getElementById('twoStepCheckInEnabled');
-                if (workflowInput) workflowInput.checked = twoStepCheckInEnabled;
-                applyWorkflowRoleVisibility();
-            } else if (!workflowSettingsUnsubscribe) {
+            if (!workflowSettingsUnsubscribe) {
                 workflowSettingsUnsubscribe = db.collection('event_settings').doc(WORKFLOW_SETTINGS_DOC_ID).onSnapshot((doc) => {
                     const value = doc.exists ? doc.data() || {} : {};
                     const previousWorkflowSetting = twoStepCheckInEnabled;
@@ -6044,11 +5999,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (status) status.textContent = 'Workflow setting could not be read. The default two-step workflow remains selected; event actions stay in safe test mode.';
                 });
             }
-            if (!pricingUnsubscribe && IS_DEVELOPMENT_BUILD) {
-                pricingUnsubscribe = () => {};
-                renderPricingForm();
-                updateExtraDrinkForecastDisplay();
-            } else if (!pricingUnsubscribe) {
+            if (!pricingUnsubscribe) {
                 pricingUnsubscribe = db.collection('event_settings').doc('pricing').onSnapshot((doc) => {
                     // Do not let an older/in-flight Firestore snapshot overwrite fields while
                     // the admin is saving pricing. savePricingSettings applies the committed
@@ -8150,15 +8101,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             const requested = workflowCheckbox.checked;
-            if (IS_DEVELOPMENT_BUILD) {
-                twoStepCheckInEnabled = requested;
-                saveDevEventSettings();
-                applyWorkflowRoleVisibility();
-                if (status) status.textContent = requested
-                    ? 'DEV workflow setting saved for this browser session only.'
-                    : 'DEV single-team workflow saved for this browser session only.';
-                return;
-            }
             workflowCheckbox.disabled = true;
             if (status) status.textContent = 'Saving workflow setting…';
             try {
