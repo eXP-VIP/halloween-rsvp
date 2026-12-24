@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.052">
+    <meta name="app-build-version" content="2026.12.24.053">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3561,7 +3561,7 @@
                     return '<div class="settings-referral-row" data-referral-index="' + index + '">' +
                         '<div><strong>' + referralEscape(display) + '</strong><small>' + referralEscape(identifier) + '</small></div>' +
                         '<div class="settings-referral-meta">' + flags + '</div>' +
-                        '<button type="button" data-edit-referral="' + index + '" data-edit-type="' + type + '"><i class="fa-solid fa-pen"></i> Edit</button></div>';
+                        '<div class="flex items-center gap-1"><button type="button" data-edit-referral="' + index + '" data-edit-type="' + type + '"><i class="fa-solid fa-pen"></i> Edit</button><button type="button" data-remove-referral="' + index + '" data-remove-type="' + type + '" aria-label="Remove ' + referralEscape(identifier) + '"><i class="fa-solid fa-trash"></i></button></div></div>';
                 }).join('') || '<p class="py-5 text-center text-xs text-gray-500">' + (search ? 'No matching entries.' : 'No entries configured yet.') + '</p>';
                 const count = document.getElementById(type === 'vip' ? 'vipReferrerCount' : 'referralCodeCount');
                 if (count) count.textContent = items.length;
@@ -3847,6 +3847,19 @@
             if (tab) { referralDirectoryType = tab.dataset.referralTab; renderReferralManagement(); return; }
             const edit = event.target.closest('[data-edit-referral]');
             if (edit) { openReferralEditor(edit.dataset.editType, Number(edit.dataset.editReferral)); return; }
+            const remove = event.target.closest('[data-remove-referral]');
+            if (remove) {
+                const type = remove.dataset.removeType === 'code' ? 'code' : 'vip';
+                const index = Number(remove.dataset.removeReferral);
+                const items = type === 'vip' ? pricingSettings.referralConfig.vipReferrers : pricingSettings.referralConfig.codes;
+                const entry = items[index];
+                const identifier = entry ? (type === 'vip' ? entry.name : entry.code) : '';
+                if (!entry || !window.confirm('Remove "' + identifier + '"? This affects future registrations only.')) return;
+                items.splice(index,1);
+                void savePricingSettings();
+                renderReferralManagement();
+                return;
+            }
         });
         document.getElementById('referralDirectorySearch')?.addEventListener('input', renderReferralManagement);
         document.getElementById('cancelReferralEdit')?.addEventListener('click', closeReferralEditor);
