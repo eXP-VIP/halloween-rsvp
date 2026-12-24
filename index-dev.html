@@ -2649,7 +2649,7 @@
         // Staff access uses Firebase Authentication plus a server-enforced event_users/{uid} role record.
         const WHATSAPP_GROUP_INVITE_URL = "https://chat.whatsapp.com/IwHZlKlyiKx40lMygnOZ58";
         const STAFF_ROLES = ['admin', 'hotel', 'internations'];
-        // DEV reads independent workflow settings and is always locked to session-only operational testing.
+        // DEV shares persistent event configuration with LIVE and keeps operational check-in testing session-only.
         const pageBuildTarget = document.querySelector('meta[name="app-build-target"]')?.content;
         const IS_DEVELOPMENT_BUILD = pageBuildTarget === 'dev' || pageBuildTarget === 'staging';
         const WORKFLOW_SETTINGS_DOC_ID = 'workflow';
