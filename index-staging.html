@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.053">
+    <meta name="app-build-version" content="2026.12.24.054">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2550,8 +2550,8 @@
                                 <div id="referralManagementPanel" class="settings-card settings-directory">
                                     <div class="settings-directory-toolbar">
                                         <div class="settings-directory-tabs" role="tablist" aria-label="Invitation type">
-                                            <button type="button" class="settings-directory-tab is-active" data-referral-tab="vip" role="tab" aria-selected="true">VIPs <span id="vipReferrerCount">0</span></button>
-                                            <button type="button" class="settings-directory-tab" data-referral-tab="code" role="tab" aria-selected="false">Discount codes <span id="referralCodeCount">0</span></button>
+                                            <button type="button" class="settings-directory-tab is-active" data-referral-tab="vip" role="tab" aria-selected="true" onclick="selectReferralDirectory('vip')">VIPs <span id="vipReferrerCount">0</span></button>
+                                            <button type="button" class="settings-directory-tab" data-referral-tab="code" role="tab" aria-selected="false" onclick="selectReferralDirectory('code')">Discount codes <span id="referralCodeCount">0</span></button>
                                         </div>
                                         <button type="button" id="addVipReferrerBtn" class="settings-add-btn"><i class="fa-solid fa-plus"></i> Add VIP</button>
                                         <button type="button" id="addReferralCodeBtn" class="settings-add-btn" hidden><i class="fa-solid fa-plus"></i> Add code</button>
@@ -3537,6 +3537,15 @@
         let referralEditingIndex = -1;
         function referralEscape(value) {
             return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+        function selectReferralDirectory(type) {
+            referralDirectoryType = type === 'code' ? 'code' : 'vip';
+            const editor = document.getElementById('referralEditor');
+            const list = document.getElementById('referralDirectoryList');
+            if (editor) editor.hidden = true;
+            if (list) list.hidden = false;
+            referralEditingIndex = -1;
+            renderReferralManagement();
         }
         function renderReferralManagement() {
             const config = pricingSettings.referralConfig || { vipReferrers: [], codes: [] };
