@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.055">
+    <meta name="app-build-version" content="2026.12.24.150">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2614,7 +2614,7 @@
                                 <div id="eventImageGalleryOrder" class="space-y-2 mb-4"></div><h6 class="text-[10px] uppercase tracking-wider text-gray-400 mb-2">Image library</h6><div id="eventImageGalleryChoices" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
                             </div>
                             <div class="flex flex-wrap items-center gap-3"><button type="button" id="eventImagesSaveBtn" class="gold-btn rounded-lg px-5 py-3 text-xs uppercase tracking-wider">Save image settings</button><button type="button" id="eventImagesReloadBtn" class="sort-option">Reload library</button><span id="eventImagesSaveStatus" class="text-xs text-gray-300" role="status" aria-live="polite"></span></div>
-                            <p class="text-[10px] text-gray-500 mt-3">Saved to the DEV image configuration only. The LIVE page ignores this configuration.</p>
+                            <p class="text-[10px] text-gray-500 mt-3">Saved to the STAGING image configuration only. LIVE and DEV keep their own image selections.</p>
                         </section>
                     </div>
 
@@ -2649,32 +2649,11 @@
         // Staff access uses Firebase Authentication plus a server-enforced event_users/{uid} role record.
         const WHATSAPP_GROUP_INVITE_URL = "https://chat.whatsapp.com/IwHZlKlyiKx40lMygnOZ58";
         const STAFF_ROLES = ['admin', 'hotel', 'internations'];
-        // DEV reads independent workflow settings and is always locked to session-only operational testing.
+        // STAGING shares persistent event configuration with LIVE and DEV; operational testing is session-only.
         const pageBuildTarget = document.querySelector('meta[name="app-build-target"]')?.content;
-        const IS_DEVELOPMENT_BUILD = pageBuildTarget === 'dev' || pageBuildTarget === 'staging';
+        const IS_DEVELOPMENT_BUILD = pageBuildTarget === 'staging';
         const WORKFLOW_SETTINGS_DOC_ID = 'workflow';
-        const DEV_EVENT_SETTINGS_STORAGE_KEY = 'partybag-dev-event-settings-v1';
-        function readDevEventSettings() {
-            if (!IS_DEVELOPMENT_BUILD) return {};
-            try {
-                const value = JSON.parse(sessionStorage.getItem(DEV_EVENT_SETTINGS_STORAGE_KEY) || '{}');
-                return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-            } catch (error) {
-                console.warn('Could not read DEV event settings from this browser session:', error);
-                return {};
-            }
-        }
-        function saveDevEventSettings() {
-            if (!IS_DEVELOPMENT_BUILD) return;
-            try {
-                sessionStorage.setItem(DEV_EVENT_SETTINGS_STORAGE_KEY, JSON.stringify({
-                    pricing: pricingSettings,
-                    twoStepCheckInEnabled
-                }));
-            } catch (error) {
-                console.warn('Could not save DEV event settings to this browser session:', error);
-            }
-        }
+        // Configuration is shared across DEV, staging and LIVE. Only operational check-in overrides are session-only.
         let currentStaffRole = null;
         let activeStaffPage = 'overview';
         let currentAuthUser = null;
@@ -2844,9 +2823,7 @@
         let cachedEstimatedWelcomeDrinkKeys = new Set();
         let pricingUnsubscribe = null;
         let workflowSettingsUnsubscribe = null;
-        let twoStepCheckInEnabled = IS_DEVELOPMENT_BUILD
-            ? readDevEventSettings().twoStepCheckInEnabled !== false
-            : true;
+        let twoStepCheckInEnabled = true;
         // Fail safe: the real event workflow is inactive until an Admin explicitly activates it.
         const EVENT_CHECKIN_MODE_VERSION = '2026.10.18.10';
         let eventCheckInActive = false;
@@ -3138,7 +3115,7 @@
                 if (!visibleActions) {
                     message.textContent = 'No operational actions are available to this role in the current workflow. Public guest registrations remain saved.';
                 } else if (IS_DEVELOPMENT_BUILD) {
-                    message.textContent = `This DEV preview is always test-only. ${visibleActions} are temporary in this browser tab and clear on sign-out or reload; public guest registrations remain saved.`;
+                    message.textContent = `This STAGING environment is for testing only. ${visibleActions} are temporary in this browser tab and clear on sign-out or reload; public guest registrations remain saved.`;
                 } else if (active) {
                     message.textContent = `${visibleActions} are saved permanently to the real guest records.`;
                 } else {
@@ -3174,9 +3151,8 @@
                 ]
             }
         };
-        let pricingSettings = IS_DEVELOPMENT_BUILD
-            ? normalizePricingSettings(readDevEventSettings().pricing || DEFAULT_PRICING)
-            : JSON.parse(JSON.stringify(DEFAULT_PRICING));
+        // LIVE is authoritative: every build loads the same persistent pricing and referral directory.
+        let pricingSettings = JSON.parse(JSON.stringify(DEFAULT_PRICING));
 
         function normalizeReferralConfig(rawConfig) {
             const raw = rawConfig || {};
@@ -3509,11 +3485,6 @@
         function saveExtraDrinkModeOnly() {
             if (!db) return;
             const status = document.getElementById('pricingSaveStatus');
-            if (IS_DEVELOPMENT_BUILD) {
-                saveDevEventSettings();
-                if (status) status.textContent = 'DEV event settings saved for this browser session only.';
-                return;
-            }
             db.collection('event_settings').doc('pricing').set({
                 extraDrinkMode: pricingSettings.extraDrinkMode || '1',
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3765,13 +3736,6 @@
                     }
                     if (Object.values(next.drinkRules).some(rule => !['included', 'upgrade', 'not_allowed'].includes(rule.mode))) {
                         if (status) status.textContent = 'Select a valid welcome-drink rule for each category.';
-                        continue;
-                    }
-                    if (IS_DEVELOPMENT_BUILD) {
-                        pricingSettings = normalizePricingSettings(next);
-                        saveDevEventSettings();
-                        updateExtraDrinkForecastDisplay();
-                        if (status) status.textContent = 'DEV event settings saved for this browser session only.';
                         continue;
                     }
                     if (status) status.textContent = 'Saving pricing settings…';
@@ -4725,10 +4689,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             try {
-                const settings = IS_DEVELOPMENT_BUILD
-                    ? normalizePricingSettings(pricingSettings)
-                    : await db.collection('event_settings').doc('pricing').get().then(snapshot =>
-                        normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
+                const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
+                    normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
                 applyInvitationSettings(settings.referralConfig);
                 if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
@@ -6006,14 +5968,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 listError.classList.remove('hidden');
                 return;
             }
-            if (!workflowSettingsUnsubscribe && IS_DEVELOPMENT_BUILD) {
-                workflowSettingsUnsubscribe = () => {};
-                eventCheckInActive = false;
-                updateEventCheckInModeUI();
-                const workflowInput = document.getElementById('twoStepCheckInEnabled');
-                if (workflowInput) workflowInput.checked = twoStepCheckInEnabled;
-                applyWorkflowRoleVisibility();
-            } else if (!workflowSettingsUnsubscribe) {
+            if (!workflowSettingsUnsubscribe) {
                 workflowSettingsUnsubscribe = db.collection('event_settings').doc(WORKFLOW_SETTINGS_DOC_ID).onSnapshot((doc) => {
                     const value = doc.exists ? doc.data() || {} : {};
                     const previousWorkflowSetting = twoStepCheckInEnabled;
@@ -6044,11 +5999,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (status) status.textContent = 'Workflow setting could not be read. The default two-step workflow remains selected; event actions stay in safe test mode.';
                 });
             }
-            if (!pricingUnsubscribe && IS_DEVELOPMENT_BUILD) {
-                pricingUnsubscribe = () => {};
-                renderPricingForm();
-                updateExtraDrinkForecastDisplay();
-            } else if (!pricingUnsubscribe) {
+            if (!pricingUnsubscribe) {
                 pricingUnsubscribe = db.collection('event_settings').doc('pricing').onSnapshot((doc) => {
                     // Do not let an older/in-flight Firestore snapshot overwrite fields while
                     // the admin is saving pricing. savePricingSettings applies the committed
@@ -8150,15 +8101,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
             const requested = workflowCheckbox.checked;
-            if (IS_DEVELOPMENT_BUILD) {
-                twoStepCheckInEnabled = requested;
-                saveDevEventSettings();
-                applyWorkflowRoleVisibility();
-                if (status) status.textContent = requested
-                    ? 'DEV workflow setting saved for this browser session only.'
-                    : 'DEV single-team workflow saved for this browser session only.';
-                return;
-            }
             workflowCheckbox.disabled = true;
             if (status) status.textContent = 'Saving workflow setting…';
             try {
@@ -8197,7 +8139,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 <script>
 
 (() => {
- const FIELD='eventImagesDev',TREE='https://api.github.com/repos/eXP-VIP/halloween-rsvp/git/trees/main?recursive=1';
+ const FIELD='eventImagesStaging',TREE='https://api.github.com/repos/eXP-VIP/halloween-rsvp/git/trees/main?recursive=1';
  const valid=new RegExp('^pics/[A-Za-z0-9._/-]+\\.(?:jpe?g|png|webp|gif|avif)$','i');
  let library=[],libraryReady=false,config={background:'',gallery:[]},dragged='';
  const safe=p=>typeof p==='string'&&valid.test(p)&&!p.includes('..');
@@ -8221,7 +8163,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  document.addEventListener('dragend',e=>{const row=e.target.closest('.event-image-order');if(row)row.classList.remove('dragging');dragged='';});
  document.addEventListener('dragover',e=>{if(dragged&&e.target.closest('.event-image-order'))e.preventDefault();});
  document.addEventListener('drop',e=>{const row=e.target.closest('.event-image-order[data-order-path]');if(!row||!dragged)return;e.preventDefault();const a=config.gallery.slice(),from=a.indexOf(dragged),to=a.indexOf(row.dataset.orderPath);if(from>=0&&to>=0&&from!==to){a.splice(to,0,a.splice(from,1)[0]);config.gallery=a;}dragged='';renderManager();});
- document.getElementById('eventImagesSaveBtn')?.addEventListener('click',async()=>{const status=document.getElementById('eventImagesSaveStatus'),button=document.getElementById('eventImagesSaveBtn');if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin'||!db||!currentAuthUser){if(status)status.textContent='Admin sign-in is required.';return;}if(!libraryReady){if(status)status.textContent='Cannot save until GitHub image inventory is available. Reload the library and retry.';return;}button.disabled=true;if(status)status.textContent='Saving DEV image settings…';try{const value={background:safe(config.background)?config.background:'',gallery:config.gallery.filter(p=>library.includes(p)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentAuthUser.uid};await db.collection('event_settings').doc('public_page').set({[FIELD]:value},{merge:true});config={background:value.background,gallery:value.gallery};applyBackground();renderPublic();if(status)status.textContent='Saved. The DEV public page now uses these images.';}catch(e){if(status)status.textContent='Save failed: '+(e.message||'check Firestore permissions');console.error(e);}finally{button.disabled=false;}});
+ document.getElementById('eventImagesSaveBtn')?.addEventListener('click',async()=>{const status=document.getElementById('eventImagesSaveStatus'),button=document.getElementById('eventImagesSaveBtn');if(!IS_DEVELOPMENT_BUILD||currentStaffRole!=='admin'||!db||!currentAuthUser){if(status)status.textContent='Admin sign-in is required.';return;}if(!libraryReady){if(status)status.textContent='Cannot save until GitHub image inventory is available. Reload the library and retry.';return;}button.disabled=true;if(status)status.textContent='Saving STAGING image settings…';try{const value={background:safe(config.background)?config.background:'',gallery:config.gallery.filter(p=>library.includes(p)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentAuthUser.uid};await db.collection('event_settings').doc('public_page').set({[FIELD]:value},{merge:true});config={background:value.background,gallery:value.gallery};applyBackground();renderPublic();if(status)status.textContent='Saved. The STAGING page now uses these images.';}catch(e){if(status)status.textContent='Save failed: '+(e.message||'check Firestore permissions');console.error(e);}finally{button.disabled=false;}});
  document.getElementById('eventImagesReloadBtn')?.addEventListener('click',async()=>{try{await readConfig();await loadLibrary();renderManager();}catch(e){const status=document.getElementById('eventImagesSaveStatus');if(status)status.textContent='Could not reload settings.';}});
  async function init(){try{await readConfig();applyBackground();renderPublic();}catch(e){console.warn('Could not load event image settings:',e);renderPublic();}}init();
 })();
