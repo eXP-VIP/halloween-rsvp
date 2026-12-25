@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.034">
+    <meta name="app-build-version" content="2026.12.25.035">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2200,12 +2200,15 @@ body:not(.staff-mode):not(.invitation-price-active) #applyInviterReference:hover
   }
 }
 
-/* STAGING 034: definitive main-page pricing layout override. */
-body:not(.staff-mode) #rsvpPricingLayout { display:block !important; grid-template-columns:minmax(0,1fr) !important; }
+/* STAGING 035: preserve horizontal price / guest-list sections; stack contents inside price card. */
+body:not(.staff-mode) #rsvpPricingLayout {
+  display:grid !important; grid-template-columns:minmax(205px,245px) minmax(0,1fr) !important;
+  align-items:stretch !important; gap:.85rem !important;
+}
 body:not(.staff-mode) #rsvpPricingLayout > #priceLockup {
   box-sizing:border-box !important; display:flex !important; flex-direction:column !important;
   align-items:stretch !important; justify-content:flex-start !important;
-  width:100% !important; max-width:880px !important; margin:.55rem auto .85rem !important;
+  width:100% !important; max-width:245px !important; margin:0 !important; align-self:stretch !important;
   border:1px solid rgba(220,177,76,.66) !important; border-radius:17px !important;
   box-shadow:0 13px 32px rgba(0,0,0,.43),0 0 20px rgba(190,145,54,.095),inset 0 1px 0 rgba(255,235,177,.14) !important;
 }
@@ -2219,11 +2222,12 @@ body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #priceOptions > #walkI
 }
 body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField {
   display:block !important; order:2 !important; box-sizing:border-box !important;
-  width:100% !important; max-width:520px !important; margin:1rem auto 0 !important;
+  width:100% !important; max-width:100% !important; margin:1rem auto 0 !important;
   padding:.85rem 0 0 !important; border-top:1px solid rgba(201,165,83,.28) !important;
 }
 @media(max-width:640px) {
-  body:not(.staff-mode) #rsvpPricingLayout > #priceLockup { max-width:calc(100% - 1.25rem) !important; }
+  body:not(.staff-mode) #rsvpPricingLayout { grid-template-columns:minmax(0,1fr) !important; gap:.7rem !important; }
+  body:not(.staff-mode) #rsvpPricingLayout > #priceLockup { max-width:none !important; }
   body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField { max-width:100% !important; }
 }
 </style>
@@ -5676,7 +5680,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             referenceCommitted = true;
             if (!testerMode()) {
                 try { localStorage.setItem('partybag-inviter-staging', reference); } catch (_) {}
-                document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(acceptedReference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+                document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(reference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
             }
             applyInvitationSettings(activeReferralConfig);
             document.getElementById('rsvpForm')?.classList.remove('hidden');
