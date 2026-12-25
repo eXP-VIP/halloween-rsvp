@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.060">
+    <meta name="app-build-version" content="2026.12.25.061">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1212,8 +1212,12 @@
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-label { display:block !important; margin:0 0 .3rem !important; text-align:left !important; font-size:.66rem !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-field { display:block !important; box-sizing:border-box !important; width:100% !important; height:36px !important; min-height:36px !important; max-height:36px !important; padding:0 .7rem !important; font-size:.72rem !important; line-height:1.2 !important; }
         body:not(.staff-mode) #guestInviterField #confirmInviterBtn { width:100% !important; max-width:320px !important; height:36px !important; min-height:36px !important; max-height:36px !important; padding:0 .8rem !important; margin-top:.35rem !important; font-size:.62rem !important; letter-spacing:.08em !important; }
-        body:not(.staff-mode) #guestInviterField #inviterLockedDisplay:not(.hidden) { display:block !important; width:100% !important; height:77.6px !important; min-height:77.6px !important; margin:0 !important; }
-        body:not(.staff-mode) #guestInviterField .inviter-locked-value { box-sizing:border-box !important; width:100% !important; height:36px !important; line-height:36px !important; padding:0 .7rem !important; border:1px solid rgba(212,175,55,.32) !important; border-radius:8px !important; background:rgba(8,8,10,.88) !important; color:#fff !important; font-size:.72rem !important; text-align:left !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important; }
+        body:not(.staff-mode) #inviterEntryControls[hidden] { display:none !important; }
+        body:not(.staff-mode) #guestInviterField #inviterLockedDisplay:not(.hidden) { display:block !important; width:100% !important; height:36px !important; min-height:36px !important; margin:.35rem 0 0 !important; }
+        body:not(.staff-mode) #guestInviterField .inviter-validated-card { box-sizing:border-box !important; display:flex !important; align-items:center !important; gap:.55rem !important; width:100% !important; height:36px !important; padding:0 .75rem !important; border:1px solid rgba(212,175,55,.55) !important; border-radius:8px !important; background:linear-gradient(110deg,rgba(212,175,55,.13),rgba(8,8,10,.92) 58%) !important; box-shadow:inset 0 1px 0 rgba(255,235,180,.08),0 0 12px rgba(212,175,55,.08) !important; color:#f7e8bd !important; font-size:.72rem !important; line-height:1 !important; overflow:hidden !important; }
+        body:not(.staff-mode) #guestInviterField .inviter-validated-check { display:inline-flex !important; align-items:center !important; justify-content:center !important; flex:0 0 17px !important; width:17px !important; height:17px !important; border-radius:50% !important; background:rgba(120,170,115,.18) !important; border:1px solid rgba(160,205,145,.7) !important; color:#b9dfa8 !important; font-size:11px !important; font-weight:700 !important; }
+        body:not(.staff-mode) #guestInviterField .inviter-validated-prefix { color:rgba(245,231,197,.72) !important; white-space:nowrap !important; }
+        body:not(.staff-mode) #guestInviterField .inviter-validated-card strong { min-width:0 !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important; color:#fff4d8 !important; font-weight:600 !important; }
         body:not(.staff-mode) #rsvpForm > #submitBtn:disabled { opacity:.38 !important; filter:grayscale(.7) !important; cursor:not-allowed !important; box-shadow:none !important; }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
@@ -2548,10 +2552,16 @@
             </div>
             <div id="guestInviterField" class="rsvp-field price-inviter-field">
                 <label for="guestInviter" class="form-label">Invited by</label>
-                <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
-                <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
+                <div id="inviterEntryControls">
+                    <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
+                    <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
+                </div>
                 <div id="inviterLockedDisplay" class="hidden" aria-live="polite">
-                    <div class="inviter-locked-value"><span id="inviterLockedValue"></span></div>
+                    <div class="inviter-validated-card">
+                        <span class="inviter-validated-check" aria-hidden="true">✓</span>
+                        <span class="inviter-validated-prefix">Invited by</span>
+                        <strong id="inviterLockedValue"></strong>
+                    </div>
                 </div>
             </div>
         </section>
@@ -5241,11 +5251,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         };
         window.partybagUpdateInviterConfirmation = function (language) {
             const copy = inviterConfirmationCopy[language] || inviterConfirmationCopy.en;
-            if (inviterConfirmButton) inviterConfirmButton.textContent = inviterConfirmed ? copy.change : copy.continue;
-            if (inviterConfirmationStatus) {
-                inviterConfirmationStatus.textContent = copy.confirmed;
-                inviterConfirmationStatus.classList.toggle('hidden', !inviterConfirmed);
-            }
+            if (inviterConfirmButton && !manualInviterSubmission) inviterConfirmButton.textContent = copy.continue;
+            if (inviterConfirmationStatus) inviterConfirmationStatus.classList.add('hidden');
         };
         inviterConfirmButton?.addEventListener('click', () => {
             const input=document.getElementById('guestInviter');
@@ -5255,8 +5262,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             manualInviterSubmission=value;
             try{sessionStorage.setItem('partybag-inviter-attempt',value);}catch(_){}
             inviterConfirmed=true;
-            if(input){input.disabled=true;input.classList.add('hidden');}
-            inviterConfirmButton.classList.add('hidden');
+            if(input){input.disabled=true;}
+            const entryControls=document.getElementById('inviterEntryControls');
+            if(entryControls){entryControls.hidden=true;}
             inviterLockedValue.textContent=value;
             inviterLockedDisplay.classList.remove('hidden');
             submitBtn.disabled=false;
@@ -5364,8 +5372,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const inviterInput = document.getElementById('guestInviter');
                 inviterField?.classList.remove('hidden');
                 inviterConfirmed=Boolean(manualInviterSubmission);
-                if(inviterInput){inviterInput.required=!manualInviterSubmission;inviterInput.disabled=Boolean(manualInviterSubmission);inviterInput.classList.toggle('hidden',Boolean(manualInviterSubmission));if(manualInviterSubmission)inviterInput.value=manualInviterSubmission;}
-                inviterConfirmButton?.classList.toggle('hidden',Boolean(manualInviterSubmission));
+                if(inviterInput){inviterInput.required=!manualInviterSubmission;inviterInput.disabled=Boolean(manualInviterSubmission);if(manualInviterSubmission)inviterInput.value=manualInviterSubmission;}
+                const entryControls=document.getElementById('inviterEntryControls');
+                if(entryControls)entryControls.hidden=Boolean(manualInviterSubmission);
                 if(inviterConfirmButton)inviterConfirmButton.disabled=Boolean(manualInviterSubmission);
                 inviterLockedDisplay?.classList.toggle('hidden',!manualInviterSubmission);
                 if(inviterLockedValue&&manualInviterSubmission)inviterLockedValue.textContent=manualInviterSubmission;
