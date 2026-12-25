@@ -4829,6 +4829,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const invitationParams = new URLSearchParams(window.location.search);
         const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || '').normalize('NFKC').trim().slice(0, 100);
         const requestedCode = String(invitationParams.get('code') || '').trim().toUpperCase().slice(0, 20);
+        const hadInvitationQuery = invitationParams.has('vip') || invitationParams.has('code');
+        window.partybagReferralRoute = { vip: requestedVip, code: requestedCode, hadInvitationQuery };
         let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
         let activeVipConfig = null;
         let activeCodeConfig = null;
@@ -4998,7 +5000,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
         (async function loadPublicTicketPricing() {
             if (!db) {
-                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                 }
                 return;
@@ -5007,7 +5009,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
                     normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
                 applyInvitationSettings(settings.referralConfig);
-                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                     return;
                 }
@@ -5033,7 +5035,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
                 console.error('Public ticket pricing could not be loaded:', error);
-                if ((window.location.search || window.location.hash) && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                     return;
                 }
@@ -9039,7 +9041,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
     // A valid ?lang=xx share parameter has the highest priority. Capture it,
     // keep the choice in this tab's session, then remove it from the visible URL.
-    // Other parameters (VIP/code/referral) and the URL hash remain untouched.
+    // VIP/code values are captured earlier by the RSVP initializer; normalize the visible URL after initialization.
     const params = new URLSearchParams(window.location.search);
     const requestedLanguage = (params.get("lang") || "").trim().toLowerCase();
     const languageFromUrl = /^[a-z]{2}$/.test(requestedLanguage) && translations[requestedLanguage]
@@ -9048,15 +9050,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     if (languageFromUrl) {
       try { sessionStorage.setItem("partybag-language-session", languageFromUrl); } catch (_) {}
     }
-    if (params.has("lang")) {
-      params.delete("lang");
-      const cleanSearch = params.toString();
-      const cleanUrl = window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash;
-      window.history.replaceState(window.history.state, "", cleanUrl);
+    if (window.location.search || window.location.hash) {
+      window.history.replaceState(window.history.state, "", window.location.pathname);
     }
 
-    const vipParam = (params.get("vip") || "").trim().toLowerCase();
-    const codeParam = (params.get("code") || "").trim().toLowerCase();
+    const referralRoute = window.partybagReferralRoute || {};
+    const vipParam = String(referralRoute.vip || "").trim().toLowerCase();
+    const codeParam = String(referralRoute.code || "").trim().toLowerCase();
     const routeFallback = vipParam === "tanya"
       ? "uk"
       : (vipParam === "ari" || vipParam === "alona" || codeParam === "internations")
