@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.044">
+    <meta name="app-build-version" content="2026.12.25.045">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1109,7 +1109,8 @@
         body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
         /* STAGING 044: inviter entry sits beneath the price card; registration stays in the right column. */
         body:not(.staff-mode) #rsvpPricingLayout #priceLockup { flex-direction:column !important; justify-content:center !important; gap:.65rem !important; }
-        body:not(.staff-mode) #guestInviterField.price-inviter-field { display:block !important; width:min(100%,460px) !important; max-width:460px !important; margin:.2rem auto 0 !important; text-align:left !important; }
+        body:not(.staff-mode) #guestInviterField.price-inviter-field:not(.hidden) { display:block !important; width:min(100%,460px) !important; max-width:460px !important; margin:.2rem auto 0 !important; text-align:left !important; }
+        body:not(.staff-mode) #guestInviterField.price-inviter-field.hidden { display:none !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-label { display:block !important; margin:0 0 .35rem !important; text-align:left !important; font-size:.66rem !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-field { display:block !important; box-sizing:border-box !important; width:100% !important; height:42px !important; min-height:42px !important; max-height:42px !important; padding:.55rem .7rem !important; line-height:1.2 !important; }
         body:not(.staff-mode) #rsvpForm > #submitBtn:disabled { opacity:.38 !important; filter:grayscale(.7) !important; cursor:not-allowed !important; box-shadow:none !important; }
