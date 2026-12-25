@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.029">
+    <meta name="app-build-version" content="2026.12.25.030">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2085,18 +2085,18 @@
     <meta name="google-site-verification" content="lWM4QXEHxaWyhOVYmkqeCLSmvIdmvTnZOVXX2ieOveA" />
 
 <style id="staging-public-price-polish">
-/* STAGING 029: public rate follows the VIP typography system, with restrained
-   neutral styling until a reference qualifies for the invitation treatment. */
+/* STAGING 030: restrained classic gold for the public price; invitation
+   pricing keeps its separate premium treatment. */
 body:not(.staff-mode):not(.invitation-price-active) #priceLockup {
   box-sizing:border-box !important;
   width:min(calc(100% - 1.5rem), 440px) !important;
   max-width:440px !important;
   margin:.55rem auto .85rem !important;
   padding:1.15rem 1.25rem 1.1rem !important;
-  border:1px solid rgba(220,205,177,.24) !important;
+  border:1px solid rgba(201,165,83,.48) !important;
   border-radius:15px !important;
-  background:linear-gradient(155deg,rgba(34,27,31,.96),rgba(12,11,15,.97)) !important;
-  box-shadow:0 10px 28px rgba(0,0,0,.24) !important;
+  background:linear-gradient(155deg,rgba(35,29,20,.96),rgba(14,12,10,.97)) !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(230,198,125,.07) !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #priceOptions {
   display:block !important;
@@ -2114,32 +2114,24 @@ body:not(.staff-mode):not(.invitation-price-active) #walkInPrice .public-rate-st
   align-items:center !important;
   justify-content:center !important;
 }
-body:not(.staff-mode):not(.invitation-price-active) #walkInPrice .public-rate-strike > p:first-child {
-  margin:0 0 .28rem !important;
-  color:rgba(242,229,207,.72) !important;
-  font-family:'Montserrat',sans-serif !important;
-  font-size:.62rem !important;
+body:not(.staff-mode):not(.invitation-price-active) #phaseLabel {
+  display:block !important;
+  margin:0 0 .35rem !important;
+  color:#d9bd7a !important;
+  font-family:'Cinzel',Georgia,serif !important;
+  font-size:.72rem !important;
   font-weight:500 !important;
-  letter-spacing:.13em !important;
+  letter-spacing:.14em !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #walkInPrice .price-number {
-  margin:.45rem 0 .25rem !important;
-  color:#eee4d3 !important;
+  margin:.35rem 0 .2rem !important;
+  color:#e7cf91 !important;
   font-family:'Cinzel',Georgia,serif !important;
   font-size:clamp(2.35rem,4.5vw,2.9rem) !important;
   font-weight:600 !important;
   letter-spacing:-.025em !important;
   line-height:1 !important;
-  text-shadow:none !important;
-}
-body:not(.staff-mode):not(.invitation-price-active) #phaseLabel {
-  display:block !important;
-  margin:.28rem 0 0 !important;
-  color:rgba(242,229,207,.58) !important;
-  font-family:'Montserrat',sans-serif !important;
-  font-size:.55rem !important;
-  font-weight:500 !important;
-  letter-spacing:.13em !important;
+  text-shadow:0 1px 8px rgba(201,165,83,.12) !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #walkInPrice .price-note { display:none !important; }
 body:not(.staff-mode):not(.invitation-price-active) #guestInviterField {
@@ -2149,12 +2141,12 @@ body:not(.staff-mode):not(.invitation-price-active) #guestInviterField {
   max-width:360px !important;
   margin:1.15rem auto 0 !important;
   padding-top:.9rem !important;
-  border-top:1px solid rgba(220,205,177,.16) !important;
+  border-top:1px solid rgba(201,165,83,.28) !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #guestInviterField .form-label {
   display:block !important;
   margin:0 0 .42rem !important;
-  color:rgba(242,229,207,.88) !important;
+  color:#dfc98f !important;
   font-family:'Cinzel',Georgia,serif !important;
   font-size:.78rem !important;
   font-weight:500 !important;
@@ -2167,7 +2159,7 @@ body:not(.staff-mode):not(.invitation-price-active) #guestInviterField #guestInv
   height:43px !important;
   min-height:43px !important;
   padding:.55rem .8rem !important;
-  border:1px solid rgba(220,205,177,.27) !important;
+  border:1px solid rgba(201,165,83,.38) !important;
   border-radius:7px !important;
   background:rgba(4,5,10,.72) !important;
   color:#eee4d3 !important;
@@ -2184,10 +2176,10 @@ body:not(.staff-mode):not(.invitation-price-active) #applyInviterReference {
   min-height:40px !important;
   margin:.55rem 0 0 !important;
   padding:0 .8rem !important;
-  border:1px solid rgba(220,205,177,.3) !important;
+  border:1px solid rgba(201,165,83,.42) !important;
   border-radius:7px !important;
-  background:rgba(226,211,185,.1) !important;
-  color:#eee4d3 !important;
+  background:rgba(201,165,83,.12) !important;
+  color:#e7d5a8 !important;
   box-shadow:none !important;
   font-family:'Montserrat',sans-serif !important;
   font-size:.62rem !important;
@@ -2195,7 +2187,7 @@ body:not(.staff-mode):not(.invitation-price-active) #applyInviterReference {
   letter-spacing:.12em !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #applyInviterReference:hover {
-  background:rgba(226,211,185,.16) !important;
+  background:rgba(201,165,83,.2) !important;
   transform:translateY(-1px);
 }
 @media(max-width:640px) {
@@ -2445,9 +2437,8 @@ body:not(.staff-mode):not(.invitation-price-active) #applyInviterReference:hover
                 </div>
                 <div id="walkInPrice" class="min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
+                        <p id="phaseLabel">EARLY BIRD</p>
                         <p class="price-number">€30</p>
-                        <p id="phaseLabel" class="text-[9px] uppercase tracking-[.16em] text-amber-100/65 font-medium mt-1">STANDARD PUBLIC RATE</p>
                     </div>
                     <p class="price-note mt-2">Register now to reserve your place.</p>
                 </div>
@@ -5277,8 +5268,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
                 if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
                 if (phaseLabel) {
-                    phaseLabel.textContent = 'PUBLIC RATE';
-                    phaseLabel.classList.toggle('hidden', !receivesDiscount);
+                    phaseLabel.textContent = settings.ticketPricing.phaseName || 'EARLY BIRD';
+                    phaseLabel.classList.remove('hidden');
                 }
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
@@ -9310,9 +9301,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
       });
-      const phaseLabel = document.getElementById("phaseLabel");
-      const publicRateLabels = { en:"STANDARD PUBLIC RATE", de:"REGULÄRER ÖFFENTLICHER PREIS", es:"PRECIO PÚBLICO ESTÁNDAR", it:"PREZZO PUBBLICO STANDARD", uk:"СТАНДАРТНА ПУБЛІЧНА ЦІНА", ru:"СТАНДАРТНАЯ ПУБЛИЧНАЯ ЦЕНА", ro:"PREȚ PUBLIC STANDARD", fr:"TARIF PUBLIC STANDARD", ar:"السعر العام الأساسي", he:"מחיר ציבורי רגיל", pt:"PREÇO PÚBLICO PADRÃO", tr:"STANDART GENEL FİYAT", el:"ΤΥΠΙΚΗ ΔΗΜΟΣΙΑ ΤΙΜΗ" };
-      if (phaseLabel) phaseLabel.textContent = publicRateLabels[selectedLanguage] || publicRateLabels.en;
       const vipOffer = document.getElementById("vipPriceOffer");
       if (vipOffer) vipOffer.setAttribute("aria-label", dict.vipLabel);
       const mapLink = document.querySelector(".hero-venue + p a");
