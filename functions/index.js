@@ -385,6 +385,70 @@ exports.adminRestoreDatabaseBackup = region.https.onCall(async (data, context) =
 });
 
 /**
+ * Public dinner lookup by the full name used for the party registration.
+ * Only returns the remaining party-ticket balance; the guest collection itself stays private.
+ */
+exports.lookupDinnerGuest = region.https.onCall(async (data, context) => {
+  const cleanDisplay = value => String(value || "").normalize("NFKC")
+    .replace(/[\\u0000-\\u001F\\u007F-\\u009F]/g, " ")
+    .replace(/[\\u00AD\\u034F\\u061C\\u115F\\u1160\\u17B4\\u17B5\\u180B-\\u180F\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFE00-\\uFE0F\\uFEFF]/g, "")
+    .replace(/\\s+/g, " ").trim().slice(0, 120);
+  const name = cleanDisplay(data && data.name);
+  const normalize = value => cleanDisplay(value).normalize("NFKD")
+    .replace(/\\p{M}/gu, "").toLocaleLowerCase()
+    .replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  const key = normalize(name);
+  if (key.length < 2) throw httpsError("invalid-argument", "Enter the full name used for your party registration.");
+
+  try {
+    const snapshot = await db.collection("halloween_guests").get();
+    const matches = snapshot.docs.filter(doc => {
+      const guest = doc.data() || {};
+      const isWebsiteRegistration = guest.source === "website" ||
+        guest.rsvpSource === "website" || guest.rsvpSubmitted === true;
+      if (!isWebsiteRegistration) return false;
+      const aliases = [guest.name,
+        guest.firstName && guest.lastName ? guest.firstName + " " + guest.lastName : "",
+        guest.importNameKey
+      ];
+      return aliases.some(alias => alias && normalize(alias) === key);
+    });
+
+    if (!matches.length) {
+      throw httpsError("not-found", "We could not find a party registration under that name. Check the full name used for the guest list.");
+    }
+    if (matches.length > 1) {
+      throw httpsError("failed-precondition", "More than one registration matches that name. Please contact the event organiser.");
+    }
+
+    const match = matches[0];
+    const guest = match.data() || {};
+    const ticketAmount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
+    const amountPaid = Number(guest.amountPaid || 0);
+    const isPaid = guest.paid === true;
+    const balanceDue = isPaid ? 0 : Math.max(0, Math.round((ticketAmount - amountPaid) * 100) / 100);
+    if (!Number.isFinite(ticketAmount) || ticketAmount < 0 || !Number.isFinite(amountPaid)) {
+      throw httpsError("failed-precondition", "The registration payment amount needs to be checked by the event organiser.");
+    }
+
+    return {
+      found: true,
+      guestId: match.id,
+      guestName: String(guest.name || name),
+      balanceDue: balanceDue,
+      alreadyPaid: isPaid || balanceDue === 0
+    };
+  } catch (error) {
+    if (error instanceof functions.https.HttpsError) throw error;
+    console.error("lookupDinnerGuest failed.", {
+      errorCode: error && error.code || "unknown",
+      message: error && error.message || String(error)
+    });
+    throw httpsError("internal", "The guest-list lookup could not be completed. Please try again or contact the event organiser.");
+  }
+});
+
+/**
  * Public self-service cancellation by exact full name.
  * A matching name is the verification method for this event's public RSVP flow.
  * Never matches or deletes imported InterNations member records.
