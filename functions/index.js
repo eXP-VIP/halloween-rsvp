@@ -390,13 +390,13 @@ exports.adminRestoreDatabaseBackup = region.https.onCall(async (data, context) =
  */
 exports.lookupDinnerGuest = region.https.onCall(async (data, context) => {
   const cleanDisplay = value => String(value || "").normalize("NFKC")
-    .replace(/[\\u0000-\\u001F\\u007F-\\u009F]/g, " ")
-    .replace(/[\\u00AD\\u034F\\u061C\\u115F\\u1160\\u17B4\\u17B5\\u180B-\\u180F\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFE00-\\uFE0F\\uFEFF]/g, "")
-    .replace(/\\s+/g, " ").trim().slice(0, 120);
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, " ")
+    .replace(/[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFE00-\uFE0F\uFEFF]/g, "")
+    .replace(/\s+/g, " ").trim().slice(0, 120);
   const name = cleanDisplay(data && data.name);
   const normalize = value => cleanDisplay(value).normalize("NFKD")
-    .replace(/\\p{M}/gu, "").toLocaleLowerCase()
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+    .replace(/\p{M}/gu, "").toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const key = normalize(name);
   if (key.length < 2) throw httpsError("invalid-argument", "Enter the full name used for your party registration.");
 
