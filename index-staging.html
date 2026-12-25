@@ -4905,9 +4905,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const inviterAttemptCookie = 'partybag_inviter_staging';
         const testerMode = () => window.isPartybagDevWatchEnabled?.() === true;
         const readSavedInviterAttempt = () => {
-            try { return localStorage.getItem('partybag-inviter-staging') || ''; } catch (_) { return ''; }
+            try {
+                const stored = localStorage.getItem('partybag-inviter-staging');
+                if (stored) return stored;
+            } catch (_) {}
+            const cookie = document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(inviterAttemptCookie + '='));
+            try { return cookie ? decodeURIComponent(cookie.slice(inviterAttemptCookie.length + 1)) : ''; } catch (_) { return ''; }
         };
-        const hasSavedInviterAttempt = () => document.cookie.split(';').some(part => part.trim() === inviterAttemptCookie + '=1');
+        const hasSavedInviterAttempt = () => Boolean(readSavedInviterAttempt());
         const savedInviterAttempt = (!testerMode() && hasSavedInviterAttempt()) ? readSavedInviterAttempt() : '';
         let requestedVip = sanitizeGuestDisplayName(savedInviterAttempt || invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || '').normalize('NFKC').trim().slice(0, 100);
         let requestedCode = String(savedInviterAttempt || invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || '').trim().toUpperCase().slice(0, 100);
@@ -5123,7 +5128,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (!testerMode()) {
                         const acceptedReference = validVip ? activeVipConfig.name : activeCodeConfig.code;
                         try { localStorage.setItem('partybag-inviter-staging', acceptedReference); } catch (_) {}
-                        document.cookie = inviterAttemptCookie + '=1; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+                        document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(reference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
                     }
                 }
                 if (hadInvitationQuery && !savedInviterAttempt && !hasValidReferralParameter) {
@@ -5527,7 +5532,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             referenceCommitted = true;
             if (!testerMode()) {
                 try { localStorage.setItem('partybag-inviter-staging', reference); } catch (_) {}
-                document.cookie = inviterAttemptCookie + '=1; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+                document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(reference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
             }
             applyInvitationSettings(activeReferralConfig);
             document.getElementById('rsvpForm')?.classList.remove('hidden');
@@ -9173,7 +9178,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (name) name.placeholder = dict.namePlaceholder;
       if (inviter) inviter.placeholder = dict.inviterPlaceholder;
       const inviterLabel = document.querySelector("label[for='guestInviter']");
-      if (inviterLabel && dict.invitedBy) inviterLabel.textContent = dict.invitedBy;
+      const inviterFieldLabels = { en:"Name your inviter", de:"Name deiner einladenden Person", es:"Nombre de quien te invita", it:"Nome di chi ti invita", uk:"Ім’я того, хто вас запросив", ru:"Имя пригласившего вас", ro:"Numele persoanei care te-a invitat", fr:"Nom de la personne qui vous invite", ar:"اسم الشخص الذي دعاك", he:"שם המזמין שלך", pt:"Nome de quem convidou você", tr:"Sizi davet eden kişinin adı", el:"Όνομα ατόμου που σας προσκάλεσε" };
+      if (inviterLabel) inviterLabel.textContent = inviterFieldLabels[selectedLanguage] || inviterFieldLabels.en;
       const priceNotes = document.querySelectorAll(".price-note");
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
