@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.057">
+    <meta name="app-build-version" content="2026.12.25.058">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5354,14 +5354,20 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 walkInPrice.classList.add('hidden');
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
-                inviterField?.classList.add('hidden');
+                const showManualReference = Boolean(manualInviterSubmission && !hadInvitationQuery);
+                inviterField?.classList.toggle('hidden', !showManualReference);
                 inviterConfirmed = true;
                 if (inviterInput) {
                     inviterInput.required = false;
                     inviterInput.disabled = true;
+                    inviterInput.classList.add('hidden');
+                    inviterInput.value = manualInviterSubmission || '';
                 }
                 inviterConfirmButton?.classList.add('hidden');
                 inviterConfirmationStatus?.classList.add('hidden');
+                inviterLockedDisplay?.classList.toggle('hidden', !showManualReference);
+                if (showManualReference && inviterLockedValue) inviterLockedValue.textContent = manualInviterSubmission;
+                if (showManualReference) window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.() || 'en');
                 button.disabled = false;
                 invitationDisplay.textContent = '';
                 invitationDisplay.classList.add('hidden');
