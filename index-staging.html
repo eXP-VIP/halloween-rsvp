@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.012">
+    <meta name="app-build-version" content="2026.12.25.013">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1564,7 +1564,7 @@
             box-sizing:border-box;
             min-height:0;
             padding:1.15rem .8rem 1rem;
-            border:1px solid rgba(235,195,99,.82);
+            border:0;
             border-radius:11px;
             background:
                 radial-gradient(ellipse at 50% 8%,rgba(173,125,39,.2),transparent 54%),
@@ -1573,15 +1573,6 @@
                 inset 0 1px 0 rgba(255,244,208,.16),
                 inset 0 0 28px rgba(185,133,39,.08),
                 0 5px 18px rgba(0,0,0,.32);
-        }
-        body.invitation-price-active #vipPriceOffer::before {
-            content:"";
-            position:absolute;
-            z-index:-1;
-            inset:5px;
-            border:1px solid rgba(201,157,66,.42);
-            border-radius:7px;
-            pointer-events:none;
         }
         body.invitation-price-active #vipPriceOffer::after {
             content:"";
