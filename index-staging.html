@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.070">
+    <meta name="app-build-version" content="2026.12.25.071">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2166,10 +2166,8 @@
             return;
         }
         const fileName = isStaging ? 'index-staging.html' : (isDev ? 'index-dev.html' : 'index.html');
-        const sourceUrls = [
-            'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName,
-            'https://cdn.jsdelivr.net/gh/eXP-VIP/halloween-rsvp@main/' + fileName
-        ];
+        // GitHub Raw is authoritative. Do not wait for jsDelivr cache invalidation.
+        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
         const publishedUrl = new URL(isStaging ? '/index-staging.html' : (isDev ? '/index-dev.html' : '/'), window.location.origin).href;
         let status = null;
         let pollTimer = null;
@@ -2223,20 +2221,12 @@
         }
 
         async function fetchSourceVersion() {
-            // Query both GitHub raw and jsDelivr concurrently. The first valid,
-            // cache-busted response wins, avoiding two sequential 4-second waits.
-            const checks = sourceUrls.map(async (sourceUrl) => {
-                const html = await fetchText(sourceUrl + '?_watch=' + Date.now() + '-' + Math.random().toString(36).slice(2), 2500);
-                const version = extractVersion(html);
-                if (!version) throw new Error('Build identifier missing');
-                return version;
-            });
-            // Compare all successful mirrors and use the newest build identifier.
-            // Promise.any could accept an outdated CDN mirror before GitHub Raw responds.
-            const results = await Promise.allSettled(checks);
-            const versions = results.filter(result => result.status === 'fulfilled').map(result => result.value);
-            if (versions.length) return versions.reduce((newest, version) => compareVersions(version, newest) > 0 ? version : newest);
-            throw results[0]?.reason || new Error('Source unavailable');
+            // Poll the committed file directly from GitHub, independently of Pages deployment.
+            // Cache-busting and no-store prevent a stale CDN response from masking a new commit.
+            const html = await fetchText(sourceUrl + '?_watch=' + Date.now(), 2000);
+            const version = extractVersion(html);
+            if (!version) throw new Error('GitHub source build identifier missing');
+            return version;
         }
 
         async function checkPublishedUntilReady() {
@@ -2295,8 +2285,8 @@
             if (toggle) toggle.checked = Boolean(enabled);
             if (enabled) {
                 ensureStatus();
-                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub every 5 seconds…');
-                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 5000);
+                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub source every second…');
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 1000);
                 checkDeployment();
             } else {
                 if (pollTimer) window.clearInterval(pollTimer);
