@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.026">
+    <meta name="app-build-version" content="2026.12.25.027">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2324,6 +2324,11 @@
                     <p class="price-note mt-2">Register now to reserve your place.</p>
                 </div>
             </div>
+            <div id="guestInviterField" class="rsvp-field mt-4 mx-auto w-full max-w-sm">
+                <label for="guestInviter" class="form-label">Invited by</label>
+                <input id="guestInviter" type="text" name="Invited By" autocomplete="off" required maxlength="100" class="form-field" placeholder="Name of your inviter">
+                <button type="button" id="applyInviterReference" class="gold-btn w-full mt-2 py-3 rounded-lg uppercase font-serif text-xs tracking-widest">Continue</button>
+            </div>
         </section>
 
         <!-- Public RSVP form; referral links prefill the inviter and leave only the guest name to enter. -->
@@ -2331,15 +2336,11 @@
             <div id="rsvpIntro" class="text-center mb-7">
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
                             </div>
-            <form id="rsvpForm" class="space-y-5">
+            <form id="rsvpForm" class="space-y-5 hidden">
                 <div class="rsvp-field">
                     <label for="guestName" class="form-label sr-only">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your full name for the guest list">
                     <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
-                </div>
-                <div id="guestInviterField" class="rsvp-field">
-                    <label for="guestInviter" class="form-label">Invited by</label>
-                    <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter">
                 </div>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 
@@ -4898,8 +4899,20 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const hadInvitationQuery = invitationParams.has('vip') || invitationParams.has('code');
         let savedReferralRoute = {};
         try { savedReferralRoute = JSON.parse(sessionStorage.getItem('partybag-referral-route') || '{}'); } catch (_) {}
-        const requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || '').normalize('NFKC').trim().slice(0, 100);
-        const requestedCode = String(invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || '').trim().toUpperCase().slice(0, 20);
+        const referralRouteFromSession = !hadInvitationQuery && Boolean(savedReferralRoute.vip || savedReferralRoute.code);
+        const inviterAttemptCookie = 'partybag_inviter_staging';
+        const testerMode = () => window.isPartybagDevWatchEnabled?.() === true;
+        const readSavedInviterAttempt = () => {
+            try { return localStorage.getItem('partybag-inviter-staging') || ''; } catch (_) { return ''; }
+        };
+        const hasSavedInviterAttempt = () => document.cookie.split(';').some(part => part.trim() === inviterAttemptCookie + '=1');
+        const savedInviterAttempt = (!hadInvitationQuery && !referralRouteFromSession && !testerMode() && hasSavedInviterAttempt())
+            ? readSavedInviterAttempt() : '';
+        let requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || savedInviterAttempt || '').normalize('NFKC').trim().slice(0, 100);
+        let requestedCode = String(invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || savedInviterAttempt || '').trim().toUpperCase().slice(0, 100);
+        let referenceCommitted = Boolean(savedInviterAttempt);
+        let pricingSettingsLoaded = false;
+        const hasReferralRoute = hadInvitationQuery || referralRouteFromSession;
         window.partybagReferralRoute = { vip: requestedVip, code: requestedCode, hadInvitationQuery };
         let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
         let activeVipConfig = null;
@@ -5051,7 +5064,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 updateReferralPriceCopy('en');
                 document.body.classList.add('invitation-price-active');
                 walkInPrice.classList.add('hidden');
-                document.getElementById('guestInviterField')?.remove();
+                if (!testerMode()) document.getElementById('guestInviterField')?.classList.add('hidden');
                 invitationDisplay.textContent = '';
                 invitationDisplay.classList.add('hidden');
             } else {
@@ -5061,8 +5074,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Register and get your QR code ticket';
                 invitationDisplay.classList.add('hidden');
-                document.getElementById('guestInviterField')?.classList.remove('hidden');
+                const referenceField = document.getElementById('guestInviterField');
+                if (referenceField) referenceField.classList.toggle('hidden', referenceCommitted && !testerMode());
             }
+            const registrationForm = document.getElementById('rsvpForm');
+            if (registrationForm && pricingSettingsLoaded) {
+                registrationForm.classList.toggle('hidden', !(hasReferralRoute && hasValidInvitationOffer) && !referenceCommitted && !testerMode());
+                if (referenceCommitted || (hasReferralRoute && hasValidInvitationOffer)) registrationForm.classList.remove('hidden');
+            }
+            const referenceField = document.getElementById('guestInviterField');
+            if (referenceField && pricingSettingsLoaded) {
+                referenceField.classList.toggle('hidden', (hasReferralRoute && hasValidInvitationOffer) || (referenceCommitted && !testerMode()));
+                if (testerMode() && !hasReferralRoute) referenceField.classList.remove('hidden');
+            }
+            const referenceButton = document.getElementById('applyInviterReference');
+            if (referenceButton) referenceButton.classList.toggle('hidden', referenceCommitted && !testerMode());
         }
 
         // Initial defaults preserve the currently approved links while the public settings load.
@@ -5079,7 +5105,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
                     normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
                 applyInvitationSettings(settings.referralConfig);
-                if (hasValidReferralParameter && hadInvitationQuery) {
+                pricingSettingsLoaded = true;
+                if (hasReferralRoute && hasValidInvitationOffer) {
+                    document.getElementById('rsvpForm')?.classList.remove('hidden');
+                    document.getElementById('guestInviterField')?.classList.add('hidden');
+                } else if (referenceCommitted) {
+                    document.getElementById('rsvpForm')?.classList.remove('hidden');
+                    if (!testerMode()) document.getElementById('guestInviterField')?.classList.add('hidden');
+                }
+                if (hasValidInvitationParameter && hadInvitationQuery) {
                     try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
                 }
                 if (hadInvitationQuery && !hasValidReferralParameter) {
@@ -5470,9 +5504,37 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             });
         }
 
+        // A public visitor must submit a reference once before registration. DevWatch is the explicit tester bypass.
+        document.getElementById('applyInviterReference')?.addEventListener('click', function () {
+            const field = document.getElementById('guestInviter');
+            const reference = sanitizeGuestDisplayName(field?.value || '').normalize('NFKC').trim().slice(0, 100);
+            if (!reference || !pricingSettingsLoaded) {
+                field?.focus();
+                return;
+            }
+            requestedVip = reference;
+            requestedCode = reference.toUpperCase();
+            referenceCommitted = true;
+            if (!testerMode()) {
+                try { localStorage.setItem('partybag-inviter-staging', reference); } catch (_) {}
+                document.cookie = inviterAttemptCookie + '=1; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+            }
+            applyInvitationSettings(activeReferralConfig);
+            document.getElementById('rsvpForm')?.classList.remove('hidden');
+            const referenceField = document.getElementById('guestInviterField');
+            if (referenceField) referenceField.classList.toggle('hidden', !testerMode());
+            const referenceButton = document.getElementById('applyInviterReference');
+            if (referenceButton) referenceButton.classList.toggle('hidden', !testerMode());
+            document.getElementById('guestName')?.focus();
+        });
+
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            if (!hasReferralRoute && !referenceCommitted) {
+                document.getElementById('guestInviter')?.focus();
+                return;
+            }
             if (!form.reportValidity()) return;
 
             submitBtn.disabled = true;
@@ -5486,8 +5548,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 name: fullName,
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
-                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : '')),
-                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : savedInviterAttempt)),
+                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : savedInviterAttempt),
                 invitationCode: invitationCode || '',
                 registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
@@ -9097,6 +9159,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       const inviter = document.getElementById("guestInviter");
       if (name) name.placeholder = dict.namePlaceholder;
       if (inviter) inviter.placeholder = dict.inviterPlaceholder;
+      const inviterLabel = document.querySelector("label[for='guestInviter']");
+      if (inviterLabel && dict.invitedBy) inviterLabel.textContent = dict.invitedBy;
       const priceNotes = document.querySelectorAll(".price-note");
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
