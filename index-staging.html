@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.048">
+    <meta name="app-build-version" content="2026.12.25.049">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1086,6 +1086,40 @@
             max-width:460px !important;
             margin:.45rem auto 0 !important;
             text-align:center !important;
+        }
+        /* STAGING 049: center the public name control independently of the inviter panel,
+           keep payment copy attached to the input, and separate it from the submit action. */
+        body:not(.staff-mode):not(.rsvp-no-manual-inviter) #rsvpForm {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
+            gap:0 !important;
+        }
+        body:not(.staff-mode):not(.rsvp-no-manual-inviter) #rsvpForm > .guest-name-field {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
+            justify-content:center !important;
+            width:min(100%,460px) !important;
+            max-width:460px !important;
+            margin:0 auto !important;
+        }
+        body:not(.staff-mode):not(.rsvp-no-manual-inviter) #rsvpForm > .guest-name-field #guestName {
+            width:100% !important;
+            max-width:100% !important;
+            margin:0 auto !important;
+            text-align:center !important;
+        }
+        body:not(.staff-mode):not(.rsvp-no-manual-inviter) #rsvpForm > #paymentInstructions {
+            width:min(100%,460px) !important;
+            max-width:460px !important;
+            margin:.12rem auto 0 !important;
+            text-align:center !important;
+        }
+        body:not(.staff-mode):not(.rsvp-no-manual-inviter) #rsvpForm > #submitBtn {
+            width:min(100%,460px) !important;
+            max-width:460px !important;
+            margin:1rem auto 0 !important;
         }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
