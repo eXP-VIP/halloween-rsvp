@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.023">
+    <meta name="app-build-version" content="2026.12.25.024">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1755,19 +1755,23 @@
         body:not(.staff-mode) #dinnerPaypalReservation > p:first-child {
             margin-bottom:.35rem !important;
         }
-        /* Countdown tiles now use the same muted bronze treatment as internal cards. */
+        /* Countdown: preserve the approved tile colours and effects; refine borders only. */
         body:not(.staff-mode) .hero-countdown-unit {
             border:1px solid var(--public-border-inner) !important;
-            border-radius:10px !important;
-            background:linear-gradient(145deg,rgba(42,34,21,.48),rgba(7,7,6,.48)) !important;
-            box-shadow:inset 0 1px 0 rgba(255,235,190,.035) !important;
         }
-        body:not(.staff-mode) .hero-countdown-value {
+        /* Hero hierarchy: champagne eyebrow, ivory display title, soft champagne subtitle. */
+        body:not(.staff-mode) .hero-kicker {
+            font-family:'Montserrat',sans-serif !important;
+            font-size:.66rem !important;
+            font-weight:700 !important;
+            letter-spacing:.14em !important;
+            line-height:1.35 !important;
             color:var(--public-champagne) !important;
-            text-shadow:none !important;
         }
-        body:not(.staff-mode) .hero-countdown-label {
-            color:#cdbb98 !important;
+        body:not(.staff-mode) header.hero-copy > p.mt-2.mb-5 {
+            color:#ead9b5 !important;
+            font-family:'Montserrat',sans-serif !important;
+            font-weight:500 !important;
             letter-spacing:.12em !important;
         }
         body:not(.staff-mode) .party-pulse {
@@ -2190,7 +2194,7 @@
 <section class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border">
             <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">THURSDAY · 31 DECEMBER 2026</p>
             <h2 class="font-serif text-xl sm:text-2xl text-white uppercase tracking-wider mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and celebrate right through until 03:00. Admission is by guest list, with limited places.</p>
+            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room">
                     <img alt="Event atmosphere" loading="lazy" decoding="async">
