@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.24.152">
+    <meta name="app-build-version" content="2026.12.25.001">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -8193,7 +8193,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  let library=[],libraryReady=false,config={background:'',gallery:[]},dragged='';
  const safe=p=>typeof p==='string'&&valid.test(p)&&!p.includes('..');
  const pathUrl=p=>String(p||'').split('/').map(encodeURIComponent).join('/');
- async function readConfig(){if(!db)return;const snap=await db.collection('event_settings').doc('public_page').get();const raw=snap.exists?snap.data()[FIELD]:null;if(raw&&typeof raw==='object')config={background:safe(raw.background)?raw.background:'',gallery:Array.isArray(raw.gallery)?raw.gallery.filter(safe):[]};}
+ const DEFAULT_GALLERY=['pics/munich-steigenberger-hotel-munchen-image-37.JPEG','pics/steigenberger-hotel-muenchen-01.jpg','pics/Gemini_Generated_Image_bt7hdbbt7hdbbt7h.jpeg'];
+ async function readConfig(){const fallback=()=>{config={background:'',gallery:DEFAULT_GALLERY.slice()};};if(!db){fallback();return;}try{const snap=await db.collection('event_settings').doc('public_page').get();const raw=snap.exists?snap.data()[FIELD]:null;if(raw&&typeof raw==='object'){const saved=Array.isArray(raw.gallery)?raw.gallery.filter(safe):[];config={background:safe(raw.background)?raw.background:'',gallery:saved.length?saved:DEFAULT_GALLERY.slice()};}else fallback();}catch(e){fallback();throw e;}}
  async function scan(){const res=await fetch(TREE,{cache:'no-store'});if(!res.ok)throw Error('GitHub API HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.tree))throw Error('Invalid repository tree');library=data.tree.filter(x=>x.type==='blob'&&safe(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));libraryReady=true;}
   function applyBackground(){const bg=safe(config.background)?',url("'+pathUrl(config.background)+'")':'';document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+bg;}
   function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
