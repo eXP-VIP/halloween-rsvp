@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.019">
+    <meta name="app-build-version" content="2026.12.25.020">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1655,17 +1655,19 @@
             --public-surface-top:rgba(37,30,18,.72);
             --public-surface-bottom:rgba(8,8,7,.82);
         }
+        /* Main public sections use the same champagne frame as the approved VIP price panel. */
         body:not(.staff-mode) main > .glass-panel,
         body:not(.staff-mode) main > #rsvpPricingLayout > #rsvp-section,
         body:not(.staff-mode) main > #seo-event-info {
+            border:1px solid rgba(220,177,76,.9) !important;
+            border-radius:17px !important;
             background:
-                radial-gradient(ellipse at 50% 0%,rgba(190,145,67,.105),transparent 54%),
-                linear-gradient(145deg,var(--public-surface-top),var(--public-surface-bottom)) !important;
-            border:1px solid var(--public-border-outer) !important;
-            border-radius:16px !important;
+                radial-gradient(ellipse at 50% 0%,rgba(190,137,42,.22),transparent 48%),
+                linear-gradient(145deg,#17130b 0%,#090806 48%,#171108 100%) !important;
             box-shadow:
-                0 10px 26px rgba(0,0,0,.34),
-                inset 0 1px 0 rgba(255,235,190,.075) !important;
+                0 16px 38px rgba(0,0,0,.48),
+                0 0 26px rgba(190,145,54,.13),
+                inset 0 1px 0 rgba(255,235,177,.18) !important;
         }
         /* Internal cards sit one level below the main section frames. */
         body:not(.staff-mode) .benefit-card,
