@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.013">
+    <meta name="app-build-version" content="2026.12.25.014">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1542,6 +1542,91 @@
             #vipPriceOffer .invitation-price-divider { margin:.9rem auto .8rem; }
         }
 
+
+        /* Public-page visual harmonisation: restrained champagne-gold, consistent surfaces and controls. */
+        body:not(.staff-mode) main > .glass-panel,
+        body:not(.staff-mode) main > #rsvp-section,
+        body:not(.staff-mode) main > #seo-event-info {
+            background:
+                linear-gradient(145deg,rgba(24,20,13,.94),rgba(8,8,7,.94) 58%,rgba(19,15,9,.96)) !important;
+            border:1px solid rgba(201,165,94,.34) !important;
+            border-radius:17px !important;
+            box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,235,190,.045) !important;
+        }
+        body:not(.staff-mode) main > .glass-panel h2,
+        body:not(.staff-mode) main > .glass-panel h3,
+        body:not(.staff-mode) #rsvp-section h2,
+        body:not(.staff-mode) #seo-event-info h2 {
+            letter-spacing:.075em;
+            text-wrap:balance;
+        }
+        body:not(.staff-mode) .benefit-card {
+            min-height:82px;
+            padding:.85rem .9rem !important;
+            border:1px solid rgba(201,165,94,.19) !important;
+            border-radius:10px !important;
+            background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(0,0,0,.24)) !important;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+        }
+        body:not(.staff-mode) .benefit-card > div:first-child {
+            color:#dfbd78 !important;
+        }
+        body:not(.staff-mode) #privateDinnerInfo,
+        body:not(.staff-mode) #dinnerPaypalReservation {
+            border-color:rgba(201,165,94,.34) !important;
+            border-radius:12px !important;
+            background:linear-gradient(145deg,rgba(46,34,15,.42),rgba(8,8,7,.7)) !important;
+            box-shadow:inset 0 1px 0 rgba(255,235,190,.04);
+        }
+        body:not(.staff-mode) .form-label {
+            display:block;
+            margin-bottom:.45rem;
+            color:#e7d2a7 !important;
+            font-size:.72rem;
+            font-weight:700;
+            letter-spacing:.12em;
+            text-transform:uppercase;
+        }
+        body:not(.staff-mode) .form-field {
+            min-height:48px;
+            border:1px solid rgba(201,165,94,.3) !important;
+            border-radius:9px !important;
+            background:rgba(0,0,0,.34) !important;
+            color:#fff !important;
+            box-shadow:inset 0 1px 3px rgba(0,0,0,.2);
+            transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+        }
+        body:not(.staff-mode) .form-field:focus {
+            border-color:rgba(230,194,121,.8) !important;
+            outline:none;
+            background:rgba(0,0,0,.48) !important;
+            box-shadow:0 0 0 3px rgba(201,165,94,.12) !important;
+        }
+        body:not(.staff-mode) .gold-btn {
+            min-height:48px;
+            border-radius:9px !important;
+            letter-spacing:.12em;
+            box-shadow:0 7px 18px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,246,214,.24);
+        }
+        body:not(.staff-mode) #heroRsvpLink,
+        body:not(.staff-mode) #dinnerMenuLink {
+            min-height:44px;
+            border-radius:9px !important;
+        }
+        body:not(.staff-mode) #rsvpPrivacyNotice {
+            color:rgba(225,216,197,.68) !important;
+        }
+        @media (max-width:640px) {
+            body:not(.staff-mode) main > .glass-panel,
+            body:not(.staff-mode) main > #rsvp-section,
+            body:not(.staff-mode) main > #seo-event-info {
+                border-radius:14px !important;
+            }
+            body:not(.staff-mode) .benefit-card {
+                min-height:74px;
+                padding:.75rem !important;
+            }
+        }
 
         /* Premium VIP price treatment: metallic champagne gold, restrained hotel-luxury finish. */
         body.invitation-price-active #priceLockup {
