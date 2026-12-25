@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.045">
+    <meta name="app-build-version" content="2026.12.25.046">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1070,8 +1070,17 @@
             margin-left:auto !important;
             margin-right:auto !important;
         }
+        body:not(.staff-mode) #rsvpForm > .guest-name-field {
+            display:flex !important;
+            justify-content:center !important;
+            width:100% !important;
+        }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
+            max-width:460px !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+            text-align:center !important;
             width:100% !important;
             height:42px !important;
             min-height:42px !important;
@@ -1107,7 +1116,25 @@
         body:not(.staff-mode) #walkInPrice.price-option-muted .price-number { display:block !important; width:auto !important; text-align:center !important; color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2) !important; }
         body:not(.staff-mode) #walkInPrice.has-discount .public-rate-strike::after { content:""; position:absolute; z-index:2; left:-8%; right:-8%; top:50%; height:2px; background:rgba(255,215,145,.98); transform:rotate(-11deg); transform-origin:center; box-shadow:0 0 2px rgba(0,0,0,.8); pointer-events:none; }
         body:not(.staff-mode) #vipPriceOffer:not(.hidden) .price-number { color:#f6d58a !important; text-shadow:0 0 12px rgba(212,175,55,.2); }
-        /* STAGING 044: inviter entry sits beneath the price card; registration stays in the right column. */
+        /* STAGING 046: inviter must be explicitly confirmed before guest-list registration is enabled. */
+        body:not(.staff-mode) #guestInviterField #confirmInviterBtn {
+            display:flex !important;
+            align-items:center !important;
+            justify-content:center !important;
+            width:100% !important;
+            max-width:460px !important;
+            height:40px !important;
+            min-height:40px !important;
+            padding:0 1rem !important;
+            font-size:.66rem !important;
+            line-height:1 !important;
+        }
+        body:not(.staff-mode) #guestInviterField #confirmInviterBtn:disabled {
+            opacity:.5 !important;
+            cursor:default !important;
+            filter:saturate(.6) !important;
+        }
+        /* Inviter entry remains beneath the price card; registration stays in the right column. */
         body:not(.staff-mode) #rsvpPricingLayout #priceLockup { flex-direction:column !important; justify-content:center !important; gap:.65rem !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field:not(.hidden) { display:block !important; width:min(100%,460px) !important; max-width:460px !important; margin:.2rem auto 0 !important; text-align:left !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field.hidden { display:none !important; }
@@ -2420,6 +2447,8 @@
             <div id="guestInviterField" class="rsvp-field price-inviter-field">
                 <label for="guestInviter" class="form-label">Invited by</label>
                 <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
+                <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
+                <p id="inviterConfirmationStatus" class="hidden text-center text-xs text-amber-100 mt-2" aria-live="polite"></p>
             </div>
         </section>
 
@@ -2429,7 +2458,7 @@
                 <h2 class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-3">Join the Guest List</h2>
                             </div>
             <form id="rsvpForm" class="space-y-5">
-                <div class="rsvp-field">
+                <div class="rsvp-field guest-name-field">
                     <label for="guestName" class="form-label sr-only">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your full name for the guest list">
                     <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
@@ -5084,6 +5113,53 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             new ResizeObserver(fitInvitationPriceEntity).observe(invitationEntityNode.parentElement);
         }
 
+        let inviterConfirmed = false;
+        const inviterConfirmButton = document.getElementById('confirmInviterBtn');
+        const inviterConfirmationStatus = document.getElementById('inviterConfirmationStatus');
+        const inviterConfirmationCopy = {
+            en: { continue: 'Continue', change: 'Change', confirmed: 'Inviter confirmed' },
+            de: { continue: 'Weiter', change: 'Ändern', confirmed: 'Einladende Person bestätigt' },
+            es: { continue: 'Continuar', change: 'Cambiar', confirmed: 'Persona que invita confirmada' },
+            it: { continue: 'Continua', change: 'Modifica', confirmed: 'Invitante confermato' },
+            uk: { continue: 'Продовжити', change: 'Змінити', confirmed: 'Запрошення підтверджено' },
+            ru: { continue: 'Продолжить', change: 'Изменить', confirmed: 'Приглашающий подтверждён' },
+            ro: { continue: 'Continuă', change: 'Modifică', confirmed: 'Persoana care invită a fost confirmată' },
+            fr: { continue: 'Continuer', change: 'Modifier', confirmed: 'Personne invitante confirmée' },
+            ar: { continue: 'متابعة', change: 'تغيير', confirmed: 'تم تأكيد الشخص الداعي' },
+            he: { continue: 'המשך', change: 'שינוי', confirmed: 'המזמין אושר' },
+            pt: { continue: 'Continuar', change: 'Alterar', confirmed: 'Pessoa que convida confirmada' },
+            tr: { continue: 'Devam et', change: 'Değiştir', confirmed: 'Davet eden kişi onaylandı' },
+            el: { continue: 'Συνέχεια', change: 'Αλλαγή', confirmed: 'Το άτομο που προσκαλεί επιβεβαιώθηκε' }
+        };
+        window.partybagUpdateInviterConfirmation = function (language) {
+            const copy = inviterConfirmationCopy[language] || inviterConfirmationCopy.en;
+            if (inviterConfirmButton) inviterConfirmButton.textContent = inviterConfirmed ? copy.change : copy.continue;
+            if (inviterConfirmationStatus) {
+                inviterConfirmationStatus.textContent = copy.confirmed;
+                inviterConfirmationStatus.classList.toggle('hidden', !inviterConfirmed);
+            }
+        };
+        inviterConfirmButton?.addEventListener('click', () => {
+            const inviterInput = document.getElementById('guestInviter');
+            if (inviterConfirmed) {
+                inviterConfirmed = false;
+                if (inviterInput) {
+                    inviterInput.disabled = false;
+                    inviterInput.focus();
+                }
+                submitBtn.disabled = true;
+            } else {
+                if (!inviterInput?.value.trim()) {
+                    inviterInput?.focus();
+                    return;
+                }
+                inviterConfirmed = true;
+                if (inviterInput) inviterInput.disabled = true;
+                submitBtn.disabled = false;
+            }
+            window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
+        });
+
         function applyInvitationSettings(referralConfig) {
             activeReferralConfig = referralConfig || activeReferralConfig;
             activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
@@ -5147,7 +5223,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
                 inviterField?.classList.add('hidden');
-                if (inviterInput) inviterInput.required = false;
+                inviterConfirmed = true;
+                if (inviterInput) {
+                    inviterInput.required = false;
+                    inviterInput.disabled = true;
+                }
+                inviterConfirmButton?.classList.add('hidden');
+                inviterConfirmationStatus?.classList.add('hidden');
                 button.disabled = false;
                 invitationDisplay.textContent = '';
                 invitationDisplay.classList.add('hidden');
@@ -5161,14 +5243,25 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
                 inviterField?.classList.remove('hidden');
-                if (inviterInput) inviterInput.required = true;
-                button.disabled = !inviterInput?.value.trim();
+                inviterConfirmed = false;
+                if (inviterInput) {
+                    inviterInput.required = true;
+                    inviterInput.disabled = false;
+                }
+                inviterConfirmButton?.classList.remove('hidden');
+                if (inviterConfirmButton) inviterConfirmButton.disabled = false;
+                window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
+                button.disabled = true;
             }
         }
 
         const inviterInput = document.getElementById('guestInviter');
         inviterInput?.addEventListener('input', () => {
-            if (!hasValidInvitationOffer) submitBtn.disabled = !inviterInput.value.trim();
+            if (!hasValidInvitationOffer) {
+                inviterConfirmed = false;
+                submitBtn.disabled = true;
+                window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
+            }
         });
 
         // Initial defaults preserve the currently approved links while the public settings load.
@@ -5584,7 +5677,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
-            if (!hasValidInvitationOffer && !document.getElementById('guestInviter')?.value.trim()) {
+            if (!hasValidInvitationOffer && (!inviterConfirmed || !document.getElementById('guestInviter')?.value.trim())) {
                 document.getElementById('guestInviter')?.focus();
                 return;
             }
@@ -9212,6 +9305,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       const inviter = document.getElementById("guestInviter");
       if (name) name.placeholder = dict.namePlaceholder;
       if (inviter) inviter.placeholder = dict.inviterPlaceholder;
+      window.partybagUpdateInviterConfirmation?.(selectedLanguage);
       const priceNotes = document.querySelectorAll(".price-note");
       priceNotes.forEach(node => {
         if (node.textContent !== dict.priceNote) node.textContent = dict.priceNote;
