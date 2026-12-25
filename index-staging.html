@@ -1893,7 +1893,9 @@
         
         
         
-</style>
+        /* Keep the gated registration form genuinely hidden despite the compact RSVP grid's !important display rule. */
+        body:not(.staff-mode) #rsvpForm.hidden { display:none !important; }
+    </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
@@ -4906,17 +4908,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try { return localStorage.getItem('partybag-inviter-staging') || ''; } catch (_) { return ''; }
         };
         const hasSavedInviterAttempt = () => document.cookie.split(';').some(part => part.trim() === inviterAttemptCookie + '=1');
-        const savedInviterAttempt = (!hadInvitationQuery && !referralRouteFromSession && !testerMode() && hasSavedInviterAttempt())
-            ? readSavedInviterAttempt() : '';
-        let requestedVip = sanitizeGuestDisplayName(invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || savedInviterAttempt || '').normalize('NFKC').trim().slice(0, 100);
-        let requestedCode = String(invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || savedInviterAttempt || '').trim().toUpperCase().slice(0, 100);
+        const savedInviterAttempt = (!testerMode() && hasSavedInviterAttempt()) ? readSavedInviterAttempt() : '';
+        let requestedVip = sanitizeGuestDisplayName(savedInviterAttempt || invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || '').normalize('NFKC').trim().slice(0, 100);
+        let requestedCode = String(savedInviterAttempt || invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || '').trim().toUpperCase().slice(0, 100);
         let referenceCommitted = Boolean(savedInviterAttempt);
         if (savedInviterAttempt) {
             const savedInviterField = document.getElementById('guestInviter');
             if (savedInviterField) savedInviterField.value = savedInviterAttempt;
         }
         let pricingSettingsLoaded = false;
-        const hasReferralRoute = hadInvitationQuery || referralRouteFromSession;
+        const hasReferralRoute = (hadInvitationQuery && !savedInviterAttempt) || (!savedInviterAttempt && referralRouteFromSession);
         window.partybagReferralRoute = { vip: requestedVip, code: requestedCode, hadInvitationQuery };
         let activeReferralConfig = JSON.parse(JSON.stringify(DEFAULT_PRICING.referralConfig));
         let activeVipConfig = null;
@@ -5100,7 +5101,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
         (async function loadPublicTicketPricing() {
             if (!db) {
-                if (hadInvitationQuery && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !savedInviterAttempt && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                 }
                 return;
@@ -5117,10 +5118,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     document.getElementById('rsvpForm')?.classList.remove('hidden');
                     if (!testerMode()) document.getElementById('guestInviterField')?.classList.add('hidden');
                 }
-                if (hasValidReferralParameter && hadInvitationQuery) {
+                if (hasValidReferralParameter && hadInvitationQuery && !savedInviterAttempt) {
                     try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
+                    if (!testerMode()) {
+                        const acceptedReference = validVip ? activeVipConfig.name : activeCodeConfig.code;
+                        try { localStorage.setItem('partybag-inviter-staging', acceptedReference); } catch (_) {}
+                        document.cookie = inviterAttemptCookie + '=1; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+                    }
                 }
-                if (hadInvitationQuery && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !savedInviterAttempt && !hasValidReferralParameter) {
                     try { sessionStorage.removeItem('partybag-referral-route'); } catch (_) {}
                     window.location.replace(window.location.pathname);
                     return;
@@ -5147,7 +5153,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
             } catch (error) {
                 console.error('Public ticket pricing could not be loaded:', error);
-                if (hadInvitationQuery && !hasValidReferralParameter) {
+                if (hadInvitationQuery && !savedInviterAttempt && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                     return;
                 }
@@ -8483,9 +8489,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '        /* Keep the gated registration form genuinely hidden despite the compact RSVP grid's !important display rule. */
-        body:not(.staff-mode) #rsvpForm.hidden { display:none !important; }
-    </style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
