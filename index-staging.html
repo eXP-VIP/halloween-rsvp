@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.004">
+    <meta name="app-build-version" content="2026.12.25.005">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1541,6 +1541,9 @@
             #vipPriceOffer .invitation-price-number { font-size:2.8rem !important; margin:1rem 0 .2rem; }
             #vipPriceOffer .invitation-price-divider { margin:.9rem auto .8rem; }
         }
+
+        .dinner-price-number{margin:.72rem 0 .3rem;color:#f5dca3!important;font-size:clamp(2rem,4.2vw,2.65rem)!important;font-weight:600!important;letter-spacing:-.035em;line-height:1!important;text-shadow:none!important;text-align:center}
+        .dinner-price-label{display:block;color:#f0d79e;font-size:.68rem;font-weight:700;letter-spacing:.1em;line-height:1.25;text-align:center;text-transform:uppercase;white-space:nowrap}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -1929,23 +1932,23 @@
                 </div>
             <div id="privateDinnerInfo" class="hidden mt-5 rounded-xl border border-amber-200/30 bg-black/35 p-4 sm:p-5 shadow-lg" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <p id="dinnerPreviewKicker" class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold">OPTIONAL VIP DINNER</p>
+                    <p id="dinnerPreviewKicker" class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold">EXCLUSIVE DINNER</p>
                     <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10px] font-semibold tracking-wide text-amber-100"><span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,.55)]"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
                         <h4 id="dinnerPreviewHeading" class="font-serif text-lg text-white uppercase tracking-wider mb-1">New Year’s Eve Dinner</h4>
-                        <p class="text-xs text-amber-100/90 mb-2">31 December · 18:30 · Steigenberger Hotel München</p>
-                        <p id="dinnerPreviewDesc" class="text-sm text-gray-200 leading-relaxed">Join us for a three-course dinner from 18:30. Choose beef fillet, salmon or truffle tagliatelle as your main course. The complete menu is €55; individual courses are also available à la carte.</p>
+                        
+                        <p id="dinnerPreviewDesc" class="text-sm text-gray-200 leading-relaxed">A three-course dinner featuring a starter, your choice of beef fillet, salmon or truffle tagliatelle, and dessert. €55 for the complete menu; each course is also available individually.</p>
                     </div>
                     <div class="sm:text-right sm:min-w-[88px]">
-                        <p class="font-serif text-2xl text-amber-200">€55</p>
-                        <p id="dinnerPreviewPriceLabel" class="text-[9px] uppercase tracking-widest text-gray-400">3 courses</p>
+                        <p class="dinner-price-number">€55</p>
+                        <p id="dinnerPreviewPriceLabel" class="dinner-price-label">3 courses</p>
                     </div>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-2">
                     <a id="dinnerMenuLink" href="dinner-staging.html" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-amber-100 hover:bg-amber-200/10"><span id="dinnerPreviewButton">VIEW FULL MENU & DETAILS</span> <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
-                    <span id="dinnerPreviewEligibility" class="text-[10px] text-gray-400">Exclusively for VIP guests, including guests registering with a valid discount code.</span>
+                    <span id="dinnerPreviewEligibility" class="text-[10px] text-gray-400">Exclusively for invited guests, including guests registering with a valid discount code.</span>
                 </div>
             </div>
         </section>
@@ -8269,8 +8272,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Speisen an der Hotelbar", foodDesc:"Hamburger und weitere Snacks während der Nacht",
         prices:"Faire Preise", pricesDesc:"Speisen und Getränke zu fairen Preisen",
         dinnerKicker:"OPTIONALES VIP-DINNER", dinnerTitle:"Silvester-Dinner",
-        dinnerDesc:"Beginne den Abend ab 18:30 Uhr mit einem Drei-Gänge-Menü. Wähle Rinderfilet, Lachs oder Trüffel-Tagliatelle als Hauptgang. Das komplette Menü kostet 55 €; alle Gänge sind auch einzeln à la carte erhältlich.",
-        dinnerLimit:"NUR NOCH WENIGE PLÄTZE", dinnerStatus:"NUR NOCH WENIGE PLÄTZE", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für VIP-Gäste, einschließlich Gästen mit einem gültigen Rabattcode.",
+        dinnerDesc:"Drei Gänge: Vorspeise, Hauptgang nach Wahl (Rinderfilet, Lachs oder Trüffel-Tagliatelle) und Dessert. 55 € für das komplette Menü; jeder Gang ist auch einzeln erhältlich.",
+        dinnerLimit:"NUR NOCH WENIGE PLÄTZE", dinnerStatus:"NUR NOCH WENIGE PLÄTZE", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für eingeladene Gäste, einschließlich Gästen, die sich mit einem gültigen Rabattcode registrieren.",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
         rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die Gästeliste ein",
@@ -8300,8 +8303,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Comida en el bar", foodDesc:"Hamburguesas y otros platos durante toda la noche",
         prices:"Precios razonables", pricesDesc:"Comida y bebidas a precios razonables",
         dinnerKicker:"CENA VIP OPCIONAL", dinnerTitle:"Cena de Nochevieja",
-        dinnerDesc:"Disfruta de una cena de tres platos desde las 18:30. Elige solomillo de ternera, salmón o tagliatelle de trufa como plato principal. Menú completo: 55 €; también se pueden pedir platos individuales a la carta.",
-        dinnerLimit:"QUEDAN POCAS PLAZAS", dinnerStatus:"QUEDAN POCAS PLAZAS", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados VIP, incluidos quienes se registren con un código de descuento válido.",
+        dinnerDesc:"Cena de tres platos: entrante, elección de solomillo de ternera, salmón o tagliatelle de trufa, y postre. Menú completo: 55 €; cada plato también está disponible por separado.",
+        dinnerLimit:"QUEDAN POCAS PLAZAS", dinnerStatus:"QUEDAN POCAS PLAZAS", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados, incluidas las personas que se registren con un código de descuento válido.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
         rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce tu nombre para la lista de invitados",
@@ -8331,8 +8334,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Cibo al bar dell’hotel", foodDesc:"Hamburger e altri piatti disponibili per tutta la notte",
         prices:"Prezzi ragionevoli", pricesDesc:"Cibo e bevande a prezzi ragionevoli",
         dinnerKicker:"CENA VIP FACOLTATIVA", dinnerTitle:"Cena di Capodanno",
-        dinnerDesc:"Una cena di tre portate dalle 18:30. Scegli filetto di manzo, salmone o tagliatelle al tartufo come piatto principale. Menu completo: 55 €; ogni portata è disponibile anche à la carte.",
-        dinnerLimit:"POCHI POSTI DISPONIBILI", dinnerStatus:"POCHI POSTI DISPONIBILI", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Riservata agli ospiti VIP, compresi quelli registrati con un codice sconto valido.",
+        dinnerDesc:"Cena di tre portate: antipasto, scelta tra filetto di manzo, salmone o tagliatelle al tartufo, e dessert. Menu completo: 55 €; ogni portata è disponibile anche singolarmente.",
+        dinnerLimit:"POCHI POSTI DISPONIBILI", dinnerStatus:"POCHI POSTI DISPONIBILI", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Riservata esclusivamente agli invitati, compresi coloro che si registrano con un codice sconto valido.",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
         rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista degli ospiti",
@@ -8362,8 +8365,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Їжа в барі протягом ночі", foodDesc:"Гамбургери та інші страви доступні протягом ночі",
         prices:"Помірні ціни", pricesDesc:"Їжа та напої за помірними цінами",
         dinnerKicker:"ДОДАТКОВА VIP-ВЕЧЕРЯ", dinnerTitle:"Новорічна вечеря",
-        dinnerDesc:"Три страви з 18:30. На вибір основна страва: яловиче філе, лосось або тальятеле з трюфелем. Повне меню — 55 €; окремі страви також доступні à la carte.",
-        dinnerLimit:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerStatus:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Лише для VIP-гостей, зокрема гостей із дійсним кодом знижки.",
+        dinnerDesc:"Меню з трьох страв: закуска, на вибір яловиче філе, лосось або тальятеле з трюфелем, і десерт. Повне меню — 55 €; кожну страву можна замовити окремо.",
+        dinnerLimit:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerStatus:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Виключно для запрошених гостей, зокрема тих, хто реєструється з дійсним кодом знижки.",
         vipLabel:"VIP-ЗАПРОШЕННЯ", phaseLabel:"СТАНДАРТНИЙ РАННІЙ ТАРИФ",
         priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
         rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть своє ім’я до списку гостей",
@@ -8393,8 +8396,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Еда в баре всю ночь", foodDesc:"Гамбургеры и другие блюда доступны в течение ночи",
         prices:"Разумные цены", pricesDesc:"Еда и напитки по разумным ценам",
         dinnerKicker:"ДОПОЛНИТЕЛЬНЫЙ VIP-УЖИН", dinnerTitle:"Новогодний ужин",
-        dinnerDesc:"Ужин из трёх блюд начинается в 18:30. На выбор основное блюдо: говяжье филе, лосось или тальятелле с трюфелем. Полное меню — 55 €; отдельные блюда также доступны à la carte.",
-        dinnerLimit:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerStatus:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"Только для VIP-гостей, включая гостей с действующим кодом скидки.",
+        dinnerDesc:"Меню из трёх блюд: закуска, на выбор говяжье филе, лосось или тальятелле с трюфелем, и десерт. Полное меню — 55 €; каждое блюдо можно заказать отдельно.",
+        dinnerLimit:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerStatus:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"Только для приглашённых гостей, включая зарегистрировавшихся с действительным кодом скидки.",
         vipLabel:"ПРИГЛАШЕНИЕ VIP", phaseLabel:"СТАНДАРТНЫЙ РАННИЙ ТАРИФ",
         priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
         rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите своё имя для списка гостей",
@@ -8424,8 +8427,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Mâncare la bar toată noaptea", foodDesc:"Hamburgeri și alte preparate disponibile pe parcursul nopții",
         prices:"Prețuri rezonabile", pricesDesc:"Mâncare și băuturi la prețuri rezonabile",
         dinnerKicker:"CINĂ VIP OPȚIONALĂ", dinnerTitle:"Cină de Revelion",
-        dinnerDesc:"Cină cu trei feluri, începând de la 18:30. Alege ca fel principal file de vită, somon sau tagliatelle cu trufe. Meniul complet costă 55 €; felurile sunt disponibile și individual à la carte.",
-        dinnerLimit:"AU MAI RĂMAS PUȚINE LOCURI", dinnerStatus:"AU MAI RĂMAS PUȚINE LOCURI", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"Exclusiv pentru invitații VIP, inclusiv cei înscriși cu un cod de reducere valid.",
+        dinnerDesc:"Meniu cu trei feluri: aperitiv, la alegere file de vită, somon sau tagliatelle cu trufe, și desert. Meniul complet costă 55 €; fiecare fel poate fi comandat și separat.",
+        dinnerLimit:"AU MAI RĂMAS PUȚINE LOCURI", dinnerStatus:"AU MAI RĂMAS PUȚINE LOCURI", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"Exclusiv pentru invitați, inclusiv cei care se înscriu cu un cod de reducere valid.",
         vipLabel:"INVITAȚIE VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
         priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
         rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele tău pentru lista invitaților",
@@ -8455,8 +8458,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Restauration au bar toute la nuit", foodDesc:"Hamburgers et autres plats disponibles pendant la nuit",
         prices:"Prix raisonnables", pricesDesc:"Nourriture et boissons à prix raisonnables",
         dinnerKicker:"DÎNER VIP EN OPTION", dinnerTitle:"Dîner du réveillon",
-        dinnerDesc:"Dîner en trois services à partir de 18 h 30. Choisissez le filet de bœuf, le saumon ou les tagliatelles à la truffe en plat principal. Menu complet : 55 € ; chaque plat est également disponible à la carte.",
-        dinnerLimit:"PLUS QUE QUELQUES PLACES", dinnerStatus:"PLUS QUE QUELQUES PLACES", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Réservé aux invités VIP, y compris ceux inscrits avec un code de réduction valide.",
+        dinnerDesc:"Menu en trois services : entrée, au choix filet de bœuf, saumon ou tagliatelles à la truffe, et dessert. Menu complet : 55 € ; chaque plat est également disponible individuellement.",
+        dinnerLimit:"PLUS QUE QUELQUES PLACES", dinnerStatus:"PLUS QUE QUELQUES PLACES", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Réservé exclusivement aux invités, y compris aux personnes inscrites avec un code de réduction valide.",
         vipLabel:"INVITATION VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
         priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
         rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez votre nom pour la liste des invités",
@@ -8486,8 +8489,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"مأكولات البار طوال الليل", foodDesc:"هامبرغر وأطباق خفيفة أخرى متوفرة طوال الليل",
         prices:"أسعار مناسبة", pricesDesc:"مأكولات ومشروبات بأسعار مناسبة",
         dinnerKicker:"عشاء VIP اختياري", dinnerTitle:"عشاء ليلة رأس السنة",
-        dinnerDesc:"عشاء من ثلاثة أطباق ابتداءً من الساعة 18:30. اختر في الطبق الرئيسي فيليه لحم البقر أو السلمون أو تاجلياتيلي بالكمأة. سعر القائمة الكاملة 55 يورو، وتتوفر الأطباق منفردة أيضاً.",
-        dinnerLimit:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerStatus:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerPriceLabel:"3 أطباق", dinnerButton:"عرض القائمة والتفاصيل", dinnerEligibility:"حصرياً لضيوف VIP، بمن فيهم المسجلون باستخدام رمز خصم صالح.",
+        dinnerDesc:"قائمة من ثلاثة أطباق: مقبلات، واختيار فيليه لحم البقر أو السلمون أو تالياتيلي بالكمأة للطبق الرئيسي، ثم الحلوى. سعر القائمة الكاملة 55 يورو، ويتوفر كل طبق منفرداً أيضاً.",
+        dinnerLimit:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerStatus:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerPriceLabel:"3 أطباق", dinnerButton:"عرض القائمة والتفاصيل", dinnerEligibility:"العشاء حصري للمدعوين، بمن فيهم من يسجلون باستخدام رمز خصم صالح.",
         vipLabel:"دعوة VIP", phaseLabel:"السعر المبكر القياسي",
         priceNote:"هذا السعر المبكر متاح لفترة محدودة. احجز الآن وادفع نقداً عند المدخل.",
         rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"أدخل اسمك في قائمة الضيوف",
@@ -8517,8 +8520,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"אוכל בבר לאורך כל הלילה", foodDesc:"המבורגרים ומנות בר נוספות לאורך הלילה",
         prices:"מחירים נוחים", pricesDesc:"אוכל ומשקאות במחירים נוחים",
         dinnerKicker:"ארוחת VIP אופציונלית", dinnerTitle:"ארוחת ערב לשנה החדשה",
-        dinnerDesc:"ארוחה בת שלוש מנות החל מ-18:30. למנה העיקרית אפשר לבחור פילה בקר, סלמון או טליאטלה עם כמהין. מחיר התפריט המלא 55 אירו; ניתן להזמין גם כל מנה בנפרד.",
-        dinnerLimit:"נותרו מקומות ספורים", dinnerStatus:"נותרו מקומות ספורים", dinnerPriceLabel:"3 מנות", dinnerButton:"לצפייה בתפריט ובפרטים", dinnerEligibility:"מיועד לאורחי VIP בלבד, כולל אורחים שנרשמו באמצעות קוד הנחה תקף.",
+        dinnerDesc:"תפריט של שלוש מנות: מנה ראשונה, בחירה בין פילה בקר, סלמון או טליאטלה עם כמהין, וקינוח. מחיר התפריט המלא 55 אירו; כל מנה זמינה גם בנפרד.",
+        dinnerLimit:"נותרו מקומות ספורים", dinnerStatus:"נותרו מקומות ספורים", dinnerPriceLabel:"3 מנות", dinnerButton:"לצפייה בתפריט ובפרטים", dinnerEligibility:"ארוחת הערב מיועדת למוזמנים בלבד, כולל מי שנרשמים באמצעות קוד הנחה תקף.",
         vipLabel:"הזמנת VIP", phaseLabel:"מחיר מוקדם רגיל",
         priceNote:"מחיר ההזמנה המוקדמת תקף לזמן מוגבל. הזמינו עכשיו ושלמו במזומן בכניסה.",
         rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"הזינו את שמכם לרשימת האורחים",
@@ -8548,8 +8551,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Comida no bar durante toda a noite", foodDesc:"Hambúrgueres e outros pratos disponíveis durante a noite",
         prices:"Preços acessíveis", pricesDesc:"Comida e bebidas a preços acessíveis",
         dinnerKicker:"JANTAR VIP OPCIONAL", dinnerTitle:"Jantar de Passagem de Ano",
-        dinnerDesc:"Jantar de três pratos a partir das 18:30. Escolha entre filé de novilho, salmão ou tagliatelle de trufa como prato principal. Menu completo: 55 €; os pratos também estão disponíveis individualmente à la carte.",
-        dinnerLimit:"RESTAM POUCOS LUGARES", dinnerStatus:"RESTAM POUCOS LUGARES", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusivo para convidados VIP, incluindo quem se registar com um código de desconto válido.",
+        dinnerDesc:"Menu de três pratos: entrada, escolha entre filé de novilho, salmão ou tagliatelle de trufa, e sobremesa. Menu completo: 55 €; cada prato também está disponível individualmente.",
+        dinnerLimit:"RESTAM POUCOS LUGARES", dinnerStatus:"RESTAM POUCOS LUGARES", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusivo para convidados, incluindo quem se registar com um código de desconto válido.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
         rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista de convidados",
@@ -8579,8 +8582,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Gece boyunca bar yiyecekleri", foodDesc:"Hamburger ve diğer bar atıştırmalıkları gece boyunca mevcut",
         prices:"Uygun fiyatlar", pricesDesc:"Yiyecek ve içeceklerde makul fiyatlar",
         dinnerKicker:"İSTEĞE BAĞLI VIP AKŞAM YEMEĞİ", dinnerTitle:"Yılbaşı Akşam Yemeği",
-        dinnerDesc:"18.30'dan itibaren üç çeşit akşam yemeği. Ana yemek olarak dana fileto, somon veya trüflü tagliatelle seçeneklerinden birini seçin. Tam menü 55 €; yemekler ayrıca à la carte olarak da sunulur.",
-        dinnerLimit:"SON BİRKAÇ YER", dinnerStatus:"SON BİRKAÇ YER", dinnerPriceLabel:"3 çeşit", dinnerButton:"MENÜ VE DETAYLARI GÖR", dinnerEligibility:"Geçerli indirim koduyla kayıt yaptıranlar dâhil yalnızca VIP konuklara özeldir.",
+        dinnerDesc:"Üç çeşit menü: başlangıç, dana fileto, somon veya trüflü tagliatelle seçeneklerinden biri ve tatlı. Tam menü 55 €; her yemek ayrıca tek tek sipariş edilebilir.",
+        dinnerLimit:"SON BİRKAÇ YER", dinnerStatus:"SON BİRKAÇ YER", dinnerPriceLabel:"3 çeşit", dinnerButton:"MENÜ VE DETAYLARI GÖR", dinnerEligibility:"Geçerli bir indirim koduyla kayıt yaptıranlar da dâhil olmak üzere yalnızca davetlilere özeldir.",
         vipLabel:"VIP DAVETİ", phaseLabel:"STANDART ERKEN KAYIT",
         priceNote:"Bu erken rezervasyon fiyatı kısa süre geçerlidir. Şimdi yerinizi ayırtın, girişte nakit ödeyin.",
         rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Misafir listesi için adınızı girin",
@@ -8610,8 +8613,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         food:"Φαγητό από το μπαρ όλη τη νύχτα", foodDesc:"Χάμπουργκερ και άλλα σνακ διαθέσιμα όλη τη νύχτα",
         prices:"Λογικές τιμές", pricesDesc:"Φαγητό και ποτά σε λογικές τιμές",
         dinnerKicker:"ΠΡΟΑΙΡΕΤΙΚΟ VIP ΔΕΙΠΝΟ", dinnerTitle:"Πρωτοχρονιάτικο δείπνο",
-        dinnerDesc:"Δείπνο τριών πιάτων από τις 18:30. Επιλέξτε φιλέτο μοσχαριού, σολομό ή ταλιατέλες με τρούφα για κυρίως πιάτο. Πλήρες μενού: 55 €· τα πιάτα διατίθενται και ξεχωριστά à la carte.",
-        dinnerLimit:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerStatus:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Αποκλειστικά για VIP καλεσμένους, συμπεριλαμβανομένων όσων εγγράφονται με έγκυρο κωδικό έκπτωσης.",
+        dinnerDesc:"Μενού τριών πιάτων: ορεκτικό, επιλογή ανάμεσα σε φιλέτο μοσχαριού, σολομό ή ταλιατέλες με τρούφα, και επιδόρπιο. Πλήρες μενού: 55 €· κάθε πιάτο διατίθεται και ξεχωριστά.",
+        dinnerLimit:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerStatus:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Αποκλειστικά για προσκεκλημένους, συμπεριλαμβανομένων όσων εγγράφονται με έγκυρο κωδικό έκπτωσης.",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
         rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα καλεσμένων",
