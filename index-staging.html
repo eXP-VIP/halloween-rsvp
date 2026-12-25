@@ -2230,6 +2230,55 @@ body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField {
   body:not(.staff-mode) #rsvpPricingLayout > #priceLockup { max-width:none !important; }
   body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField { max-width:100% !important; }
 }
+
+/* STAGING 036: compact, balanced public inviter controls and illuminated divider. */
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup { padding:.8rem !important; }
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #priceOptions { gap:.25rem !important; }
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup #walkInPrice { padding:0 !important; }
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup #walkInPrice .public-rate-strike {
+  gap:.08rem !important; padding:.1rem 0 .35rem !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup #phaseLabel {
+  margin:0 !important; font-size:.78rem !important; letter-spacing:.13em !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup #walkInPrice .price-number {
+  margin:.1rem 0 .15rem !important; font-size:clamp(2.5rem,4vw,3rem) !important; line-height:1 !important;
+  background:linear-gradient(180deg,#fff3c7 0%,#f4d783 30%,#c18a2e 62%,#ffe8a5 88%,#b77d25 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; filter:drop-shadow(0 3px 7px rgba(188,133,39,.2)) !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField {
+  position:relative !important; margin:.48rem auto 0 !important; padding:.62rem 0 0 !important;
+  border-top:0 !important; max-width:100% !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField::before {
+  content:""; display:block; position:absolute; top:0; left:8%; right:8%; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(225,183,91,.92) 22%,rgba(255,232,164,.98) 50%,rgba(225,183,91,.92) 78%,transparent);
+  box-shadow:0 0 9px rgba(255,211,105,.42); pointer-events:none;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField .form-label {
+  margin:0 0 .3rem !important; font-size:.7rem !important; line-height:1.15 !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField #guestInviter,
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField #applyInviterReference {
+  box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:center !important;
+  width:100% !important; height:38px !important; min-height:38px !important; max-height:38px !important;
+  margin:.35rem 0 0 !important; padding:0 .65rem !important; border-radius:7px !important;
+  font-size:.68rem !important; line-height:1 !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField #guestInviter {
+  display:block !important; background:rgba(4,5,10,.72) !important;
+  border:1px solid rgba(201,165,83,.48) !important; text-align:center !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField #applyInviterReference {
+  border:1px solid rgba(220,177,76,.72) !important;
+  background:linear-gradient(180deg,rgba(190,137,42,.22),rgba(92,62,18,.24)) !important;
+  color:#f0d99f !important; box-shadow:inset 0 1px 0 rgba(255,232,164,.16),0 0 10px rgba(190,145,58,.12) !important;
+  font-size:.62rem !important; letter-spacing:.11em !important;
+}
+body:not(.staff-mode) #rsvpPricingLayout > #priceLockup > #guestInviterField #applyInviterReference:hover {
+  background:linear-gradient(180deg,rgba(190,137,42,.3),rgba(92,62,18,.34)) !important;
+}
 </style>
 
 </head>
@@ -5276,7 +5325,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (!testerMode()) {
                         const acceptedReference = validVip ? activeVipConfig.name : activeCodeConfig.code;
                         try { localStorage.setItem('partybag-inviter-staging', acceptedReference); } catch (_) {}
-                        document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(reference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+                        document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(acceptedReference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
                     }
                 }
                 if (hadInvitationQuery && !savedInviterAttempt && !hasValidReferralParameter) {
@@ -5671,7 +5720,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('applyInviterReference')?.addEventListener('click', function () {
             const field = document.getElementById('guestInviter');
             const reference = sanitizeGuestDisplayName(field?.value || '').normalize('NFKC').trim().slice(0, 100);
-            if (!reference || !pricingSettingsLoaded) {
+            if (!reference) {
                 field?.focus();
                 return;
             }
