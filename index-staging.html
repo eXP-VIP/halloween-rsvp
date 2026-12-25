@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.068">
+    <meta name="app-build-version" content="2026.12.25.069">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5789,6 +5789,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             return ticketPdfLibraryPromise;
         }
 
+        async function createGuestTicketPdfBlob() {
+            const {canvas, name} = await buildGuestTicketCanvas();
+            const jsPDF = await loadTicketPdfLibrary();
+            const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:[90,214], compress:true});
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 90, 214, undefined, 'FAST');
+            return {
+                blob: pdf.output('blob'),
+                filename: 'Grand-Countdown-2027-Ticket-' + safeTicketFilename(name) + '.pdf'
+            };
+        }
+
         async function downloadGuestTicketPdf() {
             const button = document.getElementById('downloadGuestTicketBtn');
             const originalLabel = button?.innerHTML;
@@ -5811,18 +5822,48 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         document.getElementById('downloadGuestTicketBtn')?.addEventListener('click', downloadGuestTicketPdf);
 
         /** Re-issue the existing name-based PDF ticket from an admin guest record. */
+        let existingGuestPdfGenerationActive = false;
         async function downloadExistingGuestTicketPdf(guest, documentId, button) {
+            if (existingGuestPdfGenerationActive) return;
+            existingGuestPdfGenerationActive = true;
+            // Open a viewer synchronously within the click gesture. The QR/hash,
+            // canvas and PDF steps are asynchronous and can otherwise lose the
+            // browser's permission to open/download the generated document.
+            const pdfWindow = window.open('about:blank', '_blank');
+            if (pdfWindow) {
+                pdfWindow.document.write('<!doctype html><title>Preparing ticket PDF</title><body style="margin:0;background:#111;color:#eee;font:16px Arial,sans-serif;display:grid;place-items:center;height:100vh">Preparing ticket PDF…</body>');
+                pdfWindow.document.close();
+            }
             const card = document.getElementById('guestTicketCard');
             const wasHidden = card?.classList.contains('hidden') ?? true;
             const originalLabel = button?.textContent;
-            if (button) { button.disabled = true; button.textContent = 'PREPARING…'; }
+            if (button) { button.disabled = true; button.textContent = 'GENERATING…'; }
             try {
                 await renderGuestTicket(guest, documentId);
                 card?.classList.add('hidden');
-                await downloadGuestTicketPdf();
+                const {blob, filename} = await createGuestTicketPdfBlob();
+                const pdfUrl = URL.createObjectURL(blob);
+                if (pdfWindow && !pdfWindow.closed) {
+                    pdfWindow.document.title = filename;
+                    pdfWindow.location.replace(pdfUrl);
+                    window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 120000);
+                } else {
+                    const link = document.createElement('a');
+                    link.href = pdfUrl;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 120000);
+                }
+            } catch (error) {
+                console.error('Existing guest ticket PDF generation failed:', error);
+                if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                alert(error.message || 'The PDF could not be generated. Please try again.');
             } finally {
                 if (card && wasHidden) card.classList.add('hidden');
                 if (button) { button.disabled = false; button.textContent = originalLabel || 'TICKET PDF'; }
+                existingGuestPdfGenerationActive = false;
             }
         }
 
