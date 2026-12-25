@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.074">
+    <meta name="app-build-version" content="2026.12.25.075">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3021,6 +3021,11 @@
                                 <button type="button" id="devAddGuestButton" class="gold-btn px-4 py-2 rounded text-xs uppercase tracking-wider">Add guest</button>
                                 <p id="devGuestStatus" class="text-xs text-gray-300" role="status" aria-live="polite">No changes made.</p>
                             </div>
+                        </section>
+                        <section class="staff-panel" aria-label="Dinner reservation lookup index">
+                            <div class="staff-panel__header"><h4 class="staff-panel__title">Dinner reservation lookup index</h4><span class="staff-panel__meta">Admin · SHA-256</span></div>
+                            <p class="text-xs text-gray-300">The index is synchronized from the complete guest list when an Admin opens or refreshes the guest list. It stores only the exact guest name and original reservation price.</p>
+                            <p id="dinnerLookupIndexStatus" class="text-xs text-amber-100 mt-2" role="status" aria-live="polite">Waiting for the Admin guest-list snapshot.</p>
                         </section>
                         <section id="internationsImportPanel" class="staff-panel">
                         <div class="staff-panel__header">
@@ -6791,6 +6796,49 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             });
         }
 
+        // Maintain a staff-only hash index of the immutable ticket price captured at registration.
+        // The index contains only the guest exact name and original reservation price.
+        const dinnerLookupIndexedSignatures = new Map();
+        let dinnerLookupSyncRunning = false;
+        async function syncDinnerLookupIndex(guestDocs) {
+            if (currentStaffRole !== 'admin' || !db || dinnerLookupSyncRunning || !window.crypto?.subtle) return;
+            dinnerLookupSyncRunning = true;
+            try {
+                const pending = [];
+                for (const guestDoc of guestDocs) {
+                    const data = guestDoc.data() || {};
+                    const name = String(data.name || '').trim();
+                    if (!name) continue;
+                    const normalized = normalizeGuestName(name);
+                    if (!normalized) continue;
+                    const rawPrice = data.complimentaryOriginalRegistrationPrice ?? data.registrationPrice ?? data.amountDue ?? data.fullPriceAtRegistration;
+                    const reservationPrice = Number(rawPrice);
+                    if (!Number.isFinite(reservationPrice) || reservationPrice < 0) continue;
+                    const signature = name + '|' + reservationPrice;
+                    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
+                    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+                    if (dinnerLookupIndexedSignatures.get(hash) === signature) continue;
+                    pending.push({ hash, name, reservationPrice, signature });
+                }
+                for (let offset = 0; offset < pending.length; offset += 450) {
+                    const chunk = pending.slice(offset, offset + 450);
+                    const batch = db.batch();
+                    chunk.forEach(item => batch.set(db.collection("dinner_lookup").doc(item.hash), { name: item.name, reservationPrice: item.reservationPrice }));
+                    await batch.commit();
+                    chunk.forEach(item => dinnerLookupIndexedSignatures.set(item.hash, item.signature));
+                }
+                if (pending.length) {
+                    const status = document.getElementById('dinnerLookupIndexStatus');
+                    if (status) status.textContent = 'Reservation-price index synchronized: ' + dinnerLookupIndexedSignatures.size + ' names.';
+                }
+            } catch (error) {
+                console.error('Dinner reservation lookup index synchronization failed:', error);
+                const status = document.getElementById('dinnerLookupIndexStatus');
+                if (status) status.textContent = 'Lookup index synchronization failed. Check Firestore permissions.';
+            } finally {
+                dinnerLookupSyncRunning = false;
+            }
+        }
         /** Subscribe to workflow settings, pricing settings and guest changes, caching snapshots for consistent renders. */
         // Live subscriptions retain unsubscribe handles so they can be stopped when a staff session ends.
         function loadLiveGuestlist() {
@@ -6871,6 +6919,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 cachedGuestSnapshot = snapshot;
                 const effectiveGuestDocs = getDevSessionGuestDocs(snapshot.docs);
                 cachedGuestDocs = effectiveGuestDocs;
+                if (currentStaffRole === 'admin') syncDinnerLookupIndex(snapshot.docs);
                 renderReferralPerformanceReport(effectiveGuestDocs);
                 // Build once per snapshot; many per-card pricing/referral helpers need this membership lookup.
                 cachedImportedMemberByNameKey = new Map();
