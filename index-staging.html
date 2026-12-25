@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.067">
+    <meta name="app-build-version" content="2026.12.25.068">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -929,6 +929,25 @@
         body:not(.staff-mode) .venue-gallery + div { padding-top:.8rem !important; }
         body:not(.staff-mode) .venue-gallery + div h3 { font-size:1rem !important; }
         body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.35rem !important; }
+        body:not(.staff-mode) #dinnerPreviewTitleRow {
+            display:flex !important;
+            align-items:center !important;
+            flex-wrap:wrap;
+            column-gap:.75rem;
+            row-gap:.25rem;
+        }
+        body:not(.staff-mode) #dinnerPreviewHeading {
+            margin:0 !important;
+            line-height:1.15 !important;
+        }
+        body:not(.staff-mode) #dinnerPreviewTime {
+            display:inline-flex !important;
+            align-items:center !important;
+            align-self:center !important;
+            flex:none;
+            line-height:1 !important;
+            transform:translateY(.12em);
+        }
         body:not(.staff-mode) .benefit-card { min-height:3.25rem !important; padding:.4rem .5rem !important; }
         body:not(.staff-mode) #priceLockup { margin:.75rem 0 1rem !important; padding:.8rem !important; }
         body:not(.staff-mode) #priceOptions { gap:.6rem !important; }
@@ -1661,7 +1680,8 @@
            used by the approved VIP price lockup. Keep this treatment consistent page-wide. */
         body:not(.staff-mode) main > .glass-panel,
         body:not(.staff-mode) main > #rsvp-section,
-        body:not(.staff-mode) main > #seo-event-info {
+        body:not(.staff-mode) main > #seo-event-info,
+        body:not(.staff-mode) #privateDinnerInfo {
             background:
                 radial-gradient(ellipse at 50% 0%,rgba(190,137,42,.22),transparent 48%),
                 linear-gradient(145deg,#17130b 0%,#090806 48%,#171108 100%) !important;
@@ -1701,7 +1721,6 @@
         body:not(.staff-mode) .benefit-card > div:first-child {
             color:#dfbd78 !important;
         }
-        body:not(.staff-mode) #privateDinnerInfo,
         body:not(.staff-mode) #dinnerPaypalReservation {
             border-color:rgba(201,165,94,.34) !important;
             border-radius:12px !important;
@@ -2512,7 +2531,7 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
+                        <div id="dinnerPreviewTitleRow" class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                             <h2 id="dinnerPreviewHeading" class="public-section-title">New Year’s Eve Dinner</h2>
                             <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
                         </div>
@@ -9412,7 +9431,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       he: ["מינכן · 31 בדצמבר 2026","מידע על האירוע ושאלות נפוצות","ערב השנה החדשה במינכן · New Year's Eve Munich","מהו The Grand Countdown 2027?","חגיגת ערב שנה חדשה אלגנטית במינכן, במלון Steigenberger Hotel München, עם מוזיקת DJ, ספירה לאחור בחצות ופתיחה חגיגית לשנת 2027.","מתי האירוע מתקיים?","יום חמישי, 31 בדצמבר 2026. הדלתות נפתחות בשעה 20:00; המסיבה מתחילה ב-21:00 ונמשכת עד 03:00 ב-1 בינואר. נחגוג את תחילת 2027 בספירה לאחור ובפרוסקו ללא תשלום בחצות.","היכן המקום ואיך מגיעים?","Steigenberger Hotel München, Berliner Straße 85, 80805 מינכן, גרמניה. נוסעים בקו U6 לתחנת Nordfriedhof; המלון נמצא במרחק הליכה קצר.","איזו מוזיקה וקוד לבוש צפויים?","מסיבה חגיגית עם DJ במלון יוקרתי, עם רחבת ריקודים ואזורים שקטים יותר למנוחה. קוד הלבוש הוא Gala Chic.","איך נרשמים?","נרשמים באמצעות טופס רשימת האורחים בעמוד זה. אין צורך בתשלום מראש; התשלום במזומן בכניסה. השמות משמשים לבדיקת הכניסה.","מה כלול?","הכניסה כוללת משקה קבלת פנים, חטיפים ופרוסקו ללא תשלום בחצות. משקאות נוספים ואוכל בבר המלון מחויבים בנפרד לפי המחירים הרגילים של המלון.","יש להשתמש בטופס רשימת האורחים בעמוד זה כדי לבקש כניסה."],
       ar: ["ميونخ · 31 ديسمبر 2026","معلومات الفعالية والأسئلة الشائعة","ليلة رأس السنة في ميونخ · New Year's Eve Munich","ما هي فعالية The Grand Countdown 2027؟","احتفال أنيق بليلة رأس السنة في ميونخ في فندق Steigenberger Hotel München، مع موسيقى الدي جي والعدّ التنازلي عند منتصف الليل وبداية احتفالية لعام 2027.","متى تُقام الفعالية؟","الخميس 31 ديسمبر 2026. تفتح الأبواب الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 03:00 يوم 1 يناير. استقبلوا عام 2027 مع العدّ التنازلي وتقديم بروسيكو مجاناً عند منتصف الليل.","أين يقع المكان وكيف أصل إليه؟","Steigenberger Hotel München، Berliner Straße 85، 80805 ميونخ، ألمانيا. استقل خط U6 إلى محطة Nordfriedhof؛ الفندق على بُعد مسافة قصيرة سيراً.","ما نوع الموسيقى وما قواعد اللباس؟","حفلة احتفالية بموسيقى دي جي في أجواء فندق راقٍ، مع مساحة للرقص ومناطق أكثر هدوءاً للاسترخاء. قواعد اللباس هي Gala Chic.","كيف يمكنني التسجيل؟","سجّل عبر نموذج قائمة الضيوف في هذه الصفحة. لا يلزم الدفع مقدماً؛ يتم الدفع نقداً عند المدخل. تُستخدم الأسماء للتحقق من الدخول.","ماذا يشمل الدخول؟","يشمل الدخول مشروب ترحيب ووجبات خفيفة وبروسيكو مجانياً عند منتصف الليل. تُحتسب المشروبات الإضافية وأطعمة بار الفندق بشكل منفصل وفق الأسعار المعتادة للفندق.","استخدم نموذج قائمة الضيوف في هذه الصفحة لطلب الدخول."]
     };
-    const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5"",faq-q6","faq-a6"];
+    const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5","faq-q6","faq-a6"];
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
