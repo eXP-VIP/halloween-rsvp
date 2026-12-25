@@ -937,7 +937,6 @@
         body:not(.staff-mode) #priceOptions .price-note { margin-top:.35rem !important; }
         body:not(.staff-mode) #rsvp-section { padding:1rem !important; margin-bottom:1rem !important; }
         body:not(.staff-mode) #rsvpIntro { margin-bottom:.75rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 { font-size:1.35rem !important; margin-bottom:0 !important; }
         body:not(.staff-mode) #rsvpForm { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.65rem !important; }
         body:not(.staff-mode) #rsvpForm > button,
         body:not(.staff-mode) #rsvpForm > p,
@@ -963,7 +962,6 @@
         .hero-countdown-label { display:block; margin-top:.12rem; color:#d5c7a6; font-size:.48rem; letter-spacing:.1em; text-transform:uppercase; }
         body:not(.staff-mode) #rsvp-section { padding:1rem !important; margin-bottom:1rem !important; border-radius:1rem !important; }
         body:not(.staff-mode) #rsvpIntro { margin-bottom:.45rem !important; }
-        body:not(.staff-mode) #rsvpIntro h2 { font-size:1rem !important; line-height:1.2 !important; margin:0 !important; }
         body:not(.staff-mode) #rsvpForm { gap:.55rem !important; }
         body:not(.staff-mode) #rsvpForm > button { min-height:42px !important; height:42px !important; padding:.62rem 1.15rem !important; font-size:.72rem !important; margin-top:0 !important; }
         body:not(.staff-mode) #rsvpForm > p { font-size:.68rem !important; line-height:1.35 !important; }
@@ -1456,6 +1454,7 @@
         body:not(.staff-mode) footer #whatsapp-contact-link,
         body:not(.staff-mode) #heroRsvpLink,
         body:not(.staff-mode) #faqBackToGuestList,
+        body:not(.staff-mode) #dinnerMenuLink,
         body:not(.staff-mode) #rsvpForm > #submitBtn,
         body:not(.staff-mode) .whatsapp-contact-btn,
         body:not(.staff-mode) .calendar-option-btn,
@@ -1476,6 +1475,7 @@
         body:not(.staff-mode) .calendar-option-btn i,
         body:not(.staff-mode) #heroRsvpLink i,
         body:not(.staff-mode) #faqBackToGuestList i,
+        body:not(.staff-mode) #dinnerMenuLink i,
         body:not(.staff-mode) #groupInviteLink i {
             font-size: 14px !important;
         }
@@ -1866,16 +1866,6 @@
         /* Countdown: preserve the approved tile colours and effects; refine borders only. */
         body:not(.staff-mode) .hero-countdown-unit {
             border:1px solid rgba(220,177,76,.66) !important;
-        }
-        /* RSVP heading follows the FAQ ivory serif hierarchy; avoid the gold label treatment. */
-        body:not(.staff-mode) #rsvpIntro h2 {
-            color:#f3ead8 !important;
-            background:none !important;
-            -webkit-text-fill-color:#f3ead8 !important;
-            text-shadow:none !important;
-            font-family:Georgia,'Times New Roman',serif !important;
-            font-weight:500 !important;
-            letter-spacing:.075em !important;
         }
         /* Hero hierarchy: champagne eyebrow, ivory display title, soft champagne subtitle. */
         body:not(.staff-mode) .hero-kicker {
@@ -2504,7 +2494,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
-                            <h4 id="dinnerPreviewHeading" class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-0">New Year’s Eve Dinner</h4>
+                            <h2 id="dinnerPreviewHeading" class="font-serif text-2xl sm:text-3xl text-white uppercase tracking-wider mb-0">New Year’s Eve Dinner</h2>
                             <span id="dinnerPreviewTime" class="inline-flex items-center rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
                         </div>
                         
@@ -2512,7 +2502,7 @@
                     </div>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <a id="dinnerMenuLink" href="dinner-staging.html" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-amber-100 hover:bg-amber-200/10"><span id="dinnerPreviewButton">VIEW FULL MENU & DETAILS</span> <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
+                    <a id="dinnerMenuLink" href="dinner-staging.html" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]"><span id="dinnerPreviewButton">VIEW FULL MENU & DETAILS</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <span id="dinnerPreviewEligibility" class="text-[10px] text-gray-400">Exclusively for invited guests. Dinner reservations are available after party registration.</span>
                 </div>
             </div>
