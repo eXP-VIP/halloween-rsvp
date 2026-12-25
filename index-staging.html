@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.056">
+    <meta name="app-build-version" content="2026.12.25.057">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2548,6 +2548,10 @@
                 <label for="guestInviter" class="form-label">Invited by</label>
                 <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
                 <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
+                <div id="inviterLockedDisplay" class="hidden mt-2 rounded-lg border border-gold/25 bg-black/20 px-4 py-3 text-left" aria-live="polite">
+                    <p id="inviterReferenceLabel" class="text-[10px] uppercase tracking-[.16em] text-amber-200/75 font-semibold">INVITATION REFERENCE</p>
+                    <div class="flex items-center justify-between gap-3 mt-1"><p class="text-xs text-gray-300"><span id="inviterByLabel">Invited by</span> <strong id="inviterLockedValue" class="text-amber-100 font-semibold"></strong></p><span id="inviterConfirmedLabel" class="text-[10px] uppercase tracking-[.12em] text-amber-200 font-semibold whitespace-nowrap">CONFIRMED</span></div>
+                </div>
                 <p id="inviterConfirmationStatus" class="hidden text-center text-xs text-amber-100 mt-2" aria-live="polite"></p>
             </div>
         </section>
@@ -5214,8 +5218,28 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         let inviterConfirmed = false;
+        let manualInviterSubmission = '';
+        try { manualInviterSubmission = sessionStorage.getItem('partybag-inviter-attempt') || ''; } catch (_) {}
         const inviterConfirmButton = document.getElementById('confirmInviterBtn');
         const inviterConfirmationStatus = document.getElementById('inviterConfirmationStatus');
+        const inviterLockedDisplay = document.getElementById('inviterLockedDisplay');
+        const inviterLockedValue = document.getElementById('inviterLockedValue');
+        const inviterReferenceCopy = {
+            en:{reference:'INVITATION REFERENCE',confirmed:'CONFIRMED',invitedBy:'Invited by'},
+            de:{reference:'EINLADUNGSREFERENZ',confirmed:'BESTÄTIGT',invitedBy:'Eingeladen von'},
+            es:{reference:'REFERENCIA DE INVITACIÓN',confirmed:'CONFIRMADO',invitedBy:'Invitado por'},
+            it:{reference:'RIFERIMENTO INVITO',confirmed:'CONFERMATO',invitedBy:'Invitato da'},
+            uk:{reference:'ПОСИЛАННЯ НА ЗАПРОШЕННЯ',confirmed:'ПІДТВЕРДЖЕНО',invitedBy:'Запросив(ла)'},
+            ru:{reference:'РЕФЕРЕНС ПРИГЛАШЕНИЯ',confirmed:'ПОДТВЕРЖДЕНО',invitedBy:'Пригласил(а)'},
+            ro:{reference:'REFERINȚĂ INVITAȚIE',confirmed:'CONFIRMAT',invitedBy:'Invitat de'},
+            fr:{reference:'RÉFÉRENCE D’INVITATION',confirmed:'CONFIRMÉ',invitedBy:'Invité par'},
+            ar:{reference:'مرجع الدعوة',confirmed:'مؤكد',invitedBy:'بدعوة من'},
+            he:{reference:'אסמכתת הזמנה',confirmed:'אושר',invitedBy:'הוזמן על ידי'},
+            pt:{reference:'REFERÊNCIA DO CONVITE',confirmed:'CONFIRMADO',invitedBy:'Convidado por'},
+            tr:{reference:'DAVET REFERANSI',confirmed:'ONAYLANDI',invitedBy:'Davet eden'},
+            el:{reference:'ΑΝΑΦΟΡΑ ΠΡΟΣΚΛΗΣΗΣ',confirmed:'ΕΠΙΒΕΒΑΙΩΘΗΚΕ',invitedBy:'Προσκλήθηκε από'}
+        };
+        window.partybagUpdateInviterLockedCopy=function(language){const c=inviterReferenceCopy[language]||inviterReferenceCopy.en;document.getElementById('inviterReferenceLabel').textContent=c.reference;document.getElementById('inviterConfirmedLabel').textContent=c.confirmed;document.getElementById('inviterByLabel').textContent=c.invitedBy;};
         const inviterConfirmationCopy = {
             en: { continue: 'Continue', change: 'Change', confirmed: 'Inviter confirmed' },
             de: { continue: 'Weiter', change: 'Ändern', confirmed: 'Einladende Person bestätigt' },
@@ -5240,24 +5264,20 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         };
         inviterConfirmButton?.addEventListener('click', () => {
-            const inviterInput = document.getElementById('guestInviter');
-            if (inviterConfirmed) {
-                inviterConfirmed = false;
-                if (inviterInput) {
-                    inviterInput.disabled = false;
-                    inviterInput.focus();
-                }
-                submitBtn.disabled = true;
-            } else {
-                if (!inviterInput?.value.trim()) {
-                    inviterInput?.focus();
-                    return;
-                }
-                inviterConfirmed = true;
-                if (inviterInput) inviterInput.disabled = true;
-                submitBtn.disabled = false;
-            }
-            window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
+            const input=document.getElementById('guestInviter');
+            if(manualInviterSubmission||hasValidInvitationOffer)return;
+            const value=sanitizeGuestDisplayName(input?.value||'').normalize('NFKC').trim().slice(0,100);
+            if(!value){input?.focus();return;}
+            manualInviterSubmission=value;
+            try{sessionStorage.setItem('partybag-inviter-attempt',value);}catch(_){}
+            inviterConfirmed=true;
+            if(input){input.disabled=true;input.classList.add('hidden');}
+            inviterConfirmButton.classList.add('hidden');
+            inviterLockedValue.textContent=value;
+            inviterLockedDisplay.classList.remove('hidden');
+            submitBtn.disabled=false;
+            window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.()||'en');
+            applyInvitationSettings(activeReferralConfig);
         });
 
         function applyInvitationSettings(referralConfig) {
@@ -5275,6 +5295,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             invitationCodeLabel = invitationCodeConfig ? invitationCodeConfig.label : '';
             hasValidInvitationCode = Boolean(invitationCodeConfig);
             hasValidInvitationOffer = validVip || validCode;
+            if (!hasValidReferralParameter && manualInviterSubmission) {
+                const entered=manualInviterSubmission.normalize('NFKC').trim().toUpperCase();
+                const manualVip=activeReferralConfig.vipReferrers.find(item=>item.name.normalize('NFKC').trim().toUpperCase()===entered)||null;
+                const manualCode=activeReferralConfig.codes.find(item=>item.code.toUpperCase()===entered)||null;
+                if(manualVip&&(manualVip.discountEligible||manualVip.overrideEnabled)){
+                    activeVipConfig=manualVip;activeCodeConfig=null;validVip=true;validCode=false;referralInviter=manualVip.name;requestedInvitationCode='';invitationCodeConfig=null;invitationCode='';invitationCodeLabel='';hasValidInvitationCode=false;hasValidInvitationOffer=true;hasApprovedVipReferrer=Boolean(manualVip.discountEligible);
+                }else if(manualCode&&(manualCode.discountEligible||manualCode.overrideEnabled)){
+                    activeVipConfig=null;activeCodeConfig=manualCode;validVip=false;validCode=true;referralInviter='';requestedInvitationCode=manualCode.code;invitationCodeConfig={label:manualCode.label,whatsapp:manualCode.whatsapp||''};invitationCode=manualCode.code;invitationCodeLabel=manualCode.label;hasValidInvitationCode=true;hasValidInvitationOffer=true;
+                }else{
+                    activeVipConfig=null;activeCodeConfig=null;validVip=false;validCode=false;referralInviter='';requestedInvitationCode='';invitationCodeConfig=null;invitationCode='';invitationCodeLabel='';hasValidInvitationCode=false;hasValidInvitationOffer=false;
+                }
+            }
             const dinnerPreview = document.getElementById('privateDinnerInfo');
             dinnerPreview?.classList.toggle('hidden', !(validVip || validCode));
             const dinnerMenuLink = document.getElementById('dinnerMenuLink');
@@ -5343,21 +5375,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
                 inviterField?.classList.remove('hidden');
-                inviterConfirmed = false;
-                if (inviterInput) {
-                    inviterInput.required = true;
-                    inviterInput.disabled = false;
-                }
-                inviterConfirmButton?.classList.remove('hidden');
-                if (inviterConfirmButton) inviterConfirmButton.disabled = false;
-                window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
-                button.disabled = true;
+                inviterConfirmed=Boolean(manualInviterSubmission);
+                if(inviterInput){inviterInput.required=!manualInviterSubmission;inviterInput.disabled=Boolean(manualInviterSubmission);inviterInput.classList.toggle('hidden',Boolean(manualInviterSubmission));if(manualInviterSubmission)inviterInput.value=manualInviterSubmission;}
+                inviterConfirmButton?.classList.toggle('hidden',Boolean(manualInviterSubmission));
+                if(inviterConfirmButton)inviterConfirmButton.disabled=Boolean(manualInviterSubmission);
+                inviterLockedDisplay?.classList.toggle('hidden',!manualInviterSubmission);
+                if(inviterLockedValue&&manualInviterSubmission)inviterLockedValue.textContent=manualInviterSubmission;
+                window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.()||'en');
+                window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.()||'en');
+                button.disabled=!manualInviterSubmission;
             }
         }
 
         const inviterInput = document.getElementById('guestInviter');
         inviterInput?.addEventListener('input', () => {
-            if (!hasValidInvitationOffer) {
+            if (!hasValidInvitationOffer && !manualInviterSubmission) {
                 inviterConfirmed = false;
                 submitBtn.disabled = true;
                 window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.() || 'en');
@@ -5777,7 +5809,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
-            if (!hasValidInvitationOffer && (!inviterConfirmed || !document.getElementById('guestInviter')?.value.trim())) {
+            if (!hasValidInvitationOffer && !manualInviterSubmission) {
                 document.getElementById('guestInviter')?.focus();
                 return;
             }
@@ -5794,8 +5826,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 name: fullName,
                 firstName: nameParts.shift() || '',
                 lastName: nameParts.join(' '),
-                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : '')),
-                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''),
+                invitedBy: referralInviter || (hasValidInvitationCode ? invitationCodeLabel : (manualInviterSubmission || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : ''))),
+                referralText: referralInviter ? 'VIP: ' + referralInviter : invitationCode ? 'CODE: ' + invitationCode : (manualInviterSubmission || (document.getElementById('guestInviter') ? sanitizeGuestDisplayName(document.getElementById('guestInviter').value) : '')),
                 invitationCode: invitationCode || '',
                 registrationChannel: referralInviter ? 'personal_vip_invitation' : hasValidInvitationCode ? (invitationCodeLabel === 'InterNations' ? 'internations_code' : 'promo_code') : 'website',
                 checkedIn: false,
