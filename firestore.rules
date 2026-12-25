@@ -261,7 +261,10 @@ service cloud.firestore {
 
     // Reservation-price hash index is private to Admin staff; never expose it to public visitors.
     match /dinner_lookup/{lookupHash} {
-      allow get, list, create, update, delete: if isAdmin();
+      // Public visitors may read one exact hash document; collection listing and all writes remain Admin-only.
+      // Each document contains only name and reservationPrice. The main guest collection stays staff-only.
+      allow get: if true;
+      allow list, create, update, delete: if isAdmin();
     }
 
     // Preserve original InterNations QR payloads for post-event processing.
