@@ -116,7 +116,7 @@ const lookupText=(key)=>((translations[document.documentElement.lang]||translati
 document.getElementById("openDinnerLookup").addEventListener("click",()=>{dinnerLookupPanel.hidden=false;dinnerLookupStatus.textContent="";dinnerLookupStatus.className="lookup-status";dinnerLookupName.focus();});
 document.getElementById("closeDinnerLookup").addEventListener("click",()=>{dinnerLookupPanel.hidden=true;dinnerLookupStatus.textContent="";});
 async function findDinnerReservation(){
- const enteredName=String(dinnerLookupName.value||"").normalize("NFKC").trim().replace(/\\s+/g," ");
+ const enteredName=String(dinnerLookupName.value||"").normalize("NFKC").trim().replace(/\s+/g," ");
  if(!enteredName){dinnerLookupStatus.textContent=lookupText("lookupNotFound");dinnerLookupStatus.className="lookup-status error";dinnerLookupName.focus();return;}
  if(!dinnerLookupDb||!window.crypto?.subtle){dinnerLookupStatus.textContent=lookupText("lookupError");dinnerLookupStatus.className="lookup-status error";return;}
  const normalized=enteredName.toLowerCase();
