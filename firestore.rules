@@ -259,6 +259,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Reservation-price hash index is private to Admin staff; never expose it to public visitors.
+    match /dinner_lookup/{lookupHash} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
     // Preserve original InterNations QR payloads for post-event processing.
     // Any active event staff may append a scan; only Admins may review/export the archive.
     match /qr_scan_archive/{scanId} {
