@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.066">
+    <meta name="app-build-version" content="2026.12.25.067">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2514,7 +2514,7 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                             <h2 id="dinnerPreviewHeading" class="public-section-title">New Year’s Eve Dinner</h2>
-                            <span id="dinnerPreviewTime" class="inline-flex items-center rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
+                            <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
                         </div>
                         
                         <p id="dinnerPreviewDesc" class="text-sm text-gray-200 leading-relaxed">A three-course dinner featuring a starter, your choice of beef fillet, salmon or truffle tagliatelle, and dessert. Each course is also available individually.</p>
@@ -5272,6 +5272,48 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             applyInvitationSettings(activeReferralConfig);
         });
 
+        let loadedPublicPricingSettings = null;
+
+        function refreshDisplayedReferralPricing(settings) {
+            if (!settings?.ticketPricing) return;
+            const vipPrice = document.querySelector('#vipPriceOffer .price-number');
+            const publicPrice = document.querySelector('#walkInPrice .price-number');
+            const phaseLabel = document.getElementById('phaseLabel');
+            const configuredPhase = String(settings.ticketPricing.phaseName || 'Current phase');
+            const publicPhaseName = document.getElementById('publicPhaseName');
+            const vipPhaseName = document.getElementById('vipPhaseLabel');
+            if (publicPhaseName) publicPhaseName.textContent = configuredPhase;
+            if (vipPhaseName) vipPhaseName.textContent = configuredPhase;
+
+            const selectedReferral = activeVipConfig || activeCodeConfig;
+            const receivesDiscount = Boolean(selectedReferral && (
+                selectedReferral.discountEligible ||
+                (selectedReferral.overrideEnabled &&
+                    Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))
+            ));
+            const referralOfferPrice = selectedReferral?.overrideEnabled
+                ? Number(selectedReferral.overridePrice)
+                : selectedReferral?.discountEligible
+                    ? Number(settings.ticketPricing.discountedPrice)
+                    : Number(settings.ticketPricing.fullPrice);
+
+            document.getElementById('walkInPrice')?.classList.toggle('has-discount', receivesDiscount);
+            if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
+            if (publicPrice) publicPrice.textContent = '€' + Number(settings.ticketPricing.fullPrice).toLocaleString('de-DE');
+            if (phaseLabel) {
+                phaseLabel.textContent = 'PUBLIC RATE';
+                phaseLabel.classList.toggle('hidden', !receivesDiscount);
+            }
+            const standardAmount = document.querySelector('#vipPriceOffer .invitation-standard-amount');
+            if (standardAmount) standardAmount.textContent = '€' + Number(settings.ticketPricing.fullPrice).toLocaleString('de-DE');
+            const priceLockup = document.getElementById('priceLockup');
+            if (priceLockup) {
+                priceLockup.setAttribute('aria-label',
+                    configuredPhase + ': €' + settings.ticketPricing.fullPrice +
+                    ' standard; €' + referralOfferPrice + ' with this referral.');
+            }
+        }
+
         function applyInvitationSettings(referralConfig) {
             activeReferralConfig = referralConfig || activeReferralConfig;
             activeVipConfig = activeReferralConfig.vipReferrers.find(item => item.name.normalize('NFKC').trim().toUpperCase() === requestedVip.toUpperCase()) || null;
@@ -5299,6 +5341,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     activeVipConfig=null;activeCodeConfig=null;validVip=false;validCode=false;referralInviter='';requestedInvitationCode='';invitationCodeConfig=null;invitationCode='';invitationCodeLabel='';hasValidInvitationCode=false;hasValidInvitationOffer=false;
                 }
             }
+            if (loadedPublicPricingSettings) refreshDisplayedReferralPricing(loadedPublicPricingSettings);
             const dinnerPreview = document.getElementById('privateDinnerInfo');
             const shouldShowDinnerPreview = Boolean(validVip || validCode);
             const dinnerWasHidden = dinnerPreview?.classList.contains('hidden');
@@ -5415,6 +5458,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try {
                 const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
                     normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
+                loadedPublicPricingSettings = settings;
                 applyInvitationSettings(settings.referralConfig);
                 if (hasValidReferralParameter && hadInvitationQuery) {
                     try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
@@ -5424,31 +5468,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     window.location.replace(window.location.pathname);
                     return;
                 }
-                const vipPrice = document.querySelector('#vipPriceOffer .price-number');
-                const publicPrice = document.querySelector('#walkInPrice .price-number');
-                const phaseLabel = document.getElementById('phaseLabel');
-                const configuredPhase = String(settings.ticketPricing.phaseName || 'Current phase');
-                const publicPhaseName = document.getElementById('publicPhaseName');
-                const vipPhaseName = document.getElementById('vipPhaseLabel');
-                if (publicPhaseName) publicPhaseName.textContent = configuredPhase;
-                if (vipPhaseName) vipPhaseName.textContent = configuredPhase;
-                const selectedReferral = activeVipConfig || activeCodeConfig;
-                const receivesDiscount = Boolean(selectedReferral && (selectedReferral.discountEligible ||
-                    (selectedReferral.overrideEnabled && Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))));
-                walkInPrice?.classList.toggle('has-discount', receivesDiscount);
-                const referralOfferPrice = selectedReferral?.overrideEnabled
-                    ? Number(selectedReferral.overridePrice)
-                    : selectedReferral?.discountEligible
-                        ? settings.ticketPricing.discountedPrice
-                        : settings.ticketPricing.fullPrice;
-                if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
-                if (publicPrice) publicPrice.textContent = '€' + settings.ticketPricing.fullPrice.toLocaleString('de-DE');
-                if (phaseLabel) {
-                    phaseLabel.textContent = 'PUBLIC RATE';
-                    phaseLabel.classList.toggle('hidden', !receivesDiscount);
-                }
-                const priceLockup = document.getElementById('priceLockup');
-                if (priceLockup) priceLockup.setAttribute('aria-label', settings.ticketPricing.phaseName + ': €' + settings.ticketPricing.fullPrice + ' standard; €' + referralOfferPrice + ' with this referral.');
+                refreshDisplayedReferralPricing(settings);
             } catch (error) {
                 console.error('Public ticket pricing could not be loaded:', error);
                 if (hadInvitationQuery && !hasValidReferralParameter) {
