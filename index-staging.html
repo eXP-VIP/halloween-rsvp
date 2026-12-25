@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.024">
+    <meta name="app-build-version" content="2026.12.25.025">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1757,7 +1757,17 @@
         }
         /* Countdown: preserve the approved tile colours and effects; refine borders only. */
         body:not(.staff-mode) .hero-countdown-unit {
-            border:1px solid var(--public-border-inner) !important;
+            border:1px solid rgba(220,177,76,.66) !important;
+        }
+        /* RSVP heading follows the FAQ ivory serif hierarchy; avoid the gold label treatment. */
+        body:not(.staff-mode) #rsvpIntro h2 {
+            color:#f3ead8 !important;
+            background:none !important;
+            -webkit-text-fill-color:#f3ead8 !important;
+            text-shadow:none !important;
+            font-family:Georgia,'Times New Roman',serif !important;
+            font-weight:500 !important;
+            letter-spacing:.075em !important;
         }
         /* Hero hierarchy: champagne eyebrow, ivory display title, soft champagne subtitle. */
         body:not(.staff-mode) .hero-kicker {
@@ -2323,8 +2333,8 @@
                             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field">
-                    <label for="guestName" class="form-label">Full name</label>
-                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your name for the guest list">
+                    <label for="guestName" class="form-label sr-only">Full name</label>
+                    <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your full name for the guest list">
                     <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
                 </div>
                 <div id="guestInviterField" class="rsvp-field">
@@ -2424,7 +2434,7 @@
                     <p id="faq-a6" class="text-gray-100 text-sm leading-relaxed font-light">Your party admission includes a welcome drink, snacks and complimentary Prosecco at midnight. Additional drinks and hotel-bar food are available separately at the hotel's regular prices.</p>
                 </article>
             </div>
-            <p id="faq-footer" class="text-center text-xs text-gray-400 mt-6">Register through the guest-list form on this page to request admission.</p>
+            
         </section>
         <div id="faqBackToGuestListWrap" class="flex items-center justify-center mt-6 mb-8">
             <a id="faqBackToGuestList" href="#rsvp-section" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></a>
@@ -8588,10 +8598,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Regular hotel prices", pricesDesc:"Food and drinks at normal hotel prices — no New Year’s Eve mark-up.",
         dinnerKicker:"OPTIONAL VIP DINNER", dinnerTitle:"New Year’s Eve Dinner",
         dinnerDesc:"A three-course dinner featuring a starter, your choice of beef fillet, salmon or truffle tagliatelle, and dessert. Each course is also available individually.",
-        dinnerLimit:"FEW SEATS REMAIN", dinnerStatus:"FEW SEATS REMAIN", dinnerPriceLabel:"3 courses", dinnerButton:"VIEW FULL MENU & DETAILS", dinnerEligibility:"Exclusively for invited guests.",
+        dinnerLimit:"FEW SEATS REMAIN", dinnerStatus:"FEW SEATS REMAIN", dinnerPriceLabel:"3 courses", dinnerButton:"VIEW FULL MENU & DETAILS", dinnerEligibility:"Exclusively for invited guests. Dinner reservations are available after party registration.",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
-        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your name for the guest list",
+        rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter your full name for the guest list",
         invitedBy:"Invited by", inviterPlaceholder:"Name of your inviter",
         submit:"Register and get your QR code ticket", privacy:"Names are used only for admission.",
         invitationPersonal:"", invitationCodeAccepted:"",
@@ -8619,10 +8629,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Faire Preise", pricesDesc:"Speisen und Getränke zu fairen Preisen",
         dinnerKicker:"OPTIONALES VIP-DINNER", dinnerTitle:"Silvester-Dinner",
         dinnerDesc:"Drei Gänge: Vorspeise, Hauptgang nach Wahl (Rinderfilet, Lachs oder Trüffel-Tagliatelle) und Dessert. Jeder Gang ist auch einzeln erhältlich.",
-        dinnerLimit:"NUR NOCH WENIGE PLÄTZE", dinnerStatus:"NUR NOCH WENIGE PLÄTZE", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für eingeladene Gäste.",
+        dinnerLimit:"NUR NOCH WENIGE PLÄTZE", dinnerStatus:"NUR NOCH WENIGE PLÄTZE", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für eingeladene Gäste. Dinnerreservierungen sind nach der Party-Anmeldung möglich.",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
-        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen Namen für die Gästeliste ein",
+        rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib deinen vollständigen Namen für die Gästeliste ein",
         invitedBy:"Eingeladen von", inviterPlaceholder:"Name der einladenden Person",
         submit:"Registrieren und dein QR-Code-Ticket erhalten", privacy:"Namen werden ausschließlich für den Einlass verwendet.",
         invitationPersonal:"Dies ist deine persönliche VIP-Einladung von {name}. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.", invitationCodeAccepted:"Dein InterNations-Rabattcode ist gültig. Gib oben deinen Namen ein, um dein PDF-Ticket zu erstellen und herunterzuladen.",
@@ -8650,10 +8660,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Precios razonables", pricesDesc:"Comida y bebidas a precios razonables",
         dinnerKicker:"CENA VIP OPCIONAL", dinnerTitle:"Cena de Nochevieja",
         dinnerDesc:"Cena de tres platos: entrante, a elegir entre solomillo de ternera, salmón o tagliatelle de trufa, y postre. Cada plato también está disponible por separado.",
-        dinnerLimit:"QUEDAN POCAS PLAZAS", dinnerStatus:"QUEDAN POCAS PLAZAS", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados.",
+        dinnerLimit:"QUEDAN POCAS PLAZAS", dinnerStatus:"QUEDAN POCAS PLAZAS", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados. Las reservas de cena están disponibles después de registrarse en la fiesta.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
-        rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce tu nombre para la lista de invitados",
+        rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce tu nombre completo para la lista de invitados",
         invitedBy:"Invitado por", inviterPlaceholder:"Nombre de quien te invitó",
         submit:"Regístrate y recibe tu entrada con código QR", privacy:"Los nombres se utilizan únicamente para permitir el acceso.",
         invitationPersonal:"Esta es tu invitación VIP personal de {name}. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.", invitationCodeAccepted:"Tu código de descuento de InterNations es válido. Introduce tu nombre arriba para generar y descargar tu entrada en PDF.",
@@ -8681,10 +8691,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prezzi ragionevoli", pricesDesc:"Cibo e bevande a prezzi ragionevoli",
         dinnerKicker:"CENA VIP FACOLTATIVA", dinnerTitle:"Cena di Capodanno",
         dinnerDesc:"Cena di tre portate: antipasto, scelta tra filetto di manzo, salmone o tagliatelle al tartufo, e dessert. Ogni portata è disponibile anche singolarmente.",
-        dinnerLimit:"POCHI POSTI DISPONIBILI", dinnerStatus:"POCHI POSTI DISPONIBILI", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Esclusivamente per gli invitati.",
+        dinnerLimit:"POCHI POSTI DISPONIBILI", dinnerStatus:"POCHI POSTI DISPONIBILI", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Esclusivamente per gli invitati. Le prenotazioni per la cena sono disponibili dopo la registrazione alla festa.",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
-        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome per la lista degli ospiti",
+        rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il tuo nome completo per la lista degli ospiti",
         invitedBy:"Invitato da", inviterPlaceholder:"Nome di chi ti ha invitato",
         submit:"Registrati e ricevi il tuo biglietto con codice QR", privacy:"I nomi vengono utilizzati esclusivamente per l’ingresso.",
         invitationPersonal:"Questo è il tuo invito VIP personale da parte di {name}. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.", invitationCodeAccepted:"Il tuo codice sconto InterNations è valido. Inserisci il tuo nome qui sopra per generare e scaricare il biglietto PDF.",
@@ -8712,10 +8722,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Помірні ціни", pricesDesc:"Їжа та напої за помірними цінами",
         dinnerKicker:"ДОДАТКОВА VIP-ВЕЧЕРЯ", dinnerTitle:"Новорічна вечеря",
         dinnerDesc:"Menu de trois services : entrée, au choix filet de bœuf, saumon ou tagliatelles à la truffe, et dessert. Chaque plat est également disponible individuellement.",
-        dinnerLimit:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerStatus:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Réservé exclusivement aux invités.",
+        dinnerLimit:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerStatus:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Réservé exclusivement aux invités. Les réservations du dîner sont possibles après l’inscription à la soirée.",
         vipLabel:"VIP-ЗАПРОШЕННЯ", phaseLabel:"СТАНДАРТНИЙ РАННІЙ ТАРИФ",
         priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
-        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть своє ім’я до списку гостей",
+        rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть своє повне ім’я до списку гостей",
         invitedBy:"Хто запросив", inviterPlaceholder:"Ім’я людини, яка вас запросила",
         submit:"Зареєструйтеся та отримайте квиток із QR-кодом", privacy:"Імена використовуються лише для допуску на захід.",
         invitationPersonal:"Це твоє персональне VIP-запрошення від {name}. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.", invitationCodeAccepted:"Твій код знижки InterNations дійсний. Введи своє ім’я вище, щоб створити й завантажити PDF-квиток.",
@@ -8743,10 +8753,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Разумные цены", pricesDesc:"Еда и напитки по разумным ценам",
         dinnerKicker:"ДОПОЛНИТЕЛЬНЫЙ VIP-УЖИН", dinnerTitle:"Новогодний ужин",
         dinnerDesc:"قائمة من ثلاثة أطباق: مقبلات، واختيار فيليه لحم البقر أو السلمون أو تالياتيلي بالكمأة للطبق الرئيسي، ثم الحلوى. يتوفر كل طبق منفرداً أيضاً.",
-        dinnerLimit:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerStatus:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"حصري للمدعوين فقط.",
+        dinnerLimit:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerStatus:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"حصريًا للمدعوين. تتوفر حجوزات العشاء بعد التسجيل في الحفلة.",
         vipLabel:"ПРИГЛАШЕНИЕ VIP", phaseLabel:"СТАНДАРТНЫЙ РАННИЙ ТАРИФ",
         priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
-        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите своё имя для списка гостей",
+        rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите своё полное имя для списка гостей",
         invitedBy:"Кто пригласил", inviterPlaceholder:"Имя пригласившего вас человека",
         submit:"Зарегистрируйтесь и получите билет с QR-кодом", privacy:"Имена используются только для допуска на мероприятие.",
         invitationPersonal:"Это ваше персональное VIP-приглашение от {name}. Введите своё имя выше, чтобы создать и скачать PDF-билет.", invitationCodeAccepted:"Ваш код скидки InterNations действителен. Введите своё имя выше, чтобы создать и скачать PDF-билет.",
@@ -8774,10 +8784,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prețuri rezonabile", pricesDesc:"Mâncare și băuturi la prețuri rezonabile",
         dinnerKicker:"CINĂ VIP OPȚIONALĂ", dinnerTitle:"Cină de Revelion",
         dinnerDesc:"תפריט של שלוש מנות: מנה ראשונה, בחירה בין פילה בקר, סלמון או טליאטלה עם כמהין, וקינוח. כל מנה זמינה גם בנפרד.",
-        dinnerLimit:"AU MAI RĂMAS PUȚINE LOCURI", dinnerStatus:"AU MAI RĂMAS PUȚINE LOCURI", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"מוזמנים בלבד.",
+        dinnerLimit:"AU MAI RĂMAS PUȚINE LOCURI", dinnerStatus:"AU MAI RĂMAS PUȚINE LOCURI", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"מיועד למוזמנים בלבד. ניתן להזמין מקום לארוחת הערב לאחר ההרשמה למסיבה.",
         vipLabel:"INVITAȚIE VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
         priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
-        rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele tău pentru lista invitaților",
+        rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele tău complet pentru lista invitaților",
         invitedBy:"Invitat de", inviterPlaceholder:"Numele persoanei care te-a invitat",
         submit:"Înregistrează-te și primește biletul cu cod QR", privacy:"Numele sunt folosite exclusiv pentru acces.",
         invitationPersonal:"Aceasta este invitația ta VIP personală din partea lui {name}. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.", invitationCodeAccepted:"Codul tău de reducere InterNations este valid. Introdu numele tău mai sus pentru a genera și descărca biletul PDF.",
@@ -8805,10 +8815,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prix raisonnables", pricesDesc:"Nourriture et boissons à prix raisonnables",
         dinnerKicker:"DÎNER VIP EN OPTION", dinnerTitle:"Dîner du réveillon",
         dinnerDesc:"Menu de três pratos: entrada, escolha entre filé de novilho, salmão ou tagliatelle de trufa, e sobremesa. Cada prato também está disponível individualmente.",
-        dinnerLimit:"PLUS QUE QUELQUES PLACES", dinnerStatus:"PLUS QUE QUELQUES PLACES", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Exclusivo para convidados.",
+        dinnerLimit:"PLUS QUE QUELQUES PLACES", dinnerStatus:"PLUS QUE QUELQUES PLACES", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Exclusivo para convidados. As reservas do jantar estão disponíveis após o registo na festa.",
         vipLabel:"INVITATION VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
         priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
-        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez votre nom pour la liste des invités",
+        rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez votre nom complet pour la liste des invités",
         invitedBy:"Invité par", inviterPlaceholder:"Nom de la personne qui vous a invité",
         submit:"Inscrivez-vous et recevez votre billet avec code QR", privacy:"Les noms sont utilisés uniquement pour l’accès à l’événement.",
         invitationPersonal:"Voici votre invitation VIP personnelle de la part de {name}. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.", invitationCodeAccepted:"Votre code de réduction InterNations est valide. Saisissez votre nom ci-dessus pour générer et télécharger votre billet PDF.",
@@ -8836,10 +8846,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"أسعار مناسبة", pricesDesc:"مأكولات ومشروبات بأسعار مناسبة",
         dinnerKicker:"عشاء VIP اختياري", dinnerTitle:"عشاء ليلة رأس السنة",
         dinnerDesc:"Üç çeşit menü: başlangıç, dana fileto, somon veya trüflü tagliatelle seçeneklerinden biri ve tatlı. Her yemek ayrıca tek tek sipariş edilebilir.",
-        dinnerLimit:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerStatus:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerPriceLabel:"3 أطباق", dinnerButton:"عرض القائمة والتفاصيل", dinnerEligibility:"Yalnızca davetlilere özeldir.",
+        dinnerLimit:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerStatus:"لم يتبقَّ سوى عدد قليل من الأماكن", dinnerPriceLabel:"3 أطباق", dinnerButton:"عرض القائمة والتفاصيل", dinnerEligibility:"Yalnızca davetlilere özeldir. Akşam yemeği rezervasyonları parti kaydından sonra yapılabilir.",
         vipLabel:"دعوة VIP", phaseLabel:"السعر المبكر القياسي",
         priceNote:"هذا السعر المبكر متاح لفترة محدودة. احجز الآن وادفع نقداً عند المدخل.",
-        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"أدخل اسمك في قائمة الضيوف",
+        rsvpTitle:"انضم إلى قائمة الضيوف", fullName:"الاسم الكامل", namePlaceholder:"أدخل اسمك الكامل في قائمة الضيوف",
         invitedBy:"بدعوة من", inviterPlaceholder:"اسم الشخص الذي دعاك",
         submit:"سجّل واحصل على تذكرتك التي تحتوي على رمز QR", privacy:"تُستخدم الأسماء فقط للسماح بالدخول إلى الفعالية.",
         invitationPersonal:"هذه دعوتك الشخصية لكبار الشخصيات من {name}. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.", invitationCodeAccepted:"رمز خصم InterNations الخاص بك صالح. أدخل اسمك أعلاه لإنشاء تذكرة PDF وتنزيلها.",
@@ -8867,10 +8877,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"מחירים נוחים", pricesDesc:"אוכל ומשקאות במחירים נוחים",
         dinnerKicker:"ארוחת VIP אופציונלית", dinnerTitle:"ארוחת ערב לשנה החדשה",
         dinnerDesc:"Μενού τριών πιάτων: ορεκτικό, επιλογή ανάμεσα σε φιλέτο μοσχαριού, σολομό ή ταλιατέλες με τρούφα, και επιδόρπιο. Κάθε πιάτο διατίθεται και ξεχωριστά.",
-        dinnerLimit:"נותרו מקומות ספורים", dinnerStatus:"נותרו מקומות ספורים", dinnerPriceLabel:"3 מנות", dinnerButton:"לצפייה בתפריט ובפרטים", dinnerEligibility:"Αποκλειστικά για προσκεκλημένους.",
+        dinnerLimit:"נותרו מקומות ספורים", dinnerStatus:"נותרו מקומות ספורים", dinnerPriceLabel:"3 מנות", dinnerButton:"לצפייה בתפריט ובפרטים", dinnerEligibility:"Αποκλειστικά για προσκεκλημένους. Οι κρατήσεις για δείπνο είναι διαθέσιμες μετά την εγγραφή στο πάρτι.",
         vipLabel:"הזמנת VIP", phaseLabel:"מחיר מוקדם רגיל",
         priceNote:"מחיר ההזמנה המוקדמת תקף לזמן מוגבל. הזמינו עכשיו ושלמו במזומן בכניסה.",
-        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"הזינו את שמכם לרשימת האורחים",
+        rsvpTitle:"הצטרפות לרשימת האורחים", fullName:"שם מלא", namePlaceholder:"הזינו את שמכם המלא לרשימת האורחים",
         invitedBy:"הוזמנת על ידי", inviterPlaceholder:"שם האדם שהזמין אתכם",
         submit:"הירשמו וקבלו כרטיס עם קוד QR", privacy:"השמות משמשים לצורך הכניסה לאירוע בלבד.",
         invitationPersonal:"זוהי הזמנת ה-VIP האישית שלך מאת {name}. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.", invitationCodeAccepted:"קוד ההנחה של InterNations שלך תקף. יש להזין את שמך למעלה כדי ליצור ולהוריד את כרטיס ה-PDF.",
@@ -8898,10 +8908,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Preços acessíveis", pricesDesc:"Comida e bebidas a preços acessíveis",
         dinnerKicker:"JANTAR VIP OPCIONAL", dinnerTitle:"Jantar de Passagem de Ano",
         dinnerDesc:"Meniu cu trei feluri: aperitiv, la alegere file de vită, somon sau tagliatelle cu trufe, și desert. Fiecare fel poate fi comandat și separat.",
-        dinnerLimit:"RESTAM POUCOS LUGARES", dinnerStatus:"RESTAM POUCOS LUGARES", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusiv pentru invitați.",
+        dinnerLimit:"RESTAM POUCOS LUGARES", dinnerStatus:"RESTAM POUCOS LUGARES", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusiv pentru invitați. Rezervările pentru cină sunt disponibile după înscrierea la petrecere.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
-        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome para a lista de convidados",
+        rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o seu nome completo para a lista de convidados",
         invitedBy:"Convidado por", inviterPlaceholder:"Nome de quem o convidou",
         submit:"Registe-se e receba o seu bilhete com código QR", privacy:"Os nomes são utilizados apenas para permitir a entrada no evento.",
         invitationPersonal:"Este é o teu convite VIP pessoal de {name}. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.", invitationCodeAccepted:"O teu código de desconto InterNations é válido. Introduz o teu nome acima para gerar e descarregar o teu bilhete em PDF.",
@@ -8929,10 +8939,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Uygun fiyatlar", pricesDesc:"Yiyecek ve içeceklerde makul fiyatlar",
         dinnerKicker:"İSTEĞE BAĞLI VIP AKŞAM YEMEĞİ", dinnerTitle:"Yılbaşı Akşam Yemeği",
         dinnerDesc:"Меню из трёх блюд: закуска, на выбор говяжье филе, лосось или тальятелле с трюфелем, и десерт. Каждое блюдо можно заказать отдельно.",
-        dinnerLimit:"SON BİRKAÇ YER", dinnerStatus:"SON BİRKAÇ YER", dinnerPriceLabel:"3 çeşit", dinnerButton:"MENÜ VE DETAYLARI GÖR", dinnerEligibility:"Только для приглашённых гостей.",
+        dinnerLimit:"SON BİRKAÇ YER", dinnerStatus:"SON BİRKAÇ YER", dinnerPriceLabel:"3 çeşit", dinnerButton:"MENÜ VE DETAYLARI GÖR", dinnerEligibility:"Только для приглашённых гостей. Забронировать ужин можно после регистрации на вечеринку.",
         vipLabel:"VIP DAVETİ", phaseLabel:"STANDART ERKEN KAYIT",
         priceNote:"Bu erken rezervasyon fiyatı kısa süre geçerlidir. Şimdi yerinizi ayırtın, girişte nakit ödeyin.",
-        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Misafir listesi için adınızı girin",
+        rsvpTitle:"Misafir listesine katıl", fullName:"Ad soyad", namePlaceholder:"Misafir listesi için ad soyadınızı girin",
         invitedBy:"Davet eden", inviterPlaceholder:"Sizi davet eden kişinin adı",
         submit:"Kaydolun ve QR kodlu biletinizi alın", privacy:"İsimler yalnızca etkinliğe giriş için kullanılır.",
         invitationPersonal:"Bu, {name} tarafından size gönderilen kişisel VIP davetinizdir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.", invitationCodeAccepted:"InterNations indirim kodunuz geçerlidir. PDF biletinizi oluşturup indirmek için yukarıya adınızı girin.",
@@ -8960,10 +8970,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Λογικές τιμές", pricesDesc:"Φαγητό και ποτά σε λογικές τιμές",
         dinnerKicker:"ΠΡΟΑΙΡΕΤΙΚΟ VIP ΔΕΙΠΝΟ", dinnerTitle:"Πρωτοχρονιάτικο δείπνο",
         dinnerDesc:"Меню з трьох страв: закуска, на вибір яловиче філе, лосось або тальятеле з трюфелем, і десерт. Кожну страву можна замовити окремо.",
-        dinnerLimit:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerStatus:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Виключно для запрошених гостей.",
+        dinnerLimit:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerStatus:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Виключно для запрошених гостей. Забронювати вечерю можна після реєстрації на вечірку.",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
-        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το όνομά σας στη λίστα καλεσμένων",
+        rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το ονοματεπώνυμό σας στη λίστα καλεσμένων",
         invitedBy:"Πρόσκληση από", inviterPlaceholder:"Το όνομα του ατόμου που σας προσκάλεσε",
         submit:"Εγγραφείτε και λάβετε το εισιτήριό σας με κωδικό QR", privacy:"Τα ονόματα χρησιμοποιούνται μόνο για την είσοδο στην εκδήλωση.",
         invitationPersonal:"Αυτή είναι η προσωπική VIP πρόσκλησή σας από τον/την {name}. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.", invitationCodeAccepted:"Ο εκπτωτικός κωδικός InterNations είναι έγκυρος. Συμπληρώστε το όνομά σας παραπάνω για να δημιουργήσετε και να κατεβάσετε το εισιτήριο PDF.",
@@ -9036,7 +9046,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       he: ["מינכן · 31 בדצמבר 2026","מידע על האירוע ושאלות נפוצות","ערב השנה החדשה במינכן · New Year's Eve Munich","מהו The Grand Countdown 2027?","חגיגת ערב שנה חדשה אלגנטית במינכן, במלון Steigenberger Hotel München, עם מוזיקת DJ, ספירה לאחור בחצות ופתיחה חגיגית לשנת 2027.","מתי האירוע מתקיים?","יום חמישי, 31 בדצמבר 2026. הדלתות נפתחות בשעה 20:00; המסיבה מתחילה ב-21:00 ונמשכת עד 03:00 ב-1 בינואר. נחגוג את תחילת 2027 בספירה לאחור ובפרוסקו ללא תשלום בחצות.","היכן המקום ואיך מגיעים?","Steigenberger Hotel München, Berliner Straße 85, 80805 מינכן, גרמניה. נוסעים בקו U6 לתחנת Nordfriedhof; המלון נמצא במרחק הליכה קצר.","איזו מוזיקה וקוד לבוש צפויים?","מסיבה חגיגית עם DJ במלון יוקרתי, עם רחבת ריקודים ואזורים שקטים יותר למנוחה. קוד הלבוש הוא Gala Chic.","איך נרשמים?","נרשמים באמצעות טופס רשימת האורחים בעמוד זה. אין צורך בתשלום מראש; התשלום במזומן בכניסה. השמות משמשים לבדיקת הכניסה.","מה כלול?","הכניסה כוללת משקה קבלת פנים, חטיפים ופרוסקו ללא תשלום בחצות. משקאות נוספים ואוכל בבר המלון מחויבים בנפרד לפי המחירים הרגילים של המלון.","יש להשתמש בטופס רשימת האורחים בעמוד זה כדי לבקש כניסה."],
       ar: ["ميونخ · 31 ديسمبر 2026","معلومات الفعالية والأسئلة الشائعة","ليلة رأس السنة في ميونخ · New Year's Eve Munich","ما هي فعالية The Grand Countdown 2027؟","احتفال أنيق بليلة رأس السنة في ميونخ في فندق Steigenberger Hotel München، مع موسيقى الدي جي والعدّ التنازلي عند منتصف الليل وبداية احتفالية لعام 2027.","متى تُقام الفعالية؟","الخميس 31 ديسمبر 2026. تفتح الأبواب الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 03:00 يوم 1 يناير. استقبلوا عام 2027 مع العدّ التنازلي وتقديم بروسيكو مجاناً عند منتصف الليل.","أين يقع المكان وكيف أصل إليه؟","Steigenberger Hotel München، Berliner Straße 85، 80805 ميونخ، ألمانيا. استقل خط U6 إلى محطة Nordfriedhof؛ الفندق على بُعد مسافة قصيرة سيراً.","ما نوع الموسيقى وما قواعد اللباس؟","حفلة احتفالية بموسيقى دي جي في أجواء فندق راقٍ، مع مساحة للرقص ومناطق أكثر هدوءاً للاسترخاء. قواعد اللباس هي Gala Chic.","كيف يمكنني التسجيل؟","سجّل عبر نموذج قائمة الضيوف في هذه الصفحة. لا يلزم الدفع مقدماً؛ يتم الدفع نقداً عند المدخل. تُستخدم الأسماء للتحقق من الدخول.","ماذا يشمل الدخول؟","يشمل الدخول مشروب ترحيب ووجبات خفيفة وبروسيكو مجانياً عند منتصف الليل. تُحتسب المشروبات الإضافية وأطعمة بار الفندق بشكل منفصل وفق الأسعار المعتادة للفندق.","استخدم نموذج قائمة الضيوف في هذه الصفحة لطلب الدخول."]
     };
-    const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5","faq-q6","faq-a6","faq-footer"];
+    const faqNodeIds = ["faq-kicker","event-info-title","faq-subtitle","faq-q1","faq-a1","faq-q2","faq-a2","faq-q3","faq-a3","faq-q4","faq-a4","faq-q5","faq-a5"",faq-q6","faq-a6"];
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
