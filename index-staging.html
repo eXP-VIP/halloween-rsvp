@@ -2310,14 +2310,14 @@
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
                     <p class="price-number invitation-price-number">€25</p>
                     <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
-                    <p id="vipPhaseLabel" class="invitation-price-scope">GUESTS &amp; FRIENDS</p>
+                    <p id="vipPhaseLabel" class="invitation-price-scope">Phase 1 Early Bird</p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
                     <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount">€30</span></p>
                     <p id="vipFooterLabel" class="invitation-price-footer">PRIVATE ENTRY · CODE APPLIED</p>
                 </div>
                 <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">EARLY BIRD</p>
+                        <p id="publicPhaseName" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">Phase 1 Early Bird</p>
                         <p class="price-number">€30</p>
                         <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
@@ -4981,7 +4981,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
             if (qualifier) qualifier.textContent = '· ' + (validVip ? copy.personal : copy.member) + ' ·';
             if (exclusive) exclusive.textContent = copy.exclusive;
-            if (scope) scope.textContent = validVip ? copy.vipScope : copy.codeScope;
+            // The configured price phase is rendered separately for every pricing route.
             if (standard) standard.textContent = copy.standard;
             if (footer) footer.textContent = copy.footer;
         }
@@ -5090,6 +5090,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const vipPrice = document.querySelector('#vipPriceOffer .price-number');
                 const publicPrice = document.querySelector('#walkInPrice .price-number');
                 const phaseLabel = document.getElementById('phaseLabel');
+                const configuredPhase = String(settings.ticketPricing.phaseName || 'Current phase');
+                const publicPhaseName = document.getElementById('publicPhaseName');
+                const vipPhaseName = document.getElementById('vipPhaseLabel');
+                if (publicPhaseName) publicPhaseName.textContent = configuredPhase;
+                if (vipPhaseName) vipPhaseName.textContent = configuredPhase;
                 const selectedReferral = activeVipConfig || activeCodeConfig;
                 const receivesDiscount = Boolean(selectedReferral && (selectedReferral.discountEligible ||
                     (selectedReferral.overrideEnabled && Number(selectedReferral.overridePrice) < Number(settings.ticketPricing.fullPrice))));
