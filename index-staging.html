@@ -5110,7 +5110,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             try { return cookie ? decodeURIComponent(cookie.slice(inviterAttemptCookie.length + 1)) : ''; } catch (_) { return ''; }
         };
         const hasSavedInviterAttempt = () => Boolean(readSavedInviterAttempt());
-        const savedInviterAttempt = (!testerMode() && hasSavedInviterAttempt()) ? readSavedInviterAttempt() : '';
+        const savedInviterAttempt = (!hadInvitationQuery && !testerMode() && hasSavedInviterAttempt()) ? readSavedInviterAttempt() : '';
         let requestedVip = sanitizeGuestDisplayName(savedInviterAttempt || invitationParams.get('vip') || (!hadInvitationQuery ? savedReferralRoute.vip : '') || '').normalize('NFKC').trim().slice(0, 100);
         let requestedCode = String(savedInviterAttempt || invitationParams.get('code') || (!hadInvitationQuery ? savedReferralRoute.code : '') || '').trim().toUpperCase().slice(0, 100);
         let referenceCommitted = Boolean(savedInviterAttempt);
@@ -5717,13 +5717,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         // A public visitor must submit a reference once before registration. DevWatch is the explicit tester bypass.
-        document.getElementById('applyInviterReference')?.addEventListener('click', function () {
+        document.getElementById('applyInviterReference')?.addEventListener('click', async function () {
             const field = document.getElementById('guestInviter');
             const reference = sanitizeGuestDisplayName(field?.value || '').normalize('NFKC').trim().slice(0, 100);
-            if (!reference) {
-                field?.focus();
-                return;
-            }
+            if (!reference) { field?.focus(); return; }
             requestedVip = reference;
             requestedCode = reference.toUpperCase();
             referenceCommitted = true;
@@ -5731,17 +5728,34 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 try { localStorage.setItem('partybag-inviter-staging', reference); } catch (_) {}
                 document.cookie = inviterAttemptCookie + '=' + encodeURIComponent(reference) + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
             }
-            // Resolve a matching VIP/code when possible, but never let a pricing lookup
-            // or malformed optional referral configuration block the public registration flow.
-            try { applyInvitationSettings(activeReferralConfig); }
-            catch (error) { console.error('Could not resolve inviter offer; continuing at public rate.', error); }
-            const registrationForm = document.getElementById('rsvpForm');
-            if (registrationForm) registrationForm.classList.remove('hidden');
-            const referenceField = document.getElementById('guestInviterField');
-            if (referenceField) referenceField.classList.toggle('hidden', !testerMode());
-            const referenceButton = document.getElementById('applyInviterReference');
-            if (referenceButton) referenceButton.classList.toggle('hidden', !testerMode());
-            document.getElementById('guestName')?.focus();
+            const continueButton = document.getElementById('applyInviterReference');
+            if (continueButton) { continueButton.disabled = true; continueButton.textContent = 'Please wait…'; }
+            try {
+                if (!pricingSettingsLoaded && db) {
+                    const snapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
+                    const loaded = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                    pricingSettings = loaded;
+                    activeReferralConfig = loaded.referralConfig;
+                    pricingSettingsLoaded = true;
+                }
+                applyInvitationSettings(activeReferralConfig);
+            } catch (error) {
+                console.error('Inviter resolution failed; continuing with the public registration form.', error);
+                document.body.classList.remove('invitation-price-active', 'rsvp-no-manual-inviter');
+                document.getElementById('vipPriceOffer')?.classList.add('hidden');
+                document.getElementById('walkInPrice')?.classList.remove('hidden');
+            } finally {
+                const registrationForm = document.getElementById('rsvpForm');
+                if (registrationForm) registrationForm.classList.remove('hidden');
+                const referenceField = document.getElementById('guestInviterField');
+                if (referenceField) referenceField.classList.toggle('hidden', !testerMode());
+                if (continueButton) {
+                    continueButton.classList.toggle('hidden', !testerMode());
+                    continueButton.disabled = false;
+                    continueButton.textContent = 'Continue';
+                }
+                document.getElementById('guestName')?.focus();
+            }
         });
 
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
@@ -8872,11 +8886,10 @@ body:not(.staff-mode) #guestInviterField {
  let library=[],libraryReady=false,config={background:'',gallery:[]},dragged='';
  const safe=p=>typeof p==='string'&&valid.test(p)&&!p.includes('..');
  const pathUrl=p=>String(p||'').split('/').map(encodeURIComponent).join('/');
- const DEFAULT_GALLERY=['pics/munich-steigenberger-hotel-munchen-image-37.JPEG','pics/steigenberger-hotel-muenchen-01.jpg','pics/Gemini_Generated_Image_bt7hdbbt7hdbbt7h.jpeg'];
- async function readConfig(){if(!db){config={background:'',gallery:[]};return;}try{const snap=await db.collection('event_settings').doc('public_page').get();const data=snap.exists?snap.data():{};const staging=data[FIELD],live=data.eventImagesDev;const selected=staging&&typeof staging==='object'&&Array.isArray(staging.gallery)&&staging.gallery.length?staging:live&&typeof live==='object'?live:null;config={background:selected&&safe(selected.background)?selected.background:'',gallery:selected&&Array.isArray(selected.gallery)?selected.gallery.filter(safe):[]};}catch(e){config={background:'',gallery:[]};throw e;}}
+ async function readConfig(){if(!db){config={background:'',gallery:[]};return;}try{const snap=await db.collection('event_settings').doc('public_page').get();const data=snap.exists?snap.data():{};const staging=data[FIELD]&&typeof data[FIELD]==='object'?data[FIELD]:{};const live=data.eventImagesDev&&typeof data.eventImagesDev==='object'?data.eventImagesDev:{};const stagingGallery=Array.isArray(staging.gallery)?staging.gallery.filter(safe):[];const liveGallery=Array.isArray(live.gallery)?live.gallery.filter(safe):[];config={background:safe(staging.background)?staging.background:(safe(live.background)?live.background:''),gallery:stagingGallery.length?stagingGallery:liveGallery};}catch(e){config={background:'',gallery:[]};throw e;}}
  async function scan(){const res=await fetch(TREE,{cache:'no-store'});if(!res.ok)throw Error('GitHub API HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.tree))throw Error('Invalid repository tree');library=data.tree.filter(x=>x.type==='blob'&&safe(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));libraryReady=true;}
   function applyBackground(){const bg=safe(config.background)?',url("'+pathUrl(config.background)+'")':'';document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+bg;}
-  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const selected=config.gallery.filter(safe);const paths=selected.length?selected:DEFAULT_GALLERY.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');el.hidden=!paths.length;if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
+  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');el.hidden=!paths.length;if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
  function renderManager(){
   const preview=document.getElementById('eventImageBackgroundPreview'),name=document.getElementById('eventImageBackgroundName'),bg=document.getElementById('eventImageBackgroundChoices'),order=document.getElementById('eventImageGalleryOrder'),choices=document.getElementById('eventImageGalleryChoices'),count=document.getElementById('eventImageGalleryCount');if(!preview||!bg||!order||!choices)return;
   const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))'+(selected?',url("'+pathUrl(selected)+'")':'');name.textContent=selected||'No background selected';
