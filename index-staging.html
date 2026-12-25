@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.061">
+    <meta name="app-build-version" content="2026.12.25.062">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2077,10 +2077,8 @@
             margin:1.05rem 0 .22rem !important;
             font-size:clamp(2.75rem,5.5vw,3.7rem) !important;
             font-weight:600 !important;
-            letter-spacing:-.035em !important;
-            line-height:1 !important;
-            font-weight:800 !important;
             letter-spacing:-.025em !important;
+            line-height:1 !important;
             color:#f6d88e !important;
             background:linear-gradient(180deg,#fff3c7 0%,#f4d783 24%,#c18a2e 54%,#ffe8a5 78%,#b77d25 100%);
             -webkit-background-clip:text;
@@ -2551,7 +2549,7 @@
                 </div>
             </div>
             <div id="guestInviterField" class="rsvp-field price-inviter-field">
-                <label for="guestInviter" class="form-label">Invited by</label>
+                <label for="guestInviter" class="form-label sr-only">Invited by</label>
                 <div id="inviterEntryControls">
                     <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
                     <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
@@ -5345,7 +5343,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 walkInPrice.classList.add('hidden');
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
-                const showManualReference = Boolean(manualInviterSubmission && !hadInvitationQuery);
+                const showManualReference = false; // A matched VIP/code uses its complete invitation card; no separate public inviter row.
                 inviterField?.classList.toggle('hidden', !showManualReference);
                 inviterConfirmed = true;
                 if (inviterInput) {
@@ -9433,6 +9431,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       const inviter = document.getElementById("guestInviter");
       if (name) name.placeholder = dict.namePlaceholder;
       if (inviter) inviter.placeholder = dict.inviterPlaceholder;
+      const lockedInviterPrefix = document.querySelector("#guestInviterField .inviter-validated-prefix");
+      if (lockedInviterPrefix) lockedInviterPrefix.textContent = dict.invitedBy;
       window.partybagUpdateInviterConfirmation?.(selectedLanguage);
       window.partybagUpdateInviterLockedCopy?.(selectedLanguage);
       const priceNotes = document.querySelectorAll(".price-note");
