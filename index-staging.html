@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.016">
+    <meta name="app-build-version" content="2026.12.25.017">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1543,15 +1543,31 @@
         }
 
 
-        /* Public-page visual harmonisation: restrained champagne-gold, consistent surfaces and controls. */
+        /* Public sections share the exact champagne-gold frame and dark gold surface
+           used by the approved VIP price lockup. Keep this treatment consistent page-wide. */
         body:not(.staff-mode) main > .glass-panel,
         body:not(.staff-mode) main > #rsvp-section,
         body:not(.staff-mode) main > #seo-event-info {
             background:
-                linear-gradient(145deg,rgba(24,20,13,.94),rgba(8,8,7,.94) 58%,rgba(19,15,9,.96)) !important;
-            border:1px solid rgba(201,165,94,.34) !important;
+                radial-gradient(ellipse at 50% 0%,rgba(190,137,42,.22),transparent 48%),
+                linear-gradient(145deg,#17130b 0%,#090806 48%,#171108 100%) !important;
+            border:1px solid rgba(220,177,76,.9) !important;
             border-radius:17px !important;
-            box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,235,190,.045) !important;
+            box-shadow:
+                0 16px 38px rgba(0,0,0,.48),
+                0 0 26px rgba(190,145,54,.13),
+                inset 0 1px 0 rgba(255,235,177,.18) !important;
+        }
+        body:not(.staff-mode) #privateDinnerInfo,
+        body:not(.staff-mode) #dinnerPaypalReservation,
+        body:not(.staff-mode) #postRegistrationActions {
+            border:1px solid rgba(220,177,76,.9) !important;
+            background:
+                radial-gradient(ellipse at 50% 0%,rgba(190,137,42,.16),transparent 52%),
+                linear-gradient(145deg,#17130b 0%,#090806 48%,#171108 100%) !important;
+            box-shadow:
+                0 10px 24px rgba(0,0,0,.34),
+                inset 0 1px 0 rgba(255,235,177,.14) !important;
         }
         body:not(.staff-mode) main > .glass-panel h2,
         body:not(.staff-mode) main > .glass-panel h3,
