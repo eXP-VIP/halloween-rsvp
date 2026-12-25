@@ -9122,6 +9122,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
+      const referenceContinueLabels = { en:"Continue", de:"Weiter", es:"Continuar", it:"Continua", uk:"Продовжити", ru:"Продолжить", ro:"Continuă", fr:"Continuer", ar:"متابعة", he:"המשך", pt:"Continuar", tr:"Devam et", el:"Συνέχεια" };
+      const referenceContinueButton = document.getElementById("applyInviterReference");
+      if (referenceContinueButton) referenceContinueButton.textContent = referenceContinueLabels[selectedLanguage] || referenceContinueLabels.en;
       const faqCopy = faqTranslations[selectedLanguage] || faqTranslations.en;
       faqNodeIds.forEach((id, index) => {
         const node = document.getElementById(id);
