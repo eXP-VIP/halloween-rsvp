@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.014">
+    <meta name="app-build-version" content="2026.12.25.015">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -8932,10 +8932,24 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (languageSelect) languageSelect.value = selectedLanguage;
     }
 
-    // A manually selected language takes priority. Otherwise use the browser's
-    // supported language, then the referral-specific fallback, then German.
-    // Automatic choices are never saved as manual preferences.
+    // A valid ?lang=xx share parameter has the highest priority. Capture it,
+    // keep the choice in this tab's session, then remove it from the visible URL.
+    // Other parameters (VIP/code/referral) and the URL hash remain untouched.
     const params = new URLSearchParams(window.location.search);
+    const requestedLanguage = (params.get("lang") || "").trim().toLowerCase();
+    const languageFromUrl = /^[a-z]{2}$/.test(requestedLanguage) && translations[requestedLanguage]
+      ? requestedLanguage
+      : null;
+    if (languageFromUrl) {
+      try { sessionStorage.setItem("partybag-language-session", languageFromUrl); } catch (_) {}
+    }
+    if (params.has("lang")) {
+      params.delete("lang");
+      const cleanSearch = params.toString();
+      const cleanUrl = window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash;
+      window.history.replaceState(window.history.state, "", cleanUrl);
+    }
+
     const vipParam = (params.get("vip") || "").trim().toLowerCase();
     const codeParam = (params.get("code") || "").trim().toLowerCase();
     const routeFallback = vipParam === "tanya"
@@ -8943,12 +8957,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       : (vipParam === "ari" || vipParam === "alona" || codeParam === "internations")
         ? "en"
         : "de";
+    let sessionLanguage = null;
     let manualLanguage = null;
+    try {
+      const savedSession = sessionStorage.getItem("partybag-language-session");
+      if (savedSession && translations[savedSession]) sessionLanguage = savedSession;
+    } catch (_) {}
     try {
       const saved = localStorage.getItem("partybag-language-manual");
       if (saved && translations[saved]) manualLanguage = saved;
     } catch (_) {}
-    const initial = manualLanguage || browserLanguage || routeFallback;
+    const initial = languageFromUrl || sessionLanguage || manualLanguage || browserLanguage || routeFallback;
     if (languageSelect) languageSelect.addEventListener("change", () => {
       const chosen = languageSelect.value;
       if (!translations[chosen]) return;
