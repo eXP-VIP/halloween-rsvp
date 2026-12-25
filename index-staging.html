@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.073">
+    <meta name="app-build-version" content="2026.12.25.074">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2221,11 +2221,11 @@
         }
 
         async function fetchSourceVersion() {
-            // Poll the committed file directly from GitHub, independently of Pages deployment.
-            // Cache-busting and no-store prevent a stale CDN response from masking a new commit.
-            const html = await fetchText(sourceUrl + '?_watch=' + Date.now(), 2000);
+            // Read the committed file directly from GitHub, independently of Pages deployment.
+            // Use a longer timeout: GitHub Raw can occasionally take more than two seconds.
+            const html = await fetchText(sourceUrl + '?_watch=' + Date.now(), 8000);
             const version = extractVersion(html);
-            if (!version) throw new Error('GitHub source build identifier missing');
+            if (!version) throw new Error('GitHub source build identifier missing from ' + sourceUrl);
             return version;
         }
 
@@ -2272,7 +2272,10 @@
                 setStatus(watchLabel + ' · GitHub ' + sourceVersion + ' → page ' + currentVersion + ' · deploying');
                 await checkPublishedUntilReady();
             } catch (error) {
-                setStatus(watchLabel + ' · loaded ' + currentVersion + ' — GitHub check failed/timed out; retrying in 10 seconds…');
+                const reason = error && error.name === 'AbortError'
+                    ? 'request timed out'
+                    : (error && error.message ? error.message : 'network/CORS error');
+                setStatus(watchLabel + ' · loaded ' + currentVersion + ' — GitHub check failed (' + reason + '); retrying…');
             } finally {
                 checking = false;
             }
