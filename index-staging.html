@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.031">
+    <meta name="app-build-version" content="2026.12.25.032">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -8612,11 +8612,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
                 '
-/* STAGING 031: public price first, full-width divider second, inviter form below. */
+/* STAGING 032: enforce vertical public pricing layout and match the outer section border. */
 body:not(.staff-mode):not(.invitation-price-active) #priceLockup {
   display:flex !important;
   flex-direction:column !important;
   align-items:stretch !important;
+  justify-content:flex-start !important;
+  border:1px solid rgba(228,193,111,.32) !important;
 }
 body:not(.staff-mode):not(.invitation-price-active) #priceOptions {
   order:1 !important;
@@ -8645,7 +8647,11 @@ body:not(.staff-mode):not(.invitation-price-active) #guestInviterField {
   max-width:360px !important;
   margin:1.05rem auto 0 !important;
   padding:.85rem 0 0 !important;
-  border-top:1px solid rgba(201,165,83,.32) !important;
+  border-top:1px solid rgba(201,165,83,.28) !important;
+}
+/* VIP/code outer frame uses the same subtle outer-section border; inner ornament stays distinct. */
+body.invitation-price-active:not(.staff-mode) #priceLockup {
+  border-color:rgba(228,193,111,.32) !important;
 }
 </style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
