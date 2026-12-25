@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.021">
+    <meta name="app-build-version" content="2026.12.25.022">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1647,10 +1647,10 @@
         /* Public-page design harmonisation: restrained champagne hierarchy.
            Keep the approved VIP price lockup independent and preserve all staff styling. */
         body:not(.staff-mode) {
-            --public-champagne:#d9bd82;
-            --public-champagne-soft:#c5a873;
+            --public-champagne:#e2c47f;
+            --public-champagne-soft:#cdb27c;
             --public-border-outer:rgba(205,174,111,.52);
-            --public-border-inner:rgba(177,148,94,.28);
+            --public-border-inner:rgba(177,148,94,.39);
             --public-border-subtle:rgba(177,148,94,.17);
             --public-surface-top:rgba(37,30,18,.72);
             --public-surface-bottom:rgba(8,8,7,.82);
@@ -1659,15 +1659,15 @@
         body:not(.staff-mode) main > .glass-panel,
         body:not(.staff-mode) main > #rsvpPricingLayout > #rsvp-section,
         body:not(.staff-mode) main > #seo-event-info {
-            border:1px solid rgba(220,177,76,.9) !important;
+            border:1px solid rgba(220,177,76,.66) !important;
             border-radius:17px !important;
             background:
                 radial-gradient(ellipse at 50% 0%,rgba(190,137,42,.22),transparent 48%),
                 linear-gradient(145deg,#17130b 0%,#090806 48%,#171108 100%) !important;
             box-shadow:
-                0 16px 38px rgba(0,0,0,.48),
-                0 0 26px rgba(190,145,54,.13),
-                inset 0 1px 0 rgba(255,235,177,.18) !important;
+                0 13px 32px rgba(0,0,0,.43),
+                0 0 20px rgba(190,145,54,.095),
+                inset 0 1px 0 rgba(255,235,177,.14) !important;
         }
         /* Internal cards sit one level below the main section frames. */
         body:not(.staff-mode) .benefit-card,
@@ -1701,7 +1701,7 @@
         body:not(.staff-mode) #privateDinnerInfo .text-amber-200,
         body:not(.staff-mode) #dinnerPaypalReservation .text-amber-200,
         body:not(.staff-mode) #seo-event-info .text-amber-100 {
-            color:#e4d2ad !important;
+            color:#ead9b5 !important;
         }
         body:not(.staff-mode) .form-label {
             letter-spacing:.105em;
@@ -1710,16 +1710,16 @@
             border-color:rgba(177,148,94,.27) !important;
         }
         body:not(.staff-mode) .form-field:focus {
-            border-color:rgba(217,189,130,.62) !important;
-            box-shadow:0 0 0 3px rgba(190,155,91,.10) !important;
+            border-color:rgba(226,196,127,.68) !important;
+            box-shadow:0 0 0 3px rgba(190,155,91,.12) !important;
         }
         body:not(.staff-mode) .border-t.border-gold\/25,
         body:not(.staff-mode) #postRegistrationActions .border-t {
             border-color:var(--public-border-subtle) !important;
         }
         body:not(.staff-mode) #dinnerMenuLink {
-            border-color:rgba(205,174,111,.42) !important;
-            color:#e4d2ad !important;
+            border-color:rgba(205,174,111,.48) !important;
+            color:#ead9b5 !important;
         }
         body:not(.staff-mode) .gold-btn {
             box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,246,214,.19);
