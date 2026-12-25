@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.047">
+    <meta name="app-build-version" content="2026.12.25.048">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1072,8 +1072,20 @@
         }
         body:not(.staff-mode) #rsvpForm > .guest-name-field {
             display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
             justify-content:center !important;
             width:100% !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+            text-align:center !important;
+        }
+        body:not(.staff-mode) #rsvpForm > #paymentInstructions {
+            display:block !important;
+            width:min(100%,460px) !important;
+            max-width:460px !important;
+            margin:.45rem auto 0 !important;
+            text-align:center !important;
         }
         body:not(.staff-mode) #rsvpForm #guestName {
             box-sizing:border-box !important;
@@ -2462,8 +2474,8 @@
                 <div class="rsvp-field guest-name-field">
                     <label for="guestName" class="form-label sr-only">Full name</label>
                     <input id="guestName" type="text" name="Full Name" autocomplete="name" required class="form-field" placeholder="Enter your full name for admission">
-                    <p id="paymentInstructions" class="hidden text-sm text-amber-100 leading-relaxed mt-1" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
                 </div>
+                <p id="paymentInstructions" class="text-sm text-amber-100 leading-relaxed mt-1 text-center w-full" aria-live="polite">No advance payment required. Pay in cash at the entrance.</p>
                 <p id="referralInviterDisplay" class="hidden text-center text-sm text-amber-100 border border-gold/25 rounded-lg bg-black/20 px-4 py-3" aria-live="polite"></p>
                 
                 <button type="submit" id="submitBtn" disabled class="gold-btn w-full py-4 rounded-lg uppercase font-serif text-sm tracking-widest mt-3">Register and get your QR code ticket</button>
@@ -5211,12 +5223,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const walkInPrice = document.getElementById('walkInPrice');
             const invitationDisplay = document.getElementById('referralInviterDisplay');
             const paymentInstructions = document.getElementById('paymentInstructions');
-            paymentInstructions?.classList.toggle('hidden', !hasValidInvitationOffer);
+            paymentInstructions?.classList.remove('hidden');
             if (hasValidInvitationOffer) {
                 document.body.classList.add('rsvp-no-manual-inviter');
                 vipOffer.classList.remove('hidden');
                 heroLink.childNodes[0].textContent = 'Join the VIP List ';
-                intro.querySelector('h2').textContent = 'Join the VIP List';
+                intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Register and get your QR code ticket';
                 updateReferralPriceCopy('en');
                 document.body.classList.add('invitation-price-active');
