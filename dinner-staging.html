@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-build-target="staging" data-build-version="2026.12.26.001"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080a"><meta name="description" content="New Year's Eve dinner menu at Steigenberger Hotel München, Exclusive dinner for invited guests."><title>Exclusive Dinner · The Grand Countdown 2027</title>
+<html lang="en" data-build-target="staging" data-build-version="2026.12.26.002"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080a"><meta name="description" content="New Year's Eve dinner menu at Steigenberger Hotel München, Exclusive dinner for invited guests."><title>Exclusive Dinner · The Grand Countdown 2027</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--gold:#d4af37;--gold-light:#f3e5ab;--line:rgba(212,175,55,.25);--panel:rgba(14,13,16,.92);--muted:#aaa6a0;--obsidian:#08080a;--body-font:'Montserrat',Arial,sans-serif;--display-font:'Cinzel',Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,rgba(190,145,54,.13),transparent 58%),linear-gradient(180deg,#08080a,#09090d);color:#e2e8f0;font-family:var(--body-font);font-size:14px;line-height:1.55}
+body{margin:0;min-height:100vh;background-color:#08080a;background-image:linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%);background-size:cover;background-position:center 35%;background-repeat:no-repeat;background-attachment:fixed;color:#e2e8f0;font-family:var(--body-font);font-size:14px;line-height:1.55}
 a{color:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:76px 0 52px}
-.language-control{position:absolute;top:15px;right:max(16px,calc((100vw - 920px)/2));z-index:5;display:flex;align-items:center;gap:8px;color:#f3e5ab;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
-.language-control select{background:#171411;color:#f6f3ed;border:1px solid rgba(212,175,55,.45);border-radius:8px;padding:8px 26px 8px 10px;font:600 11px var(--body-font)}
+.language-control{position:fixed;top:.45rem;right:.45rem;z-index:50;display:flex;align-items:center;gap:.25rem;padding:.18rem .32rem;border:1px solid rgba(228,193,111,.22);border-radius:7px;background:rgba(5,5,14,.38);box-shadow:0 2px 8px rgba(0,0,0,.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:.62;transition:opacity .2s ease,background .2s ease,border-color .2s ease;color:#f5dba0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.language-control:hover,.language-control:focus-within{opacity:1;background:rgba(5,5,14,.82);border-color:rgba(228,193,111,.48)}
+.language-control label{display:none!important}.language-control .language-icon{font-size:.72rem;color:rgba(245,219,160,.8)}
+#languageSwitcher{width:104px;min-height:27px;padding:3px 17px 3px 5px;border:0;border-radius:4px;background:transparent;color:rgba(255,244,213,.86);font-size:10px;font-weight:500;letter-spacing:0;cursor:pointer;color-scheme:dark}
+#languageSwitcher:focus-visible{outline:1px solid rgba(255,232,181,.8);outline-offset:2px}
+@media(max-width:480px){.language-control{top:.45rem;right:.45rem;padding:.14rem .25rem}#languageSwitcher{width:92px;min-height:25px;font-size:9px}}
 .eyebrow{font:700 10px var(--body-font);letter-spacing:.19em;text-transform:uppercase;color:var(--gold-light);margin:0 0 7px}
 h1,h2,h3{font-family:var(--display-font);font-weight:600;line-height:1.2}
 h1.public-section-title{font:500 1rem/1.2 Georgia,serif;letter-spacing:.075em;text-transform:uppercase;color:#f3ead8;margin:0 0 9px}.sub{color:#c6c0b7;font-size:13px;margin:0}
 .hero{border:1px solid rgba(220,177,76,.66);border-radius:16px;padding:clamp(22px,4vw,36px);background:linear-gradient(145deg,rgba(38,30,22,.82),rgba(8,8,10,.96));box-shadow:0 13px 32px rgba(0,0,0,.43),0 0 20px rgba(190,145,54,.095),inset 0 1px 0 rgba(255,235,177,.14)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(245,190,75,.35);background:rgba(245,190,75,.09);border-radius:999px;padding:6px 11px;color:#f4dca3;font-size:10px;font-weight:700;letter-spacing:.08em;margin-top:16px}
+.hero-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.status{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,190,75,.35);background:rgba(245,190,75,.09);border-radius:999px;padding:4px 11px;color:#f4dca3;font-size:10px;font-weight:600;letter-spacing:.04em;margin:0;white-space:nowrap}
 .status i{width:7px;height:7px;border-radius:50%;background:#eab64d;box-shadow:0 0 9px #eab64d88}
 .meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:14px;color:#d9d2c5;font-size:11px}
 .section{margin-top:22px;border:1px solid rgba(220,177,76,.66);border-radius:16px;background:linear-gradient(145deg,rgba(24,20,16,.9),rgba(8,8,10,.96));padding:clamp(18px,3vw,30px);box-shadow:0 13px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,235,177,.12)}
@@ -21,8 +26,8 @@ h1.public-section-title{font:500 1rem/1.2 Georgia,serif;letter-spacing:.075em;te
 
 
 
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
-.dish{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.025);min-width:0}
+.gallery{display:grid;grid-template-columns:1fr;gap:12px;margin-top:13px}
+.dish{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.025);min-width:0}
 .dish img{display:block;width:100%;height:132px;min-height:132px;max-height:132px;object-fit:cover;cursor:zoom-in;transition:filter .25s ease}.dish:hover img{filter:brightness(1.08)}
 .dish-copy{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .dish-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -57,16 +62,16 @@ h1.public-section-title{font:500 1rem/1.2 Georgia,serif;letter-spacing:.075em;te
 .lightbox img{max-width:min(100%,1000px);max-height:88vh;object-fit:contain;border-radius:10px}.lightbox button{position:absolute;top:18px;right:20px;border:1px solid #ffffff55;background:#171411;color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
 footer.site-footer{position:relative;z-index:10;text-align:center;padding:28px 16px;border-top:1px solid rgba(212,175,55,.2);background:rgba(0,0,0,.45);color:#d1d5db;font-size:12px;letter-spacing:.04em}footer.site-footer .brand{font-family:Georgia,serif;letter-spacing:.08em;color:#f3ead8}footer.site-footer .venue{margin-top:4px}
 [dir=rtl] .language-control{right:16px;left:auto}[dir=rtl] .dish-top{flex-direction:row-reverse}
-@media(max-width:700px){.hero-grid{grid-template-columns:minmax(0,1fr);align-items:start}.status{margin-top:4px;justify-self:start}.main-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.main-choices .dish:last-child{grid-column:1/-1}.main-choices .dish:last-child img{height:132px}}
-@media(max-width:520px){.lookup-row{grid-template-columns:1fr}.lookup-row .btn{width:100%;white-space:normal}.gallery,.main-choices,.conditions{grid-template-columns:1fr}.main-choices .dish:last-child{grid-column:auto}.dish img,.main-choices .dish img,.main-choices .dish:last-child img{height:138px;min-height:138px;max-height:138px}.dish-copy{padding:10px}.dish h3{font-size:14px}.section-head{align-items:start}.wrap{padding-top:72px}}
+@media(max-width:700px){.main-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.main-choices .dish:last-child{grid-column:1/-1}.main-choices .dish:last-child img{height:132px}}
+@media(max-width:520px){.lookup-row{grid-template-columns:1fr}.lookup-row .btn{width:100%;white-space:normal}.main-choices,.conditions{grid-template-columns:1fr}.main-choices .dish:last-child{grid-column:auto}.main-choices .dish{display:grid;grid-template-columns:116px minmax(0,1fr)}.dish{grid-template-columns:116px minmax(0,1fr)}.dish img,.main-choices .dish img,.main-choices .dish:last-child img{height:132px;min-height:132px;max-height:132px}.dish-copy{padding:10px}.dish h3{font-size:14px}.section-head{align-items:start}.wrap{padding-top:72px}}
 </style><script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<div class="language-control"><label for="languageSwitcher">Language / Sprache</label><select id="languageSwitcher">
+<div class="language-control fixed top-3 right-3 z-50" aria-label="Language selection"><i class="fa-solid fa-globe language-icon" aria-hidden="true"></i><label for="languageSwitcher">Language / Sprache</label><select id="languageSwitcher" aria-label="Select page language">
 <option value="de">Deutsch</option><option value="en">English</option><option value="" disabled>──────────</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ro">Română</option><option value="tr">Türkçe</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option></select></div>
 <main class="wrap">
-<header class="hero"><div class="hero-grid"><div><p class="eyebrow" id="kicker">EXCLUSIVE DINNER</p><h1 id="pageTitle" class="public-section-title">New Year’s Eve Dinner</h1><p class="sub" id="subtitle">An elegant start to the celebration at Steigenberger Hotel München.</p></div><div class="status"><i aria-hidden="true"></i><span id="availability">FEW SEATS REMAIN</span></div></div></header>
+<header class="hero"><div class="hero-topline"><p class="eyebrow" id="kicker">EXCLUSIVE DINNER</p><div class="status"><i aria-hidden="true"></i><span id="availability">FEW SEATS REMAIN</span></div></div><h1 id="pageTitle" class="public-section-title">New Year’s Eve Dinner</h1><p class="sub" id="subtitle">An elegant start to the celebration at Steigenberger Hotel München.</p></header>
 <section class="section" aria-labelledby="menuHeading"><div class="section-head"><div><p class="eyebrow" id="starterLabel">STARTER</p><h2 id="menuHeading" class="public-section-title">The Menu</h2></div></div><p class="sub" id="menuSub">Each course is also available individually.</p>
 <div class="gallery">
 <article class="dish"><img loading="lazy" src="https://img.chefkoch-cdn.de/rezepte/1842001298494840/bilder/1523731/crop-960x720/lauwarmes-rote-bete-carpaccio-mit-feldsalat-und-ziegenfrischkaese.jpg" alt="Fresh composed salad with greens and vegetables"><div class="dish-copy"><div class="dish-top"><div><p class="choice" id="starterChoice">STARTER</p><h3 id="saladTitle">Lamb’s Lettuce</h3></div><span class="price">€10</span></div><p id="saladDesc">Toasted seeds · Pomegranate vinaigrette · Beetroot</p></div></article>
@@ -109,6 +114,8 @@ const query=new URLSearchParams();if(params.get("vip"))query.set("vip",params.ge
 const dinnerFirebaseConfig={apiKey:"AIzaSyBvcXFzc65H5RyVYUsYa7ANUoxASRWPKZ0",authDomain:"the-dean-munich-halloween.firebaseapp.com",projectId:"the-dean-munich-halloween",storageBucket:"the-dean-munich-halloween.firebasestorage.app",messagingSenderId:"142114750141",appId:"1:142114750141:web:6aa9b1154d3582b91d81d4",measurementId:"G-B28F50SQWD"};
 let dinnerLookupDb=null;
 try{if(window.firebase){if(!firebase.apps.length)firebase.initializeApp(dinnerFirebaseConfig);dinnerLookupDb=firebase.firestore();}}catch(error){console.error("Dinner lookup Firebase initialization failed:",error);}
+// Use the same configured STAGING background and overlay as the home page.
+(async()=>{try{const valid=p=>typeof p==="string"&&/^pics\/[A-Za-z0-9._/-]+\.(?:jpe?g|png|webp|gif|avif)$/i.test(p)&&!p.includes("..");const snap=await dinnerLookupDb.collection("event_settings").doc("public_page").get();const data=snap.exists?snap.data():{};const staging=data.eventImagesStaging,live=data.eventImagesDev;const selected=staging&&typeof staging==="object"&&Array.isArray(staging.gallery)&&staging.gallery.length?staging:live&&typeof live==="object"?live:null;const path=selected&&valid(selected.background)?selected.background:"";const url=path.split("/").map(encodeURIComponent).join("/");document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+(url?',url("'+url+'")':'');}catch(e){console.warn("Could not load the shared event background.",e);}})();
 const dinnerLookupPanel=document.getElementById("dinnerLookupPanel");
 const dinnerLookupStatus=document.getElementById("dinnerLookupStatus");
 const dinnerLookupName=document.getElementById("dinnerLookupName");
