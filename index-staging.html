@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.059">
+    <meta name="app-build-version" content="2026.12.25.060">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1212,6 +1212,8 @@
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-label { display:block !important; margin:0 0 .3rem !important; text-align:left !important; font-size:.66rem !important; }
         body:not(.staff-mode) #guestInviterField.price-inviter-field .form-field { display:block !important; box-sizing:border-box !important; width:100% !important; height:36px !important; min-height:36px !important; max-height:36px !important; padding:0 .7rem !important; font-size:.72rem !important; line-height:1.2 !important; }
         body:not(.staff-mode) #guestInviterField #confirmInviterBtn { width:100% !important; max-width:320px !important; height:36px !important; min-height:36px !important; max-height:36px !important; padding:0 .8rem !important; margin-top:.35rem !important; font-size:.62rem !important; letter-spacing:.08em !important; }
+        body:not(.staff-mode) #guestInviterField #inviterLockedDisplay:not(.hidden) { display:block !important; width:100% !important; height:77.6px !important; min-height:77.6px !important; margin:0 !important; }
+        body:not(.staff-mode) #guestInviterField .inviter-locked-value { box-sizing:border-box !important; width:100% !important; height:36px !important; line-height:36px !important; padding:0 .7rem !important; border:1px solid rgba(212,175,55,.32) !important; border-radius:8px !important; background:rgba(8,8,10,.88) !important; color:#fff !important; font-size:.72rem !important; text-align:left !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important; }
         body:not(.staff-mode) #rsvpForm > #submitBtn:disabled { opacity:.38 !important; filter:grayscale(.7) !important; cursor:not-allowed !important; box-shadow:none !important; }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
@@ -2548,11 +2550,9 @@
                 <label for="guestInviter" class="form-label">Invited by</label>
                 <input id="guestInviter" type="text" name="Invited By" class="form-field" placeholder="Name of your inviter" required autocomplete="off">
                 <button type="button" id="confirmInviterBtn" class="gold-btn w-full rounded-lg uppercase font-serif text-xs tracking-widest mt-2">Continue</button>
-                <div id="inviterLockedDisplay" class="hidden mt-2 rounded-lg border border-gold/25 bg-black/20 px-4 py-3 text-left" aria-live="polite">
-                    <p id="inviterReferenceLabel" class="text-[10px] uppercase tracking-[.16em] text-amber-200/75 font-semibold">INVITATION REFERENCE</p>
-                    <div class="flex items-center justify-between gap-3 mt-1"><p class="text-xs text-gray-300"><span id="inviterByLabel">Invited by</span> <strong id="inviterLockedValue" class="text-amber-100 font-semibold"></strong></p><span id="inviterConfirmedLabel" class="text-[10px] uppercase tracking-[.12em] text-amber-200 font-semibold whitespace-nowrap">CONFIRMED</span></div>
+                <div id="inviterLockedDisplay" class="hidden" aria-live="polite">
+                    <div class="inviter-locked-value"><span id="inviterLockedValue"></span></div>
                 </div>
-                <p id="inviterConfirmationStatus" class="hidden text-center text-xs text-amber-100 mt-2" aria-live="polite"></p>
             </div>
         </section>
 
@@ -5224,22 +5224,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const inviterConfirmationStatus = document.getElementById('inviterConfirmationStatus');
         const inviterLockedDisplay = document.getElementById('inviterLockedDisplay');
         const inviterLockedValue = document.getElementById('inviterLockedValue');
-        const inviterReferenceCopy = {
-            en:{reference:'INVITATION REFERENCE',confirmed:'CONFIRMED',invitedBy:'Invited by'},
-            de:{reference:'EINLADUNGSREFERENZ',confirmed:'BESTÄTIGT',invitedBy:'Eingeladen von'},
-            es:{reference:'REFERENCIA DE INVITACIÓN',confirmed:'CONFIRMADO',invitedBy:'Invitado por'},
-            it:{reference:'RIFERIMENTO INVITO',confirmed:'CONFERMATO',invitedBy:'Invitato da'},
-            uk:{reference:'ПОСИЛАННЯ НА ЗАПРОШЕННЯ',confirmed:'ПІДТВЕРДЖЕНО',invitedBy:'Запросив(ла)'},
-            ru:{reference:'РЕФЕРЕНС ПРИГЛАШЕНИЯ',confirmed:'ПОДТВЕРЖДЕНО',invitedBy:'Пригласил(а)'},
-            ro:{reference:'REFERINȚĂ INVITAȚIE',confirmed:'CONFIRMAT',invitedBy:'Invitat de'},
-            fr:{reference:'RÉFÉRENCE D’INVITATION',confirmed:'CONFIRMÉ',invitedBy:'Invité par'},
-            ar:{reference:'مرجع الدعوة',confirmed:'مؤكد',invitedBy:'بدعوة من'},
-            he:{reference:'אסמכתת הזמנה',confirmed:'אושר',invitedBy:'הוזמן על ידי'},
-            pt:{reference:'REFERÊNCIA DO CONVITE',confirmed:'CONFIRMADO',invitedBy:'Convidado por'},
-            tr:{reference:'DAVET REFERANSI',confirmed:'ONAYLANDI',invitedBy:'Davet eden'},
-            el:{reference:'ΑΝΑΦΟΡΑ ΠΡΟΣΚΛΗΣΗΣ',confirmed:'ΕΠΙΒΕΒΑΙΩΘΗΚΕ',invitedBy:'Προσκλήθηκε από'}
-        };
-        window.partybagUpdateInviterLockedCopy=function(language){const c=inviterReferenceCopy[language]||inviterReferenceCopy.en;document.getElementById('inviterReferenceLabel').textContent=c.reference;document.getElementById('inviterConfirmedLabel').textContent=c.confirmed;document.getElementById('inviterByLabel').textContent=c.invitedBy;};
         const inviterConfirmationCopy = {
             en: { continue: 'Continue', change: 'Change', confirmed: 'Inviter confirmed' },
             de: { continue: 'Weiter', change: 'Ändern', confirmed: 'Einladende Person bestätigt' },
@@ -5276,7 +5260,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             inviterLockedValue.textContent=value;
             inviterLockedDisplay.classList.remove('hidden');
             submitBtn.disabled=false;
-            window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.()||'en');
             applyInvitationSettings(activeReferralConfig);
         });
 
@@ -5367,7 +5350,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 inviterConfirmationStatus?.classList.add('hidden');
                 inviterLockedDisplay?.classList.toggle('hidden', !showManualReference);
                 if (showManualReference && inviterLockedValue) inviterLockedValue.textContent = manualInviterSubmission;
-                if (showManualReference) window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.() || 'en');
                 button.disabled = false;
                 invitationDisplay.textContent = '';
                 invitationDisplay.classList.add('hidden');
@@ -5387,7 +5369,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if(inviterConfirmButton)inviterConfirmButton.disabled=Boolean(manualInviterSubmission);
                 inviterLockedDisplay?.classList.toggle('hidden',!manualInviterSubmission);
                 if(inviterLockedValue&&manualInviterSubmission)inviterLockedValue.textContent=manualInviterSubmission;
-                window.partybagUpdateInviterLockedCopy(window.partybagCurrentLanguage?.()||'en');
                 window.partybagUpdateInviterConfirmation(window.partybagCurrentLanguage?.()||'en');
                 button.disabled=!manualInviterSubmission;
             }
