@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.069">
+    <meta name="app-build-version" content="2026.12.25.070">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5514,6 +5514,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
         }
 
+        /** Encode UTF-8 text as an ASCII-only Base64URL string for QR libraries with Unicode limitations. */
+        function encodeBase64UrlUtf8(value) {
+            const bytes = new TextEncoder().encode(String(value));
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+        }
+
         /** New tickets use PB1 party/guest/name/hash payloads; legacy records can still render name-only tickets. */
         async function renderGuestTicket(guest, documentId) {
             const qr = document.getElementById('guestTicketQr');
@@ -5544,7 +5552,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     const hash = await createTicketQrHash(documentId, name);
                     payload = 'PB1|NYE2027|' + documentId + '|' + name + '|' + hash;
                 }
-                new QRCode(qr, {text:payload,width:500,height:500,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+                // QRCode.js has inconsistent handling of non-ASCII text in some browser builds.
+                // Encode the complete signed payload as UTF-8 bytes + Base64URL so the QR library
+                // receives ASCII only. The scanner decodes PB1U back to the original PB1 payload.
+                const qrPayload = 'PB1U|' + encodeBase64UrlUtf8(payload);
+                new QRCode(qr, {text:qrPayload,width:500,height:500,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
             }
             document.getElementById('guestTicketCard').classList.remove('hidden');
         }
@@ -7906,7 +7918,21 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         async function handleGuestQrScan(decodedText) {
             if (qrCheckInPendingGuest || qrCheckInFinishing) return;
-            const rawValue = String(decodedText || '').trim();
+            let rawValue = String(decodedText || '').trim();
+            // New tickets wrap the original signed PB1 payload in Base64URL to keep QR data ASCII-only.
+            if (rawValue.startsWith('PB1U|')) {
+                try {
+                    const encoded = rawValue.slice(5).replace(/-/g, '+').replace(/_/g, '/');
+                    const padded = encoded + '='.repeat((4 - encoded.length % 4) % 4);
+                    const binary = atob(padded);
+                    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+                    rawValue = new TextDecoder('utf-8', {fatal:true}).decode(bytes).trim();
+                } catch (error) {
+                    console.error('Ticket QR decoding failed:', error);
+                    document.getElementById('qrScannerStatus').textContent = 'Invalid ticket QR encoding. Please use the original ticket or guest search.';
+                    return;
+                }
+            }
             let matchedItem = null;
             if (/^PB\d+\|/.test(rawValue)) {
                 const parts = rawValue.split('|');
