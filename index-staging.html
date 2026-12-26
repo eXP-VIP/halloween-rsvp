@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.098">
+    <meta name="app-build-version" content="2026.12.26.099">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2550,7 +2550,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
                 </div>
                 <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
-                        <p id="publicPhaseName" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1">Phase 1 Early Bird</p>
+                        <p id="publicPhaseName" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1"></p>
                         <p class="price-number">€30</p>
                         <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
@@ -3195,7 +3195,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
                                     <div class="settings-field-grid settings-field-grid-3">
                                         <div><label for="ticketDiscountedPrice" class="form-label">Discounted price (€)</label><input id="ticketDiscountedPrice" type="number" min="0" step="0.01" class="form-field" value="25"></div>
                                         <div><label for="ticketFullPrice" class="form-label">Full price (€)</label><input id="ticketFullPrice" type="number" min="0" step="0.01" class="form-field" value="35"></div>
-                                        <div><label for="ticketPhaseName" class="form-label">Price phase</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="Phase 1 Early Bird" placeholder="e.g. Early Bird"></div>
+                                        <div><label for="ticketPhaseName" class="form-label">Price phase</label><input id="ticketPhaseName" type="text" maxlength="60" class="form-field" value="" placeholder="e.g. Early Bird"></div>
                                     </div>
                                     <p class="settings-help">Each registration stores its final price and phase. Changing these values affects future registrations, not tickets already issued.</p>
                                 </article>
@@ -3836,7 +3836,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
             officialInterNationsEvent: false,
-            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: 'Phase 1 Early Bird' },
+            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: '' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
             drinkRules: {
@@ -3927,7 +3927,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
                 ticketPricing: {
                     discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
                     fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
-                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || 'Phase 1 Early Bird').trim().slice(0, 60) || 'Current phase'
+                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || '').trim().slice(0, 60) || 'Current phase'
                 },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
                     ? String(raw.extraDrinkMode)
