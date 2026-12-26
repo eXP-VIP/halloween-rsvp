@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.109">
+    <meta name="app-build-version" content="2026.12.26.110">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1386,6 +1386,10 @@
             }
             body:not(.staff-mode) #priceOptions { width:100% !important; }
         }
+        /* Reserve the full price-card footprint before Firestore returns its first snapshot. */
+        body:not(.staff-mode) #priceOptions{min-height:184px!important;align-items:center!important;justify-content:center!important}
+        body:not(.staff-mode) #priceOptions > #vipPriceOffer,
+        body:not(.staff-mode) #priceOptions > #walkInPrice{min-height:184px;justify-content:center}
 
         /* DEV 052: give the RSVP form the available desktop width; keep pricing compact. */
         body:not(.staff-mode) #rsvpPricingLayout {
@@ -2393,19 +2397,30 @@ body:not(.staff-mode) .event-celebration-summary{display:block;cursor:pointer;li
 body:not(.staff-mode) .event-celebration-summary::-webkit-details-marker{display:none}
 body:not(.staff-mode) .event-celebration-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
-body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;font-size:9px;font-weight:700;letter-spacing:.13em;white-space:nowrap;transition:background .2s ease,border-color .2s ease}
+body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;transition:background .2s ease,border-color .2s ease}
+body:not(.staff-mode) .event-explore-control #eventExploreLabel{font-size:9px;font-weight:700;letter-spacing:.13em;line-height:1.2;white-space:nowrap}
+body:not(.staff-mode) .event-explore-hint{font-size:7px;font-weight:600;letter-spacing:.055em;line-height:1.2;opacity:.78;white-space:nowrap}
 body:not(.staff-mode) .event-explore-control i{font-size:10px;transition:transform .2s ease}
 body:not(.staff-mode) .event-celebration-accordion[open] .event-explore-control i{transform:rotate(180deg)}
 body:not(.staff-mode) .event-explore-control:hover{background:rgba(228,193,111,.08);border-color:rgba(228,193,111,.7)}
 @media(max-width:640px){body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}}
-body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:460px;overflow:hidden;margin:14px 0 0;position:relative}
-body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot{height:280px}
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:1/-1;height:360px}
+body:not(.staff-mode) .event-celebration-intro{margin:12px 0 0;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
+body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:112px;overflow:hidden;margin:12px 0 0;position:relative}
+body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:220px;min-height:0}
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot img{width:100%;height:100%;object-fit:cover}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot{height:280px}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{grid-column:1/-1;height:360px}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek:after{display:none}
 @media(max-width:640px){
- body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:480px;gap:12px}
+ body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:92px}
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
- body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:230px}
+ body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:150px}
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:none;gap:12px}
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot,
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{height:230px}
 }
 /* Apply one consistent, compact outside gap to all four public content panels. */
 body:not(.staff-mode) #rsvp-section,
@@ -2708,16 +2723,16 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <summary class="event-celebration-summary">
                     <div class="event-celebration-heading-row">
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE</span><span id="eventExploreHint" class="event-explore-hint">PHOTOS · WHAT’S INCLUDED</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                     </div>
-                </summary>
-                <div class="event-celebration-content pt-3">
-                    <p class="text-gray-100 text-sm sm:text-base leading-relaxed mt-3 mb-3 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
+                    <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
                     <div class="venue-gallery event-celebration-gallery-peek" aria-label="Preview of the New Year’s Eve party gallery">
                         <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                     </div>
+                </summary>
+                <div class="event-celebration-content pt-3">
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             <div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
@@ -9704,6 +9719,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       };
       const eventExploreLabel = document.getElementById("eventExploreLabel");
       if (eventExploreLabel) eventExploreLabel.textContent = eventExploreCopy[selectedLanguage] || eventExploreCopy.en;
+      const eventExploreHintCopy = {
+        en:"PHOTOS · WHAT’S INCLUDED",de:"FOTOS · INKLUSIVLEISTUNGEN",es:"FOTOS · QUÉ INCLUYE",it:"FOTO · COSA È INCLUSO",
+        uk:"ФОТО · ЩО ВХОДИТЬ",ru:"ФОТО · ЧТО ВКЛЮЧЕНО",ro:"FOTOGRAFII · CE ESTE INCLUS",
+        fr:"PHOTOS · CE QUI EST INCLUS",ar:"الصور · ما يشمله الدخول",he:"תמונות · מה כלול",
+        pt:"FOTOS · O QUE ESTÁ INCLUÍDO",tr:"FOTOĞRAFLAR · DAHİL OLANLAR",el:"ΦΩΤΟΓΡΑΦΙΕΣ · ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
+      };
+      const eventExploreHint = document.getElementById("eventExploreHint");
+      if (eventExploreHint) eventExploreHint.textContent = eventExploreHintCopy[selectedLanguage] || eventExploreHintCopy.en;
+      setText("#eventCelebrationIntro", dict.intro, "eventCelebrationIntro");
 
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
       const postCopy = postRegistrationTranslations[selectedLanguage] || postRegistrationTranslations.en;
