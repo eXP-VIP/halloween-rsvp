@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.165">
+    <meta name="app-build-version" content="2026.12.26.166">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2687,6 +2687,32 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             }
         }
         @media(max-width:560px) {
+            body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+            body:not(.staff-mode) main > #seo-event-info {
+                width:100% !important;
+                max-width:100% !important;
+            }
+        }
+
+        /* BUILD 166: all four public panels share one width; standardize RSVP title spacing. */
+        body:not(.staff-mode) main > #rsvpPricingLayout,
+        body:not(.staff-mode) main > #privateDinnerInfo,
+        body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+        body:not(.staff-mode) main > #seo-event-info {
+            box-sizing:border-box !important;
+            width:92% !important;
+            max-width:92% !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
+        body:not(.staff-mode) #rsvpIntro {
+            margin:0 0 12px !important;
+            padding:0 !important;
+            border:0 !important;
+        }
+        @media(max-width:560px) {
+            body:not(.staff-mode) main > #rsvpPricingLayout,
+            body:not(.staff-mode) main > #privateDinnerInfo,
             body:not(.staff-mode) main > section:has(.event-celebration-accordion),
             body:not(.staff-mode) main > #seo-event-info {
                 width:100% !important;
