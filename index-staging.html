@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.161">
+    <meta name="app-build-version" content="2026.12.26.162">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2366,6 +2366,74 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             }
             body:not(.staff-mode) #paymentInstructions {
                 width:min(100%,360px) !important;
+            }
+        }
+
+        /* BUILD 162: one shared content width and equal-height RSVP/price cards. */
+        body:not(.staff-mode) main {
+            width:100% !important;
+            max-width:56rem !important;
+            box-sizing:border-box !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
+        body:not(.staff-mode) main > section,
+        body:not(.staff-mode) main > details,
+        body:not(.staff-mode) #rsvpPricingLayout,
+        body:not(.staff-mode) #rsvp-section,
+        body:not(.staff-mode) #privateDinnerInfo,
+        body:not(.staff-mode) #seo-event-info {
+            width:100% !important;
+            max-width:100% !important;
+            min-width:0 !important;
+            box-sizing:border-box !important;
+            margin-left:0 !important;
+            margin-right:0 !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout {
+            display:grid !important;
+            grid-template-columns:minmax(0,1.55fr) minmax(220px,.95fr) !important;
+            align-items:stretch !important;
+            gap:.8rem !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section,
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+            height:100% !important;
+            min-height:0 !important;
+            align-self:stretch !important;
+            margin:0 !important;
+            box-sizing:border-box !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+            width:100% !important;
+            max-width:none !important;
+            display:flex !important;
+            align-items:center !important;
+            justify-content:center !important;
+        }
+        body:not(.staff-mode) #rsvp-section {
+            display:flex !important;
+            flex-direction:column !important;
+        }
+        body:not(.staff-mode) #rsvpForm { flex:1 1 auto; }
+        body:not(.staff-mode) #privateDinnerInfo,
+        body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+        body:not(.staff-mode) #seo-event-info {
+            margin-top:1.1rem !important;
+            margin-bottom:1.1rem !important;
+        }
+        @media(max-width:680px) {
+            body:not(.staff-mode) #rsvpPricingLayout {
+                grid-template-columns:minmax(0,1fr) !important;
+                gap:.65rem !important;
+            }
+            body:not(.staff-mode) #rsvpPricingLayout #rsvp-section,
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+                height:auto !important;
+                min-height:0 !important;
+            }
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+                max-width:none !important;
             }
         }
 </style>
