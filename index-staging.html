@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.120">
+    <meta name="app-build-version" content="2026.12.26.121">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2153,6 +2153,11 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
 
+/* STAGING 121: one-line arrival wording with badge-scale sizing and alignment. */
+body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{min-height:25px;padding:.3rem .65rem;gap:.5rem;border-radius:999px}
+body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy{display:block;white-space:nowrap;line-height:1.2}
+body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy strong{font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+body:not(.staff-mode) #eventDressCode{font-size:9px;min-height:25px;padding:.3rem .65rem;letter-spacing:.11em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 /* STAGING 120: move the single early-arrival preview control into the RSVP heading row. */
 body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left}
 body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{flex:0 0 auto;margin:0}
@@ -2634,7 +2639,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
             
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
-                <label class="early-arrival-control rsvp-early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
+                <label class="early-arrival-control rsvp-early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival · Before 21:00</strong></span></label>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field guest-name-field">
@@ -5480,19 +5485,19 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let displayedNormalPublicPrice = null;
         let displayedNormalInvitationPrice = null;
         const earlyArrivalCopy = {
-            en:{title:"Early Bird",cutoff:"Arrive before 21:00"},
-            de:{title:"Frühbucher",cutoff:"Ankunft vor 21:00"},
-            es:{title:"Tarifa anticipada",cutoff:"Llegada antes de las 21:00"},
-            it:{title:"Tariffa anticipata",cutoff:"Arrivo entro le 21:00"},
-            uk:{title:"Ранній квиток",cutoff:"Прихід до 21:00"},
-            ru:{title:"Ранний билет",cutoff:"Приход до 21:00"},
-            ro:{title:"Tarif anticipat",cutoff:"Sosire înainte de 21:00"},
-            fr:{title:"Tarif anticipé",cutoff:"Arrivée avant 21 h"},
-            ar:{title:"سعر الحجز المبكر",cutoff:"الوصول قبل 21:00"},
-            he:{title:"מחיר הרשמה מוקדמת",cutoff:"הגעה לפני 21:00"},
-            pt:{title:"Tarifa antecipada",cutoff:"Chegada antes das 21:00"},
-            tr:{title:"Erken dönem fiyatı",cutoff:"21:00 öncesi varış"},
-            el:{title:"Τιμή έγκαιρης κράτησης",cutoff:"Άφιξη πριν τις 21:00"}
+            en:{title:"Early arrival · Before 21:00"},
+            de:{title:"Frühe Ankunft · Vor 21:00"},
+            es:{title:"Llegada anticipada · Antes de las 21:00"},
+            it:{title:"Arrivo anticipato · Prima delle 21:00"},
+            uk:{title:"Ранній прихід · До 21:00"},
+            ru:{title:"Ранний приход · До 21:00"},
+            ro:{title:"Sosire devreme · Înainte de 21:00"},
+            fr:{title:"Arrivée anticipée · Avant 21 h"},
+            ar:{title:"الوصول المبكر · قبل 21:00"},
+            he:{title:"הגעה מוקדמת · לפני 21:00"},
+            pt:{title:"Chegada antecipada · Antes das 21:00"},
+            tr:{title:"Erken varış · 21:00 öncesi"},
+            el:{title:"Έγκαιρη άφιξη · Πριν από τις 21:00"}
         };
         function arrivalAdjustedPrice(price) { return Math.max(25, Number(price) - 5); }
         function renderEarlyArrivalPrices() {
@@ -5510,7 +5515,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         function applyEarlyArrivalLanguage(language) {
             const copy = earlyArrivalCopy[language] || earlyArrivalCopy.en;
             document.querySelectorAll('[data-early-arrival-title]').forEach(node => node.textContent = copy.title);
-            document.querySelectorAll('[data-early-arrival-cutoff]').forEach(node => node.textContent = copy.cutoff);
         }
         ['earlyArrivalTogglePublic'].forEach(id => {
             document.getElementById(id)?.addEventListener('change', event => {
