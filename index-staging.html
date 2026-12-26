@@ -5933,13 +5933,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const amount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
             document.getElementById('ticketGuestName').textContent = name;
             document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:0, maximumFractionDigits:2});
+            const ticketCard = document.getElementById('guestTicketCard');
             const arrivalBadge = document.getElementById('ticketArrivalCondition');
             if (arrivalBadge) {
                 arrivalBadge.textContent = arrivalConditionLabel(guest);
                 arrivalBadge.classList.toggle('hidden', !earlyArrivalConditionApplies(guest));
             }
             ticketCard.dataset.earlyArrivalCondition = earlyArrivalConditionApplies(guest) ? '1' : '0';
-            const ticketCard = document.getElementById('guestTicketCard');
             const channel = String(guest.registrationChannel || '');
             const isVipInvitation = channel === 'personal_vip_invitation' || String(guest.referralText || '').startsWith('VIP:');
             const isCodeOffer = channel === 'internations_code' || channel === 'promo_code' || String(guest.referralText || '').startsWith('CODE:');
