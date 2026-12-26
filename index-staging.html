@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.129">
+    <meta name="app-build-version" content="2026.12.26.131">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2509,6 +2509,61 @@ body:not(.staff-mode) #guestInviterField #confirmInviterBtn{height:46px!importan
     -webkit-appearance:none;
     appearance:none;
   }
+}
+</style>
+
+
+<style id="staging-typography-standard">
+/* STAGING 131: consistent readable type scale across desktop and mobile. */
+body:not(.staff-mode) { font-size:15px; }
+body.staff-mode { font-size:15px; }
+.form-field,
+body.staff-mode #hostessPortal .form-field {
+  font-size:16px !important;
+}
+.form-label,
+body.staff-mode #hostessPortal .form-label {
+  font-size:13px !important;
+  letter-spacing:.075em !important;
+}
+.sort-option { font-size:12px !important; }
+body.staff-mode #hostessPortal .settings-eyebrow,
+body.staff-mode #hostessPortal .settings-save-indicator,
+body.staff-mode #hostessPortal .settings-tab,
+body.staff-mode #hostessPortal .settings-section-heading p:not(.settings-eyebrow),
+body.staff-mode #hostessPortal .settings-card-title p,
+body.staff-mode #hostessPortal .settings-subheading p,
+body.staff-mode #hostessPortal .settings-card-copy p,
+body.staff-mode #hostessPortal .settings-note,
+body.staff-mode #hostessPortal .settings-warning,
+body.staff-mode #hostessPortal .settings-status-text,
+body.staff-mode #hostessPortal .settings-inline-status,
+body.staff-mode #hostessPortal .settings-help,
+body.staff-mode #hostessPortal .settings-add-btn,
+body.staff-mode #hostessPortal .settings-directory-tab,
+body.staff-mode #hostessPortal .settings-directory-search input,
+body.staff-mode #hostessPortal .settings-directory-search span,
+body.staff-mode #hostessPortal .settings-referral-row strong,
+body.staff-mode #hostessPortal .settings-referral-row small,
+body.staff-mode #hostessPortal .settings-referral-meta span,
+body.staff-mode #hostessPortal .settings-referral-row button,
+body.staff-mode #hostessPortal .settings-editor-heading p:last-child,
+body.staff-mode #hostessPortal .settings-editor-options,
+body.staff-mode #hostessPortal .settings-editor-actions p {
+  font-size:max(12px, 1em) !important;
+}
+body.staff-mode #hostessPortal .guest-action-btn { font-size:13px !important; }
+body.staff-mode #hostessPortal .text-\\[9px\\],
+body.staff-mode #hostessPortal .text-\\[10px\\],
+body.staff-mode #hostessPortal .text-xs { font-size:12px !important; line-height:1.45 !important; }
+body.staff-mode #hostessPortal .text-sm { font-size:14px !important; line-height:1.5 !important; }
+@media (max-width:640px) {
+  body:not(.staff-mode) input:not([type="checkbox"]):not([type="radio"]),
+  body:not(.staff-mode) select,
+  body:not(.staff-mode) textarea,
+  body.staff-mode #hostessPortal input:not([type="checkbox"]):not([type="radio"]),
+  body.staff-mode #hostessPortal select,
+  body.staff-mode #hostessPortal textarea { font-size:16px !important; }
 }
 </style>
 
