@@ -197,8 +197,13 @@ service cloud.firestore {
     // Restrict hotel staff updates to check-in-related fields; do not add payment or admin fields here.
     function hotelCheckInUpdate() {
       return isHotel()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkedIn', 'checkedInAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkedIn', 'checkedInAt', 'amountDue', 'lateArrivalPriceApplied', 'lateArrivalPriceAppliedAt'])
         && request.resource.data.checkedIn is bool
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['amountDue', 'lateArrivalPriceApplied', 'lateArrivalPriceAppliedAt'])
+          || (resource.data.get('earlyArrivalDiscountSelected', false) == true
+            && request.resource.data.amountDue == resource.data.earlyArrivalStandardPrice
+            && request.resource.data.lateArrivalPriceApplied == true
+            && request.resource.data.lateArrivalPriceAppliedAt == request.time))
         && (request.resource.data.checkedIn
           ? (request.resource.data.get('checkedInAt', null) == request.time
               || request.resource.data.get('checkedInAt', null) == resource.data.get('checkedInAt', null))
@@ -246,10 +251,16 @@ service cloud.firestore {
         && resource.data.checkedIn == true
         && request.resource.data.checkedIn == resource.data.checkedIn
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'paid', 'paidAt', 'amountPaid', 'paymentStatusUpdatedAt',
+          'paid', 'paidAt', 'amountPaid', 'amountDue', 'paymentStatusUpdatedAt',
+          'lateArrivalPriceApplied', 'lateArrivalPriceAppliedAt',
           'welcomeDrinkChipIssued', 'welcomeDrinkChipIssuedAt', 'welcomeDrinkChipIssuedBy',
           'welcomeDrinkUpgradeSelected', 'welcomeDrinkUpgradePrice', 'welcomeDrinkUpgradeUpdatedAt'
-        ]);
+        ])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['amountDue', 'lateArrivalPriceApplied', 'lateArrivalPriceAppliedAt'])
+          || (resource.data.get('earlyArrivalDiscountSelected', false) == true
+            && request.resource.data.amountDue == resource.data.earlyArrivalStandardPrice
+            && request.resource.data.lateArrivalPriceApplied == true
+            && request.resource.data.lateArrivalPriceAppliedAt == request.time));
     }
 
     // Staff identity and role records are readable only by their owner (single document) or an Admin; browsers cannot mutate roles.
