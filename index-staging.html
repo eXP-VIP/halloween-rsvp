@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.146">
+    <meta name="app-build-version" content="2026.12.26.147">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2213,14 +2213,12 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 /* STAGING 119: compact price panel and invitation-price spacing. */
 body:not(.staff-mode) #rsvpPricingLayout #priceLockup{height:auto!important;min-height:0!important;align-self:start!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body:not(.staff-mode) #rsvpPricingLayout #priceOptions{min-height:0!important;gap:.28rem!important}
-body:not(.staff-mode) #vipPriceOffer{padding:.72rem .65rem .62rem!important}
+body:not(.staff-mode) #vipPriceOffer{padding:1.15rem .8rem 1.05rem!important}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-divider{margin:.48rem auto .42rem!important}
-body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.04rem auto 0!important}
 
 /* STAGING 141: use plain editorial text for status and time labels; retain the functional arrival switch. */
 body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,
 body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,
-body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{
   display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;
   color:rgba(232,203,151,.82);font-family:'Montserrat',sans-serif;
   font-size:9px;font-weight:600;letter-spacing:.075em;line-height:1.2;
@@ -2228,12 +2226,11 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{
 }
 body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive{color:#f0d79e;font-weight:700}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-scope{color:rgba(244,224,190,.78);font-weight:500}
-body:not(.staff-mode) #vipPriceOffer .invitation-price-number{margin-top:.25rem!important}
-body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{color:rgba(232,203,151,.76);font-size:8px}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-number{margin:1.05rem 0 .22rem!important}
 body:not(.staff-mode) #eventDressCode{display:inline;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
 body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
-@media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
+@media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope}
 
 /* BUILD 146: retain the compact price-panel width; add height only for the arrival condition. */
         body:not(.staff-mode) #rsvpPricingLayout{
@@ -2877,7 +2874,6 @@ body.staff-mode #hostessPortal textarea:focus {
                     <p id="vipPhaseLabel" class="invitation-price-scope"></p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
                     <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount"></span></p>
-                    <p id="vipFooterLabel" class="invitation-price-footer">PRIVATE ENTRY · CODE APPLIED</p>
                 </div>
                 <div id="walkInPrice" class="hidden price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
@@ -5633,19 +5629,19 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let hasValidReferralParameter = false;
 
         const referralPriceCopy = {
-            en: { personal: 'PERSONAL INVITATION', member: 'MEMBER ACCESS', exclusive: 'EXCLUSIVE RATE', vipScope: 'GUESTS & FRIENDS', codeScope: 'MEMBERS & GUESTS', standard: 'Standard rate:', footer: 'PRIVATE ENTRY · CODE APPLIED' },
-            de: { personal: 'PERSÖNLICHE EINLADUNG', member: 'MITGLIEDERZUGANG', exclusive: 'EXKLUSIVER PREIS', vipScope: 'GÄSTE & FREUNDE', codeScope: 'MITGLIEDER & GÄSTE', standard: 'Standardpreis:', footer: 'PRIVATER EINLASS · CODE ANGEWENDET' },
-            es: { personal: 'INVITACIÓN PERSONAL', member: 'ACCESO DE MIEMBROS', exclusive: 'TARIFA EXCLUSIVA', vipScope: 'INVITADOS Y AMIGOS', codeScope: 'MIEMBROS E INVITADOS', standard: 'Tarifa estándar:', footer: 'ENTRADA PRIVADA · CÓDIGO APLICADO' },
-            it: { personal: 'INVITO PERSONALE', member: 'ACCESSO MEMBRI', exclusive: 'TARIFFA ESCLUSIVA', vipScope: 'OSPITI & AMICI', codeScope: 'MEMBRI & OSPITI', standard: 'Tariffa standard:', footer: 'INGRESSO PRIVATO · CODICE APPLICATO' },
-            uk: { personal: 'ОСОБИСТЕ ЗАПРОШЕННЯ', member: 'ДОСТУП ДЛЯ УЧАСНИКІВ', exclusive: 'ЕКСКЛЮЗИВНА ЦІНА', vipScope: 'ГОСТІ ТА ДРУЗІ', codeScope: 'УЧАСНИКИ ТА ГОСТІ', standard: 'Стандартна ціна:', footer: 'ПРИВАТНИЙ ВХІД · КОД ЗАСТОСОВАНО' },
-            ru: { personal: 'ЛИЧНОЕ ПРИГЛАШЕНИЕ', member: 'ДОСТУП ДЛЯ УЧАСТНИКОВ', exclusive: 'ЭКСКЛЮЗИВНАЯ ЦЕНА', vipScope: 'ГОСТИ И ДРУЗЬЯ', codeScope: 'УЧАСТНИКИ И ГОСТИ', standard: 'Стандартная цена:', footer: 'ЧАСТНЫЙ ВХОД · КОД ПРИМЕНЁН' },
-            ro: { personal: 'INVITAȚIE PERSONALĂ', member: 'ACCES MEMBRI', exclusive: 'TARIF EXCLUSIV', vipScope: 'INVITAȚI ȘI PRIETENI', codeScope: 'MEMBRI ȘI INVITAȚI', standard: 'Tarif standard:', footer: 'INTRARE PRIVATĂ · COD APLICAT' },
-            fr: { personal: 'INVITATION PERSONNELLE', member: 'ACCÈS MEMBRES', exclusive: 'TARIF EXCLUSIF', vipScope: 'INVITÉS & AMIS', codeScope: 'MEMBRES & INVITÉS', standard: 'Tarif standard :', footer: 'ENTRÉE PRIVÉE · CODE APPLIQUÉ' },
-            ar: { personal: 'دعوة شخصية', member: 'دخول الأعضاء', exclusive: 'سعر حصري', vipScope: 'الضيوف والأصدقاء', codeScope: 'الأعضاء والضيوف', standard: 'السعر القياسي:', footer: 'دخول خاص · تم تطبيق الرمز' },
-            he: { personal: 'הזמנה אישית', member: 'כניסת חברים', exclusive: 'מחיר בלעדי', vipScope: 'אורחים וחברים', codeScope: 'חברים ואורחים', standard: 'מחיר רגיל:', footer: 'כניסה פרטית · הקוד הוחל' },
-            pt: { personal: 'CONVITE PESSOAL', member: 'ACESSO DE MEMBROS', exclusive: 'TARIFA EXCLUSIVA', vipScope: 'CONVIDADOS E AMIGOS', codeScope: 'MEMBROS E CONVIDADOS', standard: 'Preço normal:', footer: 'ENTRADA PRIVADA · CÓDIGO APLICADO' },
-            tr: { personal: 'KİŞİSEL DAVET', member: 'ÜYE ERİŞİMİ', exclusive: 'ÖZEL FİYAT', vipScope: 'MİSAFİRLER VE ARKADAŞLAR', codeScope: 'ÜYELER VE MİSAFİRLER', standard: 'Standart fiyat:', footer: 'ÖZEL GİRİŞ · KOD UYGULANDI' },
-            el: { personal: 'ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ', member: 'ΠΡΟΣΒΑΣΗ ΜΕΛΩΝ', exclusive: 'ΕΙΔΙΚΗ ΤΙΜΗ', vipScope: 'ΕΠΙΣΚΕΠΤΕΣ & ΦΙΛΟΙ', codeScope: 'ΜΕΛΗ & ΕΠΙΣΚΕΠΤΕΣ', standard: 'Κανονική τιμή:', footer: 'ΙΔΙΩΤΙΚΗ ΕΙΣΟΔΟΣ · Ο ΚΩΔΙΚΟΣ ΕΦΑΡΜΟΣΤΗΚΕ' }
+            en: { personal: 'PERSONAL INVITATION', member: 'MEMBER ACCESS', exclusive: 'EXCLUSIVE RATE', vipScope: 'GUESTS & FRIENDS', codeScope: 'MEMBERS & GUESTS', standard: 'Standard rate:' },
+            de: { personal: 'PERSÖNLICHE EINLADUNG', member: 'MITGLIEDERZUGANG', exclusive: 'EXKLUSIVER PREIS', vipScope: 'GÄSTE & FREUNDE', codeScope: 'MITGLIEDER & GÄSTE', standard: 'Standardpreis:' },
+            es: { personal: 'INVITACIÓN PERSONAL', member: 'ACCESO DE MIEMBROS', exclusive: 'TARIFA EXCLUSIVA', vipScope: 'INVITADOS Y AMIGOS', codeScope: 'MIEMBROS E INVITADOS', standard: 'Tarifa estándar:' },
+            it: { personal: 'INVITO PERSONALE', member: 'ACCESSO MEMBRI', exclusive: 'TARIFFA ESCLUSIVA', vipScope: 'OSPITI & AMICI', codeScope: 'MEMBRI & OSPITI', standard: 'Tariffa standard:' },
+            uk: { personal: 'ОСОБИСТЕ ЗАПРОШЕННЯ', member: 'ДОСТУП ДЛЯ УЧАСНИКІВ', exclusive: 'ЕКСКЛЮЗИВНА ЦІНА', vipScope: 'ГОСТІ ТА ДРУЗІ', codeScope: 'УЧАСНИКИ ТА ГОСТІ', standard: 'Стандартна ціна:' },
+            ru: { personal: 'ЛИЧНОЕ ПРИГЛАШЕНИЕ', member: 'ДОСТУП ДЛЯ УЧАСТНИКОВ', exclusive: 'ЭКСКЛЮЗИВНАЯ ЦЕНА', vipScope: 'ГОСТИ И ДРУЗЬЯ', codeScope: 'УЧАСТНИКИ И ГОСТИ', standard: 'Стандартная цена:' },
+            ro: { personal: 'INVITAȚIE PERSONALĂ', member: 'ACCES MEMBRI', exclusive: 'TARIF EXCLUSIV', vipScope: 'INVITAȚI ȘI PRIETENI', codeScope: 'MEMBRI ȘI INVITAȚI', standard: 'Tarif standard:' },
+            fr: { personal: 'INVITATION PERSONNELLE', member: 'ACCÈS MEMBRES', exclusive: 'TARIF EXCLUSIF', vipScope: 'INVITÉS & AMIS', codeScope: 'MEMBRES & INVITÉS', standard: 'Tarif standard :' },
+            ar: { personal: 'دعوة شخصية', member: 'دخول الأعضاء', exclusive: 'سعر حصري', vipScope: 'الضيوف والأصدقاء', codeScope: 'الأعضاء والضيوف', standard: 'السعر القياسي:' },
+            he: { personal: 'הזמנה אישית', member: 'כניסת חברים', exclusive: 'מחיר בלעדי', vipScope: 'אורחים וחברים', codeScope: 'חברים ואורחים', standard: 'מחיר רגיל:' },
+            pt: { personal: 'CONVITE PESSOAL', member: 'ACESSO DE MEMBROS', exclusive: 'TARIFA EXCLUSIVA', vipScope: 'CONVIDADOS E AMIGOS', codeScope: 'MEMBROS E CONVIDADOS', standard: 'Preço normal:' },
+            tr: { personal: 'KİŞİSEL DAVET', member: 'ÜYE ERİŞİMİ', exclusive: 'ÖZEL FİYAT', vipScope: 'MİSAFİRLER VE ARKADAŞLAR', codeScope: 'ÜYELER VE MİSAFİRLER', standard: 'Standart fiyat:' },
+            el: { personal: 'ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ', member: 'ΠΡΟΣΒΑΣΗ ΜΕΛΩΝ', exclusive: 'ΕΙΔΙΚΗ ΤΙΜΗ', vipScope: 'ΕΠΙΣΚΕΠΤΕΣ & ΦΙΛΟΙ', codeScope: 'ΜΕΛΗ & ΕΠΙΣΚΕΠΤΕΣ', standard: 'Κανονική τιμή:' }
         };
         function fitInvitationPriceEntity() {
             const node = document.getElementById('vipPriceEntity');
@@ -5690,7 +5686,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const exclusive = document.getElementById('vipExclusiveLabel');
             const scope = document.getElementById('vipPhaseLabel');
             const standard = document.getElementById('vipStandardLabel');
-            const footer = document.getElementById('vipFooterLabel');
             if (entityNode) {
                 entityNode.textContent = String(entity || '').toLocaleUpperCase();
                 fitInvitationPriceEntity();
@@ -5699,7 +5694,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (exclusive) exclusive.textContent = copy.exclusive;
             // The configured price phase is rendered separately for every pricing route.
             if (standard) standard.textContent = copy.standard;
-            if (footer) footer.textContent = copy.footer;
         }
 
         const invitationEntityNode = document.getElementById('vipPriceEntity');
