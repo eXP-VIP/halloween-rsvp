@@ -309,19 +309,23 @@
         /* Consistent accessible input styling for public forms and staff controls. */
         .form-field {
             width: 100%;
-            background: rgba(8, 8, 10, .88);
-            border: 1px solid rgba(212, 175, 55, .32);
+            background: rgba(255, 255, 255, .09);
+            border: 1px solid rgba(228, 193, 111, .68);
             border-radius: 8px;
             padding: 12px 14px;
             color: #fff;
             outline: none;
-            transition: border-color .2s ease, box-shadow .2s ease;
+            transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
         }
-        .form-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.10); }
+        .form-field:focus {
+            background: rgba(255, 255, 255, .13);
+            border-color: #f3d58c;
+            box-shadow: 0 0 0 3px rgba(243, 213, 140, .22);
+        }
         /* Compact filter/sort controls; aria-pressed communicates active sorting. */
         .sort-option { border: 1px solid rgba(212,175,55,.35); border-radius: 7px; color: #d8d3c8; padding: 7px 11px; font-size: 10px; letter-spacing: .04em; background: rgba(8,8,10,.55); }
         .sort-option[aria-pressed="true"] { color: #08080a; background: var(--gold); border-color: var(--gold); font-weight: 700; }
-        .form-field::placeholder { color: #85818a; }
+        .form-field::placeholder { color: #c9c0ad; opacity: 1; }
         .form-label { display: block; margin-bottom: 8px; color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
         @media (max-width: 640px) {
             .halloween-bg { background-attachment: scroll; background-position: center top; }
