@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.112">
+    <meta name="app-build-version" content="2026.12.26.113">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1386,10 +1386,10 @@
             }
             body:not(.staff-mode) #priceOptions { width:100% !important; }
         }
-        /* Reserve the full price-card footprint before Firestore returns its first snapshot. */
-        body:not(.staff-mode) #priceOptions{min-height:184px!important;align-items:center!important;justify-content:center!important}
+        /* Keep the pending state compact; the public and invitation cards size to their actual content. */
+        body:not(.staff-mode) #priceOptions{min-height:0!important;align-items:center!important;justify-content:center!important}
         body:not(.staff-mode) #priceOptions > #vipPriceOffer,
-        body:not(.staff-mode) #priceOptions > #walkInPrice{min-height:184px;justify-content:center}
+        body:not(.staff-mode) #priceOptions > #walkInPrice{min-height:0;justify-content:center}
 
         /* DEV 052: give the RSVP form the available desktop width; keep pricing compact. */
         body:not(.staff-mode) #rsvpPricingLayout {
@@ -2581,9 +2581,9 @@ body:not(.staff-mode) .included-summary-kicker::before{
 
         <div class="rsvp-pricing-layout" id="rsvpPricingLayout">
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
-        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Ticket pricing is loading." aria-busy="true">
+        <section class="price-lockup rounded-2xl p-3 sm:p-4 mb-4" id="priceLockup" aria-label="Ticket pricing is loading." aria-busy="true">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
-                <div id="pricePendingCopy" class="w-full flex flex-col items-center justify-center py-4" aria-live="polite">
+                <div id="pricePendingCopy" class="w-full flex flex-col items-center justify-center py-2" aria-live="polite">
                     <p id="pricePendingTitle" class="text-[10px] uppercase tracking-[.18em] text-amber-200 font-bold">ADMISSION</p>
                     <p id="pricePendingRoute" class="mt-2 text-sm text-amber-50">Guest list admission</p>
                 </div>
@@ -5543,8 +5543,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (hasValidInvitationOffer) {
                 document.body.classList.add('rsvp-no-manual-inviter');
                 vipOffer.classList.toggle('hidden', !loadedPublicPricingSettings);
-                intro.querySelector('h2').textContent = 'Join the Guest List';
-                button.textContent = 'Register and get your QR code ticket';
                 updateReferralPriceCopy('en');
                 document.body.classList.add('invitation-price-active');
                 walkInPrice.classList.add('hidden');
@@ -5570,8 +5568,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 document.body.classList.remove('rsvp-no-manual-inviter', 'invitation-price-active');
                 walkInPrice.classList.toggle('hidden', !loadedPublicPricingSettings);
                 vipOffer.classList.add('hidden');
-                intro.querySelector('h2').textContent = 'Join the Guest List';
-                button.textContent = 'Register and get your QR code ticket';
                 invitationDisplay.classList.add('hidden');
                 const inviterField = document.getElementById('guestInviterField');
                 const inviterInput = document.getElementById('guestInviter');
@@ -5626,6 +5622,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             publicPricingUnsubscribe = db.collection('event_settings').doc('pricing').onSnapshot(
                 { includeMetadataChanges: true },
                 (snapshot) => {
+                    if (snapshot.metadata?.fromCache) return;
                     const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
                     loadedPublicPricingSettings = settings;
                     applyInvitationSettings(settings.referralConfig);
@@ -5640,8 +5637,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     refreshDisplayedReferralPricing(settings);
                     const pendingCopy = document.getElementById('pricePendingCopy');
                     if (pendingCopy) pendingCopy.classList.add('hidden');
-                    // Cached values can render immediately. Registration independently
-                    // re-reads the authoritative pricing document from the server.
+                    // Only a server-confirmed snapshot may reveal the current price.
                     const submit = document.getElementById('submitBtn');
                     if (submit && (hasValidInvitationOffer || manualInviterSubmission)) submit.disabled = false;
                 },
