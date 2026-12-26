@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.143">
+    <meta name="app-build-version" content="2026.12.26.144">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2210,33 +2210,12 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
 
-/* STAGING 121: one-line arrival wording with badge-scale sizing and alignment. */
-body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{min-height:25px;padding:.3rem .65rem;gap:.5rem;border-radius:999px}
-body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy{display:block;white-space:nowrap;line-height:1.2}
-body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy strong{font-size:9px;letter-spacing:.11em;text-transform:uppercase}
-body:not(.staff-mode) #eventDressCode{font-size:9px;min-height:25px;padding:.3rem .65rem;letter-spacing:.11em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
-/* STAGING 123: align the RSVP heading and arrival toggle to the exact
-   left/right edges of the full-width name field directly below. */
-body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
-  display:flex;width:min(100%,460px);max-width:460px;box-sizing:border-box;
-  padding:0;margin-left:auto!important;margin-right:auto!important;
-  align-items:center;justify-content:space-between;gap:1rem;text-align:left
-}
-body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0;flex:0 1 auto;min-width:0}
-body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{
-  flex:0 0 auto;margin:0 0 0 auto
-}
-@media(max-width:640px){
-  body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{gap:.55rem;flex-wrap:wrap}
-  body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{margin-left:auto}
-}
-/* STAGING 119: compact price panel; early-bird control follows the exclusive-rate label. */
+/* STAGING 119: compact price panel and invitation-price spacing. */
 body:not(.staff-mode) #rsvpPricingLayout #priceLockup{height:auto!important;min-height:0!important;align-self:start!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body:not(.staff-mode) #rsvpPricingLayout #priceOptions{min-height:0!important;gap:.28rem!important}
 body:not(.staff-mode) #vipPriceOffer{padding:.72rem .65rem .62rem!important}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-divider{margin:.48rem auto .42rem!important}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.04rem auto 0!important}
-body:not(.staff-mode) #vipPriceOffer .early-arrival-control{margin:.3rem auto .12rem!important}
 
 /* STAGING 141: use plain editorial text for status and time labels; retain the functional arrival switch. */
 body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,
@@ -2255,6 +2234,94 @@ body:not(.staff-mode) #eventDressCode{display:inline;color:#ead9b5;font-family:'
 body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
+
+/* BUILD 144: give pricing its own horizontal condition area; keep RSVP heading clean. */
+body:not(.staff-mode) #rsvpPricingLayout{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  gap:.85rem!important;
+}
+body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(132px,.82fr);
+  align-items:center!important;
+  align-content:center;
+  gap:.55rem .8rem;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  padding:.8rem!important;
+}
+body:not(.staff-mode) #rsvpPricingLayout #priceOptions{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:.28rem!important;
+}
+body:not(.staff-mode) #rsvpPricingLayout #priceOptions>div{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  padding:0!important;
+}
+body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  width:100%;
+  min-width:0;
+  margin:0!important;
+  padding:.55rem .6rem;
+  border-radius:10px;
+  box-sizing:border-box;
+}
+body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy{
+  display:block;
+  min-width:0;
+  line-height:1.25;
+}
+body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{
+  display:block;
+  font-size:9px;
+  letter-spacing:.075em;
+  line-height:1.35;
+  white-space:normal;
+}
+body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-switch{
+  flex:0 0 34px;
+}
+body:not(.staff-mode) #rsvpPricingLayout #guestInviterField{
+  grid-column:1/-1;
+  width:100%!important;
+  max-width:460px!important;
+  margin:0 auto!important;
+}
+body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
+  display:block;
+  width:100%;
+  max-width:none;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding:0;
+}
+body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0}
+@media(max-width:640px){
+  body:not(.staff-mode) #rsvpPricingLayout{grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important}
+  body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+    max-width:none!important;
+    padding:.75rem!important;
+  }
+  body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{padding:.45rem .5rem;gap:.4rem}
+  body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{font-size:8px;letter-spacing:.045em}
+}
 
 </style>
     <script>
@@ -2824,6 +2891,7 @@ body.staff-mode #hostessPortal textarea:focus {
                     <p class="price-note mt-2">Register now to reserve your place.</p>
                 </div>
             </div>
+            <label class="early-arrival-control price-early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival · Before 21:00</strong></span></label>
             <div id="guestInviterField" class="rsvp-field price-inviter-field">
                 <label for="guestInviter" class="form-label sr-only">Invited by</label>
                 <div id="inviterEntryControls">
@@ -2846,7 +2914,6 @@ body.staff-mode #hostessPortal textarea:focus {
             
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
-                <label class="early-arrival-control rsvp-early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival · Before 21:00</strong></span></label>
             </div>
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field guest-name-field">
