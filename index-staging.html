@@ -5473,18 +5473,18 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let displayedNormalInvitationPrice = null;
         const earlyArrivalCopy = {
             en:{title:"Early Bird",cutoff:"Arrive before 21:00"},
-            de:{title:"Early Bird",cutoff:"Ankunft vor 21:00"},
-            es:{title:"Early Bird",cutoff:"Llegada antes de las 21:00"},
-            it:{title:"Early Bird",cutoff:"Arrivo entro le 21:00"},
-            uk:{title:"Early Bird",cutoff:"Прихід до 21:00"},
-            ru:{title:"Early Bird",cutoff:"Приход до 21:00"},
-            ro:{title:"Early Bird",cutoff:"Sosire înainte de 21:00"},
-            fr:{title:"Early Bird",cutoff:"Arrivée avant 21 h"},
-            ar:{title:"Early Bird",cutoff:"الوصول قبل 21:00"},
-            he:{title:"Early Bird",cutoff:"הגעה לפני 21:00"},
-            pt:{title:"Early Bird",cutoff:"Chegada antes das 21:00"},
-            tr:{title:"Early Bird",cutoff:"21:00 öncesi varış"},
-            el:{title:"Early Bird",cutoff:"Άφιξη πριν τις 21:00"}
+            de:{title:"Frühbucher",cutoff:"Ankunft vor 21:00"},
+            es:{title:"Tarifa anticipada",cutoff:"Llegada antes de las 21:00"},
+            it:{title:"Tariffa anticipata",cutoff:"Arrivo entro le 21:00"},
+            uk:{title:"Ранній квиток",cutoff:"Прихід до 21:00"},
+            ru:{title:"Ранний билет",cutoff:"Приход до 21:00"},
+            ro:{title:"Tarif anticipat",cutoff:"Sosire înainte de 21:00"},
+            fr:{title:"Tarif anticipé",cutoff:"Arrivée avant 21 h"},
+            ar:{title:"سعر الحجز المبكر",cutoff:"الوصول قبل 21:00"},
+            he:{title:"מחיר הרשמה מוקדמת",cutoff:"הגעה לפני 21:00"},
+            pt:{title:"Tarifa antecipada",cutoff:"Chegada antes das 21:00"},
+            tr:{title:"Erken dönem fiyatı",cutoff:"21:00 öncesi varış"},
+            el:{title:"Τιμή έγκαιρης κράτησης",cutoff:"Άφιξη πριν τις 21:00"}
         };
         function arrivalAdjustedPrice(price) { return Math.max(25, Number(price) - 5); }
         function renderEarlyArrivalPrices() {
