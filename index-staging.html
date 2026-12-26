@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.158">
+    <meta name="app-build-version" content="2026.12.26.159">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2268,8 +2268,8 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive{color:#f0d79e;f
 body:not(.staff-mode) #vipPriceOffer .invitation-price-scope{color:rgba(244,224,190,.78);font-weight:500}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-number{margin-top:.25rem!important}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{color:rgba(232,203,151,.76);font-size:8px}
-body:not(.staff-mode) #eventDressCode{display:inline;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
-body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
+body:not(.staff-mode) #eventDressCode{display:inline-flex;align-items:center;min-height:0;padding:5px 12px;border:1px solid rgba(245,190,75,.62);border-radius:999px;background:rgba(8,8,10,.9);color:#ffe7ad;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:center;gap:8px;min-height:0;padding:5px 12px;border:1px solid rgba(245,190,75,.62);border-radius:999px;background:rgba(8,8,10,.9);color:#ffe7ad;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
@@ -2462,8 +2462,8 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
 .public-section-heading{margin:0 0 .8rem!important}
 #dinnerPreviewTitleRow{margin-bottom:.8rem!important}
 #seo-event-info .public-section-heading{margin-bottom:.8rem!important}
-.event-status-indicator{display:inline-flex;align-items:center;gap:.45rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
-.event-status-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#d9b866;box-shadow:0 0 7px rgba(217,184,102,.5)}
+.event-status-indicator{display:inline-flex;align-items:center;gap:8px;min-height:0;padding:5px 12px;border:1px solid rgba(245,190,75,.62);border-radius:999px;background:rgba(8,8,10,.9);color:#ffe7ad;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.event-status-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#d9b866;box-shadow:0 0 7px rgba(217,184,102,.5)}
 /* Dress code uses the same heading-row flex alignment as dinner availability. */
 .included-summary-kicker{margin:.65rem 0;padding:0;border:0;color:var(--public-champagne)}
 /* Restore the venue gallery to its original full-size responsive layout.
@@ -2549,9 +2549,13 @@ body:not(.staff-mode) main > section.glass-panel:has(#eventSectionKicker) > div.
 }
 body:not(.staff-mode) #eventDressCode{
   position:static!important;inset:auto!important;display:inline-flex!important;
-  flex:0 0 auto!important;width:auto!important;max-width:100%;
-  margin:0 0 0 auto!important;padding:0!important;
+  align-items:center!important;flex:0 0 auto!important;width:auto!important;max-width:100%;
+  margin:0 0 0 auto!important;padding:5px 12px!important;
+  border:1px solid rgba(245,190,75,.62)!important;border-radius:999px!important;
+  background:rgba(8,8,10,.9)!important;color:#ffe7ad!important;
+  font-size:10px!important;letter-spacing:.04em!important;line-height:1.2!important;
   text-align:right!important;transform:none!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)!important;
 }
 /* Keep the celebration heading flush with the THE PARTY kicker above it.
    The accordion itself adds no inset; the parent panel supplies the only padding. */
