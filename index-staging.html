@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.081">
+    <meta name="app-build-version" content="2026.12.26.082">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2577,22 +2577,15 @@
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
             <summary class="event-details-summary">
             <span id="eventDressCode" class="event-dress-code text-[10px] sm:text-xs uppercase tracking-[.13em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
-            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3 event-date-line">THURSDAY · 31 DECEMBER 2026</p>
             <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
-            <div id="eventGalleryPeek" class="event-gallery-peek" aria-hidden="true"><img alt=""><img alt=""></div>
-            <span id="eventDetailsHint" class="event-details-hint">PHOTOS · WHAT’S INCLUDED</span>
-            <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></summary><div class="event-details-content"><div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
-                <figure class="venue-shot room">
-                    <img alt="Event atmosphere" loading="lazy" decoding="async">
-                </figure>
-                <figure class="venue-shot lobby">
-                    <img alt="Event atmosphere" loading="lazy" decoding="async">
-                </figure>
-                <figure class="venue-shot concept">
-                    <img alt="Event atmosphere" loading="lazy" decoding="async">
-                </figure>
+            <div class="venue-gallery event-gallery-summary" aria-label="New Year’s Eve party atmosphere">
+                <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
+                <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
+                <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
             </div>
+            <span id="eventDetailsHint" class="event-details-hint">PHOTOS · WHAT’S INCLUDED</span>
+            <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></summary><div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
                 <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
                 <button type="button" class="venue-lightbox-nav venue-lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
@@ -2655,7 +2648,7 @@
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. -->
         <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
             <div class="text-center mb-6">
-                <p id="faq-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">MUNICH · 31 DECEMBER 2026</p>
+                <p id="faq-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">GOOD TO KNOW</p>
                 <h2 id="event-info-title" class="public-section-title mb-3">Event Information &amp; FAQ</h2>
                 <p id="faq-subtitle" class="text-sm text-gray-300 mt-2">Silvester in München · New Year's Eve in Munich</p>
             </div>
@@ -8898,7 +8891,26 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '
+        /* STAGING 082: align the dress-code marker and expand the actual gallery in place. */
+        body:not(.staff-mode) .event-details-summary { position:relative !important; padding-top:2.1rem !important; }
+        body:not(.staff-mode) .event-dress-code { position:absolute !important; top:0 !important; right:0 !important; left:auto !important; margin:0 !important; }
+        body:not(.staff-mode) .event-gallery-summary { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.45rem !important; margin:.45rem 0 .65rem !important; }
+        body:not(.staff-mode) .event-gallery-summary .venue-shot,
+        body:not(.staff-mode) .event-gallery-summary .venue-shot.concept { grid-column:auto !important; height:48px !important; min-height:0 !important; border-radius:7px !important; }
+        body:not(.staff-mode) .event-gallery-summary .venue-shot img { width:100% !important; height:100% !important; object-fit:cover !important; }
+        body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary { margin:.6rem 0 1rem !important; }
+        body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,
+        body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept { height:clamp(110px,16vw,190px) !important; }
+        body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept { grid-column:1 / -1 !important; }
+        @media (max-width:640px) {
+            body:not(.staff-mode) .event-details-summary { padding-top:2rem !important; }
+            body:not(.staff-mode) .event-gallery-summary .venue-shot,
+            body:not(.staff-mode) .event-gallery-summary .venue-shot.concept { height:42px !important; }
+            body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,
+            body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept { height:110px !important; }
+        }
+</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -9037,7 +9049,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  async function readConfig(){if(!db){config={background:'',gallery:[]};return;}try{const snap=await db.collection('event_settings').doc('public_page').get();const data=snap.exists?snap.data():{};const staging=data[FIELD],live=data.eventImagesDev;const selected=staging&&typeof staging==='object'&&Array.isArray(staging.gallery)&&staging.gallery.length?staging:live&&typeof live==='object'?live:null;config={background:selected&&safe(selected.background)?selected.background:'',gallery:selected&&Array.isArray(selected.gallery)?selected.gallery.filter(safe):[]};}catch(e){config={background:'',gallery:[]};throw e;}}
  async function scan(){const res=await fetch(TREE,{cache:'no-store'});if(!res.ok)throw Error('GitHub API HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.tree))throw Error('Invalid repository tree');library=data.tree.filter(x=>x.type==='blob'&&safe(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));libraryReady=true;}
   function applyBackground(){const bg=safe(config.background)?',url("'+pathUrl(config.background)+'")':'';document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+bg;}
-  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');const peek=document.getElementById('eventGalleryPeek');if(peek){const imgs=peek.querySelectorAll('img');imgs.forEach((img,i)=>{const path=paths[i];img.src=path?pathUrl(path):'';img.style.display=path?'block':'none';});peek.style.display=paths.length?'grid':'none';}if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
+  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
  function renderManager(){
   const preview=document.getElementById('eventImageBackgroundPreview'),name=document.getElementById('eventImageBackgroundName'),bg=document.getElementById('eventImageBackgroundChoices'),order=document.getElementById('eventImageGalleryOrder'),choices=document.getElementById('eventImageGalleryChoices'),count=document.getElementById('eventImageGalleryCount');if(!preview||!bg||!order||!choices)return;
   const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))'+(selected?',url("'+pathUrl(selected)+'")':'');name.textContent=selected||'No background selected';
