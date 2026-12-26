@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.086">
+    <meta name="app-build-version" content="2026.12.26.087">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -708,9 +708,9 @@
             body:not(.staff-mode) select,
             body:not(.staff-mode) textarea { max-width: 100%; min-height: 46px; font-size: 16px; }
             body:not(.staff-mode) button { touch-action: manipulation; }
-            body:not(.staff-mode) .venue-gallery { grid-template-columns: minmax(0, 1fr); }
-            body:not(.staff-mode) .venue-shot,
-            body:not(.staff-mode) .venue-shot.concept { height: auto; min-height: 190px; }
+            body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) { grid-template-columns: minmax(0, 1fr); }
+            body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot,
+            body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot.concept { height: auto; min-height: 190px; }
             body:not(.staff-mode) h1 { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
             body:not(.staff-mode) h2 { line-height: 1.2; }
             body:not(.staff-mode) p { overflow-wrap: anywhere; }
@@ -922,10 +922,10 @@
         body:not(.staff-mode) main > section.glass-panel > p:first-child { margin-bottom:.35rem !important; }
         body:not(.staff-mode) main > section.glass-panel h2 { font-size:1.1rem !important; line-height:1.2 !important; margin-bottom:.45rem !important; }
         body:not(.staff-mode) main > section.glass-panel > p.leading-relaxed { margin-bottom:.8rem !important; line-height:1.45 !important; }
-        body:not(.staff-mode) .venue-gallery { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.45rem !important; margin-bottom:.85rem !important; }
-        body:not(.staff-mode) .venue-shot,
-        body:not(.staff-mode) .venue-shot.concept { height:clamp(90px,13vw,150px) !important; min-height:0 !important; }
-        body:not(.staff-mode) .venue-shot img { height:100% !important; object-fit:cover !important; }
+        body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.45rem !important; margin-bottom:.85rem !important; }
+        body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot,
+        body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot.concept { height:clamp(90px,13vw,150px) !important; min-height:0 !important; }
+        body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot img { height:100% !important; object-fit:cover !important; }
         body:not(.staff-mode) .venue-gallery + div { padding-top:.8rem !important; }
         body:not(.staff-mode) .venue-gallery + div h3 { font-size:1rem !important; }
         body:not(.staff-mode) .benefit-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.35rem !important; }
@@ -1284,7 +1284,7 @@
         body:not(.staff-mode) .venue-gallery {
             grid-template-columns:repeat(3,minmax(0,1fr)) !important;
         }
-        body:not(.staff-mode) .venue-gallery .venue-shot.concept {
+        body:not(.staff-mode) .venue-gallery:not(.event-gallery-summary) .venue-shot.concept {
             grid-column:1 / -1 !important;
         }
 
@@ -2346,11 +2346,20 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .event-details-summary{position:relative;display:block;cursor:pointer;list-style:none;padding:0 0 2.1rem}.event-details-summary::-webkit-details-marker,.faq-accordion-summary::-webkit-details-marker{display:none}
 .event-dress-code{position:absolute;right:0;top:0;z-index:1;white-space:nowrap}.event-date-line{padding-right:9.5rem;min-height:1.1rem}.event-gallery-peek{position:absolute;left:0;right:2.5rem;bottom:0;height:66px;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;border-radius:9px;pointer-events:none;opacity:.76}.event-gallery-peek img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;object-position:top center;border:1px solid rgba(212,175,55,.28);border-radius:8px;mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}.event-details-hint{position:absolute;left:12px;bottom:.7rem;z-index:2;color:#f3e5ab;text-shadow:0 1px 5px #08080a;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.event-details-summary .event-details-toggle{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#f3e5ab;background:rgba(8,8,10,.72)}
 .event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:.45rem}
-.public-section-kicker{display:block;margin:0 0 .7rem;color:#f5dba0;font-size:10px;font-weight:600;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.7)}
-.included-summary-kicker{margin:.65rem 0 0;padding-top:.65rem;border-top:1px solid rgba(228,193,111,.22);color:#e4c16f}
+.public-section-kicker{display:block;margin:0 0 .55rem;color:var(--public-champagne);font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.14em;line-height:1.35;text-transform:uppercase;text-shadow:none}
+.public-section-heading{margin:0 0 .8rem!important}
+#dinnerPreviewTitleRow{margin-bottom:.8rem!important}
+#seo-event-info .public-section-heading{margin-bottom:.8rem!important}
+.event-status-badge{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:25px;padding:.3rem .65rem;border:1px solid rgba(228,193,111,.4);border-radius:999px;background:rgba(228,193,111,.09);color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.event-status-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#d9b866;box-shadow:0 0 7px rgba(217,184,102,.5)}
+.event-dress-code{position:absolute;top:0;right:0;left:auto;margin:0;white-space:nowrap}
+.included-summary-kicker{margin:.65rem 0 0;padding-top:.65rem;border-top:1px solid rgba(228,193,111,.22);color:var(--public-champagne)}
 .event-details-summary{padding-bottom:.8rem}
-.event-gallery-summary{margin-bottom:0}
-@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}.event-gallery-summary .venue-shot,.event-gallery-summary .venue-shot.concept{height:56px!important}.event-details-accordion[open] .event-gallery-summary .venue-shot,.event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px!important}}
+.event-gallery-summary{margin-bottom:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body:not(.staff-mode) .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto!important;height:48px!important;min-height:0!important}
+body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:clamp(120px,16vw,190px)!important}
+body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{grid-column:1/-1!important}
+@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}.event-gallery-summary .venue-shot,.event-gallery-summary .venue-shot.concept{height:48px!important}.event-details-accordion[open] .event-gallery-summary .venue-shot,.event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px!important}}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
 #mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:4.7rem}.event-gallery-peek{height:58px;right:2.25rem;gap:5px}.event-details-hint{left:9px;bottom:.55rem;font-size:8px}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
@@ -2587,13 +2596,13 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
         <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mb-7 sm:mb-9" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <p id="dinnerPreviewKicker" class="public-section-kicker">EXCLUSIVE DINNER</p>
-                    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10px] font-semibold tracking-wide text-amber-100"><span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,.55)]"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
+                    <span class="event-status-badge"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
                         
                         <div id="dinnerPreviewTitleRow" class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
-                            <h2 id="dinnerPreviewHeading" class="public-section-title">New Year’s Eve Dinner</h2>
+                            <h2 id="dinnerPreviewHeading" class="public-section-title public-section-heading">New Year’s Eve Dinner</h2>
                             <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
                         </div>
                         
@@ -2608,9 +2617,9 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
             <summary class="event-details-summary">
-            <span id="eventDressCode" class="event-dress-code text-[10px] sm:text-xs uppercase tracking-[.13em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
+            <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
-            <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+            <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery event-gallery-summary" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
@@ -2680,9 +2689,9 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. -->
         <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
-            <div class="text-center mb-6">
-                <p id="faq-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">GOOD TO KNOW</p>
-                <h2 id="event-info-title" class="public-section-title mb-3">Event Information &amp; FAQ</h2>
+            <div class="text-left mb-6">
+                <p id="faq-kicker" class="public-section-kicker">GOOD TO KNOW</p>
+                <h2 id="event-info-title" class="public-section-title public-section-heading">Event Information &amp; FAQ</h2>
                 
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
