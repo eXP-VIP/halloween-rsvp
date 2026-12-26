@@ -2469,6 +2469,10 @@ body:not(.staff-mode) .included-summary-kicker::before{
   background:rgba(212,175,55,.2);
   pointer-events:none;
 }
+/* Final public control sizing overrides: fields should not look shorter than their actions. */
+body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field,
+body:not(.staff-mode) #guestInviterField .form-field{box-sizing:border-box!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 .85rem!important;font-size:.82rem!important;line-height:1.3!important}
+body:not(.staff-mode) #guestInviterField #confirmInviterBtn{height:46px!important;min-height:46px!important;max-height:46px!important}
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
@@ -2729,11 +2733,12 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
             <div class="event-celebration-accordion">
-                <div class="event-celebration-tabs" role="tablist" aria-label="Party details"><button type="button" id="celebrationGalleryTab" class="event-celebration-tab is-active" role="tab" aria-selected="true" aria-controls="celebrationGalleryPanel"><i class="fa-regular fa-images" aria-hidden="true"></i><span id="celebrationGalleryTabLabel">Gallery</span></button><button type="button" id="celebrationIncludedTab" class="event-celebration-tab" role="tab" aria-selected="false" aria-controls="celebrationIncludedPanel"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><span id="celebrationIncludedTabLabel">Included with your admission</span></button></div><div class="event-celebration-tab-panel" id="celebrationGalleryPanel" role="tabpanel" aria-labelledby="celebrationGalleryTab">
-                    <div class="event-celebration-heading-row">
-                        <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-                    </div>
-                    <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
+                <div class="event-celebration-heading-row">
+                    <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+                </div>
+                <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
+                <div class="event-celebration-tabs" role="tablist" aria-label="Party details"><button type="button" id="celebrationGalleryTab" class="event-celebration-tab is-active" role="tab" aria-selected="true" aria-controls="celebrationGalleryPanel"><i class="fa-regular fa-images" aria-hidden="true"></i><span id="celebrationGalleryTabLabel">Gallery</span></button><button type="button" id="celebrationIncludedTab" class="event-celebration-tab" role="tab" aria-selected="false" aria-controls="celebrationIncludedPanel"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><span id="celebrationIncludedTabLabel">Included with your admission</span></button></div>
+                <div class="event-celebration-tab-panel" id="celebrationGalleryPanel" role="tabpanel" aria-labelledby="celebrationGalleryTab">
                     <div class="venue-gallery event-celebration-gallery-peek" aria-label="New Year’s Eve party gallery">
                         <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
