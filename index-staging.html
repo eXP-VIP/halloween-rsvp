@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.124">
+    <meta name="app-build-version" content="2026.12.26.126">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2411,37 +2411,24 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
 }
 </style>
 <style id="staging-celebration-accordion-spacing">
-/* Keep the admission label visually connected to the benefits, not the gallery. */
-body:not(.staff-mode) .included-summary-kicker{margin:1.15rem 0 .45rem!important;padding:0!important;border:0!important}
-/* One clean disclosure: the section title stays at the existing level; only its content expands. */
+/* Keep the heading and introduction visible; scroll the existing narrow content window vertically. */
 body:not(.staff-mode) .event-celebration-accordion{border:0!important;background:transparent!important;padding:0!important}
-body:not(.staff-mode) .event-celebration-summary{display:block;cursor:pointer;list-style:none}
-body:not(.staff-mode) .event-celebration-summary::-webkit-details-marker{display:none}
-body:not(.staff-mode) .event-celebration-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+body:not(.staff-mode) .event-celebration-heading-row{display:block}
 body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
-body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;transition:background .2s ease,border-color .2s ease}
-body:not(.staff-mode) .event-explore-control #eventExploreLabel{font-size:9px;font-weight:700;letter-spacing:.09em;line-height:1.2;white-space:nowrap}
-body:not(.staff-mode) .event-explore-control i{font-size:10px;transition:transform .2s ease}
-body:not(.staff-mode) .event-celebration-accordion[open] .event-explore-control i{transform:rotate(180deg)}
-body:not(.staff-mode) .event-explore-control:hover{background:rgba(228,193,111,.08);border-color:rgba(228,193,111,.7)}
-@media(max-width:640px){body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}}
 body:not(.staff-mode) .event-celebration-intro{margin:12px 0 0;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
-body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:112px;overflow:hidden;margin:12px 0 0;position:relative}
-body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
+body:not(.staff-mode) .event-celebration-scroll{height:112px;max-height:112px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(228,193,111,.55) rgba(255,255,255,.06);margin:12px 0 0}
+body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar{width:5px}
+body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:5px}
+body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar-thumb{background:rgba(228,193,111,.55);border-radius:5px}
+body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;margin:0;position:relative}
+body:not(.staff-mode) .event-celebration-gallery-peek:after{display:none}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:220px;min-height:0}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot img{width:100%;height:100%;object-fit:cover}
-body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
-body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot{height:280px}
-body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{grid-column:1/-1;height:360px}
-body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek:after{display:none}
 @media(max-width:640px){
- body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:92px}
+ body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:150px}
- body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:none;gap:12px}
- body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot,
- body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{height:230px}
 }
 /* Apply one consistent, compact outside gap to all four public content panels. */
 body:not(.staff-mode) #rsvp-section,
@@ -2742,19 +2729,17 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
-            <details class="faq-accordion event-celebration-accordion">
-                <summary class="event-celebration-summary">
-                    <div class="event-celebration-heading-row">
-                        <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE PHOTOS &amp; WHAT’S INCLUDED</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-                    </div>
-                    <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
-                    <div class="venue-gallery event-celebration-gallery-peek" aria-label="Preview of the New Year’s Eve party gallery">
+            <div class="event-celebration-accordion">
+                <div class="event-celebration-heading-row">
+                    <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+                </div>
+                <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
+                <div class="event-celebration-scroll" tabindex="0" role="region" aria-label="Scroll to explore party photos and admission inclusions">
+                    <div class="venue-gallery event-celebration-gallery-peek" aria-label="New Year’s Eve party gallery">
                         <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                     </div>
-                </summary>
                 <div class="event-celebration-content pt-3">
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             <div class="event-details-content">
@@ -2815,7 +2800,8 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 </div>
             
                 </div>
-            </details>
+                </div>
+            </div>
         </section>
 
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. the language selector localizes it for visitors. -->
@@ -9827,23 +9813,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         ar:"الحفلة",he:"המסיבה",pt:"A FESTA",tr:"PARTİ",el:"ΤΟ ΠΑΡΤΙ"
       };
       setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
-      const eventExploreCopy = {
-        en:"EXPLORE PHOTOS & WHAT’S INCLUDED",
-        de:"FOTOS & INKLUSIVLEISTUNGEN ENTDECKEN",
-        es:"EXPLORAR FOTOS Y QUÉ INCLUYE",
-        it:"SCOPRI FOTO E COSA È INCLUSO",
-        uk:"ПЕРЕГЛЯНУТИ ФОТО ТА ЩО ВХОДИТЬ",
-        ru:"ФОТОГРАФИИ И ЧТО ВКЛЮЧЕНО",
-        ro:"DESCOPERĂ FOTOGRAFIILE ȘI CE ESTE INCLUS",
-        fr:"DÉCOUVRIR LES PHOTOS ET LES INCLUSIONS",
-        ar:"استكشفوا الصور وما يشمله الدخول",
-        he:"לגלות תמונות ומה כלול",
-        pt:"EXPLORAR FOTOS E O QUE ESTÁ INCLUÍDO",
-        tr:"FOTOĞRAFLARI VE DAHİL OLANLARI KEŞFEDİN",
-        el:"ΕΞΕΡΕΥΝΗΣΤΕ ΦΩΤΟΓΡΑΦΙΕΣ ΚΑΙ ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
-      };
-      const eventExploreLabel = document.getElementById("eventExploreLabel");
-      if (eventExploreLabel) eventExploreLabel.textContent = eventExploreCopy[selectedLanguage] || eventExploreCopy.en;
       setText("#eventCelebrationIntro", dict.intro, "eventCelebrationIntro");
 
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
