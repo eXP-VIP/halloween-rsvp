@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.149">
+    <meta name="app-build-version" content="2026.12.26.150">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -9488,48 +9488,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '
-        /* STAGING 149: make pricing and guest registration one coordinated desktop row.
-           On narrow screens, put the action first and the price immediately after it. */
-        body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout {
-            display:grid !important;
-            grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-            align-items:start !important;
-            gap:1rem !important;
-            width:min(100%,960px) !important;
-            max-width:960px !important;
-            margin:0 auto 1rem !important;
-        }
-        body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #priceLockup,
-        body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #rsvp-section {
-            box-sizing:border-box !important;
-            width:100% !important;
-            max-width:none !important;
-            min-width:0 !important;
-            margin:0 !important;
-            align-self:start !important;
-        }
-        body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #priceLockup {
-            padding:1rem !important;
-        }
-        body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #rsvp-section {
-            padding:1rem !important;
-        }
-        @media (max-width:640px) {
-            body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout {
-                grid-template-columns:minmax(0,1fr) !important;
-                gap:.75rem !important;
-                width:100% !important;
-            }
-            body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #rsvp-section {
-                order:-1 !important;
-            }
-            body:not(.staff-mode):not(.confirmation-mode) #rsvpPricingLayout > #priceLockup {
-                order:0 !important;
-            }
-        }
-
-</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>'' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
