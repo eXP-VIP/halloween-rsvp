@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.121">
+    <meta name="app-build-version" content="2026.12.26.122">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2634,7 +2634,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
         </section>
 
         <!-- Public RSVP form; the inviter is entered below the price panel, while guest details remain here. -->
-        <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
+        <section class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             
             
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
@@ -5485,19 +5485,19 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let displayedNormalPublicPrice = null;
         let displayedNormalInvitationPrice = null;
         const earlyArrivalCopy = {
-            en:{title:"Early arrival · Before 21:00"},
-            de:{title:"Frühe Ankunft · Vor 21:00"},
-            es:{title:"Llegada anticipada · Antes de las 21:00"},
-            it:{title:"Arrivo anticipato · Prima delle 21:00"},
-            uk:{title:"Ранній прихід · До 21:00"},
-            ru:{title:"Ранний приход · До 21:00"},
-            ro:{title:"Sosire devreme · Înainte de 21:00"},
-            fr:{title:"Arrivée anticipée · Avant 21 h"},
-            ar:{title:"الوصول المبكر · قبل 21:00"},
-            he:{title:"הגעה מוקדמת · לפני 21:00"},
-            pt:{title:"Chegada antecipada · Antes das 21:00"},
-            tr:{title:"Erken varış · 21:00 öncesi"},
-            el:{title:"Έγκαιρη άφιξη · Πριν από τις 21:00"}
+            en:{title:"Arrive before 21:00"},
+            de:{title:"Ankunft vor 21:00"},
+            es:{title:"Llega antes de las 21:00"},
+            it:{title:"Arriva prima delle 21:00"},
+            uk:{title:"Приходьте до 21:00"},
+            ru:{title:"Приходите до 21:00"},
+            ro:{title:"Sosiți înainte de 21:00"},
+            fr:{title:"Arrivez avant 21 h"},
+            ar:{title:"الوصول قبل 21:00"},
+            he:{title:"הגעה לפני 21:00"},
+            pt:{title:"Chegue antes das 21:00"},
+            tr:{title:"21:00 öncesinde gelin"},
+            el:{title:"Ελάτε πριν από τις 21:00"}
         };
         function arrivalAdjustedPrice(price) { return Math.max(25, Number(price) - 5); }
         function renderEarlyArrivalPrices() {
