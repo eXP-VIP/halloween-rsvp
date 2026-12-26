@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.114">
+    <meta name="app-build-version" content="2026.12.26.115">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1386,8 +1386,8 @@
             }
             body:not(.staff-mode) #priceOptions { width:100% !important; }
         }
-        /* Keep the pending state compact; the public and invitation cards size to their actual content. */
-        body:not(.staff-mode) #priceOptions{min-height:0!important;align-items:center!important;justify-content:center!important}
+        /* Reserve the full invitation-price area before Firestore returns the live rate, preventing layout shift. */
+        body:not(.staff-mode) #priceOptions{min-height:12rem!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important}
         body:not(.staff-mode) #priceOptions > #vipPriceOffer,
         body:not(.staff-mode) #priceOptions > #walkInPrice{min-height:0;justify-content:center}
 
