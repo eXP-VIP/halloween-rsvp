@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.092">
+    <meta name="app-build-version" content="2026.12.26.093">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2384,6 +2384,15 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
  body:not(.staff-mode) .venue-shot.concept{grid-column:auto;height:230px;min-height:0}
 }
 </style>
+<style id="staging-celebration-accordion-spacing">
+/* Keep the admission label visually connected to the benefits, not the gallery. */
+body:not(.staff-mode) .included-summary-kicker{margin:1.15rem 0 .45rem!important;padding:0!important;border:0!important}
+body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none}
+body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary::-webkit-details-marker{display:none}
+body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{margin:0!important}
+body:not(.staff-mode) .event-celebration-accordion[open] .faq-chevron i{transform:rotate(180deg)}
+body:not(.staff-mode) .event-celebration-accordion .faq-chevron i{transition:transform .2s ease}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -2613,7 +2622,7 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
         </section>
         </div>
 
-        <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-16 mb-16" aria-labelledby="dinnerPreviewHeading">
+        <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-32 mb-32" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <p id="dinnerPreviewKicker" class="public-section-kicker">EXCLUSIVE DINNER</p>
                     <span class="event-status-badge"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
@@ -2635,12 +2644,17 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
                 </div>
             </section>
 
-        <section class="glass-panel rounded-2xl p-5 sm:p-8 mt-16 mb-16 gold-border">
+        <section class="glass-panel rounded-2xl p-5 sm:p-8 mt-32 mb-32 gold-border">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
-            <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+            <details class="faq-accordion event-celebration-accordion rounded-xl border border-gold/20 bg-black/25 p-4">
+                <summary class="faq-accordion-summary">
+                    <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
+                    <span class="faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="event-celebration-content pt-3">
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room">
@@ -2711,10 +2725,12 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
                     </div>
                 </div>
             
-        </div></section>
+                </div>
+            </details>
+        </section>
 
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. the language selector localizes it for visitors. -->
-        <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-16 mb-16" aria-labelledby="event-info-title">
+        <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-32 mb-32" aria-labelledby="event-info-title">
             <div class="text-center mb-6">
                 <p id="faq-kicker" class="public-section-kicker">GOOD TO KNOW</p>
                 <h2 id="event-info-title" class="public-section-title public-section-heading">Event Information &amp; FAQ</h2>
