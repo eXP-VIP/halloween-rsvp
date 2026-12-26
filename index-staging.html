@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.133">
+    <meta name="app-build-version" content="2026.12.26.134">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -909,6 +909,32 @@
             #languageSwitcher { width:92px !important; min-height:25px !important; font-size:9px !important; }
         }
 
+
+        /* BUILD 134: make the event name the clear visual anchor of the hero. */
+        body:not(.staff-mode) .hero-title {
+            font-size: clamp(2.15rem, 5.7vw, 4.25rem) !important;
+            line-height: 1.02 !important;
+            letter-spacing: .035em !important;
+            margin-bottom: .45rem !important;
+        }
+        body:not(.staff-mode) .hero-title-line { display: block; }
+        body:not(.staff-mode) .hero-title-line:first-child {
+            color: #e8c879;
+            font-size: .56em;
+            line-height: 1.25;
+            letter-spacing: .22em;
+            text-shadow: 0 2px 8px rgba(0,0,0,.95);
+        }
+        body:not(.staff-mode) .hero-title-line:last-child {
+            color: #fff8e8;
+            text-shadow: 0 3px 12px rgba(0,0,0,.98), 0 0 26px rgba(212,175,55,.2);
+        }
+        @media (max-width:640px) {
+            body:not(.staff-mode) .hero-title {
+                font-size: clamp(1.95rem, 8vw, 2.65rem) !important;
+                letter-spacing: .025em !important;
+            }
+        }
 
         /* DEV 045: compact public RSVP layout. Staff console remains unchanged. */
         body:not(.staff-mode) main { padding-top:1.15rem !important; padding-bottom:.75rem !important; }
