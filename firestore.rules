@@ -92,7 +92,10 @@ service cloud.firestore {
         && request.resource.data.discountedPriceAtRegistration == 25
         && request.resource.data.pricePhase == 'Phase 1 Early Bird'
         && request.resource.data.priceType != 'override'
-        && request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30);
+        && request.resource.data.earlyArrivalStandardPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30)
+        && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
+          ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+          : request.resource.data.earlyArrivalStandardPrice);
     }
 
     // Validate standard prices or an explicit per-referral override stored in Admin settings.
@@ -132,6 +135,7 @@ service cloud.firestore {
           'name', 'firstName', 'lastName', 'invitedBy', 'referralText',
           'invitationCode', 'registrationChannel', 'officialInterNationsEvent',
           'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
+          'earlyArrivalDiscountSelected', 'earlyArrivalStandardPrice', 'earlyArrivalDiscountAmount', 'earlyArrivalDeadline',
           'discountedPriceAtRegistration', 'pricePhase', 'priceType',
           'checkedIn', 'checkedInAt', 'paid', 'paidAt',
           'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
