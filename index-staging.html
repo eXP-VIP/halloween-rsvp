@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.140">
+    <meta name="app-build-version" content="2026.12.26.141">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2238,7 +2238,7 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-divider{margin:.48rem aut
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.04rem auto 0!important}
 body:not(.staff-mode) #vipPriceOffer .early-arrival-control{margin:.3rem auto .12rem!important}
 
-/* STAGING 140: keep only the early-arrival control badge-shaped; render supporting labels as compact text. */
+/* STAGING 141: use plain editorial text for status and time labels; retain the functional arrival switch. */
 body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,
 body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{
@@ -2251,7 +2251,7 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive{color:#f0d79e;f
 body:not(.staff-mode) #vipPriceOffer .invitation-price-scope{color:rgba(244,224,190,.78);font-weight:500}
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{color:rgba(232,203,151,.76);font-size:8px}
 body:not(.staff-mode) #eventDressCode{display:inline;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
-body:not(.staff-mode) .event-status-badge{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
+body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
@@ -2444,7 +2444,7 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
 .public-section-heading{margin:0 0 .8rem!important}
 #dinnerPreviewTitleRow{margin-bottom:.8rem!important}
 #seo-event-info .public-section-heading{margin-bottom:.8rem!important}
-.event-status-badge{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:25px;padding:.3rem .65rem;border:1px solid rgba(228,193,111,.4);border-radius:999px;background:rgba(228,193,111,.09);color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.event-status-indicator{display:inline-flex;align-items:center;gap:.45rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
 .event-status-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#d9b866;box-shadow:0 0 7px rgba(217,184,102,.5)}
 .event-dress-code{position:absolute;top:0;right:0;left:auto;margin:0;white-space:nowrap}
 .included-summary-kicker{margin:.65rem 0;padding:0;border:0;color:var(--public-champagne)}
@@ -2916,14 +2916,14 @@ body.staff-mode #hostessPortal textarea:focus {
         <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-32 mb-32" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <p id="dinnerPreviewKicker" class="public-section-kicker">EXCLUSIVE DINNER</p>
-                    <span class="event-status-badge"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
+                    <span class="event-status-indicator"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
                         
                         <div id="dinnerPreviewTitleRow" class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                             <h2 id="dinnerPreviewHeading" class="public-section-title public-section-heading">New Year’s Eve Dinner</h2>
-                            <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
+                            <span id="dinnerPreviewTime" class="inline self-center shrink-0 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
                         </div>
                         
                         <p id="dinnerPreviewDesc" class="text-sm text-gray-200 leading-relaxed">A three-course dinner featuring a starter, your choice of beef fillet, salmon or truffle tagliatelle, and dessert. Each course is also available individually.</p>
@@ -4236,9 +4236,10 @@ body.staff-mode #hostessPortal textarea:focus {
 
         function applyDinnerAvailabilityColors(settings) {
             const colors = settings?.dinnerAvailabilityColors || {};
-            const badge = document.getElementById('dinnerPreviewStatus')?.closest('.event-status-badge');
-            const dot = badge?.querySelector('.event-status-dot');
-            if (!badge || !dot) return;
+            const status = document.getElementById('dinnerPreviewStatus');
+            const indicator = status?.closest('.event-status-indicator');
+            const dot = indicator?.querySelector('.event-status-dot');
+            if (!status || !indicator || !dot) return;
             const valid = value => /^#[0-9a-f]{6}$/i.test(value || '') ? value : null;
             const selected = {
                 high: valid(colors.high) || '#36b37e',
@@ -4248,12 +4249,10 @@ body.staff-mode #hostessPortal textarea:focus {
             // The currently displayed "few seats" label is the low-availability state.
             // These are visual controls only; no live capacity calculation is implied.
             const active = selected.low;
-            badge.style.borderColor = active + '99';
-            badge.style.backgroundColor = active + '20';
-            badge.style.color = active;
+            status.style.color = active;
             dot.style.backgroundColor = active;
             dot.style.boxShadow = '0 0 7px ' + active + '80';
-            badge.dataset.availabilityColors = JSON.stringify(selected);
+            indicator.dataset.availabilityColors = JSON.stringify(selected);
         }
 
         /** Identify guests originating from the imported InterNations list rather than a public RSVP. */
