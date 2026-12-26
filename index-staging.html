@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.115">
+    <meta name="app-build-version" content="2026.12.26.116">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3223,6 +3223,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                                 <button type="button" class="settings-tab" data-settings-tab="pricing" aria-selected="false" onclick="selectAdminSettingsTab('pricing')"><i class="fa-solid fa-euro-sign"></i><span>Pricing</span></button>
                                 <button type="button" class="settings-tab" data-settings-tab="referrals" aria-selected="false" onclick="selectAdminSettingsTab('referrals')"><i class="fa-solid fa-users"></i><span>VIPs &amp; codes</span></button>
                                 <button type="button" class="settings-tab" data-settings-tab="admission" aria-selected="false" onclick="selectAdminSettingsTab('admission')"><i class="fa-solid fa-ticket"></i><span>Admission</span></button>
+                                <button type="button" class="settings-tab" data-settings-tab="dinner" aria-selected="false" onclick="selectAdminSettingsTab('dinner')"><i class="fa-solid fa-utensils"></i><span>Dinner</span></button>
                             </nav>
 
                             <div class="settings-panel is-active" data-settings-panel="general">
@@ -3337,6 +3338,18 @@ body:not(.staff-mode) .included-summary-kicker::before{
                                     </div>
                                     <p id="referralManagementStatus" class="settings-inline-status" role="status" aria-live="polite"></p>
                                 </div>
+                            </div>
+
+                            <div class="settings-panel" data-settings-panel="dinner" hidden>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">05 / DINNER DISPLAY</p><h3>Dinner availability colours</h3><p>Choose the traffic-light colours used by the dinner availability indicator on the public page.</p></div></div>
+                                <article class="settings-card">
+                                    <div class="settings-field-grid settings-field-grid-3">
+                                        <div><label for="dinnerAvailabilityHighColor" class="form-label">High availability</label><input id="dinnerAvailabilityHighColor" type="color" class="form-field h-11 p-1" value="#36b37e"></div>
+                                        <div><label for="dinnerAvailabilityLowColor" class="form-label">Low availability</label><input id="dinnerAvailabilityLowColor" type="color" class="form-field h-11 p-1" value="#d9a441"></div>
+                                        <div><label for="dinnerAvailabilityNoneColor" class="form-label">No availability</label><input id="dinnerAvailabilityNoneColor" type="color" class="form-field h-11 p-1" value="#d9534f"></div>
+                                    </div>
+                                    <p class="settings-help">Each colour is saved automatically and applied to the public dinner status indicator.</p>
+                                </article>
                             </div>
 
                             <div class="settings-panel" data-settings-panel="admission" hidden>
@@ -3993,8 +4006,35 @@ body:not(.staff-mode) .included-summary-kicker::before{
                     paidMembers: normalizeReferralRule('paidMembers'),
                     friends: normalizeReferralRule('friends')
                 },
-                referralConfig: normalizeReferralConfig(raw.referralConfig)
+                referralConfig: normalizeReferralConfig(raw.referralConfig),
+                dinnerAvailabilityColors: {
+                    high: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.high || '') ? raw.dinnerAvailabilityColors.high : '#36b37e',
+                    low: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.low || '') ? raw.dinnerAvailabilityColors.low : '#d9a441',
+                    none: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.none || '') ? raw.dinnerAvailabilityColors.none : '#d9534f'
+                }
             };
+        }
+
+        function applyDinnerAvailabilityColors(settings) {
+            const colors = settings?.dinnerAvailabilityColors || {};
+            const badge = document.getElementById('dinnerPreviewStatus')?.closest('.event-status-badge');
+            const dot = badge?.querySelector('.event-status-dot');
+            if (!badge || !dot) return;
+            const valid = value => /^#[0-9a-f]{6}$/i.test(value || '') ? value : null;
+            const selected = {
+                high: valid(colors.high) || '#36b37e',
+                low: valid(colors.low) || '#d9a441',
+                none: valid(colors.none) || '#d9534f'
+            };
+            // The currently displayed "few seats" label is the low-availability state.
+            // These are visual controls only; no live capacity calculation is implied.
+            const active = selected.low;
+            badge.style.borderColor = active + '99';
+            badge.style.backgroundColor = active + '20';
+            badge.style.color = active;
+            dot.style.backgroundColor = active;
+            dot.style.boxShadow = '0 0 7px ' + active + '80';
+            badge.dataset.availabilityColors = JSON.stringify(selected);
         }
 
         /** Identify guests originating from the imported InterNations list rather than a public RSVP. */
@@ -4421,6 +4461,12 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 }
             });
             renderReferralManagement();
+            const dinnerColors = pricingSettings.dinnerAvailabilityColors || { high:'#36b37e', low:'#d9a441', none:'#d9534f' };
+            [['dinnerAvailabilityHighColor',dinnerColors.high],['dinnerAvailabilityLowColor',dinnerColors.low],['dinnerAvailabilityNoneColor',dinnerColors.none]].forEach(([id,value]) => {
+                const input = document.getElementById(id);
+                if (input) input.value = value;
+            });
+            applyDinnerAvailabilityColors(pricingSettings);
             const legacyPricingGrid = document.getElementById('adminPricingGrid');
             if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
@@ -4483,7 +4529,12 @@ body:not(.staff-mode) .included-summary-kicker::before{
                                 paidMembers: { eligible: document.getElementById('referralEligiblePaidMembers').checked, threshold: whole('referralThresholdPaidMembers', 'RSVP referral threshold') },
                                 friends: { eligible: document.getElementById('referralEligibleFriends').checked, threshold: whole('referralThresholdFriends', 'RSVP referral threshold') }
                             },
-                            referralConfig: normalizeReferralConfig({ ...collectReferralManagement() })
+                            referralConfig: normalizeReferralConfig({ ...collectReferralManagement() }),
+                            dinnerAvailabilityColors: {
+                                high: document.getElementById('dinnerAvailabilityHighColor').value,
+                                low: document.getElementById('dinnerAvailabilityLowColor').value,
+                                none: document.getElementById('dinnerAvailabilityNoneColor').value
+                            }
                         };
                     } catch (error) {
                         if (status) status.textContent = error.message;
@@ -4603,7 +4654,8 @@ body:not(.staff-mode) .included-summary-kicker::before{
          'drinkModeBasics','drinkModePaidMembers','drinkModeFriends',
          'drinkPriceBasics','drinkPricePaidMembers','drinkPriceFriends',
          'referralEligibleBasics','referralEligiblePaidMembers','referralEligibleFriends',
-         'referralThresholdBasics','referralThresholdPaidMembers','referralThresholdFriends'
+         'referralThresholdBasics','referralThresholdPaidMembers','referralThresholdFriends',
+         'dinnerAvailabilityHighColor','dinnerAvailabilityLowColor','dinnerAvailabilityNoneColor'
         ].forEach(id => {
             const input = document.getElementById(id);
             if (!input) return;
@@ -5622,6 +5674,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     if (snapshot.metadata?.fromCache) return;
                     const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
                     loadedPublicPricingSettings = settings;
+                    applyDinnerAvailabilityColors(settings);
                     applyInvitationSettings(settings.referralConfig);
                     if (hasValidReferralParameter && hadInvitationQuery) {
                         try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
@@ -7052,6 +7105,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         });
                         pricingSettings = nextPricingSettings;
                         renderPricingForm();
+                        applyDinnerAvailabilityColors(nextPricingSettings);
                         updateExtraDrinkForecastDisplay();
                         if (chargeRulesChanged && document.getElementById('guestlistSection') && !document.getElementById('guestlistSection').classList.contains('hidden')) loadLiveGuestlist();
                     }
