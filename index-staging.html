@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.153">
+    <meta name="app-build-version" content="2026.12.26.154">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2210,10 +2210,26 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
 
-/* STAGING 153: centered, unboxed early-arrival option; suitable for adding further options later. */
-body:not(.staff-mode) #priceLockup .price-early-arrival-control{display:flex;width:100%;min-height:20px;box-sizing:border-box;justify-content:center;align-items:center;gap:.55rem;margin:.2rem auto .05rem;padding:0;border:0;border-radius:0;background:transparent;text-align:center}
-body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy{display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.2;text-align:center}
-body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy strong{font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+/* STAGING 154: left-aligned scalable arrival options and a consistent price hierarchy. */
+body:not(.staff-mode) #priceLockup .price-early-arrival-control{
+  display:flex;width:100%;min-height:22px;box-sizing:border-box;
+  justify-content:flex-start;align-items:center;gap:.65rem;
+  margin:.28rem auto .08rem;padding:0;border:0;border-radius:0;
+  background:transparent;text-align:left
+}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-switch{flex:0 0 34px}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy{
+  display:flex;align-items:flex-start;justify-content:center;
+  min-width:0;white-space:normal;line-height:1.3;text-align:left
+}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy strong{
+  font-size:10px;letter-spacing:.075em;line-height:1.3;text-transform:uppercase
+}
+/* Keep the VIP/code amount visually equal in prominence to the public ticket price. */
+body:not(.staff-mode) #vipPriceOffer .invitation-price-number{
+  font-size:clamp(2.75rem,5.5vw,3.7rem)!important;
+  line-height:1!important;font-weight:600!important;letter-spacing:-.025em!important
+}
 body:not(.staff-mode) #eventDressCode{font-size:9px;min-height:25px;padding:.3rem .65rem;letter-spacing:.11em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 /* STAGING 123: keep the guest-list heading aligned with the registration column. */
 body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
