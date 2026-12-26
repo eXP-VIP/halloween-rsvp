@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.127">
+    <meta name="app-build-version" content="2026.12.26.128">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1491,7 +1491,10 @@
             min-width: 0 !important;
         }
 
-        /* Bring public RSVP fields and the invitation payment note into the same compact visual scale. */
+        /* Slightly enlarge public RSVP inputs to better match the height and presence of buttons. */
+body:not(.staff-mode) #rsvpForm .form-field,body:not(.staff-mode) #guestInviterField .form-field{box-sizing:border-box!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 .85rem!important;font-size:.82rem!important;line-height:1.3!important}
+body:not(.staff-mode) #guestInviterField #confirmInviterBtn{height:46px!important;min-height:46px!important;max-height:46px!important}
+/* Bring public RSVP fields and the invitation payment note into the same compact visual scale. */
         body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field {
             box-sizing: border-box !important;
             height: 36px !important;
@@ -2411,25 +2414,21 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
 }
 </style>
 <style id="staging-celebration-accordion-spacing">
-/* Keep the heading and introduction visible; scroll the existing narrow content window vertically. */
+/* Two clear content tabs replace the ineffective narrow scroll window. */
 body:not(.staff-mode) .event-celebration-accordion{border:0!important;background:transparent!important;padding:0!important}
 body:not(.staff-mode) .event-celebration-heading-row{display:block}
 body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
-body:not(.staff-mode) .event-celebration-intro{margin:12px 0 0;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
-body:not(.staff-mode) .event-celebration-scroll{height:112px;max-height:112px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(228,193,111,.55) rgba(255,255,255,.06);margin:12px 0 0}
-body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar{width:5px}
-body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:5px}
-body:not(.staff-mode) .event-celebration-scroll::-webkit-scrollbar-thumb{background:rgba(228,193,111,.55);border-radius:5px}
-body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;margin:0;position:relative}
-body:not(.staff-mode) .event-celebration-gallery-peek:after{display:none}
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:220px;min-height:0}
+body:not(.staff-mode) .event-celebration-intro{margin:12px 0 16px;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
+body:not(.staff-mode) .event-celebration-tabs{display:flex;gap:8px;margin:0 0 14px;padding:4px;border:1px solid rgba(228,193,111,.2);border-radius:10px;background:rgba(0,0,0,.24)}
+body:not(.staff-mode) .event-celebration-tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;min-height:42px;padding:9px 12px;border:1px solid transparent;border-radius:7px;color:#d9d2c2;background:transparent;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background .18s ease,border-color .18s ease,color .18s ease}
+body:not(.staff-mode) .event-celebration-tab.is-active{color:#fff3d2;border-color:rgba(228,193,111,.42);background:rgba(228,193,111,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+body:not(.staff-mode) .event-celebration-tab:focus-visible{outline:2px solid #e4c16f;outline-offset:2px}
+body:not(.staff-mode) .event-celebration-tab-panel[hidden]{display:none!important}
+body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:220px;min-height:0}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot img{width:100%;height:100%;object-fit:cover}
-@media(max-width:640px){
- body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
- body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:150px}
-}
+body:not(.staff-mode) #celebrationIncludedPanel .included-summary-kicker{margin:0 0 12px}
+@media(max-width:640px){body:not(.staff-mode) .event-celebration-tabs{gap:5px}body:not(.staff-mode) .event-celebration-tab{gap:6px;padding:8px 7px;font-size:9px;letter-spacing:.04em}body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:150px}}
 /* Apply one consistent, compact outside gap to all four public content panels. */
 body:not(.staff-mode) #rsvp-section,
 body:not(.staff-mode) #privateDinnerInfo,
@@ -2730,7 +2729,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
             <div class="event-celebration-accordion">
-                <div class="event-celebration-scroll" tabindex="0" role="region" aria-label="Scroll through the celebration details, photos and admission inclusions">
+                <div class="event-celebration-tabs" role="tablist" aria-label="Party details"><button type="button" id="celebrationGalleryTab" class="event-celebration-tab is-active" role="tab" aria-selected="true" aria-controls="celebrationGalleryPanel"><i class="fa-regular fa-images" aria-hidden="true"></i><span id="celebrationGalleryTabLabel">Gallery</span></button><button type="button" id="celebrationIncludedTab" class="event-celebration-tab" role="tab" aria-selected="false" aria-controls="celebrationIncludedPanel"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><span id="celebrationIncludedTabLabel">Included with your admission</span></button></div><div class="event-celebration-tab-panel" id="celebrationGalleryPanel" role="tabpanel" aria-labelledby="celebrationGalleryTab">
                     <div class="event-celebration-heading-row">
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
                     </div>
@@ -2740,7 +2739,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                     </div>
-                <div class="event-celebration-content pt-3">
+                </div><div class="event-celebration-tab-panel" id="celebrationIncludedPanel" role="tabpanel" aria-labelledby="celebrationIncludedTab" hidden><div class="event-celebration-content pt-3">
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             <div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
@@ -2801,6 +2800,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
             
                 </div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -9807,6 +9807,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const celebrationTabCopy = {
+        en:["Gallery","Included with your admission"],de:["Galerie","Im Eintritt enthalten"],es:["Galería","Incluido con la entrada"],it:["Galleria","Incluso nel biglietto"],uk:["Галерея","Включено у вартість"],ru:["Галерея","Включено в стоимость"],ro:["Galerie","Inclus în bilet"],fr:["Galerie","Inclus dans l’entrée"],ar:["معرض الصور","مشمول مع الدخول"],he:["גלריה","כלול במחיר הכניסה"],pt:["Galeria","Incluído na entrada"],tr:["Galeri","Girişe dahil"],el:["Συλλογή","Περιλαμβάνεται στην είσοδο"]
+      };
+      const celebrationLabels = celebrationTabCopy[selectedLanguage] || celebrationTabCopy.en;
+      const galleryLabel = document.getElementById("celebrationGalleryTabLabel");
+      const includedLabel = document.getElementById("celebrationIncludedTabLabel");
+      const includedHeading = document.getElementById("includedWithAdmission");
+      if (galleryLabel) galleryLabel.textContent = celebrationLabels[0];
+      if (includedLabel) includedLabel.textContent = celebrationLabels[1];
+      if (includedHeading) includedHeading.textContent = celebrationLabels[1];
       const eventKickerCopy = {
         en:"THE PARTY",de:"DIE PARTY",es:"LA FIESTA",it:"LA FESTA",
         uk:"ВЕЧІРКА",ru:"ВЕЧЕРИНКА",ro:"PETRECEREA",fr:"LA SOIRÉE",
@@ -9932,6 +9942,31 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 })();
 </script>
 <script>
+(function () {
+    const galleryTab = document.getElementById('celebrationGalleryTab');
+    const includedTab = document.getElementById('celebrationIncludedTab');
+    const galleryPanel = document.getElementById('celebrationGalleryPanel');
+    const includedPanel = document.getElementById('celebrationIncludedPanel');
+    if (!galleryTab || !includedTab || !galleryPanel || !includedPanel) return;
+    function activate(tab) {
+        const showGallery = tab === galleryTab;
+        galleryTab.classList.toggle('is-active', showGallery);
+        includedTab.classList.toggle('is-active', !showGallery);
+        galleryTab.setAttribute('aria-selected', String(showGallery));
+        includedTab.setAttribute('aria-selected', String(!showGallery));
+        galleryPanel.hidden = !showGallery;
+        includedPanel.hidden = showGallery;
+    }
+    galleryTab.addEventListener('click', () => activate(galleryTab));
+    includedTab.addEventListener('click', () => activate(includedTab));
+    [galleryTab, includedTab].forEach((tab, index, tabs) => tab.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const next = tabs[index === 0 ? 1 : 0];
+        activate(next);
+        next.focus();
+    }));
+})();
 (function () {
     const gallery = document.querySelector('.venue-gallery');
     const viewer = document.getElementById('venueLightbox');
