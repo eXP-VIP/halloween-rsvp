@@ -2477,6 +2477,37 @@ body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field,
 body:not(.staff-mode) #guestInviterField .form-field{box-sizing:border-box!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 .85rem!important;font-size:.82rem!important;line-height:1.3!important}
 body:not(.staff-mode) #guestInviterField #confirmInviterBtn{height:46px!important;min-height:46px!important;max-height:46px!important}
 </style>
+
+<style id="staging-iphone-input-fix">
+/* STAGING 130: prevent iOS focus zoom and keep RSVP controls inside the phone viewport. */
+@media (max-width:640px) {
+  body:not(.staff-mode) #rsvpForm,
+  body:not(.staff-mode) #rsvpForm > .rsvp-field,
+  body:not(.staff-mode) #guestInviterField {
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field,
+  body:not(.staff-mode) #guestInviterField .form-field {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    padding:0 .85rem!important;
+    font-size:16px!important;
+    line-height:normal!important;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+}
+</style>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
