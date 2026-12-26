@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.128">
+    <meta name="app-build-version" content="2026.12.26.129">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1373,7 +1373,7 @@
         /* DEV 052: give the RSVP form the available desktop width; keep pricing compact. */
         body:not(.staff-mode) #rsvpPricingLayout {
             display:grid !important;
-            grid-template-columns:minmax(205px,245px) minmax(0,1fr) !important;
+            grid-template-columns:minmax(0,1fr) minmax(205px,245px) !important;
             align-items:stretch !important;
             gap:.85rem !important;
         }
@@ -2469,6 +2469,9 @@ body:not(.staff-mode) .included-summary-kicker::before{
   background:rgba(212,175,55,.2);
   pointer-events:none;
 }
+/* Keep the guest-list form first and pricing second on desktop and stacked layouts. */
+body:not(.staff-mode) #rsvpPricingLayout #rsvp-section{order:1}
+body:not(.staff-mode) #rsvpPricingLayout #priceLockup{order:2}
 /* Final public control sizing overrides: fields should not look shorter than their actions. */
 body:not(.staff-mode) #rsvpForm > .rsvp-field .form-field,
 body:not(.staff-mode) #guestInviterField .form-field{box-sizing:border-box!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 .85rem!important;font-size:.82rem!important;line-height:1.3!important}
@@ -9813,7 +9816,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         if (dict[key]) setText(selector, dict[key], key);
       });
       const celebrationTabCopy = {
-        en:["Gallery","Included with your admission"],de:["Galerie","Im Eintritt enthalten"],es:["Galería","Incluido con la entrada"],it:["Galleria","Incluso nel biglietto"],uk:["Галерея","Включено у вартість"],ru:["Галерея","Включено в стоимость"],ro:["Galerie","Inclus în bilet"],fr:["Galerie","Inclus dans l’entrée"],ar:["معرض الصور","مشمول مع الدخول"],he:["גלריה","כלול במחיר הכניסה"],pt:["Galeria","Incluído na entrada"],tr:["Galeri","Girişe dahil"],el:["Συλλογή","Περιλαμβάνεται στην είσοδο"]
+        en:["The Atmosphere","Included with your admission"],de:["Die Atmosphäre","Im Eintritt enthalten"],es:["El ambiente","Incluido con la entrada"],it:["L’atmosfera","Incluso nel biglietto"],uk:["Атмосфера","Включено у вартість"],ru:["Атмосфера","Включено в стоимость"],ro:["Atmosfera","Inclus în bilet"],fr:["L’ambiance","Inclus dans l’entrée"],ar:["أجواء الحفل","مشمول مع الدخول"],he:["האווירה","כלול במחיר הכניסה"],pt:["O ambiente","Incluído na entrada"],tr:["Atmosfer","Girişe dahil"],el:["Η ατμόσφαιρα","Περιλαμβάνεται στην είσοδο"]
       };
       const celebrationLabels = celebrationTabCopy[selectedLanguage] || celebrationTabCopy.en;
       const galleryLabel = document.getElementById("celebrationGalleryTabLabel");
