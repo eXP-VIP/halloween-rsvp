@@ -4422,7 +4422,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
                             ticketPricing: {
                                 discountedPrice: amount('ticketDiscountedPrice', 'Discounted ticket price'),
                                 fullPrice: amount('ticketFullPrice', 'Full ticket price'),
-                                phaseName: String(document.getElementById('ticketPhaseName').value || '').trim().slice(0, 60) || 'Current phase'
+                                phaseName: String(document.getElementById('ticketPhaseName').value || '').trim().slice(0, 60)
                             },
                             basePrices: {
                                 basics: amount('basePriceBasics', 'Basics admission price'),
