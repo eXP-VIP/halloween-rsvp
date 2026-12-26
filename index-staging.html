@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.101">
+    <meta name="app-build-version" content="2026.12.26.102">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2419,7 +2419,34 @@ body:not(.staff-mode) #vipPhaseLabel{min-height:1.25em;line-height:1.25;}
 /* The celebration accordion preview title is 10% larger than the shared section-heading size. */
 body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{
   font-size:110%!important;
-}</style>
+}
+/* STAGING 102: carry the dinner menu's lean, proportional panel spacing onto the home page. */
+body:not(.staff-mode) main > .glass-panel,
+body:not(.staff-mode) main > #rsvp-section,
+body:not(.staff-mode) main > #seo-event-info,
+body:not(.staff-mode) #privateDinnerInfo{
+  padding:clamp(18px,3vw,30px)!important;
+}
+/* Keep the nested celebration disclosure visually compact within its parent panel. */
+body:not(.staff-mode) .event-celebration-accordion{
+  padding:clamp(12px,2.4vw,22px)!important;
+}
+/* Add the same fine course separator above the admission-inclusions label without
+   changing its existing vertical spacing. The rule sits inside the existing margin. */
+body:not(.staff-mode) .included-summary-kicker{
+  position:relative;
+}
+body:not(.staff-mode) .included-summary-kicker::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-.575rem;
+  height:1px;
+  background:rgba(212,175,55,.2);
+  pointer-events:none;
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
