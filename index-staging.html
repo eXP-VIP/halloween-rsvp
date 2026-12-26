@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.085">
+    <meta name="app-build-version" content="2026.12.26.086">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2345,7 +2345,12 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 <style id="registration-first-layout">
 .event-details-summary{position:relative;display:block;cursor:pointer;list-style:none;padding:0 0 2.1rem}.event-details-summary::-webkit-details-marker,.faq-accordion-summary::-webkit-details-marker{display:none}
 .event-dress-code{position:absolute;right:0;top:0;z-index:1;white-space:nowrap}.event-date-line{padding-right:9.5rem;min-height:1.1rem}.event-gallery-peek{position:absolute;left:0;right:2.5rem;bottom:0;height:66px;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;border-radius:9px;pointer-events:none;opacity:.76}.event-gallery-peek img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;object-position:top center;border:1px solid rgba(212,175,55,.28);border-radius:8px;mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}.event-details-hint{position:absolute;left:12px;bottom:.7rem;z-index:2;color:#f3e5ab;text-shadow:0 1px 5px #08080a;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.event-details-summary .event-details-toggle{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#f3e5ab;background:rgba(8,8,10,.72)}
-.event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:1.25rem}
+.event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:.45rem}
+.public-section-kicker{display:block;margin:0 0 .7rem;color:#f5dba0;font-size:10px;font-weight:600;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.included-summary-kicker{margin:.65rem 0 0;padding-top:.65rem;border-top:1px solid rgba(228,193,111,.22);color:#e4c16f}
+.event-details-summary{padding-bottom:.8rem}
+.event-gallery-summary{margin-bottom:0}
+@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}.event-gallery-summary .venue-shot,.event-gallery-summary .venue-shot.concept{height:56px!important}.event-details-accordion[open] .event-gallery-summary .venue-shot,.event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px!important}}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
 #mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:4.7rem}.event-gallery-peek{height:58px;right:2.25rem;gap:5px}.event-details-hint{left:9px;bottom:.55rem;font-size:8px}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
@@ -2581,12 +2586,12 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 
         <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mb-7 sm:mb-9" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <p id="dinnerPreviewKicker" class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold">EXCLUSIVE DINNER</p>
+                    <p id="dinnerPreviewKicker" class="public-section-kicker">EXCLUSIVE DINNER</p>
                     <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10px] font-semibold tracking-wide text-amber-100"><span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,.55)]"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
-                        <p id="dinnerPreviewKickerPublic" class="text-[10px] uppercase tracking-[.2em] text-amber-200 font-bold mb-1">OPTIONAL VIP DINNER</p>
+                        
                         <div id="dinnerPreviewTitleRow" class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                             <h2 id="dinnerPreviewHeading" class="public-section-title">New Year’s Eve Dinner</h2>
                             <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
@@ -2604,7 +2609,7 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
             <summary class="event-details-summary">
             <span id="eventDressCode" class="event-dress-code text-[10px] sm:text-xs uppercase tracking-[.13em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
-            <p id="eventSectionKicker" class="text-[10px] sm:text-xs uppercase tracking-[.22em] text-amber-200 font-semibold mb-2">THE CELEBRATION</p>
+            <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
             <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery event-gallery-summary" aria-label="New Year’s Eve party atmosphere">
@@ -2613,6 +2618,7 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
                 <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                 <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
             </div>
+            <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             </summary><div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
                 <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
@@ -2622,7 +2628,6 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
                 <span id="venueLightboxCounter" class="venue-lightbox-counter"></span>
             </div>
             <div class="border-t border-gold/25 pt-5 mt-1">
-                <p id="includedWithAdmission" class="text-[10px] uppercase tracking-[0.18em] text-gold font-bold mb-3">Included with your admission</p>
                 <div class="benefit-grid">
                     <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
                         <div class="text-gold text-sm shrink-0 w-5 text-center"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></div>
@@ -2678,7 +2683,7 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
             <div class="text-center mb-6">
                 <p id="faq-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">GOOD TO KNOW</p>
                 <h2 id="event-info-title" class="public-section-title mb-3">Event Information &amp; FAQ</h2>
-                <p id="faq-subtitle" class="text-sm text-gray-300 mt-2">Silvester in München · New Year's Eve in Munich</p>
+                
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                 <details class="faq-accordion rounded-xl border border-gold/20 bg-black/25 p-4"><summary class="faq-accordion-summary"><h3 id="faq-q1" class="font-serif text-sm uppercase tracking-wider text-amber-100 mb-2">What is The Grand Countdown 2027?</h3><span class="faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></summary><p id="faq-a1" class="text-gray-100 text-sm leading-relaxed font-light">An elegant New Year's Eve celebration in Munich at the Steigenberger Hotel München, bringing guests together for DJ music, a midnight countdown and a festive start to 2027.</p></details>
@@ -9574,7 +9579,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         ar:"الاحتفال",he:"החגיגה",pt:"A CELEBRAÇÃO",tr:"KUTLAMA",el:"Η ΓΙΟΡΤΗ"
       };
       setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
-      if (dict.dinnerKicker) setText("#dinnerPreviewKickerPublic", dict.dinnerKicker, "dinnerKicker");
 
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
       const postCopy = postRegistrationTranslations[selectedLanguage] || postRegistrationTranslations.en;
