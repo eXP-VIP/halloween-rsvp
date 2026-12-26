@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.159">
+    <meta name="app-build-version" content="2026.12.26.160">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2273,6 +2273,35 @@ body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:ce
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
+
+        /* BUILD 160: balance the RSVP and invitation panels, and retain the two-column
+           composition on compact tablet-sized viewports before stacking on phones. */
+        body:not(.staff-mode) #rsvpPricingLayout {
+            grid-template-columns:minmax(0,1.55fr) minmax(220px,.95fr) !important;
+            gap:.8rem !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+            max-width:300px !important;
+        }
+        @media (min-width:561px) {
+            body:not(.staff-mode) #rsvpPricingLayout {
+                grid-template-columns:minmax(0,1.55fr) minmax(220px,.95fr) !important;
+            }
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+                width:100% !important;
+                max-width:300px !important;
+            }
+        }
+        @media (max-width:560px) {
+            body:not(.staff-mode) #rsvpPricingLayout {
+                grid-template-columns:minmax(0,1fr) !important;
+                gap:.65rem !important;
+            }
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+                width:100% !important;
+                max-width:none !important;
+            }
+        }
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
