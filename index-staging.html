@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.139">
+    <meta name="app-build-version" content="2026.12.26.140">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2238,14 +2238,22 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-divider{margin:.48rem aut
 body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.04rem auto 0!important}
 body:not(.staff-mode) #vipPriceOffer .early-arrival-control{margin:.3rem auto .12rem!important}
 
-/* STAGING 139: shared public badge geometry and typography. */
-body:not(.staff-mode) .public-info-badge:not(.hidden),
-body:not(.staff-mode) .event-status-badge,
-body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;box-sizing:border-box;min-height:25px;padding:.3rem .65rem;border:1px solid rgba(228,193,111,.4);border-radius:999px;background:rgba(228,193,111,.09);color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-align:center;text-transform:uppercase}
-body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:25px;padding:.3rem .65rem;border:1px solid rgba(228,193,111,.4);border-radius:999px;background:rgba(228,193,111,.09);color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-align:center;text-transform:uppercase;white-space:nowrap}
-body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.12rem auto 0}
-body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){margin:0 0 .55rem}
-@media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{max-width:100%;font-size:8px;letter-spacing:.08em}}
+/* STAGING 140: keep only the early-arrival control badge-shaped; render supporting labels as compact text. */
+body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,
+body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,
+body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{
+  display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;
+  color:rgba(232,203,151,.82);font-family:'Montserrat',sans-serif;
+  font-size:9px;font-weight:600;letter-spacing:.075em;line-height:1.2;
+  text-align:center;text-transform:uppercase;white-space:normal;
+}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive{color:#f0d79e;font-weight:700}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-scope{color:rgba(244,224,190,.78);font-weight:500}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{color:rgba(232,203,151,.76);font-size:8px}
+body:not(.staff-mode) #eventDressCode{display:inline;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
+body:not(.staff-mode) .event-status-badge{display:inline-flex;align-items:center;gap:.4rem;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#ead9b5;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.11em;line-height:1.2;text-transform:uppercase}
+body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
+@media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
 </style>
     <script>
@@ -2800,11 +2808,11 @@ body.staff-mode #hostessPortal textarea:focus {
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
                     <p class="price-number invitation-price-number"></p>
-                    <p id="vipExclusiveLabel" class="invitation-price-exclusive public-info-badge">EXCLUSIVE RATE</p>
-                    <p id="vipPhaseLabel" class="invitation-price-scope public-info-badge"></p>
+                    <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
+                    <p id="vipPhaseLabel" class="invitation-price-scope"></p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
                     <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount"></span></p>
-                    <p id="vipFooterLabel" class="invitation-price-footer public-info-badge">PRIVATE ENTRY · CODE APPLIED</p>
+                    <p id="vipFooterLabel" class="invitation-price-footer">PRIVATE ENTRY · CODE APPLIED</p>
                 </div>
                 <div id="walkInPrice" class="hidden price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
@@ -2860,7 +2868,7 @@ body.staff-mode #hostessPortal textarea:focus {
                             <div><p class="ticket-detail-label">Date</p><p class="ticket-detail-value">31 Dec 2026</p></div><div><p class="ticket-detail-label">Time</p><p class="ticket-detail-value">20:00 – 03:00</p></div>
                             <div class="col-span-2"><p class="ticket-detail-label">Venue</p><p class="ticket-detail-value">Steigenberger Hotel München · Berliner Straße 85, 80805 München</p></div>
                         </div>
-                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p id="ticketArrivalCondition" class="public-info-badge hidden"></p><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
+                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p id="ticketArrivalCondition" class="hidden mb-3 rounded-lg border border-amber-300 bg-amber-950/70 px-3 py-2 text-center text-[10px] font-bold tracking-wider text-amber-100"></p><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
@@ -2930,7 +2938,7 @@ body.staff-mode #hostessPortal textarea:focus {
         <section class="glass-panel rounded-2xl p-5 sm:p-8 mt-32 mb-32 gold-border">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
-                <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
+                <span id="eventDressCode" class="event-dress-code">Dress code · Gala Chic</span>
             </div>
             <div class="event-celebration-accordion">
                 <div class="event-celebration-heading-row">
