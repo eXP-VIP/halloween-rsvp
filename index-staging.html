@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.131">
+    <meta name="app-build-version" content="2026.12.26.132">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2567,6 +2567,54 @@ body.staff-mode #hostessPortal .text-sm { font-size:14px !important; line-height
 }
 </style>
 
+
+<style id="staging-input-contrast-132">
+/* STAGING 132: high-contrast form controls. This final rule intentionally
+   supersedes older public-form overrides that restored near-black fills. */
+body:not(.staff-mode) .form-field,
+body:not(.staff-mode) input:not([type="checkbox"]):not([type="radio"]),
+body:not(.staff-mode) select,
+body:not(.staff-mode) textarea,
+body.staff-mode #hostessPortal .form-field,
+body.staff-mode #hostessPortal input:not([type="checkbox"]):not([type="radio"]),
+body.staff-mode #hostessPortal select,
+body.staff-mode #hostessPortal textarea {
+  background-color:rgba(255,255,255,.16)!important;
+  border:1.5px solid rgba(243,213,140,.88)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.24),0 0 0 1px rgba(243,213,140,.08)!important;
+}
+body:not(.staff-mode) .form-field::placeholder,
+body:not(.staff-mode) input::placeholder,
+body:not(.staff-mode) textarea::placeholder,
+body.staff-mode #hostessPortal .form-field::placeholder,
+body.staff-mode #hostessPortal input::placeholder,
+body.staff-mode #hostessPortal textarea::placeholder {
+  color:#eee2c9!important;
+  opacity:1!important;
+}
+body:not(.staff-mode) .form-field:focus,
+body:not(.staff-mode) input:focus,
+body:not(.staff-mode) select:focus,
+body:not(.staff-mode) textarea:focus,
+body.staff-mode #hostessPortal .form-field:focus,
+body.staff-mode #hostessPortal input:focus,
+body.staff-mode #hostessPortal select:focus,
+body.staff-mode #hostessPortal textarea:focus {
+  background-color:rgba(255,255,255,.23)!important;
+  border-color:#ffe6a8!important;
+  outline:none!important;
+  box-shadow:0 0 0 3px rgba(255,220,145,.3),inset 0 1px 3px rgba(0,0,0,.18)!important;
+}
+@media(max-width:640px) {
+  body:not(.staff-mode) .form-field,
+  body:not(.staff-mode) input:not([type="checkbox"]):not([type="radio"]),
+  body:not(.staff-mode) select,
+  body:not(.staff-mode) textarea {
+    min-height:50px!important;
+  }
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
