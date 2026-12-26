@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.079">
+    <meta name="app-build-version" content="2026.12.26.080">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2317,10 +2317,11 @@
 
     <meta name="google-site-verification" content="lWM4QXEHxaWyhOVYmkqeCLSmvIdmvTnZOVXX2ieOveA" />
 <style id="registration-first-layout">
-.event-details-summary{position:relative;display:block;cursor:pointer;list-style:none;padding-right:2.5rem}.event-details-summary::-webkit-details-marker,.faq-accordion-summary::-webkit-details-marker{display:none}
-.event-details-summary .event-details-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#f3e5ab}
+.event-details-summary{position:relative;display:block;cursor:pointer;list-style:none;padding:0 0 2.1rem}.event-details-summary::-webkit-details-marker,.faq-accordion-summary::-webkit-details-marker{display:none}
+.event-dress-code{position:absolute;right:0;top:0;z-index:1;white-space:nowrap}.event-date-line{padding-right:9.5rem;min-height:1.1rem}.event-details-hint{position:absolute;left:0;bottom:.15rem;color:rgba(243,229,171,.72);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.event-details-summary .event-details-toggle{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#f3e5ab}
 .event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:1.25rem}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
+#mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:2.35rem}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
 </style>
 </head>
@@ -2573,13 +2574,13 @@
                 </div>
             </section>
 
-        <div class="flex justify-center mb-3">
-            <span id="eventDressCode" class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
-        </div>
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
-            <summary class="event-details-summary"><p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">THURSDAY · 31 DECEMBER 2026</p>
+            <summary class="event-details-summary">
+            <span id="eventDressCode" class="event-dress-code text-[10px] sm:text-xs uppercase tracking-[.13em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
+            <p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3 event-date-line">THURSDAY · 31 DECEMBER 2026</p>
             <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
+            <span id="eventDetailsHint" class="event-details-hint">PHOTOS · WHAT’S INCLUDED</span>
             <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></summary><div class="event-details-content"><div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room">
                     <img alt="Event atmosphere" loading="lazy" decoding="async">
@@ -9528,6 +9529,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
+      const hintCopy = {
+        en:"PHOTOS · WHAT’S INCLUDED",de:"FOTOS · DAS IST INKLUSIVE",es:"FOTOS · QUÉ INCLUYE",it:"FOTO · COSA È INCLUSO",
+        uk:"ФОТО · ЩО ВХОДИТЬ",ru:"ФОТО · ЧТО ВКЛЮЧЕНО",ro:"FOTOGRAFII · CE ESTE INCLUS",fr:"PHOTOS · CE QUI EST INCLUS",
+        ar:"الصور · ما الذي يشمله الدخول",he:"תמונות · מה כלול",pt:"FOTOS · O QUE ESTÁ INCLUÍDO",tr:"FOTOĞRAFLAR · NELER DAHİL",el:"ΦΩΤΟΓΡΑΦΙΕΣ · ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
+      };
+      const detailsHint = document.getElementById("eventDetailsHint");
+      if (detailsHint) detailsHint.textContent = hintCopy[selectedLanguage] || hintCopy.en;
       const faqCopy = faqTranslations[selectedLanguage] || faqTranslations.en;
       faqNodeIds.forEach((id, index) => {
         const node = document.getElementById(id);
