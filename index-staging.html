@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.119">
+    <meta name="app-build-version" content="2026.12.26.120">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2153,6 +2153,13 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
 
+/* STAGING 120: move the single early-arrival preview control into the RSVP heading row. */
+body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left}
+body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{flex:0 0 auto;margin:0}
+@media(max-width:640px){
+  body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{gap:.55rem;flex-wrap:wrap}
+  body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{margin-left:auto}
+}
 /* STAGING 119: compact price panel; early-bird control follows the exclusive-rate label. */
 body:not(.staff-mode) #rsvpPricingLayout #priceLockup{height:auto!important;min-height:0!important;align-self:start!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body:not(.staff-mode) #rsvpPricingLayout #priceOptions{min-height:0!important;gap:.28rem!important}
@@ -2590,7 +2597,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
                     <p class="price-number invitation-price-number"></p>
-                    <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p><label class="early-arrival-control" for="earlyArrivalToggleVip"><input id="earlyArrivalToggleVip" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
+                    <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
                     <p id="vipPhaseLabel" class="invitation-price-scope"></p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
                     <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount"></span></p>
@@ -2599,7 +2606,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <div id="walkInPrice" class="hidden price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
                         <p id="publicPhaseName" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1"></p>
-                        <p class="price-number"></p><label class="early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
+                        <p class="price-number"></p>
                         <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
                     <p class="price-note mt-2">Register now to reserve your place.</p>
@@ -2625,9 +2632,10 @@ body:not(.staff-mode) .included-summary-kicker::before{
         <section class="glass-panel rounded-2xl p-5 sm:p-9 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             
             
-            <div id="rsvpIntro" class="text-center mb-7">
+            <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
-                            </div>
+                <label class="early-arrival-control rsvp-early-arrival-control" for="earlyArrivalTogglePublic"><input id="earlyArrivalTogglePublic" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
+            </div>
             <form id="rsvpForm" class="space-y-5">
                 <div class="rsvp-field guest-name-field">
                     <label for="guestName" class="form-label sr-only">Full name</label>
@@ -5496,14 +5504,15 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (vipNode) vipNode.textContent = format(earlyArrivalSelected ? arrivalAdjustedPrice(displayedNormalInvitationPrice) : displayedNormalInvitationPrice);
             const standardNode = document.querySelector('#vipPriceOffer .invitation-standard-amount');
             if (standardNode) standardNode.textContent = format(earlyArrivalSelected ? arrivalAdjustedPrice(displayedNormalPublicPrice) : displayedNormalPublicPrice);
-            document.querySelectorAll('#earlyArrivalTogglePublic,#earlyArrivalToggleVip').forEach(toggle => { toggle.checked = earlyArrivalSelected; });
+            const toggle = document.getElementById('earlyArrivalTogglePublic');
+            if (toggle) toggle.checked = earlyArrivalSelected;
         }
         function applyEarlyArrivalLanguage(language) {
             const copy = earlyArrivalCopy[language] || earlyArrivalCopy.en;
             document.querySelectorAll('[data-early-arrival-title]').forEach(node => node.textContent = copy.title);
             document.querySelectorAll('[data-early-arrival-cutoff]').forEach(node => node.textContent = copy.cutoff);
         }
-        ['earlyArrivalTogglePublic','earlyArrivalToggleVip'].forEach(id => {
+        ['earlyArrivalTogglePublic'].forEach(id => {
             document.getElementById(id)?.addEventListener('change', event => {
                 earlyArrivalSelected = Boolean(event.target.checked);
                 renderEarlyArrivalPrices();
