@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.110">
+    <meta name="app-build-version" content="2026.12.26.111">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2397,9 +2397,8 @@ body:not(.staff-mode) .event-celebration-summary{display:block;cursor:pointer;li
 body:not(.staff-mode) .event-celebration-summary::-webkit-details-marker{display:none}
 body:not(.staff-mode) .event-celebration-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
-body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;transition:background .2s ease,border-color .2s ease}
-body:not(.staff-mode) .event-explore-control #eventExploreLabel{font-size:9px;font-weight:700;letter-spacing:.13em;line-height:1.2;white-space:nowrap}
-body:not(.staff-mode) .event-explore-hint{font-size:7px;font-weight:600;letter-spacing:.055em;line-height:1.2;opacity:.78;white-space:nowrap}
+body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;transition:background .2s ease,border-color .2s ease}
+body:not(.staff-mode) .event-explore-control #eventExploreLabel{font-size:9px;font-weight:700;letter-spacing:.09em;line-height:1.2;white-space:nowrap}
 body:not(.staff-mode) .event-explore-control i{font-size:10px;transition:transform .2s ease}
 body:not(.staff-mode) .event-celebration-accordion[open] .event-explore-control i{transform:rotate(180deg)}
 body:not(.staff-mode) .event-explore-control:hover{background:rgba(228,193,111,.08);border-color:rgba(228,193,111,.7)}
@@ -2723,7 +2722,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <summary class="event-celebration-summary">
                     <div class="event-celebration-heading-row">
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE</span><span id="eventExploreHint" class="event-explore-hint">PHOTOS · WHAT’S INCLUDED</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE PHOTOS &amp; WHAT’S INCLUDED</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                     </div>
                     <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
                     <div class="venue-gallery event-celebration-gallery-peek" aria-label="Preview of the New Year’s Eve party gallery">
@@ -9713,20 +9712,22 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       };
       setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
       const eventExploreCopy = {
-        en:"EXPLORE",de:"ENTDECKEN",es:"EXPLORAR",it:"ESPLORA",
-        uk:"ДОСЛІДИТИ",ru:"ИЗУЧИТЬ",ro:"EXPLOREAZĂ",fr:"EXPLORER",
-        ar:"استكشفوا",he:"לגלות",pt:"EXPLORAR",tr:"KEŞFET",el:"ΕΞΕΡΕΥΝΗΣΤΕ"
+        en:"EXPLORE PHOTOS & WHAT’S INCLUDED",
+        de:"FOTOS & INKLUSIVLEISTUNGEN ENTDECKEN",
+        es:"EXPLORAR FOTOS Y QUÉ INCLUYE",
+        it:"SCOPRI FOTO E COSA È INCLUSO",
+        uk:"ПЕРЕГЛЯНУТИ ФОТО ТА ЩО ВХОДИТЬ",
+        ru:"ФОТОГРАФИИ И ЧТО ВКЛЮЧЕНО",
+        ro:"DESCOPERĂ FOTOGRAFIILE ȘI CE ESTE INCLUS",
+        fr:"DÉCOUVRIR LES PHOTOS ET LES INCLUSIONS",
+        ar:"استكشفوا الصور وما يشمله الدخول",
+        he:"לגלות תמונות ומה כלול",
+        pt:"EXPLORAR FOTOS E O QUE ESTÁ INCLUÍDO",
+        tr:"FOTOĞRAFLARI VE DAHİL OLANLARI KEŞFEDİN",
+        el:"ΕΞΕΡΕΥΝΗΣΤΕ ΦΩΤΟΓΡΑΦΙΕΣ ΚΑΙ ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
       };
       const eventExploreLabel = document.getElementById("eventExploreLabel");
       if (eventExploreLabel) eventExploreLabel.textContent = eventExploreCopy[selectedLanguage] || eventExploreCopy.en;
-      const eventExploreHintCopy = {
-        en:"PHOTOS · WHAT’S INCLUDED",de:"FOTOS · INKLUSIVLEISTUNGEN",es:"FOTOS · QUÉ INCLUYE",it:"FOTO · COSA È INCLUSO",
-        uk:"ФОТО · ЩО ВХОДИТЬ",ru:"ФОТО · ЧТО ВКЛЮЧЕНО",ro:"FOTOGRAFII · CE ESTE INCLUS",
-        fr:"PHOTOS · CE QUI EST INCLUS",ar:"الصور · ما يشمله الدخول",he:"תמונות · מה כלול",
-        pt:"FOTOS · O QUE ESTÁ INCLUÍDO",tr:"FOTOĞRAFLAR · DAHİL OLANLAR",el:"ΦΩΤΟΓΡΑΦΙΕΣ · ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
-      };
-      const eventExploreHint = document.getElementById("eventExploreHint");
-      if (eventExploreHint) eventExploreHint.textContent = eventExploreHintCopy[selectedLanguage] || eventExploreHintCopy.en;
       setText("#eventCelebrationIntro", dict.intro, "eventCelebrationIntro");
 
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
