@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.155">
+    <meta name="app-build-version" content="2026.12.26.156">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2210,21 +2210,29 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
 
-/* STAGING 155: keep the switch left; right-align a quieter label at price-caption scale. */
+/* STAGING 156: compact, content-sized early-arrival control centered beneath the price. */
 body:not(.staff-mode) #priceLockup .price-early-arrival-control{
-  display:flex;width:100%;min-height:22px;box-sizing:border-box;
-  justify-content:flex-start;align-items:center;gap:.65rem;
+  display:inline-flex;width:fit-content;max-width:100%;min-height:22px;box-sizing:border-box;
+  justify-content:center;align-items:center;gap:.48rem;
   margin:.28rem auto .08rem;padding:0;border:0;border-radius:0;
   background:transparent;text-align:left
 }
-body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-switch{flex:0 0 34px}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-switch{
+  flex:0 0 30px;width:30px;height:17px
+}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-switch:after{
+  top:3px;left:3px;width:11px;height:11px
+}
+body:not(.staff-mode) #priceLockup .price-early-arrival-control input:checked + .early-arrival-switch:after{
+  transform:translateX(13px)
+}
 body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy{
-  display:flex;flex:1;align-items:center;justify-content:center;
-  min-width:0;white-space:normal;line-height:1.25;text-align:right
+  display:flex;flex:0 1 auto;align-items:center;justify-content:flex-start;
+  min-width:0;white-space:normal;line-height:1.25;text-align:left
 }
 body:not(.staff-mode) #priceLockup .price-early-arrival-control .early-arrival-copy strong{
-  width:100%;font-size:9px;letter-spacing:.075em;line-height:1.25;
-  text-align:right;text-transform:uppercase
+  width:auto;font-size:9px;letter-spacing:.075em;line-height:1.25;
+  text-align:left;text-transform:uppercase
 }
 /* Keep the VIP/code amount visually equal in prominence to the public ticket price. */
 body:not(.staff-mode) #vipPriceOffer .invitation-price-number{
@@ -4260,7 +4268,7 @@ body.staff-mode #hostessPortal textarea:focus {
             // The currently displayed "few seats" label is the low-availability state.
             // These are visual controls only; no live capacity calculation is implied.
             const active = selected.low;
-            status.style.color = active;
+            // Keep the label champagne like the Dress code label; only the dot carries the traffic-light state.
             dot.style.backgroundColor = active;
             dot.style.boxShadow = '0 0 7px ' + active + '80';
             indicator.dataset.availabilityColors = JSON.stringify(selected);
