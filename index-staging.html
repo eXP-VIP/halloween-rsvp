@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.083">
+    <meta name="app-build-version" content="2026.12.26.084">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2154,6 +2154,13 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .ven
  body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,
  body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px}
 }
+
+/* STAGING 084: section kicker, optional dinner label and gallery-positioned accordion affordance. */
+body:not(.staff-mode) .event-gallery-summary{position:relative}
+body:not(.staff-mode) .event-gallery-summary>.event-details-toggle{position:absolute;top:20%;right:10px;bottom:auto;z-index:4}
+body:not(.staff-mode) .event-details-summary>.event-details-toggle{display:none}
+body:not(.staff-mode) #eventSectionKicker{display:block}
+body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -2579,6 +2586,7 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .ven
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
+                        <p id="dinnerPreviewKickerPublic" class="text-[10px] uppercase tracking-[.2em] text-amber-200 font-bold mb-1">OPTIONAL VIP DINNER</p>
                         <div id="dinnerPreviewTitleRow" class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                             <h2 id="dinnerPreviewHeading" class="public-section-title">New Year’s Eve Dinner</h2>
                             <span id="dinnerPreviewTime" class="inline-flex self-center shrink-0 items-center leading-none rounded-full border border-amber-300/55 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold tracking-[.12em] text-amber-100" aria-label="Dinner starts at 18:30">18:30</span>
@@ -2596,15 +2604,16 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .ven
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
             <summary class="event-details-summary">
             <span id="eventDressCode" class="event-dress-code text-[10px] sm:text-xs uppercase tracking-[.13em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
+            <p id="eventSectionKicker" class="text-[10px] sm:text-xs uppercase tracking-[.22em] text-amber-200 font-semibold mb-2">THE CELEBRATION</p>
             <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <div class="venue-gallery event-gallery-summary" aria-label="New Year’s Eve party atmosphere">
                 <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                 <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                 <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
+                <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
             </div>
-            <span id="eventDetailsHint" class="event-details-hint">PHOTOS · WHAT’S INCLUDED</span>
-            <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></summary><div class="event-details-content">
+            </summary><div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
                 <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
                 <button type="button" class="venue-lightbox-nav venue-lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
@@ -9049,7 +9058,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
  async function readConfig(){if(!db){config={background:'',gallery:[]};return;}try{const snap=await db.collection('event_settings').doc('public_page').get();const data=snap.exists?snap.data():{};const staging=data[FIELD],live=data.eventImagesDev;const selected=staging&&typeof staging==='object'&&Array.isArray(staging.gallery)&&staging.gallery.length?staging:live&&typeof live==='object'?live:null;config={background:selected&&safe(selected.background)?selected.background:'',gallery:selected&&Array.isArray(selected.gallery)?selected.gallery.filter(safe):[]};}catch(e){config={background:'',gallery:[]};throw e;}}
  async function scan(){const res=await fetch(TREE,{cache:'no-store'});if(!res.ok)throw Error('GitHub API HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.tree))throw Error('Invalid repository tree');library=data.tree.filter(x=>x.type==='blob'&&safe(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));libraryReady=true;}
   function applyBackground(){const bg=safe(config.background)?',url("'+pathUrl(config.background)+'")':'';document.body.style.backgroundImage='linear-gradient(180deg,rgba(5,5,14,.58),rgba(7,7,17,.72) 48%,rgba(5,5,12,.88)),radial-gradient(ellipse at 50% 12%,rgba(116,55,190,.34),transparent 58%)'+bg;}
-  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
+  function renderPublic(){const el=document.querySelector('.venue-gallery');if(!el)return;const paths=config.gallery.filter(safe);const requestedImage="pics/1797467665115.jpg";if(safe(requestedImage)&&!paths.includes(requestedImage))paths.push(requestedImage);el.innerHTML=paths.map((p,i)=>'<figure class="venue-shot '+(i===paths.length-1?'concept':i===0?'room':'lobby')+'"><img src="'+pathUrl(p)+'" alt="Event atmosphere image '+(i+1)+'" loading="lazy" decoding="async"></figure>').join('');if(window.partybagRefreshGalleryViewer)window.partybagRefreshGalleryViewer();}
  function renderManager(){
   const preview=document.getElementById('eventImageBackgroundPreview'),name=document.getElementById('eventImageBackgroundName'),bg=document.getElementById('eventImageBackgroundChoices'),order=document.getElementById('eventImageGalleryOrder'),choices=document.getElementById('eventImageGalleryChoices'),count=document.getElementById('eventImageGalleryCount');if(!preview||!bg||!order||!choices)return;
   const selected=safe(config.background)?config.background:'';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))'+(selected?',url("'+pathUrl(selected)+'")':'');name.textContent=selected||'No background selected';
@@ -9566,6 +9575,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      const eventKickerCopy = {
+        en:"THE CELEBRATION",de:"DAS ERLEBNIS",es:"LA CELEBRACIÓN",it:"LA CELEBRAZIONE",
+        uk:"СВЯТКУВАННЯ",ru:"ПРАЗДНИЧНЫЙ ВЕЧЕР",ro:"SĂRBĂTOAREA",fr:"LA CÉLÉBRATION",
+        ar:"الاحتفال",he:"החגיגה",pt:"A CELEBRAÇÃO",tr:"KUTLAMA",el:"Η ΓΙΟΡΤΗ"
+      };
+      setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
+      if (dict.dinnerKicker) setText("#dinnerPreviewKickerPublic", dict.dinnerKicker, "dinnerKicker");
+
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
       const postCopy = postRegistrationTranslations[selectedLanguage] || postRegistrationTranslations.en;
       const postHeading = document.querySelector('#postRegistrationWhatsApp > p');
