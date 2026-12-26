@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.118">
+    <meta name="app-build-version" content="2026.12.26.119">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1365,29 +1365,8 @@
 
 
 
-        /* DEV 053: equal-height desktop pricing and RSVP cards. */
-        @media (min-width:641px) {
-            body:not(.staff-mode) #rsvpPricingLayout { align-items:stretch !important; }
-            body:not(.staff-mode) #priceLockup {
-                height:100% !important;
-                min-height:100% !important;
-                margin:0 !important;
-                display:flex !important;
-                align-items:center !important;
-                justify-content:center !important;
-            }
-            body:not(.staff-mode) #rsvp-section {
-                height:100% !important;
-                min-height:100% !important;
-                margin-bottom:0 !important;
-                display:flex !important;
-                flex-direction:column !important;
-                justify-content:center !important;
-            }
-            body:not(.staff-mode) #priceOptions { width:100% !important; }
-        }
         /* Reserve the full invitation-price area before Firestore returns the live rate, preventing layout shift. */
-        body:not(.staff-mode) #priceOptions{min-height:12rem!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important}
+        body:not(.staff-mode) #priceOptions{min-height:0!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important}
         body:not(.staff-mode) #priceOptions > #vipPriceOffer,
         body:not(.staff-mode) #priceOptions > #walkInPrice{min-height:0;justify-content:center}
 
@@ -2173,6 +2152,14 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .early-arrival-control:has(input:checked){border-color:rgba(91,190,128,.55);background:rgba(40,123,80,.12)}
 .early-arrival-control:has(input:checked) .early-arrival-copy strong{color:#8ee0aa}
 @media(max-width:640px){.early-arrival-control{margin:.42rem auto .12rem;padding:.34rem .55rem}}
+
+/* STAGING 119: compact price panel; early-bird control follows the exclusive-rate label. */
+body:not(.staff-mode) #rsvpPricingLayout #priceLockup{height:auto!important;min-height:0!important;align-self:start!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body:not(.staff-mode) #rsvpPricingLayout #priceOptions{min-height:0!important;gap:.28rem!important}
+body:not(.staff-mode) #vipPriceOffer{padding:.72rem .65rem .62rem!important}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-divider{margin:.48rem auto .42rem!important}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{margin:.04rem auto 0!important}
+body:not(.staff-mode) #vipPriceOffer .early-arrival-control{margin:.3rem auto .12rem!important}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -2602,8 +2589,8 @@ body:not(.staff-mode) .included-summary-kicker::before{
                 <div id="vipPriceOffer" class="hidden invitation-price-card min-w-0 w-full flex flex-col items-center justify-center">
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
-                    <p class="price-number invitation-price-number"></p><label class="early-arrival-control" for="earlyArrivalToggleVip"><input id="earlyArrivalToggleVip" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
-                    <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
+                    <p class="price-number invitation-price-number"></p>
+                    <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p><label class="early-arrival-control" for="earlyArrivalToggleVip"><input id="earlyArrivalToggleVip" type="checkbox"><span class="early-arrival-switch" aria-hidden="true"></span><span class="early-arrival-copy"><strong data-early-arrival-title>Early arrival</strong><small data-early-arrival-cutoff>Arrive before 21:00</small></span></label>
                     <p id="vipPhaseLabel" class="invitation-price-scope"></p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
                     <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount"></span></p>
@@ -5485,19 +5472,19 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         let displayedNormalPublicPrice = null;
         let displayedNormalInvitationPrice = null;
         const earlyArrivalCopy = {
-            en:{title:"Early arrival",cutoff:"Arrive before 21:00"},
-            de:{title:"Frühe Ankunft",cutoff:"Ankunft vor 21:00"},
-            es:{title:"Llegada temprana",cutoff:"Llegada antes de las 21:00"},
-            it:{title:"Arrivo anticipato",cutoff:"Arrivo entro le 21:00"},
-            uk:{title:"Ранній прихід",cutoff:"Прихід до 21:00"},
-            ru:{title:"Ранний приход",cutoff:"Приход до 21:00"},
-            ro:{title:"Sosire devreme",cutoff:"Sosire înainte de 21:00"},
-            fr:{title:"Arrivée anticipée",cutoff:"Arrivée avant 21 h"},
-            ar:{title:"الوصول المبكر",cutoff:"الوصول قبل 21:00"},
-            he:{title:"הגעה מוקדמת",cutoff:"הגעה לפני 21:00"},
-            pt:{title:"Chegada antecipada",cutoff:"Chegada antes das 21:00"},
-            tr:{title:"Erken varış",cutoff:"21:00 öncesi varış"},
-            el:{title:"Έγκαιρη άφιξη",cutoff:"Άφιξη πριν τις 21:00"}
+            en:{title:"Early Bird",cutoff:"Arrive before 21:00"},
+            de:{title:"Early Bird",cutoff:"Ankunft vor 21:00"},
+            es:{title:"Early Bird",cutoff:"Llegada antes de las 21:00"},
+            it:{title:"Early Bird",cutoff:"Arrivo entro le 21:00"},
+            uk:{title:"Early Bird",cutoff:"Прихід до 21:00"},
+            ru:{title:"Early Bird",cutoff:"Приход до 21:00"},
+            ro:{title:"Early Bird",cutoff:"Sosire înainte de 21:00"},
+            fr:{title:"Early Bird",cutoff:"Arrivée avant 21 h"},
+            ar:{title:"Early Bird",cutoff:"الوصول قبل 21:00"},
+            he:{title:"Early Bird",cutoff:"הגעה לפני 21:00"},
+            pt:{title:"Early Bird",cutoff:"Chegada antes das 21:00"},
+            tr:{title:"Early Bird",cutoff:"21:00 öncesi varış"},
+            el:{title:"Early Bird",cutoff:"Άφιξη πριν τις 21:00"}
         };
         function arrivalAdjustedPrice(price) { return Math.max(25, Number(price) - 5); }
         function renderEarlyArrivalPrices() {
@@ -5507,6 +5494,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const format = value => '€' + Number(value).toLocaleString('de-DE');
             if (publicNode) publicNode.textContent = format(earlyArrivalSelected ? arrivalAdjustedPrice(displayedNormalPublicPrice) : displayedNormalPublicPrice);
             if (vipNode) vipNode.textContent = format(earlyArrivalSelected ? arrivalAdjustedPrice(displayedNormalInvitationPrice) : displayedNormalInvitationPrice);
+            const standardNode = document.querySelector('#vipPriceOffer .invitation-standard-amount');
+            if (standardNode) standardNode.textContent = format(earlyArrivalSelected ? arrivalAdjustedPrice(displayedNormalPublicPrice) : displayedNormalPublicPrice);
             document.querySelectorAll('#earlyArrivalTogglePublic,#earlyArrivalToggleVip').forEach(toggle => { toggle.checked = earlyArrivalSelected; });
         }
         function applyEarlyArrivalLanguage(language) {
