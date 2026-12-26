@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.25.077">
+    <meta name="app-build-version" content="2026.12.25.078">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2320,7 +2320,7 @@
 .event-details-summary{position:relative;display:block;cursor:pointer;list-style:none;padding-right:2.5rem}.event-details-summary::-webkit-details-marker,.faq-accordion-summary::-webkit-details-marker{display:none}
 .event-details-summary .event-details-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#f3e5ab}
 .event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:1.25rem}
-.faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0}.faq-chevron{flex:0 0 auto;color:#d4af37;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.8rem}
+.faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
 </style>
 </head>
@@ -2573,6 +2573,9 @@
                 </div>
             </section>
 
+        <div class="flex justify-center mb-3">
+            <span id="eventDressCode" class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5">Dress code · Gala Chic</span>
+        </div>
         <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
             <summary class="event-details-summary"><p class="font-serif text-xs tracking-[0.2em] uppercase text-gold mb-3">THURSDAY · 31 DECEMBER 2026</p>
             <h2 class="public-section-title mb-3">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
@@ -2596,14 +2599,7 @@
                 <span id="venueLightboxCounter" class="venue-lightbox-counter"></span>
             </div>
             <div class="border-t border-gold/25 pt-5 mt-1">
-                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
-                    <div>
-                        <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold mb-1">THE NIGHT, TAKEN CARE OF</p>
-                        <h3 class="public-section-title">More than a midnight countdown</h3>
-                    </div>
-                    <span class="text-xs uppercase tracking-[0.16em] text-amber-100 border border-gold/30 rounded-full px-3 py-1.5 w-fit">Dress code · Gala Chic</span>
-                </div>
-                <p class="text-[10px] uppercase tracking-[0.18em] text-emerald-200 font-bold mb-2">Included with your admission</p>
+                <p id="includedWithAdmission" class="text-[10px] uppercase tracking-[0.18em] text-gold font-bold mb-3">Included with your admission</p>
                 <div class="benefit-grid">
                     <div class="benefit-card rounded-lg bg-black/25 border border-white/10">
                         <div class="text-gold text-sm shrink-0 w-5 text-center"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></div>
@@ -5300,7 +5296,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     ? Number(settings.ticketPricing.discountedPrice)
                     : Number(settings.ticketPricing.fullPrice);
 
-            document.getElementById('walkInPrice')?.classList.toggle('has-discount', receivesDiscount);
+            const vipCard = document.getElementById('vipPriceOffer');
+            const publicCard = document.getElementById('walkInPrice');
+            // Show one headline rate only; the public reference price remains inside the invitation card.
+            vipCard?.classList.toggle('hidden', !receivesDiscount);
+            publicCard?.classList.toggle('hidden', receivesDiscount);
+            publicCard?.classList.toggle('has-discount', receivesDiscount);
             if (vipPrice) vipPrice.textContent = '€' + referralOfferPrice.toLocaleString('de-DE');
             if (publicPrice) publicPrice.textContent = '€' + Number(settings.ticketPricing.fullPrice).toLocaleString('de-DE');
             if (phaseLabel) {
@@ -5382,7 +5383,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
 
             const vipOffer = document.getElementById('vipPriceOffer');
-            const heroLink = document.getElementById('heroRsvpLink');
             const intro = document.getElementById('rsvpIntro');
             const button = document.getElementById('submitBtn');
             const priceOptions = document.getElementById('priceOptions');
@@ -5393,7 +5393,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (hasValidInvitationOffer) {
                 document.body.classList.add('rsvp-no-manual-inviter');
                 vipOffer.classList.remove('hidden');
-                heroLink.childNodes[0].textContent = 'Join the VIP List ';
                 intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Register and get your QR code ticket';
                 updateReferralPriceCopy('en');
@@ -9065,7 +9064,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Open hotel address in Google Maps", join:"Join the Guest List",
         date:"THURSDAY · 31 DECEMBER 2026", headline:"ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.",
         intro:"A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.",
-        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"More than a midnight countdown", dress:"Dress code · Gala Chic",
+        taken:"THE NIGHT, TAKEN CARE OF", benefitsTitle:"More than a midnight countdown", dress:"Dress code · Gala Chic", included:"Included with your admission",
         welcome:"Welcome drink", welcomeDesc:"Lillet Wild Berry · alcoholic or alcohol-free",
         prosecco:"Midnight Prosecco", proseccoDesc:"A complimentary toast to welcome 2027",
         snacks:"Curated snacks", snacksDesc:"Bites during the evening",
@@ -9096,7 +9095,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Hoteladresse in Google Maps öffnen", join:"Auf die Gästeliste",
         date:"DONNERSTAG · 31. DEZEMBER 2026", headline:"EINE NACHT. EIN NEUES JAHR. EINE VOLLE TANZFLÄCHE.",
         intro:"Eine private Silvesterfeier in elegantem Hotelambiente – mit einer energiegeladenen Tanzfläche, internationalem Publikum und gemeinsamem Mitternachtscountdown. Einlass und Drinks ab 20:00, die Party beginnt um 21:00 und geht bis 03:00. Eintritt über die Gästeliste, Plätze sind begrenzt.",
-        taken:"ALLES FÜR EINE BESONDERE NACHT", benefitsTitle:"Mehr als nur ein Mitternachtscountdown", dress:"Dresscode · Gala Chic",
+        taken:"ALLES FÜR EINE BESONDERE NACHT", benefitsTitle:"Mehr als nur ein Mitternachtscountdown", dress:"Dresscode · Gala Chic", included:"Im Eintritt enthalten",
         welcome:"Begrüßungsdrink", welcomeDesc:"Lillet Wild Berry · alkoholisch oder alkoholfrei",
         prosecco:"Mitternachts-Prosecco", proseccoDesc:"Ein Glas Prosecco zum Anstoßen auf 2027 inklusive",
         snacks:"Ausgewählte Snacks", snacksDesc:"Kleine Häppchen am Abend",
@@ -9127,7 +9126,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Abrir la dirección del hotel en Google Maps", join:"Unirme a la lista de invitados",
         date:"JUEVES · 31 DE DICIEMBRE DE 2026", headline:"UNA NOCHE. UN AÑO NUEVO. UNA PISTA LLENA.",
         intro:"Una celebración privada de Nochevieja en un elegante hotel, con una pista llena de energía, público internacional y la cuenta atrás de medianoche. Abrimos a las 20:00 para tomar algo; la fiesta empieza a las 21:00 y continúa hasta las 03:00. Acceso con lista de invitados y plazas limitadas.",
-        taken:"TODO PREPARADO PARA LA NOCHE", benefitsTitle:"Mucho más que una cuenta atrás", dress:"Vestimenta · Gala Chic",
+        taken:"TODO PREPARADO PARA LA NOCHE", benefitsTitle:"Mucho más que una cuenta atrás", dress:"Vestimenta · Gala Chic", included:"Incluido con tu entrada",
         welcome:"Bebida de bienvenida", welcomeDesc:"Lillet Wild Berry · con o sin alcohol",
         prosecco:"Prosecco de medianoche", proseccoDesc:"Una copa de Prosecco de cortesía para brindar por 2027",
         snacks:"Aperitivos seleccionados", snacksDesc:"Pequeños bocados durante la velada",
@@ -9158,7 +9157,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Apri l’indirizzo dell’hotel su Google Maps", join:"Entra nella lista degli ospiti",
         date:"GIOVEDÌ · 31 DICEMBRE 2026", headline:"UNA NOTTE. UN NUOVO ANNO. UNA PISTA PIENA.",
         intro:"Una festa privata di Capodanno in un elegante hotel, con una pista carica di energia, un pubblico internazionale e il conto alla rovescia di mezzanotte. Apertura alle 20:00 per un drink; la festa inizia alle 21:00 e continua fino alle 03:00. Ingresso su lista, posti limitati.",
-        taken:"TUTTO PRONTO PER LA NOTTE", benefitsTitle:"Molto più di un conto alla rovescia", dress:"Abbigliamento · Gala Chic",
+        taken:"TUTTO PRONTO PER LA NOTTE", benefitsTitle:"Molto più di un conto alla rovescia", dress:"Abbigliamento · Gala Chic", included:"Inclus dans votre entrée",
         welcome:"Drink di benvenuto", welcomeDesc:"Lillet Wild Berry · alcolico o analcolico",
         prosecco:"Prosecco di mezzanotte", proseccoDesc:"Un calice di Prosecco offerto per brindare al 2027",
         snacks:"Snack selezionati", snacksDesc:"Stuzzichini durante la serata",
@@ -9189,7 +9188,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Відкрити адресу готелю в Google Maps", join:"До списку гостей",
         date:"ЧЕТВЕР · 31 ГРУДНЯ 2026", headline:"ОДНА НІЧ. НОВИЙ РІК. ПОВНИЙ ТАНЦЮВАЛЬНИЙ МАЙДАНЧИК.",
         intro:"Приватне святкування Нового року в елегантному готелі, з енергійним танцмайданчиком, міжнародною компанією та опівнічним відліком. Двері відчиняються о 20:00 для напоїв; вечірка починається о 21:00 і триває до 03:00. Вхід за списком гостей, кількість місць обмежена.",
-        taken:"УСЕ ДЛЯ ОСОБЛИВОЇ НОЧІ", benefitsTitle:"Більше, ніж просто опівнічний відлік", dress:"Дрес-код · Gala Chic",
+        taken:"УСЕ ДЛЯ ОСОБЛИВОЇ НОЧІ", benefitsTitle:"Більше, ніж просто опівнічний відлік", dress:"Дрес-код · Gala Chic", included:"Incluso nel biglietto",
         welcome:"Вітальний напій", welcomeDesc:"Lillet Wild Berry · алкогольний або безалкогольний",
         prosecco:"Опівнічне просекко", proseccoDesc:"Келих просекко включено для святкового тосту за 2027 рік",
         snacks:"Добірні закуски", snacksDesc:"Легкі закуски протягом вечора",
@@ -9220,7 +9219,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Открыть адрес отеля в Google Maps", join:"В список гостей",
         date:"ЧЕТВЕРГ · 31 ДЕКАБРЯ 2026", headline:"ОДНА НОЧЬ. НОВЫЙ ГОД. ПОЛНЫЙ ТАНЦПОЛ.",
         intro:"Закрытое празднование Нового года в элегантном отеле, с энергичным танцполом, международной компанией и полуночным обратным отсчётом. Двери открываются в 20:00, вечеринка начинается в 21:00 и продолжается до 03:00. Вход по спискам гостей, количество мест ограничено.",
-        taken:"ВСЁ ДЛЯ ОСОБЕННОЙ НОЧИ", benefitsTitle:"Больше, чем просто обратный отсчёт", dress:"Дресс-код · Gala Chic",
+        taken:"ВСЁ ДЛЯ ОСОБЕННОЙ НОЧИ", benefitsTitle:"Больше, чем просто обратный отсчёт", dress:"Дресс-код · Gala Chic", included:"Incluído na entrada",
         welcome:"Приветственный напиток", welcomeDesc:"Lillet Wild Berry · алкогольный или безалкогольный",
         prosecco:"Полуночное просекко", proseccoDesc:"Бокал просекко включён для праздничного тоста за 2027 год",
         snacks:"Подборка закусок", snacksDesc:"Лёгкие закуски в течение вечера",
@@ -9251,7 +9250,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Deschide adresa hotelului în Google Maps", join:"Înscrie-te pe lista invitaților",
         date:"JOI · 31 DECEMBRIE 2026", headline:"O NOAPTE. UN AN NOU. UN RING DE DANS PLIN.",
         intro:"O petrecere privată de Revelion într-un hotel elegant, cu ring de dans plin de energie, invitați internaționali și numărătoarea inversă de la miezul nopții. Deschidem la 20:00 pentru băuturi; petrecerea începe la 21:00 și continuă până la 03:00. Acces pe bază de listă, locuri limitate.",
-        taken:"TOTUL PREGĂTIT PENTRU O NOAPTE SPECIALĂ", benefitsTitle:"Mai mult decât numărătoarea inversă", dress:"Ținută · Gala Chic",
+        taken:"TOTUL PREGĂTIT PENTRU O NOAPTE SPECIALĂ", benefitsTitle:"Mai mult decât numărătoarea inversă", dress:"Ținută · Gala Chic", included:"Inclus în bilet",
         welcome:"Băutură de bun venit", welcomeDesc:"Lillet Wild Berry · alcoolică sau fără alcool",
         prosecco:"Prosecco la miezul nopții", proseccoDesc:"Un pahar de Prosecco oferit pentru a întâmpina anul 2027",
         snacks:"Gustări atent alese", snacksDesc:"Gustări pe parcursul serii",
@@ -9282,7 +9281,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Ouvrir l’adresse de l’hôtel dans Google Maps", join:"Rejoindre la liste des invités",
         date:"JEUDI · 31 DÉCEMBRE 2026", headline:"UNE NUIT. UNE NOUVELLE ANNÉE. UNE PISTE PLEINE.",
         intro:"Une soirée privée du Nouvel An dans un hôtel élégant, avec une piste de danse pleine d’énergie, un public international et le compte à rebours de minuit. Ouverture à 20 h pour prendre un verre ; la fête commence à 21 h et se poursuit jusqu’à 3 h. Entrée sur liste d’invités, places limitées.",
-        taken:"TOUT EST PRÉVU POUR LA SOIRÉE", benefitsTitle:"Bien plus qu’un compte à rebours", dress:"Tenue · Gala Chic",
+        taken:"TOUT EST PRÉVU POUR LA SOIRÉE", benefitsTitle:"Bien plus qu’un compte à rebours", dress:"Tenue · Gala Chic", included:"Giriş ücretine dahil",
         welcome:"Boisson de bienvenue", welcomeDesc:"Lillet Wild Berry · avec ou sans alcool",
         prosecco:"Prosecco de minuit", proseccoDesc:"Une coupe de Prosecco offerte pour accueillir 2027",
         snacks:"Petites bouchées", snacksDesc:"Des amuse-bouches pendant la soirée",
@@ -9313,7 +9312,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"افتح عنوان الفندق في خرائط Google", join:"انضم إلى قائمة الضيوف",
         date:"الخميس · 31 ديسمبر 2026", headline:"ليلة واحدة. عام جديد. ساحة رقص ممتلئة.",
         intro:"احتفال خاص بليلة رأس السنة في أجواء فندقية أنيقة، مع ساحة رقص نابضة بالحيوية وجمهور دولي وعدّ تنازلي عند منتصف الليل. تفتح الأبواب للمشروبات الساعة 20:00، وتبدأ الحفلة الساعة 21:00 وتستمر حتى 03:00. الدخول عبر قائمة الضيوف والأماكن محدودة.",
-        taken:"كل ما تحتاجه لقضاء ليلة مميزة", benefitsTitle:"أكثر من مجرد عدّ تنازلي", dress:"الزي · Gala Chic",
+        taken:"كل ما تحتاجه لقضاء ليلة مميزة", benefitsTitle:"أكثر من مجرد عدّ تنازلي", dress:"الزي · Gala Chic", included:"Περιλαμβάνεται στην είσοδό σας",
         welcome:"مشروب ترحيبي", welcomeDesc:"Lillet Wild Berry · كحولي أو خالٍ من الكحول",
         prosecco:"بروسيكو منتصف الليل", proseccoDesc:"كأس بروسيكو مجاني للاحتفال بقدوم عام 2027",
         snacks:"وجبات خفيفة مختارة", snacksDesc:"لقيمات خفيفة خلال الأمسية",
@@ -9344,7 +9343,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"פתיחת כתובת המלון ב-Google Maps", join:"הצטרפות לרשימת האורחים",
         date:"יום חמישי · 31 בדצמבר 2026", headline:"לילה אחד. שנה חדשה. רחבת ריקודים מלאה.",
         intro:"חגיגת ערב שנה חדשה פרטית במלון אלגנטי, עם רחבת ריקודים מלאת אנרגיה, קהל בינלאומי וספירה לאחור בחצות. הדלתות נפתחות למשקאות ב־20:00; המסיבה מתחילה ב־21:00 ונמשכת עד 03:00. הכניסה ברשימת אורחים בלבד ומספר המקומות מוגבל.",
-        taken:"כל מה שצריך ללילה מיוחד", benefitsTitle:"יותר מספירה לאחור בחצות", dress:"קוד לבוש · Gala Chic",
+        taken:"כל מה שצריך ללילה מיוחד", benefitsTitle:"יותר מספירה לאחור בחצות", dress:"קוד לבוש · Gala Chic", included:"כלול במחיר הכניסה",
         welcome:"משקה קבלת פנים", welcomeDesc:"Lillet Wild Berry · אלכוהולי או ללא אלכוהול",
         prosecco:"פרוסקו בחצות", proseccoDesc:"כוס פרוסקו על חשבון הבית לקבלת שנת 2027",
         snacks:"כיבוד נבחר", snacksDesc:"נשנושים במהלך הערב",
@@ -9375,7 +9374,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Abrir endereço do hotel no Google Maps", join:"Entrar na lista de convidados",
         date:"QUINTA-FEIRA · 31 DE DEZEMBRO DE 2026", headline:"UMA NOITE. UM NOVO ANO. UMA PISTA CHEIA.",
         intro:"Uma celebração privada de Ano Novo num hotel elegante, com uma pista de dança cheia de energia, público internacional e contagem decrescente à meia-noite. As portas abrem às 20:00 para bebidas; a festa começa às 21:00 e continua até às 03:00. Entrada mediante lista de convidados, lugares limitados.",
-        taken:"TUDO PREPARADO PARA UMA NOITE ESPECIAL", benefitsTitle:"Muito mais do que uma contagem decrescente", dress:"Traje · Gala Chic",
+        taken:"TUDO PREPARADO PARA UMA NOITE ESPECIAL", benefitsTitle:"Muito mais do que uma contagem decrescente", dress:"Traje · Gala Chic", included:"Включено в стоимость входа",
         welcome:"Bebida de boas-vindas", welcomeDesc:"Lillet Wild Berry · com ou sem álcool",
         prosecco:"Prosecco à meia-noite", proseccoDesc:"Uma taça de Prosecco de oferta para brindar a 2027",
         snacks:"Petiscos selecionados", snacksDesc:"Pequenos petiscos durante a noite",
@@ -9406,7 +9405,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Otel adresini Google Maps’te aç", join:"Misafir listesine katıl",
         date:"PERŞEMBE · 31 ARALIK 2026", headline:"TEK GECE. YENİ BİR YIL. DOLU BİR DANS PİSTİ.",
         intro:"Şık bir otel ortamında, enerjik dans pisti, uluslararası konuklar ve gece yarısı geri sayımıyla özel bir yılbaşı kutlaması. İçecekler için kapılar 20:00’de açılır; parti 21:00’de başlar ve 03:00’e kadar sürer. Giriş misafir listesiyle, kontenjan sınırlıdır.",
-        taken:"ÖZEL BİR GECE İÇİN HER ŞEY HAZIR", benefitsTitle:"Gece yarısı geri sayımından çok daha fazlası", dress:"Kıyafet · Gala Chic",
+        taken:"ÖZEL BİR GECE İÇİN HER ŞEY HAZIR", benefitsTitle:"Gece yarısı geri sayımından çok daha fazlası", dress:"Kıyafet · Gala Chic", included:"Включено у вартість квитка",
         welcome:"Hoş geldiniz içeceği", welcomeDesc:"Lillet Wild Berry · alkollü veya alkolsüz",
         prosecco:"Gece yarısı Prosecco", proseccoDesc:"2027’yi karşılamak için ikram edilen bir kadeh Prosecco",
         snacks:"Özenle seçilmiş atıştırmalıklar", snacksDesc:"Gece boyunca küçük ikramlar",
@@ -9437,7 +9436,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         address:"Άνοιγμα διεύθυνσης ξενοδοχείου στους Χάρτες Google", join:"Εγγραφή στη λίστα καλεσμένων",
         date:"ΠΕΜΠΤΗ · 31 ΔΕΚΕΜΒΡΙΟΥ 2026", headline:"ΜΙΑ ΝΥΧΤΑ. ΜΙΑ ΝΕΑ ΧΡΟΝΙΑ. ΜΙΑ ΓΕΜΑΤΗ ΠΙΣΤΑ.",
         intro:"Μια ιδιωτική γιορτή για την Πρωτοχρονιά σε ένα κομψό ξενοδοχείο, με δυνατή πίστα χορού, διεθνές κοινό και την αντίστροφη μέτρηση των μεσάνυχτων. Οι πόρτες ανοίγουν στις 20:00 για ποτό· το πάρτι ξεκινά στις 21:00 και συνεχίζεται έως τις 03:00. Είσοδος με λίστα καλεσμένων, περιορισμένες θέσεις.",
-        taken:"ΟΛΑ ΕΤΟΙΜΑ ΓΙΑ ΜΙΑ ΞΕΧΩΡΙΣΤΗ ΝΥΧΤΑ", benefitsTitle:"Περισσότερα από μια αντίστροφη μέτρηση", dress:"Ενδυμασία · Gala Chic",
+        taken:"ΟΛΑ ΕΤΟΙΜΑ ΓΙΑ ΜΙΑ ΞΕΧΩΡΙΣΤΗ ΝΥΧΤΑ", benefitsTitle:"Περισσότερα από μια αντίστροφη μέτρηση", dress:"Ενδυμασία · Gala Chic", included:"مشمول مع تذكرة الدخول",
         welcome:"Ποτό καλωσορίσματος", welcomeDesc:"Lillet Wild Berry · με ή χωρίς αλκοόλ",
         prosecco:"Prosecco τα μεσάνυχτα", proseccoDesc:"Ένα δωρεάν ποτήρι Prosecco για να καλωσορίσουμε το 2027",
         snacks:"Επιλεγμένα σνακ", snacksDesc:"Μικρά εδέσματα κατά τη διάρκεια της βραδιάς",
@@ -9467,9 +9466,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
     const selectors = {
       kicker:".hero-kicker", pulse:".party-pulse", meta:".hero-meta", time:".hero-time",
-      join:"#heroRsvpLink", date:".glass-panel > p.font-serif.text-xs", headline:".glass-panel > h2",
-      intro:".glass-panel > p.text-gray-100", taken:".glass-panel .border-t .text-gold",
-      benefitsTitle:".glass-panel .border-t h3", dress:".glass-panel .border-t span",
+      date:".glass-panel > p.font-serif.text-xs", headline:".glass-panel > h2",
+      intro:".glass-panel > p.text-gray-100", dress:"#eventDressCode", included:"#includedWithAdmission",
       welcome:".benefit-card:nth-child(1) p:nth-child(2)", welcomeDesc:".benefit-card:nth-child(1) p:nth-child(3)",
       prosecco:".benefit-card:nth-child(2) p:nth-child(2)", proseccoDesc:".benefit-card:nth-child(2) p:nth-child(3)",
       snacks:".benefit-card:nth-child(3) p:nth-child(2)", snacksDesc:".benefit-card:nth-child(3) p:nth-child(3)",
