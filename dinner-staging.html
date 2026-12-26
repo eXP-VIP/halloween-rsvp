@@ -158,4 +158,183 @@ document.getElementById("dinnerLookupSubmit").addEventListener("click",findDinne
 dinnerLookupName.addEventListener("keydown",event=>{if(event.key==="Enter")findDinnerReservation();});
 
 const lb=document.getElementById("lightbox"),lbi=document.getElementById("lightboxImage");document.querySelectorAll(".dish img").forEach(img=>img.addEventListener("click",()=>{lbi.src=img.src;lbi.alt=img.alt;lb.classList.add("open");}));function closeLb(){lb.classList.remove("open");lbi.src="";}document.getElementById("closeLightbox").addEventListener("click",closeLb);lb.addEventListener("click",e=>{if(e.target===lb)closeLb();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();});
-</script></body></html>
+</script><script>
+    /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        const pageTarget = document.documentElement.dataset.buildTarget;
+        const isDev = pageTarget === 'dev';
+        const isStaging = pageTarget === 'staging';
+        const watchLabel = isStaging ? 'STAGING WATCH' : (isDev ? 'DEV WATCH' : 'LIVE WATCH');
+        const cookieName = isStaging ? 'partybag_devwatch_staging' : (isDev ? 'partybag_devwatch_dev' : 'partybag_devwatch_live');
+        const cookieEnabled = () => document.cookie.split(';').some(part => part.trim() === cookieName + '=1');
+        const cleanUrl = () => {
+            params.delete('devwatch');
+            const query = params.toString();
+            window.history.replaceState({}, document.title, window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+        };
+
+        if (params.get('devwatch') === '1') {
+            document.cookie = cookieName + '=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+            cleanUrl();
+        } else if (params.get('devwatch') === '0') {
+            document.cookie = cookieName + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+            cleanUrl();
+        }
+
+        const expectedPath = isStaging ? /\/dinner-staging\.html$/i : (isDev ? /\/index-dev\.html$/i : /\/(?:index\.html)?$/i);
+        if (!['dev', 'live', 'staging'].includes(pageTarget) || !expectedPath.test(window.location.pathname)) {
+            console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
+            return;
+        }
+        const fileName = isStaging ? 'dinner-staging.html' : (isDev ? 'index-dev.html' : 'index.html');
+        // GitHub Raw is authoritative. Do not wait for jsDelivr cache invalidation.
+        const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
+        const publishedUrl = new URL(isStaging ? '/dinner-staging.html' : (isDev ? '/index-dev.html' : '/'), window.location.origin).href;
+        let status = null;
+        let pollTimer = null;
+        let checking = false;
+        let currentVersion = document.documentElement.dataset.buildVersion || 'unknown';
+        let pendingVersion = null;
+        const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+
+        function ensureStatus() {
+            if (status) return;
+            status = document.createElement('div');
+            status.id = 'devWatchStatus';
+            status.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#08080a;color:#4ade80;text-align:center;font:600 13px system-ui;padding:7px 10px;border-top:1px solid #303036;box-shadow:0 -2px 10px rgba(0,0,0,.22);pointer-events:none;';
+            document.body.appendChild(status);
+        }
+
+        function extractVersion(html) {
+            const match = html.match(/data-build-version=["']([^"']+)["']/i);
+            return match ? match[1].trim() : null;
+        }
+
+        function compareVersions(left, right) {
+            const a = String(left || '').split('.').map(part => Number(part) || 0);
+            const b = String(right || '').split('.').map(part => Number(part) || 0);
+            for (let i = 0; i < Math.max(a.length, b.length); i++) {
+                const difference = (a[i] || 0) - (b[i] || 0);
+                if (difference) return difference;
+            }
+            return 0;
+        }
+
+        function setStatus(message) {
+            ensureStatus();
+            status.textContent = message;
+            const waitingForDeployment = Boolean(pendingVersion);
+            status.style.color = waitingForDeployment ? '#f87171' : '#4ade80';
+            const adminStatus = document.getElementById('devWatchPreferenceStatus');
+            if (adminStatus) adminStatus.textContent = message.replace(/^(DEV|LIVE) WATCH · /, '');
+        }
+
+        async function fetchText(url, timeoutMs = 4000) {
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return await response.text();
+            } finally {
+                window.clearTimeout(timeout);
+            }
+        }
+
+        async function fetchSourceVersion() {
+            // Read the committed file directly from GitHub, independently of Pages deployment.
+            // Use a longer timeout: GitHub Raw can occasionally take more than two seconds.
+            const html = await fetchText(sourceUrl + '?_watch=' + Date.now(), 8000);
+            const version = extractVersion(html);
+            if (!version) throw new Error('GitHub source build identifier missing from ' + sourceUrl);
+            return version;
+        }
+
+        async function checkPublishedUntilReady() {
+            while (cookieEnabled() && pendingVersion) {
+                try {
+                    const html = await fetchText(publishedUrl + '?_watch=' + Date.now(), 4000);
+                    const publishedVersion = extractVersion(html);
+                    if (publishedVersion && compareVersions(publishedVersion, pendingVersion) >= 0 && compareVersions(publishedVersion, currentVersion) > 0) {
+                        setStatus(watchLabel + ' · Deployed ' + publishedVersion + ' · reloading');
+                        const refreshUrl = new URL(window.location.href);
+                        refreshUrl.searchParams.set('_partybag_refresh', String(Date.now()));
+                        window.location.replace(refreshUrl.href);
+                        return;
+                    }
+                    setStatus(watchLabel + ' · GitHub ' + pendingVersion + ' → page ' + (publishedVersion || '?') + ' · deploying');
+                } catch (error) {
+                    setStatus(watchLabel + ' · GitHub ' + pendingVersion + ' → page ? · retrying');
+                }
+                await sleep(1000);
+            }
+        }
+
+        async function checkDeployment() {
+            if (checking || !cookieEnabled()) return;
+            checking = true;
+            try {
+                const sourceVersion = await fetchSourceVersion();
+                const versionOrder = compareVersions(sourceVersion, currentVersion);
+                if (versionOrder === 0) {
+                    pendingVersion = null;
+                    setStatus(watchLabel + ' · GitHub ' + sourceVersion + ' · page ' + currentVersion + ' · current');
+                    return;
+                }
+                if (versionOrder < 0) {
+                    // A cached source response must never make an already newer page look current.
+                    // Keep the warning visible and retry on the next GitHub polling cycle.
+                    pendingVersion = sourceVersion;
+                    setStatus(watchLabel + ' · GitHub stale ' + sourceVersion + ' · page ' + currentVersion + ' · retrying');
+                    return;
+                }
+
+                pendingVersion = sourceVersion;
+                setStatus(watchLabel + ' · GitHub ' + sourceVersion + ' → page ' + currentVersion + ' · deploying');
+                await checkPublishedUntilReady();
+            } catch (error) {
+                const reason = error && error.name === 'AbortError'
+                    ? 'request timed out'
+                    : (error && error.message ? error.message : 'network/CORS error');
+                setStatus(watchLabel + ' · loaded ' + currentVersion + ' — GitHub check failed (' + reason + '); retrying…');
+            } finally {
+                checking = false;
+            }
+        }
+
+        window.isPartybagDevWatchEnabled = cookieEnabled;
+        window.setPartybagDevWatch = function (enabled) {
+            document.cookie = cookieName + '=' + (enabled ? '1; Max-Age=31536000' : '; Max-Age=0') + '; Path=/; SameSite=Lax; Secure';
+            const toggle = document.getElementById('devWatchEnabled');
+            if (toggle) toggle.checked = Boolean(enabled);
+            if (enabled) {
+                ensureStatus();
+                setStatus(watchLabel + ' · loaded build ' + currentVersion + ' — checking GitHub source every second…');
+                if (!pollTimer) pollTimer = window.setInterval(checkDeployment, 1000);
+                checkDeployment();
+            } else {
+                if (pollTimer) window.clearInterval(pollTimer);
+                pollTimer = null;
+                pendingVersion = null;
+                if (status) status.remove();
+                status = null;
+                const adminStatus = document.getElementById('devWatchPreferenceStatus');
+                if (adminStatus) adminStatus.textContent = 'Deployment watcher is off in this browser.';
+            }
+        };
+
+        const refreshParam = new URLSearchParams(window.location.search);
+        if (refreshParam.has('_partybag_refresh')) {
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete('_partybag_refresh');
+            window.history.replaceState({}, '', cleanUrl.href);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (cookieEnabled()) window.setPartybagDevWatch(true);
+        });
+    })();
+    
+    </script>
+</body></html>
