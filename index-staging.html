@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.164">
+    <meta name="app-build-version" content="2026.12.26.165">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2636,6 +2636,61 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
             body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept {
                 height:150px !important;
+            }
+        }
+
+        /* BUILD 165: lock section widths to two explicit tiers; compact party tabs. */
+        body:not(.staff-mode) main > #rsvpPricingLayout,
+        body:not(.staff-mode) main > #privateDinnerInfo {
+            display:block !important;
+            box-sizing:border-box !important;
+            width:100% !important;
+            max-width:100% !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
+        body:not(.staff-mode) main > #rsvpPricingLayout {
+            display:grid !important;
+            grid-template-columns:minmax(0,1fr) minmax(205px,245px) !important;
+            align-items:stretch !important;
+        }
+        body:not(.staff-mode) main > #rsvpPricingLayout > #rsvp-section,
+        body:not(.staff-mode) main > #rsvpPricingLayout > #priceLockup {
+            min-width:0 !important;
+            box-sizing:border-box !important;
+        }
+        body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+        body:not(.staff-mode) main > #seo-event-info {
+            box-sizing:border-box !important;
+            display:block !important;
+            width:92% !important;
+            max-width:92% !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+        }
+        body:not(.staff-mode) .event-celebration-tabs {
+            min-height:0 !important;
+            padding:3px !important;
+            gap:6px !important;
+            margin-bottom:11px !important;
+        }
+        body:not(.staff-mode) .event-celebration-tab {
+            min-height:34px !important;
+            padding:6px 9px !important;
+            line-height:1.2 !important;
+            font-size:9px !important;
+            letter-spacing:.055em !important;
+        }
+        @media(max-width:680px) {
+            body:not(.staff-mode) main > #rsvpPricingLayout {
+                grid-template-columns:minmax(0,1fr) !important;
+            }
+        }
+        @media(max-width:560px) {
+            body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+            body:not(.staff-mode) main > #seo-event-info {
+                width:100% !important;
+                max-width:100% !important;
             }
         }
 </style>
