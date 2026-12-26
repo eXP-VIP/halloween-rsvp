@@ -106,12 +106,10 @@ service cloud.firestore {
         && request.resource.data.fullPriceAtRegistration == ticket.get('fullPrice', 30)
         && request.resource.data.discountedPriceAtRegistration == ticket.get('discountedPrice', 25)
         && request.resource.data.pricePhase == ticket.get('phaseName', 'Phase 1 Early Bird')
-        && (request.resource.data.priceType == 'override'
-          ? referralOverride.get('enabled', false) == true
-            && request.resource.data.registrationPrice == referralOverride.get('price', -1)
-          : request.resource.data.registrationPrice == (request.resource.data.priceType == 'discounted'
-            ? ticket.get('discountedPrice', 25)
-            : ticket.get('fullPrice', 30)));
+        && request.resource.data.earlyArrivalStandardPrice == (request.resource.data.priceType == 'override' ? referralOverride.get('price', -1) : request.resource.data.priceType == 'discounted' ? ticket.get('discountedPrice', 25) : ticket.get('fullPrice', 30))
+        && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
+          ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+          : request.resource.data.earlyArrivalStandardPrice);
     }
 
     function publicRsvpPriceMatchesSettings() {
@@ -125,7 +123,7 @@ service cloud.firestore {
       return request.resource.data.keys().hasAll([
           'name', 'firstName', 'lastName', 'invitedBy', 'referralText',
           'invitationCode', 'registrationChannel', 'officialInterNationsEvent',
-          'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
+          'registrationPrice', 'amountDue', 'fullPriceAtRegistration', 'earlyArrivalDiscountSelected', 'earlyArrivalStandardPrice', 'earlyArrivalDiscountAmount', 'earlyArrivalDeadline',
           'discountedPriceAtRegistration', 'pricePhase', 'priceType',
           'checkedIn', 'checkedInAt', 'paid', 'paidAt',
           'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
@@ -154,9 +152,16 @@ service cloud.firestore {
         && request.resource.data.invitationCode.size() <= 20
         && request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code', 'website']
         && request.resource.data.officialInterNationsEvent is bool
+        && request.resource.data.earlyArrivalDiscountSelected is bool
+        && request.resource.data.earlyArrivalStandardPrice is number
+        && request.resource.data.earlyArrivalDiscountAmount is number
+        && request.resource.data.earlyArrivalDeadline is string
         && request.resource.data.registrationPrice is number
         && request.resource.data.registrationPrice >= 0
         && request.resource.data.amountDue == request.resource.data.registrationPrice
+        && (request.resource.data.earlyArrivalDiscountSelected
+          ? request.resource.data.registrationPrice == (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+          : request.resource.data.registrationPrice == request.resource.data.earlyArrivalStandardPrice)
         && request.resource.data.fullPriceAtRegistration is number
         && request.resource.data.fullPriceAtRegistration >= 0
         && request.resource.data.discountedPriceAtRegistration is number
