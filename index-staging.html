@@ -2570,22 +2570,22 @@ body:not(.staff-mode) .included-summary-kicker::before{
 
         <div class="rsvp-pricing-layout" id="rsvpPricingLayout">
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
-        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Phase 1 early-bird admission is 30 euros; valid VIP invitations and promotional codes receive a 5 euro discount.">
+        <section class="price-lockup rounded-2xl p-4 sm:p-5 mb-7" id="priceLockup" aria-label="Ticket pricing is loading." aria-busy="true">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
                 <div id="vipPriceOffer" class="hidden invitation-price-card min-w-0 w-full flex flex-col items-center justify-center">
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
-                    <p class="price-number invitation-price-number">€25</p>
+                    <p class="price-number invitation-price-number"></p>
                     <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
                     <p id="vipPhaseLabel" class="invitation-price-scope"></p>
                     <div class="invitation-price-divider" aria-hidden="true"></div>
-                    <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount">€30</span></p>
+                    <p class="invitation-standard-rate"><span id="vipStandardLabel">Standard rate:</span> <span class="invitation-standard-amount"></span></p>
                     <p id="vipFooterLabel" class="invitation-price-footer">PRIVATE ENTRY · CODE APPLIED</p>
                 </div>
-                <div id="walkInPrice" class="price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
+                <div id="walkInPrice" class="hidden price-option-muted min-w-0 max-w-sm w-full mx-auto flex flex-col justify-center px-1 sm:px-4">
                     <div class="public-rate-strike">
                         <p id="publicPhaseName" class="text-[10px] sm:text-xs uppercase tracking-[.12em] text-amber-200 font-bold mb-1"></p>
-                        <p class="price-number">€30</p>
+                        <p class="price-number"></p>
                         <p id="phaseLabel" class="hidden text-[10px] uppercase tracking-[.14em] text-amber-200/80 font-semibold mt-1">PUBLIC RATE</p>
                     </div>
                     <p class="price-note mt-2">Register now to reserve your place.</p>
@@ -5450,6 +5450,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 priceLockup.setAttribute('aria-label',
                     configuredPhase + ': €' + settings.ticketPricing.fullPrice +
                     ' standard; €' + referralOfferPrice + ' with this referral.');
+                priceLockup.setAttribute('aria-busy', 'false');
             }
         }
 
@@ -5527,7 +5528,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             paymentInstructions?.classList.remove('hidden');
             if (hasValidInvitationOffer) {
                 document.body.classList.add('rsvp-no-manual-inviter');
-                vipOffer.classList.remove('hidden');
+                vipOffer.classList.toggle('hidden', !loadedPublicPricingSettings);
                 intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Register and get your QR code ticket';
                 updateReferralPriceCopy('en');
@@ -5548,12 +5549,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 inviterConfirmationStatus?.classList.add('hidden');
                 inviterLockedDisplay?.classList.toggle('hidden', !showManualReference);
                 if (showManualReference && inviterLockedValue) inviterLockedValue.textContent = manualInviterSubmission;
-                button.disabled = false;
+                button.disabled = !loadedPublicPricingSettings;
                 invitationDisplay.textContent = '';
                 invitationDisplay.classList.add('hidden');
             } else {
                 document.body.classList.remove('rsvp-no-manual-inviter', 'invitation-price-active');
-                walkInPrice.classList.remove('hidden');
+                walkInPrice.classList.toggle('hidden', !loadedPublicPricingSettings);
                 vipOffer.classList.add('hidden');
                 intro.querySelector('h2').textContent = 'Join the Guest List';
                 button.textContent = 'Register and get your QR code ticket';
@@ -5582,36 +5583,19 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         });
 
-        // Initial defaults preserve the currently approved links while the public settings load.
+        // Resolve the referral route immediately, but keep price cards hidden until a
+        // pricing snapshot is available. Firestore emits cached data first, then updates
+        // from the server without blocking the initial render.
         applyInvitationSettings(activeReferralConfig);
-        // Load the public ticket settings so the displayed offer and the amount stored at RSVP stay aligned.
-        (async function loadPublicTicketPricing() {
-            if (!db) {
-                if (hadInvitationQuery && !hasValidReferralParameter) {
-                    window.location.replace(window.location.pathname);
-                }
-                return;
+        if (!db) {
+            if (hadInvitationQuery && !hasValidReferralParameter) {
+                window.location.replace(window.location.pathname);
             }
-            try {
-                const settings = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(snapshot =>
-                    normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING));
-                loadedPublicPricingSettings = settings;
-                applyInvitationSettings(settings.referralConfig);
-                if (hasValidReferralParameter && hadInvitationQuery) {
-                    try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
-                }
-                if (hadInvitationQuery && !hasValidReferralParameter) {
-                    try { sessionStorage.removeItem('partybag-referral-route'); } catch (_) {}
-                    window.location.replace(window.location.pathname);
-                    return;
-                }
-                refreshDisplayedReferralPricing(settings);
-            } catch (error) {
+            const submit = document.getElementById('submitBtn');
+            if (submit) submit.disabled = true;
+        } else {
+            const handlePublicPricingError = (error) => {
                 console.error('Public ticket pricing could not be loaded:', error);
-                if (hadInvitationQuery && !hasValidReferralParameter) {
-                    window.location.replace(window.location.pathname);
-                    return;
-                }
                 const errorMessage = document.getElementById('errorMessage');
                 if (errorMessage) {
                     errorMessage.textContent = 'Ticket pricing could not be loaded. Please refresh the page before registering.';
@@ -5619,8 +5603,35 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 }
                 const submit = document.getElementById('submitBtn');
                 if (submit) submit.disabled = true;
-            }
-        })();
+                const priceLockup = document.getElementById('priceLockup');
+                if (priceLockup) priceLockup.setAttribute('aria-busy', 'false');
+                if (hadInvitationQuery && !hasValidReferralParameter) {
+                    window.location.replace(window.location.pathname);
+                }
+            };
+            publicPricingUnsubscribe = db.collection('event_settings').doc('pricing').onSnapshot(
+                { includeMetadataChanges: true },
+                (snapshot) => {
+                    const settings = normalizePricingSettings(snapshot.exists ? snapshot.data() : DEFAULT_PRICING);
+                    loadedPublicPricingSettings = settings;
+                    applyInvitationSettings(settings.referralConfig);
+                    if (hasValidReferralParameter && hadInvitationQuery) {
+                        try { sessionStorage.setItem('partybag-referral-route', JSON.stringify({ vip: requestedVip, code: requestedCode })); } catch (_) {}
+                    }
+                    if (hadInvitationQuery && !hasValidReferralParameter) {
+                        try { sessionStorage.removeItem('partybag-referral-route'); } catch (_) {}
+                        window.location.replace(window.location.pathname);
+                        return;
+                    }
+                    refreshDisplayedReferralPricing(settings);
+                    // Cached values can render immediately. Registration independently
+                    // re-reads the authoritative pricing document from the server.
+                    const submit = document.getElementById('submitBtn');
+                    if (submit && (hasValidInvitationOffer || manualInviterSubmission)) submit.disabled = false;
+                },
+                handlePublicPricingError
+            );
+        }
 
         /** Build a party-specific QR checksum bound to one Firestore guest record and its registered name. */
         async function createTicketQrHash(documentId, guestName) {
@@ -6018,6 +6029,11 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            if (!loadedPublicPricingSettings) {
+                errorMessage.textContent = 'Ticket pricing is still loading. Please wait a moment and try again.';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
             if (!hasValidInvitationOffer && !manualInviterSubmission) {
                 document.getElementById('guestInviter')?.focus();
                 return;
