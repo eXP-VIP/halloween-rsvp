@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.122">
+    <meta name="app-build-version" content="2026.12.26.123">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2158,9 +2158,16 @@ body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{min-height:25px;pad
 body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy{display:block;white-space:nowrap;line-height:1.2}
 body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control .early-arrival-copy strong{font-size:9px;letter-spacing:.11em;text-transform:uppercase}
 body:not(.staff-mode) #eventDressCode{font-size:9px;min-height:25px;padding:.3rem .65rem;letter-spacing:.11em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
-/* STAGING 120: move the single early-arrival preview control into the RSVP heading row. */
-body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left}
-body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{flex:0 0 auto;margin:0}
+/* STAGING 123: align the RSVP heading and arrival toggle to the exact
+   left/right edges of the full-width name field directly below. */
+body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
+  display:flex;width:100%;box-sizing:border-box;padding:0;margin-left:0;margin-right:0;
+  align-items:center;justify-content:space-between;gap:1rem;text-align:left
+}
+body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0;flex:0 1 auto;min-width:0}
+body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{
+  flex:0 0 auto;margin:0 0 0 auto
+}
 @media(max-width:640px){
   body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{gap:.55rem;flex-wrap:wrap}
   body:not(.staff-mode) #rsvpIntro .rsvp-early-arrival-control{margin-left:auto}
