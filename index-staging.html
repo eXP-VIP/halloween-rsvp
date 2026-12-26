@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.090">
+    <meta name="app-build-version" content="2026.12.26.091">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2368,6 +2368,22 @@ body:not(.staff-mode) #privateDinnerInfo{min-width:0;max-width:100%;box-sizing:b
 #mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:4.7rem}.event-gallery-peek{height:58px;right:2.25rem;gap:5px}.event-details-hint{left:9px;bottom:.55rem;font-size:8px}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
 </style>
+<style id="staging-public-layout-alignment">
+/* Match the LIVE event gallery: standard responsive venue-gallery, no preview crop or accordion. */
+body:not(.staff-mode) main{width:100%;max-width:56rem;min-width:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+body:not(.staff-mode) main>section,
+body:not(.staff-mode) main>details,
+body:not(.staff-mode) #rsvp-section{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-left:0!important;margin-right:0!important}
+body:not(.staff-mode) .venue-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+body:not(.staff-mode) .venue-shot{height:280px}
+body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
+@media(max-width:640px){
+ body:not(.staff-mode) main{padding-left:.75rem;padding-right:.75rem}
+ body:not(.staff-mode) .venue-gallery{grid-template-columns:minmax(0,1fr)}
+ body:not(.staff-mode) .venue-shot,
+ body:not(.staff-mode) .venue-shot.concept{grid-column:auto;height:230px;min-height:0}
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -2619,20 +2635,24 @@ body:not(.staff-mode) #privateDinnerInfo{min-width:0;max-width:100%;box-sizing:b
                 </div>
             </section>
 
-        <details class="glass-panel rounded-2xl p-5 sm:p-8 mt-8 mb-8 gold-border event-details-accordion">
-            <summary class="event-details-summary">
+        <section class="glass-panel rounded-2xl p-5 sm:p-8 mt-8 mb-8 gold-border">
             <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
             <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
             <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
-            <div class="venue-gallery event-gallery-summary" aria-label="New Year’s Eve party atmosphere">
-                <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
-                <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
-                <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
-                
+            <div class="venue-gallery mb-6" aria-label="New Year’s Eve party atmosphere">
+                <figure class="venue-shot room">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
+                </figure>
+                <figure class="venue-shot lobby">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
+                </figure>
+                <figure class="venue-shot concept">
+                    <img alt="Event atmosphere" loading="lazy" decoding="async">
+                </figure>
             </div>
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
-            </summary><div class="event-details-content">
+            <div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
                 <button type="button" class="venue-lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
                 <button type="button" class="venue-lightbox-nav venue-lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
@@ -2689,9 +2709,9 @@ body:not(.staff-mode) #privateDinnerInfo{min-width:0;max-width:100%;box-sizing:b
                     </div>
                 </div>
             
-        </div></details>
+        </div></section>
 
-        <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. -->
+        <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. the language selector localizes it for visitors. -->
         <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
             <div class="text-center mb-6">
                 <p id="faq-kicker" class="public-section-kicker">GOOD TO KNOW</p>
