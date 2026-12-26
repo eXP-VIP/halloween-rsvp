@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.163">
+    <meta name="app-build-version" content="2026.12.26.164">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2502,6 +2502,140 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             body:not(.staff-mode) main > section.glass-panel:has(.event-celebration-accordion),
             body:not(.staff-mode) main > #seo-event-info {
                 width:100% !important;
+            }
+        }
+
+        /* BUILD 164: visual refinement pass from screenshot review. */
+        /* Compact the registration pair while preserving exact equal card heights. */
+        body:not(.staff-mode) #rsvpPricingLayout {
+            align-items:stretch !important;
+            gap:.8rem !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section,
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+            height:100% !important;
+            min-height:0 !important;
+            padding:16px 18px !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #rsvp-section {
+            justify-content:center !important;
+        }
+        body:not(.staff-mode) #rsvpIntro {
+            margin:0 0 .55rem !important;
+        }
+        body:not(.staff-mode) #rsvpForm {
+            flex:0 1 auto !important;
+            gap:0 !important;
+        }
+        body:not(.staff-mode) #paymentInstructions {
+            border:0 !important;
+            border-top:0 !important;
+            border-bottom:0 !important;
+            padding:0 !important;
+            margin:.35rem auto .05rem !important;
+            color:rgba(226,212,184,.78) !important;
+            font-size:11px !important;
+            line-height:1.4 !important;
+        }
+        body:not(.staff-mode) #submitBtn {
+            margin:.55rem auto 0 !important;
+            min-height:38px !important;
+            padding:9px 12px !important;
+            font-size:10px !important;
+        }
+        body:not(.staff-mode) #rsvpPrivacyNotice {
+            margin:.35rem auto 0 !important;
+            color:rgba(226,212,184,.70) !important;
+            font-size:10px !important;
+            line-height:1.4 !important;
+        }
+        /* Keep the nested VIP price card, but remove excess outer vertical air. */
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+            padding:12px 14px !important;
+            justify-content:center !important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup > #priceOptions {
+            width:100%;
+        }
+        /* Dinner time is a compact status-style badge, visually separate from its title. */
+        body:not(.staff-mode) #dinnerPreviewTitleRow {
+            align-items:center !important;
+            gap:.45rem !important;
+        }
+        body:not(.staff-mode) #dinnerPreviewTime {
+            display:inline-flex !important;
+            align-items:center !important;
+            justify-content:center !important;
+            min-height:23px !important;
+            padding:3px 9px !important;
+            border:1px solid rgba(245,190,75,.48) !important;
+            border-radius:999px !important;
+            background:rgba(8,8,10,.72) !important;
+            color:#ffe7ad !important;
+            font-size:9px !important;
+            font-weight:700 !important;
+            letter-spacing:.08em !important;
+            line-height:1 !important;
+        }
+        body:not(.staff-mode) #dinnerPreviewDesc {
+            margin-top:.4rem !important;
+        }
+        body:not(.staff-mode) #privateDinnerInfo > .mt-3.flex {
+            align-items:center !important;
+            gap:.55rem .7rem !important;
+        }
+        body:not(.staff-mode) #dinnerPreviewEligibility {
+            line-height:1.45 !important;
+        }
+        /* Improve balance between the party heading, status badge and gallery. */
+        body:not(.staff-mode) .event-celebration-heading-row {
+            display:flex !important;
+            align-items:center !important;
+            justify-content:space-between !important;
+            gap:.8rem !important;
+            flex-wrap:wrap !important;
+        }
+        body:not(.staff-mode) .event-celebration-heading-row .public-section-heading {
+            min-width:0;
+        }
+        body:not(.staff-mode) .event-celebration-tabs {
+            margin-bottom:12px !important;
+        }
+        body:not(.staff-mode) .event-celebration-gallery-peek {
+            gap:8px !important;
+        }
+        body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
+        body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept {
+            height:clamp(145px,18vw,205px) !important;
+        }
+        body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot:last-child {
+            grid-column:1 / -1 !important;
+            height:clamp(165px,20vw,225px) !important;
+        }
+        /* FAQ header and return action belong to the same centered section. */
+        body:not(.staff-mode) #seo-event-info > div:first-child {
+            margin-bottom:1.15rem !important;
+        }
+        body:not(.staff-mode) #faqBackToGuestListWrap {
+            margin-top:1rem !important;
+            margin-bottom:1.4rem !important;
+        }
+        body:not(.staff-mode) #faqBackToGuestList {
+            min-height:40px !important;
+            padding:10px 22px !important;
+            font-size:10px !important;
+            letter-spacing:.12em !important;
+            box-shadow:0 6px 18px rgba(0,0,0,.24) !important;
+        }
+        @media(max-width:680px) {
+            body:not(.staff-mode) #rsvpPricingLayout #rsvp-section,
+            body:not(.staff-mode) #rsvpPricingLayout #priceLockup {
+                height:auto !important;
+                padding:16px !important;
+            }
+            body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
+            body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept {
+                height:150px !important;
             }
         }
 </style>
