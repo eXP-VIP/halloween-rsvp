@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build-target="staging" data-build-version="2026.12.26.010"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080a"><meta name="description" content="New Year's Eve dinner menu at Steigenberger Hotel München, Exclusive dinner for invited guests."><title>Exclusive Dinner · The Grand Countdown 2027</title>
+<html lang="en" data-build-target="staging" data-build-version="2026.12.26.011"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080a"><meta name="description" content="New Year's Eve dinner menu at Steigenberger Hotel München, Exclusive dinner for invited guests."><title>Exclusive Dinner · The Grand Countdown 2027</title>
 <script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={theme:{extend:{colors:{gold:"#d4af37","gold-light":"#f3e5ab","gold-dark":"#aa7c11",obsidian:"#08080a"},fontFamily:{serif:["Cinzel","serif"],sans:["Montserrat","sans-serif"]}}}};</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -144,7 +144,7 @@ async function findDinnerReservation(){
   const record=snapshot.data()||{};
   const price=Number(record.reservationPrice);
   if(!Number.isFinite(price)||price<0){dinnerLookupStatus.textContent=lookupText("lookupError");dinnerLookupStatus.className="lookup-status error";return;}
-  const destinations={25:"https://dinner-reservation-25.partybag.com",30:"https://dinner-reservation-30.partybag.com"};
+  const destinations={25:"http://reservation-25.partybag.com",30:"http://reservation-30.partybag.com"};
   const destination=destinations[price];
   if(!destination){dinnerLookupStatus.textContent=lookupText("lookupUnsupported");dinnerLookupStatus.className="lookup-status error";return;}
   dinnerLookupStatus.textContent=lookupText("lookupFound").replace("{price}",price.toLocaleString(document.documentElement.lang==="de"?"de-DE":"en-IE",{minimumFractionDigits:0,maximumFractionDigits:2}));
