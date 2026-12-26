@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.108">
+    <meta name="app-build-version" content="2026.12.26.109">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2430,10 +2430,8 @@ body:not(.staff-mode) #privateDinnerInfo,
 body:not(.staff-mode) main > section.glass-panel:has(#eventSectionKicker){
   padding:clamp(18px,3vw,30px)!important;
 }
-/* Keep the nested celebration disclosure visually compact within its parent panel. */
-body:not(.staff-mode) .event-celebration-accordion{
-  padding:clamp(12px,2.4vw,22px)!important;
-}
+/* Keep the celebration heading flush with the THE PARTY kicker above it.
+   The accordion itself adds no inset; the parent panel supplies the only padding. */
 /* Add the same fine course separator above the admission-inclusions label without
    changing its existing vertical spacing. The rule sits inside the existing margin. */
 body:not(.staff-mode) .included-summary-kicker{
