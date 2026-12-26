@@ -2322,7 +2322,8 @@
 .event-details-accordion[open] .event-details-toggle i{transform:rotate(45deg)}.event-details-toggle i{transition:transform .2s ease}.event-details-content{padding-top:1.25rem}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0}.faq-chevron{flex:0 0 auto;color:#d4af37;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.8rem}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
-</style></head>
+</style>
+</head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
     <div class="language-control fixed top-3 right-3 z-50" aria-label="Language selection">
@@ -8898,7 +8899,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style></head><body>' + compactPage + readablePages.join('') + '<div id="mobileRegistrationBar"><span class="mobile-registration-label">THE GRAND COUNTDOWN 2027</span><a id="mobileRegistrationLink" href="#rsvp-section">Join the Guest List <i class="fa-solid fa-arrow-down-long" style="margin-left:7px"></i></a></div><script>(function(){const source=document.getElementById('heroRsvpLink'),target=document.getElementById('mobileRegistrationLink'),form=document.getElementById('rsvp-section'),bar=document.getElementById('mobileRegistrationBar');if(!source||!target||!form||!bar)return;const sync=()=>{target.innerHTML=source.innerHTML;};sync();new MutationObserver(sync).observe(source,{childList:true,subtree:true,characterData:true});if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{bar.style.transform=entries[0].isIntersecting?'translateY(120%)':'translateY(0)';},{threshold:.12});observer.observe(form);}})();</script></body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
@@ -9716,5 +9717,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     });
 })();
 </script>
+<div id="mobileRegistrationBar"><span class="mobile-registration-label">THE GRAND COUNTDOWN 2027</span><a id="mobileRegistrationLink" href="#rsvp-section">Join the Guest List <i class="fa-solid fa-arrow-down-long" style="margin-left:7px"></i></a></div><script>(function(){const source=document.getElementById('heroRsvpLink'),target=document.getElementById('mobileRegistrationLink'),form=document.getElementById('rsvp-section'),bar=document.getElementById('mobileRegistrationBar');if(!source||!target||!form||!bar)return;const sync=()=>{target.innerHTML=source.innerHTML;};sync();new MutationObserver(sync).observe(source,{childList:true,subtree:true,characterData:true});if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{bar.style.transform=entries[0].isIntersecting?'translateY(120%)':'translateY(0)';},{threshold:.12});observer.observe(form);}})();</script>
 </body>
 </html>
