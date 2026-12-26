@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.144">
+    <meta name="app-build-version" content="2026.12.26.145">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2235,95 +2235,91 @@ body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:ce
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
-/* BUILD 144: give pricing its own horizontal condition area; keep RSVP heading clean. */
-body:not(.staff-mode) #rsvpPricingLayout{
-  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
-  gap:.85rem!important;
-}
-body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(132px,.82fr);
-  align-items:center!important;
-  align-content:center;
-  gap:.55rem .8rem;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0;
-  padding:.8rem!important;
-}
-body:not(.staff-mode) #rsvpPricingLayout #priceOptions{
-  grid-column:1;
-  grid-row:1;
-  min-width:0;
-  width:100%;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  justify-content:center!important;
-  gap:.28rem!important;
-}
-body:not(.staff-mode) #rsvpPricingLayout #priceOptions>div{
-  width:100%!important;
-  max-width:none!important;
-  min-width:0;
-  padding:0!important;
-}
-body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{
-  grid-column:2;
-  grid-row:1;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
-  width:100%;
-  min-width:0;
-  margin:0!important;
-  padding:.55rem .6rem;
-  border-radius:10px;
-  box-sizing:border-box;
-}
-body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy{
-  display:block;
-  min-width:0;
-  line-height:1.25;
-}
-body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{
-  display:block;
-  font-size:9px;
-  letter-spacing:.075em;
-  line-height:1.35;
-  white-space:normal;
-}
-body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-switch{
-  flex:0 0 34px;
-}
-body:not(.staff-mode) #rsvpPricingLayout #guestInviterField{
-  grid-column:1/-1;
-  width:100%!important;
-  max-width:460px!important;
-  margin:0 auto!important;
-}
-body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
-  display:block;
-  width:100%;
-  max-width:none;
-  margin-left:0!important;
-  margin-right:0!important;
-  padding:0;
-}
-body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0}
-@media(max-width:640px){
-  body:not(.staff-mode) #rsvpPricingLayout{grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important}
-  body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
-    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
-    max-width:none!important;
-    padding:.75rem!important;
-  }
-  body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{padding:.45rem .5rem;gap:.4rem}
-  body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{font-size:8px;letter-spacing:.045em}
-}
+/* BUILD 145: keep the price lockup centered and place the arrival condition beneath it. */
+        body:not(.staff-mode) #rsvpPricingLayout{
+          grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+          gap:.85rem!important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
+          display:flex!important;
+          flex-direction:column!important;
+          align-items:stretch!important;
+          justify-content:center!important;
+          width:100%!important;
+          max-width:none!important;
+          min-width:0;
+          padding:.8rem!important;
+          gap:.45rem;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions{
+          display:flex!important;
+          flex-direction:column!important;
+          align-items:center!important;
+          justify-content:center!important;
+          width:100%!important;
+          min-width:0;
+          gap:.28rem!important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #priceOptions>div{
+          width:100%!important;
+          max-width:none!important;
+          min-width:0;
+          padding:0!important;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{
+          display:flex!important;
+          align-items:center!important;
+          justify-content:space-between!important;
+          gap:.65rem;
+          width:100%;
+          min-width:0;
+          margin:.12rem 0 0!important;
+          padding:.48rem .1rem .12rem;
+          border:0;
+          border-top:1px solid rgba(228,193,111,.22);
+          border-radius:0;
+          background:transparent;
+          box-sizing:border-box;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy{
+          order:0;
+          display:block;
+          min-width:0;
+          line-height:1.25;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{
+          display:block;
+          font-size:9px;
+          letter-spacing:.075em;
+          line-height:1.35;
+          white-space:normal;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-switch{
+          order:1;
+          flex:0 0 34px;
+        }
+        body:not(.staff-mode) #rsvpPricingLayout #guestInviterField{
+          width:100%!important;
+          max-width:460px!important;
+          margin:0 auto!important;
+        }
+        body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
+          display:block;
+          width:100%;
+          max-width:none;
+          margin-left:0!important;
+          margin-right:0!important;
+          padding:0;
+        }
+        body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0}
+        @media(max-width:640px){
+          body:not(.staff-mode) #rsvpPricingLayout{grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important}
+          body:not(.staff-mode) #rsvpPricingLayout #priceLockup{padding:.75rem!important}
+          body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{padding:.42rem .08rem .1rem;gap:.5rem}
+          body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{font-size:8px;letter-spacing:.045em}
+        }
 
-</style>
+        </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
