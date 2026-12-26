@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.095">
+    <meta name="app-build-version" content="2026.12.26.096">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2405,14 +2405,23 @@ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gall
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:230px}
  body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{max-height:480px}
 }
-/* Equal outside separation for registration, dinner, celebration and FAQ panels.
-   Keep the existing p-5 / sm:p-8 internal panel padding unchanged. */
-body:not(.staff-mode) #rsvp-section,
-body:not(.staff-mode) #privateDinnerInfo,
+/* Keep the registration-to-dinner gap compact; reduce the larger section gaps. */
+body:not(.staff-mode) #rsvp-section{
+  margin-top:0!important;
+  margin-bottom:2.25rem!important;
+}
+body:not(.staff-mode) #privateDinnerInfo{
+  margin-top:2.25rem!important;
+  margin-bottom:4rem!important;
+}
 body:not(.staff-mode) main > section:has(.event-celebration-accordion),
 body:not(.staff-mode) main > #seo-event-info{
-  margin-top:8rem!important;
-  margin-bottom:8rem!important;
+  margin-top:4rem!important;
+  margin-bottom:4rem!important;
+}
+/* The accordion preview title is 10% larger than the shared section-heading size. */
+body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{
+  font-size:110%!important;
 }</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
@@ -2670,7 +2679,7 @@ body:not(.staff-mode) main > #seo-event-info{
                 <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
-            <details class="faq-accordion event-celebration-accordion rounded-xl border border-gold/20 bg-black/25 p-4">
+            <details class="faq-accordion event-celebration-accordion rounded-xl border border-gold/20 bg-black/25 p-8">
                 <summary class="event-celebration-summary">
                     <div class="faq-accordion-summary">
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
