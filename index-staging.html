@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.113">
+    <meta name="app-build-version" content="2026.12.26.114">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2583,10 +2583,7 @@ body:not(.staff-mode) .included-summary-kicker::before{
         <!-- Pricing shows the current Phase 1 public rate and the €5-lower invitation/code rate where applicable. -->
         <section class="price-lockup rounded-2xl p-3 sm:p-4 mb-4" id="priceLockup" aria-label="Ticket pricing is loading." aria-busy="true">
             <div id="priceOptions" class="grid grid-cols-1 gap-3 sm:gap-6 items-stretch text-center">
-                <div id="pricePendingCopy" class="w-full flex flex-col items-center justify-center py-2" aria-live="polite">
-                    <p id="pricePendingTitle" class="text-[10px] uppercase tracking-[.18em] text-amber-200 font-bold">ADMISSION</p>
-                    <p id="pricePendingRoute" class="mt-2 text-sm text-amber-50">Guest list admission</p>
-                </div>
+                <div id="pricePendingCopy" class="hidden" aria-hidden="true"></div>
                 <div id="vipPriceOffer" class="hidden invitation-price-card min-w-0 w-full flex flex-col items-center justify-center">
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
                     <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
@@ -9751,19 +9748,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (otherCalendars) { const icon = otherCalendars.querySelector('i'); otherCalendars.textContent = postCopy[6] + ' '; if (icon) otherCalendars.prepend(icon); }
       if (calendarNote) calendarNote.textContent = postCopy[7];
       // Invitation pricing copy is localized while keeping the original two-column layout.
-      const pendingPriceCopy = {
-        en:["ADMISSION","Guest list admission"], de:["EINTRITT","Einlass über die Gästeliste"],
-        es:["ENTRADA","Acceso mediante lista de invitados"], it:["INGRESSO","Accesso tramite lista degli ospiti"],
-        uk:["ВХІД","Вхід за списком гостей"], ru:["ВХОД","Вход по списку гостей"],
-        ro:["INTRARE","Acces pe bază de listă de invitați"], fr:["ENTRÉE","Accès sur liste d’invités"],
-        ar:["الدخول","الدخول عبر قائمة الضيوف"], he:["כניסה","כניסה באמצעות רשימת אורחים"],
-        pt:["ENTRADA","Acesso mediante lista de convidados"], tr:["GİRİŞ","Misafir listesiyle giriş"],
-        el:["ΕΙΣΟΔΟΣ","Είσοδος μέσω λίστας καλεσμένων"]
-      }[selectedLanguage] || ["ADMISSION","Guest list admission"];
-      const pendingTitle = document.getElementById("pricePendingTitle");
-      const pendingRoute = document.getElementById("pricePendingRoute");
-      if (pendingTitle) pendingTitle.textContent = pendingPriceCopy[0];
-      if (pendingRoute) pendingRoute.textContent = pendingPriceCopy[1];
+
       updateReferralPriceCopy(selectedLanguage);
       const referralMessage = document.getElementById("referralInviterDisplay");
       if (referralMessage && !referralMessage.classList.contains("hidden")) {
