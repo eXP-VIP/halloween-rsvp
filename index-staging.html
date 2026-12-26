@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.145">
+    <meta name="app-build-version" content="2026.12.26.146">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2235,9 +2235,9 @@ body:not(.staff-mode) .event-status-indicator{display:inline-flex;align-items:ce
 body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:0 0 .35rem;padding:0;border:0;border-radius:0;background:none;color:#f0d79e;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:right;text-transform:uppercase}
 @media(max-width:420px){body:not(.staff-mode) #vipPriceOffer .invitation-price-exclusive,body:not(.staff-mode) #vipPriceOffer .invitation-price-scope,body:not(.staff-mode) #vipPriceOffer .invitation-price-footer{font-size:8px;letter-spacing:.06em}}
 
-/* BUILD 145: keep the price lockup centered and place the arrival condition beneath it. */
+/* BUILD 146: retain the compact price-panel width; add height only for the arrival condition. */
         body:not(.staff-mode) #rsvpPricingLayout{
-          grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+          grid-template-columns:minmax(0,1fr) minmax(205px,245px)!important;
           gap:.85rem!important;
         }
         body:not(.staff-mode) #rsvpPricingLayout #priceLockup{
@@ -2246,8 +2246,9 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
           align-items:stretch!important;
           justify-content:center!important;
           width:100%!important;
-          max-width:none!important;
+          max-width:245px!important;
           min-width:0;
+          align-self:start;
           padding:.8rem!important;
           gap:.45rem;
         }
@@ -2314,7 +2315,7 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
         body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0}
         @media(max-width:640px){
           body:not(.staff-mode) #rsvpPricingLayout{grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important}
-          body:not(.staff-mode) #rsvpPricingLayout #priceLockup{padding:.75rem!important}
+          body:not(.staff-mode) #rsvpPricingLayout #priceLockup{max-width:none!important;padding:.75rem!important}
           body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control{padding:.42rem .08rem .1rem;gap:.5rem}
           body:not(.staff-mode) #rsvpPricingLayout .price-early-arrival-control .early-arrival-copy strong{font-size:8px;letter-spacing:.045em}
         }
