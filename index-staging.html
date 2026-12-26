@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.166">
+    <meta name="app-build-version" content="2026.12.26.167">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2718,6 +2718,30 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
                 width:100% !important;
                 max-width:100% !important;
             }
+        }
+
+        /* BUILD 167: integrate the FAQ return link as a restrained page-ending action. */
+        body:not(.staff-mode) #faqBackToGuestListWrap {
+            margin-top:.65rem !important;
+            margin-bottom:1.35rem !important;
+        }
+        body:not(.staff-mode) #faqBackToGuestList {
+            min-height:36px !important;
+            padding:8px 19px !important;
+            border:1px solid rgba(228,193,111,.55) !important;
+            border-radius:8px !important;
+            background:rgba(12,10,7,.72) !important;
+            color:#e8d19a !important;
+            font-family:'Montserrat',sans-serif !important;
+            font-size:9px !important;
+            font-weight:700 !important;
+            letter-spacing:.11em !important;
+            box-shadow:0 4px 13px rgba(0,0,0,.2) !important;
+        }
+        body:not(.staff-mode) #faqBackToGuestList:hover {
+            background:rgba(228,193,111,.12) !important;
+            border-color:rgba(228,193,111,.8) !important;
+            color:#fff0c8 !important;
         }
 </style>
     <script>
