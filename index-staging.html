@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.089">
+    <meta name="app-build-version" content="2026.12.26.090">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2347,12 +2347,23 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .event-status-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#d9b866;box-shadow:0 0 7px rgba(217,184,102,.5)}
 .event-dress-code{position:absolute;top:0;right:0;left:auto;margin:0;white-space:nowrap}
 .included-summary-kicker{margin:.65rem 0 0;padding-top:.65rem;border-top:1px solid rgba(228,193,111,.22);color:var(--public-champagne)}
+/* Restore the venue gallery to its original full-size responsive layout.
+   The event information accordion remains, but the images are no longer clipped or resized. */
 .event-details-summary{padding-bottom:.8rem}
-.event-gallery-summary{margin-bottom:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:76px!important;overflow:hidden!important}
-body:not(.staff-mode) .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto!important;height:auto!important;aspect-ratio:4/3!important;min-height:0!important}
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary{max-height:none!important;overflow:visible!important}
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary:after{display:none!important}
-@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}}
+.event-gallery-summary{margin-bottom:0!important;max-height:none!important;overflow:visible!important}
+body:not(.staff-mode) .event-gallery-summary .venue-shot,
+body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{height:280px!important;aspect-ratio:auto!important;min-height:0!important}
+body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:1 / -1!important;height:360px!important}
+body:not(.staff-mode) main > .glass-panel,
+body:not(.staff-mode) main > #rsvp-section,
+body:not(.staff-mode) main > #seo-event-info,
+body:not(.staff-mode) #privateDinnerInfo{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+  .event-details-summary{padding-bottom:.65rem}
+  body:not(.staff-mode) .event-gallery-summary{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  body:not(.staff-mode) .event-gallery-summary .venue-shot,
+  body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto!important;height:230px!important}
+}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
 #mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:4.7rem}.event-gallery-peek{height:58px;right:2.25rem;gap:5px}.event-details-hint{left:9px;bottom:.55rem;font-size:8px}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
@@ -2618,7 +2629,7 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary:afte
                 <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                 <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                 <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
-                <span class="event-details-toggle" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                
             </div>
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             </summary><div class="event-details-content">
