@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.125">
+    <meta name="app-build-version" content="2026.12.26.124">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2410,28 +2410,79 @@ body:not(.staff-mode) .venue-shot.concept{grid-column:1/-1;height:360px}
  body:not(.staff-mode) .venue-shot.concept{grid-column:auto;height:230px;min-height:0}
 }
 </style>
-<style id="staging-celebration-scroll-layout">
-/* Always show celebration details; gallery scrolls horizontally without hiding content. */
-body:not(.staff-mode) .included-summary-kicker{margin:1.15rem 0 .45rem!important;padding:0!important;border:0!important}
-body:not(.staff-mode) .event-celebration-accordion{border:0!important;background:transparent!important;padding:0!important}
-body:not(.staff-mode) .event-celebration-summary{display:block;list-style:none}
-body:not(.staff-mode) .event-celebration-heading-row{display:flex;align-items:center;justify-content:flex-start;gap:1rem}
-body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
-body:not(.staff-mode) .event-celebration-intro{margin:12px 0 0;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
-body:not(.staff-mode) .event-celebration-gallery-peek{display:flex;gap:10px;max-height:none;overflow-x:auto;overflow-y:hidden;margin:14px 0 0;padding:0 0 8px;position:relative;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(228,193,111,.45) rgba(255,255,255,.06)}
-body:not(.staff-mode) .event-celebration-gallery-peek:after{display:none}
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{flex:0 0 min(78%,520px);width:min(78%,520px);height:260px;min-height:0;grid-column:auto;scroll-snap-align:start;border-radius:12px;overflow:hidden}
-body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot img{width:100%;height:100%;object-fit:cover}
-body:not(.staff-mode) .event-celebration-content{display:block!important;padding-top:1rem}
-body:not(.staff-mode) .event-celebration-accordion .event-details-content{display:block!important}
-@media(max-width:640px){
- body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}
- body:not(.staff-mode) .event-celebration-gallery-peek{gap:8px}
- body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
- body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{flex-basis:86%;width:86%;height:210px}
-}
+<style id="staging-celebration-accordion-spacing">
 /* Keep the admission label visually connected to the benefits, not the gallery. */
+body:not(.staff-mode) .included-summary-kicker{margin:1.15rem 0 .45rem!important;padding:0!important;border:0!important}
+/* One clean disclosure: the section title stays at the existing level; only its content expands. */
+body:not(.staff-mode) .event-celebration-accordion{border:0!important;background:transparent!important;padding:0!important}
+body:not(.staff-mode) .event-celebration-summary{display:block;cursor:pointer;list-style:none}
+body:not(.staff-mode) .event-celebration-summary::-webkit-details-marker{display:none}
+body:not(.staff-mode) .event-celebration-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+body:not(.staff-mode) .event-celebration-heading-row .public-section-heading{margin:0!important}
+body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1px solid rgba(228,193,111,.42);border-radius:7px;color:#f0d99f;transition:background .2s ease,border-color .2s ease}
+body:not(.staff-mode) .event-explore-control #eventExploreLabel{font-size:9px;font-weight:700;letter-spacing:.09em;line-height:1.2;white-space:nowrap}
+body:not(.staff-mode) .event-explore-control i{font-size:10px;transition:transform .2s ease}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-explore-control i{transform:rotate(180deg)}
+body:not(.staff-mode) .event-explore-control:hover{background:rgba(228,193,111,.08);border-color:rgba(228,193,111,.7)}
+@media(max-width:640px){body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}}
+body:not(.staff-mode) .event-celebration-intro{margin:12px 0 0;font-size:.875rem;line-height:1.65;color:#f3f0e9;font-weight:300}
+body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:112px;overflow:hidden;margin:12px 0 0;position:relative}
+body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:220px;min-height:0}
+body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot img{width:100%;height:100%;object-fit:cover}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot{height:280px}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{grid-column:1/-1;height:360px}
+body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek:after{display:none}
+@media(max-width:640px){
+ body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:92px}
+ body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
+ body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:150px}
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:none;gap:12px}
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot,
+ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek .venue-shot.concept{height:230px}
+}
+/* Apply one consistent, compact outside gap to all four public content panels. */
+body:not(.staff-mode) #rsvp-section,
+body:not(.staff-mode) #privateDinnerInfo,
+body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+body:not(.staff-mode) main > #seo-event-info{
+  margin-top:1.125rem!important;
+  margin-bottom:1.125rem!important;
+}
+/* Reserve phase-label space before pricing settings load; reveal only configured text. */
+body:not(.staff-mode) #publicPhaseName,
+body:not(.staff-mode) #vipPhaseLabel{min-height:1.25em;line-height:1.25;}
+/* The celebration accordion preview title is 10% larger than the shared section-heading size. */
+body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{
+  font-size:110%!important;
+}
+/* STAGING 102: carry the dinner menu's lean, proportional panel spacing onto the home page. */
+body:not(.staff-mode) main > .glass-panel,
+body:not(.staff-mode) main > #rsvp-section,
+body:not(.staff-mode) main > #seo-event-info,
+body:not(.staff-mode) #privateDinnerInfo,
+body:not(.staff-mode) main > section.glass-panel:has(#eventSectionKicker){
+  padding:clamp(18px,3vw,30px)!important;
+}
+/* Keep the celebration heading flush with the THE PARTY kicker above it.
+   The accordion itself adds no inset; the parent panel supplies the only padding. */
+/* Add the same fine course separator above the admission-inclusions label without
+   changing its existing vertical spacing. The rule sits inside the existing margin. */
+body:not(.staff-mode) .included-summary-kicker{
+  position:relative;
+}
+body:not(.staff-mode) .included-summary-kicker::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-.575rem;
+  height:1px;
+  background:rgba(212,175,55,.2);
+  pointer-events:none;
+}
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
@@ -2691,11 +2742,11 @@ body:not(.staff-mode) .event-celebration-accordion .event-details-content{displa
                 <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
                 <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             </div>
-            <section class="faq-accordion event-celebration-accordion">
-                <div class="event-celebration-summary">
+            <details class="faq-accordion event-celebration-accordion">
+                <summary class="event-celebration-summary">
                     <div class="event-celebration-heading-row">
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
-                        
+                        <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE PHOTOS &amp; WHAT’S INCLUDED</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                     </div>
                     <p id="eventCelebrationIntro" class="event-celebration-intro">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
                     <div class="venue-gallery event-celebration-gallery-peek" aria-label="Preview of the New Year’s Eve party gallery">
@@ -2703,7 +2754,7 @@ body:not(.staff-mode) .event-celebration-accordion .event-details-content{displa
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot concept"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                     </div>
-                </div>
+                </summary>
                 <div class="event-celebration-content pt-3">
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             <div class="event-details-content">
@@ -2764,7 +2815,7 @@ body:not(.staff-mode) .event-celebration-accordion .event-details-content{displa
                 </div>
             
                 </div>
-            </section>
+            </details>
         </section>
 
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. the language selector localizes it for visitors. -->
@@ -9776,6 +9827,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         ar:"الحفلة",he:"המסיבה",pt:"A FESTA",tr:"PARTİ",el:"ΤΟ ΠΑΡΤΙ"
       };
       setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
+      const eventExploreCopy = {
+        en:"EXPLORE PHOTOS & WHAT’S INCLUDED",
+        de:"FOTOS & INKLUSIVLEISTUNGEN ENTDECKEN",
+        es:"EXPLORAR FOTOS Y QUÉ INCLUYE",
+        it:"SCOPRI FOTO E COSA È INCLUSO",
+        uk:"ПЕРЕГЛЯНУТИ ФОТО ТА ЩО ВХОДИТЬ",
+        ru:"ФОТОГРАФИИ И ЧТО ВКЛЮЧЕНО",
+        ro:"DESCOPERĂ FOTOGRAFIILE ȘI CE ESTE INCLUS",
+        fr:"DÉCOUVRIR LES PHOTOS ET LES INCLUSIONS",
+        ar:"استكشفوا الصور وما يشمله الدخول",
+        he:"לגלות תמונות ומה כלול",
+        pt:"EXPLORAR FOTOS E O QUE ESTÁ INCLUÍDO",
+        tr:"FOTOĞRAFLARI VE DAHİL OLANLARI KEŞFEDİN",
+        el:"ΕΞΕΡΕΥΝΗΣΤΕ ΦΩΤΟΓΡΑΦΙΕΣ ΚΑΙ ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ"
+      };
+      const eventExploreLabel = document.getElementById("eventExploreLabel");
+      if (eventExploreLabel) eventExploreLabel.textContent = eventExploreCopy[selectedLanguage] || eventExploreCopy.en;
       setText("#eventCelebrationIntro", dict.intro, "eventCelebrationIntro");
 
       if (dict.join) setText("#faqBackToGuestList", dict.join, "join");
