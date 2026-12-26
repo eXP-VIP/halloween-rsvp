@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.099">
+    <meta name="app-build-version" content="2026.12.26.100">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2394,13 +2394,13 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary{displa
 body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{margin:0!important}
 body:not(.staff-mode) .event-celebration-accordion .faq-chevron{transform:none;transition:transform .2s ease}
 body:not(.staff-mode) .event-celebration-accordion[open] .faq-chevron{transform:rotate(180deg)}
-body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:204px;overflow:hidden;margin:14px 0 0;position:relative}
+body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:153px;overflow:hidden;margin:14px 0 0;position:relative}
 body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot{height:280px}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:1/-1;height:360px}
 body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{max-height:460px;overflow:hidden}
 @media(max-width:640px){
- body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:185px;gap:12px}
+ body:not(.staff-mode) .event-celebration-gallery-peek{grid-template-columns:minmax(0,1fr);max-height:139px;gap:12px}
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot,
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:230px}
  body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{max-height:480px}
@@ -2413,6 +2413,9 @@ body:not(.staff-mode) main > #seo-event-info{
   margin-top:1.125rem!important;
   margin-bottom:1.125rem!important;
 }
+/* Reserve phase-label space before pricing settings load; reveal only configured text. */
+body:not(.staff-mode) #publicPhaseName,
+body:not(.staff-mode) #vipPhaseLabel{min-height:1.25em;line-height:1.25;}
 /* The celebration accordion preview title is 10% larger than the shared section-heading size. */
 body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .public-section-heading{
   font-size:110%!important;
@@ -3927,7 +3930,7 @@ body:not(.staff-mode) .event-celebration-accordion .faq-accordion-summary .publi
                 ticketPricing: {
                     discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
                     fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
-                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || '').trim().slice(0, 60) || 'Current phase'
+                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || '').trim().slice(0, 60) || ''
                 },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
                     ? String(raw.extraDrinkMode)
@@ -5377,7 +5380,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const vipPrice = document.querySelector('#vipPriceOffer .price-number');
             const publicPrice = document.querySelector('#walkInPrice .price-number');
             const phaseLabel = document.getElementById('phaseLabel');
-            const configuredPhase = String(settings.ticketPricing.phaseName || 'Current phase');
+            const configuredPhase = String(settings.ticketPricing.phaseName || '').trim();
             const publicPhaseName = document.getElementById('publicPhaseName');
             const vipPhaseName = document.getElementById('vipPhaseLabel');
             if (publicPhaseName) publicPhaseName.textContent = configuredPhase;
