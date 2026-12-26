@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.123">
+    <meta name="app-build-version" content="2026.12.26.124">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2161,7 +2161,8 @@ body:not(.staff-mode) #eventDressCode{font-size:9px;min-height:25px;padding:.3re
 /* STAGING 123: align the RSVP heading and arrival toggle to the exact
    left/right edges of the full-width name field directly below. */
 body:not(.staff-mode) #rsvpIntro.rsvp-heading-row{
-  display:flex;width:100%;box-sizing:border-box;padding:0;margin-left:0;margin-right:0;
+  display:flex;width:min(100%,460px);max-width:460px;box-sizing:border-box;
+  padding:0;margin-left:auto!important;margin-right:auto!important;
   align-items:center;justify-content:space-between;gap:1rem;text-align:left
 }
 body:not(.staff-mode) #rsvpIntro .public-section-title{margin:0;flex:0 1 auto;min-width:0}
