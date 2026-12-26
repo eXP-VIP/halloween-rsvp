@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.107">
+    <meta name="app-build-version" content="2026.12.26.108">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2397,8 +2397,7 @@ body:not(.staff-mode) .event-explore-control{display:inline-flex;flex:0 0 auto;a
 body:not(.staff-mode) .event-explore-control i{font-size:10px;transition:transform .2s ease}
 body:not(.staff-mode) .event-celebration-accordion[open] .event-explore-control i{transform:rotate(180deg)}
 body:not(.staff-mode) .event-explore-control:hover{background:rgba(228,193,111,.08);border-color:rgba(228,193,111,.7)}
-body:not(.staff-mode) .event-party-intro{margin:10px 0 0;padding:0;color:#c6c0b7;font-size:12px;line-height:1.6;font-weight:400}
-@media(max-width:640px){body:not(.staff-mode) .event-party-intro{font-size:11px}body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}}
+@media(max-width:640px){body:not(.staff-mode) .event-celebration-heading-row{align-items:flex-start}}
 body:not(.staff-mode) .event-celebration-gallery-peek{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:460px;overflow:hidden;margin:14px 0 0;position:relative}
 body:not(.staff-mode) .event-celebration-gallery-peek:after{content:"";position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(transparent,rgba(8,8,10,.72));pointer-events:none}
 body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot{height:280px}
@@ -2713,7 +2712,6 @@ body:not(.staff-mode) .included-summary-kicker::before{
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
                         <span class="event-explore-control"><span id="eventExploreLabel">EXPLORE</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                     </div>
-                    <p id="eventPartyIntro" class="event-party-intro">Discover the experience, explore the venue and see what’s included with your admission.</p>
                 </summary>
                 <div class="event-celebration-content pt-3">
                     <p class="text-gray-100 text-sm sm:text-base leading-relaxed mt-3 mb-3 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
@@ -9701,22 +9699,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         ar:"الحفلة",he:"המסיבה",pt:"A FESTA",tr:"PARTİ",el:"ΤΟ ΠΑΡΤΙ"
       };
       setText("#eventSectionKicker", eventKickerCopy[selectedLanguage] || eventKickerCopy.en, "eventKicker");
-      const eventPartyIntroCopy = {
-        en:"Discover the experience, explore the venue and see what’s included with your admission.",
-        de:"Entdecke das Erlebnis, erkunde die Location und erfahre, was in deinem Eintritt enthalten ist.",
-        es:"Descubre la experiencia, explora el lugar y conoce lo que incluye tu entrada.",
-        it:"Scopri l’esperienza, esplora la location e scopri cosa è incluso nel tuo ingresso.",
-        uk:"Відкрийте для себе атмосферу, огляньте локацію та дізнайтеся, що входить у вартість квитка.",
-        ru:"Откройте для себя атмосферу, осмотрите площадку и узнайте, что входит в стоимость билета.",
-        ro:"Descoperă experiența, explorează locația și află ce este inclus în biletul tău.",
-        fr:"Découvrez l’expérience, explorez le lieu et voyez ce qui est compris dans votre entrée.",
-        ar:"اكتشفوا أجواء الحفل، واستكشفوا المكان، وتعرّفوا على ما يشمله الدخول.",
-        he:"גלו את החוויה, הכירו את המקום וראו מה כלול במחיר הכניסה.",
-        pt:"Descubra a experiência, explore o espaço e veja o que está incluído na sua entrada.",
-        tr:"Deneyimi keşfedin, mekânı gezin ve giriş ücretinize nelerin dâhil olduğunu görün.",
-        el:"Ανακαλύψτε την εμπειρία, εξερευνήστε τον χώρο και δείτε τι περιλαμβάνει η είσοδός σας."
-      };
-      setText("#eventPartyIntro", eventPartyIntroCopy[selectedLanguage] || eventPartyIntroCopy.en, "eventPartyIntro");
       const eventExploreCopy = {
         en:"EXPLORE",de:"ENTDECKEN",es:"EXPLORAR",it:"ESPLORA",
         uk:"ДОСЛІДИТИ",ru:"ИЗУЧИТЬ",ro:"EXPLOREAZĂ",fr:"EXPLORER",
