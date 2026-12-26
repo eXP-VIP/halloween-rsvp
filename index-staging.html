@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.094">
+    <meta name="app-build-version" content="2026.12.26.095">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2405,16 +2405,15 @@ body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gall
  body:not(.staff-mode) .event-celebration-gallery-peek .venue-shot.concept{grid-column:auto;height:230px}
  body:not(.staff-mode) .event-celebration-accordion[open] .event-celebration-gallery-peek{max-height:480px}
 }
-<style id="staging-public-row-spacing-094">
-/* The dinner, celebration and FAQ panels use one shared vertical rhythm. */
+/* Equal outside separation for registration, dinner, celebration and FAQ panels.
+   Keep the existing p-5 / sm:p-8 internal panel padding unchanged. */
+body:not(.staff-mode) #rsvp-section,
 body:not(.staff-mode) #privateDinnerInfo,
 body:not(.staff-mode) main > section:has(.event-celebration-accordion),
 body:not(.staff-mode) main > #seo-event-info{
   margin-top:8rem!important;
   margin-bottom:8rem!important;
-}
-</style>
-</style>
+}</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -2677,6 +2676,7 @@ body:not(.staff-mode) main > #seo-event-info{
                         <h2 class="public-section-title public-section-heading">ONE NIGHT. A NEW YEAR. A FULL DANCE FLOOR.</h2>
                         <span class="faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
+                    <p class="text-gray-100 text-sm sm:text-base leading-relaxed mt-3 mb-3 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
                     <div class="venue-gallery event-celebration-gallery-peek" aria-label="Preview of the New Year’s Eve party gallery">
                         <figure class="venue-shot room"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
                         <figure class="venue-shot lobby"><img alt="Event atmosphere" loading="lazy" decoding="async"></figure>
@@ -2684,7 +2684,6 @@ body:not(.staff-mode) main > #seo-event-info{
                     </div>
                 </summary>
                 <div class="event-celebration-content pt-3">
-            <p class="text-gray-100 text-sm sm:text-base leading-relaxed mb-5 font-light">A private New Year’s Eve celebration in an elegant hotel setting, with a high-energy dance floor, an international crowd and the midnight countdown. Doors open at 20:00 for drinks; the party starts at 21:00 and continues until 03:00. Admission is by guest list, with limited places.</p>
             <p id="includedWithAdmission" class="public-section-kicker included-summary-kicker">Included with your admission</p>
             <div class="event-details-content">
             <div id="venueLightbox" class="venue-lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
