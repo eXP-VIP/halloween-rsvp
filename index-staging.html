@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.132">
+    <meta name="app-build-version" content="2026.12.26.133">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2801,7 +2801,7 @@ body.staff-mode #hostessPortal textarea:focus {
                             <div><p class="ticket-detail-label">Date</p><p class="ticket-detail-value">31 Dec 2026</p></div><div><p class="ticket-detail-label">Time</p><p class="ticket-detail-value">20:00 – 03:00</p></div>
                             <div class="col-span-2"><p class="ticket-detail-label">Venue</p><p class="ticket-detail-value">Steigenberger Hotel München · Berliner Straße 85, 80805 München</p></div>
                         </div>
-                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
+                        <div class="flex items-end justify-between gap-3 py-2"><div><p class="ticket-detail-label">Pay in cash at the entrance</p><p id="ticketAmountDue" class="font-serif text-2xl text-amber-200">€0</p></div><div class="text-right"><p id="ticketArrivalCondition" class="hidden mb-3 rounded-lg border border-amber-300 bg-amber-950/70 px-3 py-2 text-center text-[10px] font-bold tracking-wider text-amber-100"></p><p class="ticket-detail-label">Dress code</p><p class="ticket-detail-value">Gala Chic</p></div></div>
                         <div class="rounded-lg bg-white p-2 text-center"><div id="guestTicketQr" aria-label="Check-in QR code"></div><p class="text-[8px] font-semibold tracking-widest text-gray-800 mt-1">SCAN AT CHECK-IN</p></div>
                     </section>
                     <div id="guestTicketActions" class="mt-3">
@@ -5640,6 +5640,24 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             el:{title:"Ελάτε πριν από τις 21:00"}
         };
         function arrivalAdjustedPrice(price) { return Math.max(25, Number(price) - 5); }
+        function earlyArrivalConditionApplies(data) { return Boolean(data && data.earlyArrivalDiscountSelected === true); }
+        function isAfterEarlyArrivalDeadline(now = new Date()) {
+            return now.getFullYear() > 2026 || (now.getFullYear() === 2026 &&
+                now.getMonth() === 11 && now.getDate() === 31 &&
+                (now.getHours() > 21 || now.getHours() === 21));
+        }
+        function getArrivalCharge(data, now = new Date()) {
+            const registeredAmount = Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+            if (!earlyArrivalConditionApplies(data)) return { amount: registeredAmount, late: false };
+            if (isAfterEarlyArrivalDeadline(now)) {
+                const standard = Number(data.earlyArrivalStandardPrice ?? data.fullPriceAtRegistration ?? registeredAmount);
+                return { amount: Number.isFinite(standard) ? standard : registeredAmount, late: true };
+            }
+            return { amount: registeredAmount, late: false };
+        }
+        function arrivalConditionLabel(data) {
+            return earlyArrivalConditionApplies(data) ? 'EARLY ARRIVAL DISCOUNT · ARRIVE BEFORE 21:00' : '';
+        }
         function renderEarlyArrivalPrices() {
             if (displayedNormalPublicPrice == null || displayedNormalInvitationPrice == null) return;
             const publicNode = document.querySelector('#walkInPrice .price-number');
@@ -5915,6 +5933,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const amount = Number(guest.amountDue ?? guest.registrationPrice ?? 0);
             document.getElementById('ticketGuestName').textContent = name;
             document.getElementById('ticketAmountDue').textContent = '€' + amount.toLocaleString('de-DE', {minimumFractionDigits:0, maximumFractionDigits:2});
+            const arrivalBadge = document.getElementById('ticketArrivalCondition');
+            if (arrivalBadge) {
+                arrivalBadge.textContent = arrivalConditionLabel(guest);
+                arrivalBadge.classList.toggle('hidden', !earlyArrivalConditionApplies(guest));
+            }
+            ticketCard.dataset.earlyArrivalCondition = earlyArrivalConditionApplies(guest) ? '1' : '0';
             const ticketCard = document.getElementById('guestTicketCard');
             const channel = String(guest.registrationChannel || '');
             const isVipInvitation = channel === 'personal_vip_invitation' || String(guest.referralText || '').startsWith('VIP:');
@@ -5952,6 +5976,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const ticketCard = document.getElementById('guestTicketCard');
             const invitationType = ticketCard?.dataset.invitationType || '';
             const invitationEntity = ticketCard?.dataset.invitationEntity || '';
+            const hasEarlyArrivalCondition = ticketCard?.dataset.earlyArrivalCondition === '1';
             const qrCanvas = document.querySelector('#guestTicketQr canvas');
             const qrImage = document.querySelector('#guestTicketQr img');
             const qrData = qrCanvas?.toDataURL('image/png') || qrImage?.src || '';
@@ -6006,6 +6031,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             ctx.font = '600 23px Arial, sans-serif';
             ctx.letterSpacing = '5px';
             ctx.fillText('ADMIT ONE', 450, 395);
+            if (hasEarlyArrivalCondition) {
+                ctx.fillStyle = '#171329'; ctx.strokeStyle = '#e8b85b'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.roundRect(105, 420, 690, 76, 18); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#ffe4a3'; ctx.font = 'bold 25px Arial, sans-serif'; ctx.letterSpacing = '1px';
+                ctx.fillText('EARLY ARRIVAL DISCOUNT', 450, 450);
+                ctx.font = '600 19px Arial, sans-serif';
+                ctx.fillText('ARRIVE BEFORE 21:00 · LATE ARRIVAL = STANDARD RATE', 450, 480);
+            }
             ctx.fillStyle = '#ffffff';
             ctx.font = '48px Georgia, serif';
             ctx.letterSpacing = '0px';
@@ -6021,7 +6054,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             });
             if (line) nameLines.push(line);
             const visibleNameLines = nameLines.slice(0, 2);
-            const nameStartY = 455;
+            const nameStartY = hasEarlyArrivalCondition ? 535 : 455;
             visibleNameLines.forEach((value, index) => ctx.fillText(value, 450, nameStartY + index * 45));
             let detailsDividerY = 740;
             if (invitationType && invitationEntity) {
@@ -6359,8 +6392,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     guest.checkedIn = true;
                     guest.checkedInAt = firebase.firestore.FieldValue.serverTimestamp();
                 }
-                guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
-                guest.amountDue = isConfiguredVipSelfReferral ? 0 : registrationPrice;
+                const earlyArrivalDiscount = earlyArrivalSelected && !isConfiguredVipSelfReferral;
+                const selectedRegistrationPrice = earlyArrivalDiscount ? arrivalAdjustedPrice(registrationPrice) : registrationPrice;
+                guest.earlyArrivalDiscountSelected = earlyArrivalDiscount;
+                guest.earlyArrivalStandardPrice = isConfiguredVipSelfReferral ? 0 : registrationPrice;
+                guest.earlyArrivalDiscountAmount = earlyArrivalDiscount ? Math.max(0, registrationPrice - selectedRegistrationPrice) : 0;
+                guest.earlyArrivalDeadline = earlyArrivalDiscount ? '2026-12-31T21:00:00+01:00' : '';
+                guest.registrationPrice = isConfiguredVipSelfReferral ? 0 : selectedRegistrationPrice;
+                guest.amountDue = isConfiguredVipSelfReferral ? 0 : selectedRegistrationPrice;
                 if (isConfiguredVipSelfReferral) {
                     guest.complimentaryOriginalRegistrationPrice = registrationPrice;
                     guest.complimentaryOriginalAmountDue = registrationPrice;
@@ -7994,6 +8033,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
                         details.appendChild(titleLine);
                         if (guestMeta.textContent) details.appendChild(guestMeta);
+                        if (earlyArrivalConditionApplies(data)) {
+                            const arrivalBadge = document.createElement('span');
+                            arrivalBadge.className = 'inline-flex w-fit items-center rounded-md border border-amber-400/70 bg-amber-950/60 px-2 py-1 text-[9px] font-bold tracking-wide text-amber-100';
+                            const chargeNow = getArrivalCharge(data);
+                            arrivalBadge.textContent = arrivalConditionLabel(data) + (chargeNow.late ? ' · STANDARD RATE' : '');
+                            details.appendChild(arrivalBadge);
+                        }
                         if (referralList) details.appendChild(referralList);
 
                         const canManageAdmission = mode === 'combined' || checkedIn || (mode === 'payment' && data.isComplimentary === true);
@@ -8309,9 +8355,17 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         return;
                     }
                 }
+                const selectedGuest = cachedGuestDocs.find(doc => doc.id === id);
+                const selectedData = selectedGuest ? (selectedGuest.data() || {}) : {};
+                const arrivalCharge = !currentState ? getArrivalCharge(selectedData) : null;
                 const update = {
                     checkedIn: !currentState,
-                    checkedInAt: currentState ? null : guestActionTimestamp()
+                    checkedInAt: currentState ? null : guestActionTimestamp(),
+                    ...(!currentState && arrivalCharge?.late ? {
+                        amountDue: arrivalCharge.amount,
+                        lateArrivalPriceApplied: true,
+                        lateArrivalPriceAppliedAt: guestActionTimestamp()
+                    } : {})
                 };
                 await applyGuestStateUpdate(id, update);
             } catch (error) {
@@ -8423,7 +8477,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             if (qrCheckInScanner) { try { await qrCheckInScanner.stop(); } catch (_) {} }
             const item = matchedItem, data = item.data() || {};
             qrCheckInPendingGuest = { id: item.id, name: sanitizeGuestDisplayName(data.name), data };
-            const amount = data.paid ? 0 : Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+            const arrivalCharge = getArrivalCharge(data);
+            const amount = data.paid ? 0 : arrivalCharge.amount;
+            const arrivalBadge = document.getElementById('qrResultArrivalCondition');
+            if (arrivalBadge) {
+                arrivalBadge.textContent = arrivalConditionLabel(data) + (arrivalCharge.late ? ' · STANDARD RATE NOW APPLIES' : '');
+                arrivalBadge.classList.toggle('hidden', !earlyArrivalConditionApplies(data));
+            }
             document.getElementById('qrResultGuestName').textContent = qrCheckInPendingGuest.name;
             document.getElementById('qrResultAmount').textContent = formatEuro(Number.isFinite(amount) ? amount : 0);
             document.getElementById('qrResultStatus').textContent = data.checkedIn && data.paid
@@ -8441,11 +8501,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const guest = qrCheckInPendingGuest, data = guest.data || {};
                 try {
                     if (!data.paid || !data.checkedIn) {
-                        const amount = Number(data.amountDue ?? data.registrationPrice ?? data.fullPriceAtRegistration ?? 0);
+                        const arrivalCharge = getArrivalCharge(data);
+                        const amount = arrivalCharge.amount;
                         const now = guestActionTimestamp();
                         await applyGuestStateUpdate(guest.id, {
                             paid: true, paidAt: data.paidAt || now,
                             amountPaid: data.paid ? data.amountPaid : (Number.isFinite(amount) ? amount : 0),
+                            ...(arrivalCharge.late ? { amountDue: amount, lateArrivalPriceApplied: true, lateArrivalPriceAppliedAt: now } : {}),
                             paymentStatusUpdatedAt: now, checkedIn: true, checkedInAt: data.checkedInAt || now
                         });
                     }
@@ -9427,7 +9489,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 <div class="w-full max-w-md rounded-xl border border-amber-400/40 bg-gray-950 p-5 shadow-2xl">
 <div class="flex items-center justify-between gap-3 mb-4"><h3 id="qrCheckInTitle" class="text-sm font-bold uppercase tracking-widest text-amber-100">QR ticket check-in</h3><button type="button" onclick="closeQrCheckInModal()" class="text-gray-300 hover:text-white text-2xl" aria-label="Close">&times;</button></div>
 <div id="qrScannerStage"><p class="text-sm text-gray-300 mb-3">Point the camera at the guest's ticket QR code.</p><div id="qrScannerViewport" class="w-full overflow-hidden rounded-lg bg-black"></div><p id="qrScannerStatus" class="text-xs text-gray-400 mt-3" role="status" aria-live="polite">Starting camera…</p></div>
-<div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
+<div id="qrResultStage" class="hidden"><p class="text-[10px] uppercase tracking-widest text-emerald-300 mb-2">Ticket found</p><p id="qrResultGuestName" class="text-2xl font-semibold text-white break-words"></p><div class="mt-4 rounded-lg bg-gray-900 p-4"><p class="text-[10px] uppercase tracking-widest text-gray-400">Amount to pay</p><p id="qrResultAmount" class="text-3xl font-bold text-amber-200 tabular-nums"></p></div><p id="qrResultArrivalCondition" class="hidden mb-3 rounded-lg border border-amber-300/70 bg-amber-950/50 px-3 py-3 text-center text-xs font-bold tracking-wide text-amber-100"></p><p id="qrResultStatus" class="text-xs text-gray-300 mt-3">Close this window to confirm payment and check the guest in.</p><button type="button" onclick="closeQrCheckInModal()" class="w-full mt-5 rounded-lg bg-amber-300 px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-950">Close &amp; check in as paid</button></div>
 </div></div>
 
 <script>
