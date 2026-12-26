@@ -5619,8 +5619,6 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (submit) submit.disabled = true;
                 const priceLockup = document.getElementById('priceLockup');
                 if (priceLockup) priceLockup.setAttribute('aria-busy', 'false');
-                const pendingCopy = document.getElementById('pricePendingCopy');
-                if (pendingCopy) pendingCopy.classList.add('hidden');
                 if (hadInvitationQuery && !hasValidReferralParameter) {
                     window.location.replace(window.location.pathname);
                 }
