@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.26.087">
+    <meta name="app-build-version" content="2026.12.26.088">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2139,21 +2139,14 @@
 /* STAGING 083: real gallery thumbnails expand in place; keep these rules in the page stylesheet. */
 body:not(.staff-mode) .event-details-summary{position:relative}
 body:not(.staff-mode) .event-dress-code{position:absolute;top:0;right:0;left:auto;margin:0;white-space:nowrap}
-body:not(.staff-mode) .event-gallery-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.45rem 0 .65rem}
+body:not(.staff-mode) .event-gallery-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.45rem 0 .65rem;max-height:76px;overflow:hidden;position:relative}
 body:not(.staff-mode) .event-gallery-summary .venue-shot,
-body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto;height:48px;min-height:0;border-radius:7px;overflow:hidden}
+body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto;height:280px;min-height:0;border-radius:7px;overflow:hidden}
+body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{height:360px}
 body:not(.staff-mode) .event-gallery-summary .venue-shot img{display:block;width:100%;height:100%;object-fit:cover}
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary{margin:.6rem 0 1rem}
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:clamp(110px,16vw,190px)}
+body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary{margin:.6rem 0 1rem;max-height:none;overflow:visible}
 body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{grid-column:1/-1}
-@media(max-width:640px){
- body:not(.staff-mode) .event-details-summary{padding-top:2rem}
- body:not(.staff-mode) .event-gallery-summary .venue-shot,
- body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{height:42px}
- body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,
- body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px}
-}
+@media(max-width:640px){body:not(.staff-mode) .event-details-summary{padding-top:2rem}}
 
 /* STAGING 084: section kicker, optional dinner label and gallery-positioned accordion affordance. */
 body:not(.staff-mode) .event-gallery-summary{position:relative}
@@ -2355,11 +2348,12 @@ body:not(.staff-mode) #dinnerPreviewKickerPublic{display:block}
 .event-dress-code{position:absolute;top:0;right:0;left:auto;margin:0;white-space:nowrap}
 .included-summary-kicker{margin:.65rem 0 0;padding-top:.65rem;border-top:1px solid rgba(228,193,111,.22);color:var(--public-champagne)}
 .event-details-summary{padding-bottom:.8rem}
-.event-gallery-summary{margin-bottom:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-body:not(.staff-mode) .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto!important;height:48px!important;min-height:0!important}
-body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:clamp(120px,16vw,190px)!important}
+.event-gallery-summary{margin-bottom:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:76px!important;overflow:hidden!important}
+body:not(.staff-mode) .event-gallery-summary .venue-shot,body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{grid-column:auto!important;height:280px!important;min-height:0!important}
+body:not(.staff-mode) .event-gallery-summary .venue-shot.concept{height:360px!important}
+body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary{max-height:none!important;overflow:visible!important}
 body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .venue-shot.concept{grid-column:1/-1!important}
-@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}.event-gallery-summary .venue-shot,.event-gallery-summary .venue-shot.concept{height:48px!important}.event-details-accordion[open] .event-gallery-summary .venue-shot,.event-details-accordion[open] .event-gallery-summary .venue-shot.concept{height:110px!important}}
+@media(max-width:640px){.event-details-summary{padding-bottom:.65rem}}
 .faq-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.faq-accordion-summary h3{margin:0!important;font-size:.7rem;line-height:1.3}.faq-chevron{flex:0 0 auto;color:#d4af37;font-size:.68rem;transition:transform .2s ease}.faq-accordion[open] .faq-chevron{transform:rotate(180deg)}.faq-accordion>p{padding-top:.65rem}.faq-accordion:not([open]){padding:.62rem .8rem!important}.faq-accordion[open]{padding:.8rem!important}.faq-accordion:not([open]) .faq-accordion-summary h3{margin:0!important}
 #mobileRegistrationBar{display:none}@media(max-width:640px){.event-details-summary{padding-bottom:4.7rem}.event-gallery-peek{height:58px;right:2.25rem;gap:5px}.event-details-hint{left:9px;bottom:.55rem;font-size:8px}.event-dress-code{font-size:9px;padding:.28rem .5rem}.event-date-line{padding-right:0;padding-top:2.1rem}.event-details-hint{font-size:8px;letter-spacing:.1em}}
 #mobileRegistrationBar{display:none}@media(max-width:767px){#mobileRegistrationBar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.96);border-top:1px solid rgba(212,175,55,.42);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.3)}#mobileRegistrationBar .mobile-registration-label{font-size:9px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#f3e5ab}#mobileRegistrationBar a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:7px;background:#d4af37;color:#100e09;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}body{padding-bottom:64px}}
@@ -2615,7 +2609,7 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .ven
                 </div>
             </section>
 
-        <details class="glass-panel rounded-2xl p-5 sm:p-8 mb-7 sm:mb-9 gold-border event-details-accordion">
+        <details class="glass-panel rounded-2xl p-5 sm:p-8 mt-8 mb-8 gold-border event-details-accordion">
             <summary class="event-details-summary">
             <span id="eventDressCode" class="event-dress-code event-status-badge">Dress code · Gala Chic</span>
             <p id="eventSectionKicker" class="public-section-kicker">THE CELEBRATION</p>
@@ -2689,7 +2683,7 @@ body:not(.staff-mode) .event-details-accordion[open] .event-gallery-summary .ven
 
         <!-- Static event information: English is the crawlable default; the language selector localizes it for visitors. -->
         <section id="seo-event-info" class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-8 mb-8" aria-labelledby="event-info-title">
-            <div class="text-left mb-6">
+            <div class="text-center mb-6">
                 <p id="faq-kicker" class="public-section-kicker">GOOD TO KNOW</p>
                 <h2 id="event-info-title" class="public-section-title public-section-heading">Event Information &amp; FAQ</h2>
                 
