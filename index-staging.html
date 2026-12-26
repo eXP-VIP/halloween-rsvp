@@ -9554,6 +9554,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         const node = document.getElementById(id);
         if (node) node.textContent = faqCopy[index];
       });
+      const faqKickerCopy = {
+        en:"GOOD TO KNOW",de:"GUT ZU WISSEN",es:"A TENER EN CUENTA",it:"DA SAPERE",
+        uk:"ВАЖЛИВО ЗНАТИ",ru:"ПОЛЕЗНО ЗНАТЬ",ro:"BINE DE ȘTIUT",fr:"À SAVOIR",
+        ar:"معلومات مهمة",he:"מידע שכדאי לדעת",pt:"É BOM SABER",tr:"BİLİNMESİ GEREKENLER",el:"ΧΡΗΣΙΜΕΣ ΠΛΗΡΟΦΟΡΙΕΣ"
+      };
+      const faqKicker = document.getElementById("faq-kicker");
+      if (faqKicker) faqKicker.textContent = faqKickerCopy[selectedLanguage] || faqKickerCopy.en;
       const faqSection = document.getElementById("seo-event-info");
       if (faqSection) faqSection.dir = (selectedLanguage === "ar" || selectedLanguage === "he") ? "rtl" : "ltr";
       Object.entries(selectors).forEach(([key, selector]) => {
