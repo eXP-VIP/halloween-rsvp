@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="live">
-    <meta name="app-build-version" content="2026.12.27.229">
+    <meta name="app-build-version" content="2026.12.27.232">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2557,7 +2557,7 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
         body:not(.staff-mode) #rsvpPricingLayout #priceLockup > #priceOptions {
             width:100%;
         }
-        /* Dinner time is a compact status-style badge, visually separate from its title. */
+        /* Preserve the dinner-time badge while matching the heading's font size. */
         body:not(.staff-mode) #dinnerPreviewTitleRow {
             align-items:center !important;
             gap:.45rem !important;
@@ -2572,10 +2572,10 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             border-radius:999px !important;
             background:rgba(8,8,10,.72) !important;
             color:#ffe7ad !important;
-            font-size:9px !important;
-            font-weight:700 !important;
-            letter-spacing:.08em !important;
-            line-height:1 !important;
+            font-size:1rem !important;
+            font-weight:500 !important;
+            letter-spacing:.075em !important;
+            line-height:1.2 !important;
         }
         body:not(.staff-mode) #dinnerPreviewDesc {
             margin-top:.4rem !important;
@@ -7158,13 +7158,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const shouldShowDinnerPreview = Boolean(validVip || validCode);
             const dinnerWasHidden = dinnerPreview?.classList.contains('hidden');
             dinnerPreview?.classList.toggle('hidden', !shouldShowDinnerPreview);
-            // The dinner section is standalone above the RSVP layout. Once it appears,
-            // bring the RSVP section back to the same viewport position as the public route.
-            if (shouldShowDinnerPreview && dinnerWasHidden && !document.body.classList.contains('staff-mode')) {
-                requestAnimationFrame(() => {
-                    document.getElementById('rsvp-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
+            // Do not auto-scroll on initial invitation detection; visitors should see the event header first.
             const dinnerMenuLink = document.getElementById('dinnerMenuLink');
             if (dinnerMenuLink) {
                 const dinnerParams = new URLSearchParams();
