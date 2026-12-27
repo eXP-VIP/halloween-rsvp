@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.182">
+    <meta name="app-build-version" content="2026.12.27.183">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3274,7 +3274,15 @@ body.confirmation-mode #statusMessage{display:block;padding:0!important;margin:0
 body.confirmation-mode #guestSummary{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0!important}
 body.confirmation-mode #guestTicketCard{width:100%;max-width:560px;margin:0 auto;border:1px solid rgba(220,177,76,.58);background:linear-gradient(145deg,#17130b 0%,#090806 52%,#171108 100%);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,235,177,.12)}
 body.confirmation-mode #guestTicketActions{width:100%;max-width:560px;margin:0 auto!important;display:grid;gap:9px;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(0,0,0,.3)}
-body.confirmation-mode #downloadGuestTicketBtn{min-height:42px!important;height:auto!important;padding:.7rem 1rem!important;font-size:.68rem!important}
+body.confirmation-mode #guestTicketActions .ticket-download-options{display:flex;align-items:stretch;gap:8px;width:100%;margin:0}
+body.confirmation-mode #downloadGuestTicketBtn{flex:1 1 auto;min-width:0;min-height:34px!important;height:34px!important;padding:.45rem .8rem!important;font-size:.66rem!important;white-space:nowrap!important}
+body.confirmation-mode #downloadGuestTicketImageBtn{flex:0 0 auto;min-width:64px;min-height:34px;height:34px;padding:.4rem .8rem;border:1px solid rgba(220,177,76,.48);border-radius:8px;background:rgba(255,255,255,.035);color:#e9c879;font-size:.66rem;font-weight:600;letter-spacing:.04em}
+body.confirmation-mode #ticketLostMessage{margin-top:10px!important;text-align:center!important}
+body.confirmation-mode #dinnerPaypalLink{white-space:nowrap!important;flex-wrap:nowrap!important}
+body.confirmation-mode #dinnerPaypalButtonLabel{white-space:nowrap!important}
+body.confirmation-mode #postRegistrationCalendar{padding:14px 16px!important;margin:0!important;border:1px solid rgba(220,177,76,.32)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(36,27,13,.96),rgba(10,9,8,.96))!important}
+body.confirmation-mode #postRegistrationCalendar>p:first-child{margin:0!important}
+body.confirmation-mode #postRegistrationCalendar .grid{margin-top:10px!important}
 body.confirmation-mode #dinnerPaypalReservation{width:100%;max-width:560px;margin:0 auto!important;padding:15px 16px!important;border:1px solid rgba(220,177,76,.38)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(36,27,13,.96),rgba(10,9,8,.96))!important;box-shadow:0 9px 22px rgba(0,0,0,.25)!important}
 body.confirmation-mode #dinnerPaypalHeading{margin:0 0 7px;color:#fff;font:500 1.05rem/1.3 Georgia,serif}
 body.confirmation-mode #dinnerPaypalReservation p{font-size:.76rem;line-height:1.5}
@@ -3291,7 +3299,7 @@ body.confirmation-mode #postRegistrationActions .border-t > p:first-child{font-s
 body.confirmation-mode #postRegistrationActions .grid{margin-top:10px!important;gap:8px!important}
 body.confirmation-mode #postRegistrationActions .calendar-option-btn{display:flex;align-items:center;justify-content:center;min-width:0!important;width:100%;min-height:38px!important;height:auto!important;padding:.55rem .45rem!important;border-radius:7px!important;font-size:.6rem!important;letter-spacing:.04em!important;white-space:normal!important}
 body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-size:.65rem!important}
-@media(max-width:640px){body.confirmation-mode main{padding:.65rem .45rem 1.1rem!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:640px){body.confirmation-mode main{padding:.65rem .45rem 1.1rem!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:minmax(0,1fr)!important}body.confirmation-mode #dinnerPaypalLink{font-size:.58rem!important;gap:5px!important}}
 
 </style>
 </head>
@@ -3486,9 +3494,11 @@ body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-siz
                     </section>
                     <div id="guestTicketActions" class="mt-3">
                         <p id="ticketDownloadFallback" class="mb-2 text-center text-sm leading-relaxed text-gray-200">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
-                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
-                        <p class="mt-3 text-xs text-gray-400">Image: <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket</button></p>
-                        <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
+                        <div class="ticket-download-options">
+                            <button type="button" id="downloadGuestTicketBtn" class="gold-btn rounded-lg text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i><span id="downloadGuestTicketLabel">Download ticket (PDF)</span></button>
+                            <button type="button" id="downloadGuestTicketImageBtn" class="ticket-image-btn" aria-label="Download ticket as PNG">PNG</button>
+                        </div>
+                        <p id="ticketLostMessage" class="mt-3 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Just give your name at the entrance.</p>
                         <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
                             <p id="dinnerReservationKicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
                             <h4 id="dinnerPaypalHeading" class="font-serif text-lg text-white mb-2">Reserve your dinner seat</h4>
@@ -3510,7 +3520,7 @@ body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-siz
                                 <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join eXP Exclusive Parties</a>
                             </div>
                         </div>
-                        <div class="border-t border-white/15 mt-5 pt-4">
+                        <div id="postRegistrationCalendar">
                             <p class="text-sm text-gray-300 leading-relaxed text-center">Or simply add this event to your calendar</p>
                             <div class="grid grid-cols-2 gap-2 w-full mt-3">
                                 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20GRAND%20COUNTDOWN%202027%20%E2%80%93%20New%20Year%E2%80%99s%20Eve&amp;dates=20261231T200000/20270101T030000&amp;ctz=Europe%2FBerlin&amp;details=New%20Year%E2%80%99s%20Eve%20celebration%20at%20Steigenberger%20Hotel%20M%C3%BCnchen.%20Gala%20Chic.%20Event%20details%20and%20guest%20list%3A%20https%3A%2F%2Fsign-up.partybag.com%2F&amp;location=Steigenberger%20Hotel%20M%C3%BCnchen%2C%20Berliner%20Stra%C3%9Fe%2085%2C%2080805%20M%C3%BCnchen%2C%20Germany" id="googleCalendarLink" target="_blank" rel="noopener noreferrer" class="calendar-option-btn min-w-0 w-full whitespace-nowrap px-2"><i class="fa-brands fa-google"></i> Google Calendar</a>
@@ -10253,9 +10263,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         invitationPersonal:"", invitationCodeAccepted:"",
         ticket:"Ticket", confirmed:"Admission confirmed · Your place is reserved", pay:"Pay in cash at the entrance", paymentInstructions:"No advance payment required. Pay in cash at the entrance.",
         dateLabel:"Date", timeLabel:"Time", venue:"Venue", dressLabel:"Dress code", scan:"SCAN AT CHECK-IN",
-        download:"Download ticket (PDF)",
-        downloadFallback:"Your ticket should download automatically. If it doesn’t, you can download it here:", preferImage:"Prefer an image?", saveImage:"Save ticket as image",
-        lost:"Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance."
+        download:"Λήψη εισιτηρίου (PDF)",
+        downloadFallback:"Your ticket should download automatically. If it doesn’t, you can download it here:", preferImage:"Prefer an image?", saveImage:"PNG",
+        lost:"Χάσατε το εισιτήριό σας; Απλώς πείτε το όνομά σας στην είσοδο."
       },
       de: {
         kicker:"MÜNCHEN · EINE NACHT VOLLER ENERGIE", pulse:"EINE STADT. EINE NACHT. GEMEINSAM INS JAHR 2027.",
