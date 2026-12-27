@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.180">
+    <meta name="app-build-version" content="2026.12.27.181">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2778,6 +2778,23 @@ body.confirmation-mode #registerAnotherBtn{display:inline-flex!important;align-i
 body.confirmation-mode #registerAnotherBtn:hover{border-color:rgba(220,177,76,.8)!important;background:rgba(220,177,76,.1)!important}
 @media(max-width:640px){body.confirmation-mode main{padding:.7rem .55rem 1.1rem!important}body.confirmation-mode #ticketDownloadFallback{text-align:center!important}body.confirmation-mode #downloadGuestTicketBtn{width:65%!important}body.confirmation-mode #guestTicketActions>p:nth-of-type(2){width:32%!important;margin-left:2%!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.confirmation-mode #dinnerPaypalLink{width:100%!important}}
 @media(max-width:390px){body.confirmation-mode #downloadGuestTicketBtn{width:100%!important}body.confirmation-mode #guestTicketActions>p:nth-of-type(2){width:100%!important;margin:.5rem 0 0!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Build 181: confirmation layout and direct admission-price PayPal routing. */
+body.confirmation-mode #dinnerReservationKicker{font-size:.59rem!important;letter-spacing:.14em!important;margin:0 0 .35rem!important}
+body.confirmation-mode #dinnerPaypalHeading{font-family:inherit!important;font-size:.92rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:.035em!important;margin:0 0 .35rem!important}
+body.confirmation-mode #guestTicketActions{text-align:left!important}
+body.confirmation-mode #ticketDownloadFallback{text-align:left!important;margin-bottom:.5rem!important}
+body.confirmation-mode #downloadGuestTicketBtn{width:calc(68% - .25rem)!important}
+body.confirmation-mode #guestTicketActions>p:nth-of-type(2){width:calc(32% - .25rem)!important;margin:0 0 0 .5rem!important;display:inline-flex!important;vertical-align:middle!important;justify-content:center!important;align-items:center!important}
+body.confirmation-mode #downloadGuestTicketImageBtn{font-size:.63rem!important}
+body.confirmation-mode #postRegistrationWhatsApp{align-items:flex-start!important;text-align:left!important}
+body.confirmation-mode #postRegistrationWhatsApp>p:nth-of-type(2){text-align:left!important}
+body.confirmation-mode #dinnerPaypalLink{margin-left:0!important;margin-right:0!important}
+@media(max-width:390px){
+ body.confirmation-mode #downloadGuestTicketBtn{width:calc(62% - .25rem)!important}
+ body.confirmation-mode #guestTicketActions>p:nth-of-type(2){width:calc(38% - .25rem)!important;margin:0 0 0 .5rem!important}
+ body.confirmation-mode #downloadGuestTicketImageBtn{font-size:.58rem!important}
+}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -6921,7 +6938,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             }
         }
 
-        async function configureDinnerReservationOffer(guest, eligible) {
+        function configureDinnerReservationOffer(guest, eligible) {
             const panel=document.getElementById('dinnerPaypalReservation'),link=document.getElementById('dinnerPaypalLink');
             if(!panel||!link)return;
             const colors=loadedPublicPricingSettings?.dinnerAvailabilityColors||{},none=String(colors.none||'#d9534f').toLowerCase();
@@ -6930,18 +6947,16 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const toRgb=h=>{const m=/^#([0-9a-f]{6})$/i.exec(h);if(!m)return '';const n=parseInt(m[1],16);return 'rgb('+((n>>16)&255)+', '+((n>>8)&255)+', '+(n&255)+')';};
             const sold=/sold\s*out|fully\s*booked|no\s*seats|ausgebucht|keine\s*plätze|agotad[oa]s?|complet[oa]s?|esaurit[oa]/i.test(statusNode?.textContent||'');
             const red=Boolean(dotColor&&toRgb(none)&&dotColor.replace(/\s+/g,'').toLowerCase()===toRgb(none).replace(/\s+/g,'').toLowerCase());
-            panel.classList.toggle('hidden',!(eligible&&!sold&&!red));if(!eligible||sold||red)return;
-            link.href='#';link.setAttribute('aria-disabled','true');link.style.pointerEvents='none';link.style.opacity='.55';
-            try{
-                const normalized=String(guest?.name||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-                if(!normalized||!db||!window.crypto?.subtle)throw new Error('Lookup unavailable');
-                const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));
-                const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-                const snap=await db.collection('dinner_lookup').doc(hash).get();if(!snap.exists)throw new Error('No price record');
-                const price=Number((snap.data()||{}).reservationPrice),dest={25:'http://reservation-25.partybag.com',30:'http://reservation-30.partybag.com'}[price];
-                if(!Number.isFinite(price)||!dest)throw new Error('Unsupported dinner price');
-                link.href=dest;link.setAttribute('aria-disabled','false');link.style.pointerEvents='';link.style.opacity='';
-            }catch(e){console.error('Dinner price lookup failed:',e);const title=document.getElementById('dinnerPaypalHeading');if(title)title.textContent=dinnerReservationCopy(window.partybagCurrentLanguage?.()||'en')[5];}
+            const price=Number(guest?.amountDue ?? guest?.registrationPrice);
+            const destinations={25:'http://reservation-25.partybag.com',30:'http://reservation-30.partybag.com'};
+            const destination=destinations[price];
+            const available=eligible&&!sold&&!red&&Number.isFinite(price)&&price>0&&Boolean(destination);
+            panel.classList.toggle('hidden',!available);
+            if(!available)return;
+            link.href=destination;
+            link.setAttribute('aria-disabled','false');
+            link.style.pointerEvents='';
+            link.style.opacity='';
         }
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
