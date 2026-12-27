@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.197">
+    <meta name="app-build-version" content="2026.12.27.198">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3424,6 +3424,45 @@ body.confirmation-mode #registerAnotherBtn:hover {
 }
 </style>
 
+
+<style id="confirmation-button-parity-build-198">
+/* Confirmation actions use the exact public-page CTA sizing; avoid per-button height overrides. */
+body.confirmation-mode #registerAnotherBtn {
+    all: revert;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .5rem !important;
+    margin: .15rem auto 0 !important;
+    padding: .75rem 1.75rem !important;
+    border-radius: .5rem !important;
+    font-family: Georgia,serif !important;
+    font-size: .75rem !important;
+    line-height: 1rem !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+}
+body.confirmation-mode #ticketDownloadOptions > button,
+body.confirmation-mode #dinnerPaypalLink {
+    box-sizing:border-box!important;
+    height:40px!important;
+    min-height:40px!important;
+    padding:0 14px!important;
+    line-height:1rem!important;
+}
+body.confirmation-mode #dinnerPaypalLink {
+    display:inline-flex!important;
+    width:fit-content!important;
+    max-width:100%!important;
+    margin:12px auto 0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    pointer-events:auto!important;
+    opacity:1!important;
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -3651,7 +3690,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
                             <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
                         </div>
                     </section>
-                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Register another guest <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
+                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Join the Guest List <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
@@ -7100,26 +7139,35 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         async function configureDinnerReservationOffer(guest, eligible) {
-            const panel=document.getElementById('dinnerPaypalReservation'),link=document.getElementById('dinnerPaypalLink');
+            const panel=document.getElementById('dinnerPaypalReservation');
+            const link=document.getElementById('dinnerPaypalLink');
             if(!panel||!link)return;
-            const colors=loadedPublicPricingSettings?.dinnerAvailabilityColors||{},none=String(colors.none||'#d9534f').toLowerCase();
-            const statusNode=document.getElementById('dinnerPreviewStatus'),dot=statusNode?.closest('.event-status-indicator')?.querySelector('.event-status-dot');
+            const colors=loadedPublicPricingSettings?.dinnerAvailabilityColors||{};
+            const none=String(colors.none||'#d9534f').toLowerCase();
+            const statusNode=document.getElementById('dinnerPreviewStatus');
+            const dot=statusNode?.closest('.event-status-indicator')?.querySelector('.event-status-dot');
             const dotColor=dot?getComputedStyle(dot).backgroundColor:'';
             const toRgb=h=>{const m=/^#([0-9a-f]{6})$/i.exec(h);if(!m)return '';const n=parseInt(m[1],16);return 'rgb('+((n>>16)&255)+', '+((n>>8)&255)+', '+(n&255)+')';};
             const sold=/sold\s*out|fully\s*booked|no\s*seats|ausgebucht|keine\s*plätze|agotad[oa]s?|complet[oa]s?|esaurit[oa]/i.test(statusNode?.textContent||'');
             const red=Boolean(dotColor&&toRgb(none)&&dotColor.replace(/\s+/g,'').toLowerCase()===toRgb(none).replace(/\s+/g,'').toLowerCase());
-            panel.classList.toggle('hidden',!(eligible&&!sold&&!red));if(!eligible||sold||red)return;
-            link.href='#';link.setAttribute('aria-disabled','true');link.style.pointerEvents='none';link.style.opacity='.55';
-            try{
-                const normalized=String(guest?.name||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-                if(!normalized||!db||!window.crypto?.subtle)throw new Error('Lookup unavailable');
-                const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));
-                const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-                const snap=await db.collection('dinner_lookup').doc(hash).get();if(!snap.exists)throw new Error('No price record');
-                const price=Number((snap.data()||{}).reservationPrice),dest={25:'http://reservation-25.partybag.com',30:'http://reservation-30.partybag.com'}[price];
-                if(!Number.isFinite(price)||!dest)throw new Error('Unsupported dinner price');
-                link.href=dest;link.setAttribute('aria-disabled','false');link.style.pointerEvents='';link.style.opacity='';
-            }catch(e){console.error('Dinner price lookup failed:',e);const title=document.getElementById('dinnerPaypalHeading');if(title)title.textContent=dinnerReservationCopy(window.partybagCurrentLanguage?.()||'en')[5];}
+            panel.classList.toggle('hidden',!(eligible&&!sold&&!red));
+            if(!eligible||sold||red)return;
+            // The registration record already contains the authoritative price. No guest-name
+            // lookup or database read is needed to construct the PayPal reservation link.
+            const price=Number(guest?.registrationPrice ?? guest?.amountDue ?? guest?.complimentaryOriginalRegistrationPrice);
+            const destination={25:'http://reservation-25.partybag.com',30:'http://reservation-30.partybag.com'}[price];
+            if(destination){
+                link.href=destination;
+                link.removeAttribute('aria-disabled');
+                link.style.pointerEvents='auto';
+                link.style.opacity='1';
+            }else{
+                link.href='http://reservation-30.partybag.com';
+                link.removeAttribute('aria-disabled');
+                link.style.pointerEvents='auto';
+                link.style.opacity='1';
+                console.warn('Unmapped dinner reservation price; default PayPal destination used:',price);
+            }
         }
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
