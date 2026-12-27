@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.222">
+    <meta name="app-build-version" content="2026.12.27.223">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3896,6 +3896,82 @@ body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nt
   line-height:1.5!important;
   text-align:left!important;
 }
+</style>
+
+
+
+<style id="confirmation-download-cascade-audit-build-223">
+/* Build 223: normalize the actual layout cascade, not only text declarations.
+   The ticket action panel was a CSS grid with a 9px row-gap, adding spacing
+   on top of each child's margins. Dinner and follow-up use normal flow. */
+body.confirmation-mode #guestTicketActions {
+  display:block!important;
+  text-align:left!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  display:block!important;
+  margin:0 0 4px!important;
+  padding:0!important;
+  color:#e8ca83!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  letter-spacing:.14em!important;
+  text-align:left!important;
+  text-transform:uppercase!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  display:block!important;
+  margin:0 0 8px!important;
+  padding:0!important;
+  color:#f3ead8!important;
+  background:none!important;
+  -webkit-text-fill-color:#f3ead8!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:16px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  letter-spacing:.075em!important;
+  text-align:left!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2),
+body.confirmation-mode #postRegistrationActions > .border-t > p:first-child {
+  display:block!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  color:#e5e1d8!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.5!important;
+  text-align:left!important;
+}
+/* Keep the action group and secondary helper separate from paragraph rhythm. */
+body.confirmation-mode #guestTicketActions #ticketDownloadOptions {margin:0!important;}
+body.confirmation-mode #guestTicketActions #lostTicketCopy,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationTerms,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalCommentNote,
+body.confirmation-mode #postRegistrationActions > .border-t > p:last-child {
+  display:block!important;
+  margin:8px 0 0!important;
+  padding:0!important;
+  color:#aaa49a!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:10px!important;
+  font-weight:400!important;
+  line-height:1.45!important;
+  text-align:left!important;
+}
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child i {display:none!important;}
 </style>
 
 </head>
