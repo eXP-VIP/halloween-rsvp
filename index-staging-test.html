@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.212-test">
+    <meta name="app-build-version" content="2026.12.27.213-test">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4011,11 +4011,19 @@ body.confirmation-mode #postRegistrationActions { margin-top: 0 !important; }
   }
 }
 
-<style id="confirmation-rhythm-build-212">
-/* Match the public THE PARTY section's kicker/title/copy hierarchy exactly. */
-body.confirmation-mode #ticketDownloadKicker,
-body.confirmation-mode #dinnerReservationKicker,
-body.confirmation-mode #postRegistrationWhatsApp > p:first-child {
+</style>
+
+<style id="confirmation-rhythm-build-213">
+/*
+ * Build 213: repair the malformed style boundary first.
+ * Build 211/212 had been nested inside the preceding style element and therefore
+ * parsed as text, not CSS. Use selectors at least as specific as the legacy overrides.
+ */
+
+/* Use the public THE PARTY kicker treatment on all three confirmation sections. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
   display:block !important;
   margin:0 0 .55rem !important;
   padding:0 !important;
@@ -4028,9 +4036,11 @@ body.confirmation-mode #postRegistrationWhatsApp > p:first-child {
   text-transform:uppercase !important;
   text-shadow:none !important;
 }
-body.confirmation-mode #ticketDownloadHeading,
-body.confirmation-mode #dinnerPaypalHeading,
-body.confirmation-mode #futurePartyHeading {
+
+/* Match the public section-title typography and its separation from supporting copy. */
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
   display:block !important;
   margin:0 0 .8rem !important;
   padding:0 !important;
@@ -4045,10 +4055,14 @@ body.confirmation-mode #futurePartyHeading {
   text-transform:uppercase !important;
   text-shadow:none !important;
 }
-body.confirmation-mode #ticketDownloadFallback,
-body.confirmation-mode #dinnerReservationDescription,
-body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2) {
+
+/* All three descriptions use one body-copy scale, color and line-height. */
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+  display:block !important;
   margin:0 0 .8rem !important;
+  padding:0 !important;
   color:#e5e1d8 !important;
   font-family:'Montserrat',sans-serif !important;
   font-size:.76rem !important;
@@ -4056,11 +4070,12 @@ body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2) {
   line-height:1.5 !important;
   text-align:left !important;
 }
-/* The ticket-to-dinner transition was visibly larger than the dinner-to-follow-up gap. */
+
+/* The ticket area is a grid: its 9px row-gap already creates the section gap.
+   An additional dinner margin was being added on top of it. */
 body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
-  margin-top:8px !important;
+  margin-top:0 !important;
 }
-</style>
 </style>
 
 </head>
