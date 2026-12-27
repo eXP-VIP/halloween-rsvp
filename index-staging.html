@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.218">
+    <meta name="app-build-version" content="2026.12.27.219">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3475,7 +3475,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
 
 <style id="confirmation-download-system-build-215">
 /*
- * Build 215 — consolidated confirmation/download styling.
+ * Build 219 — corrected three-card confirmation structure and shared typography.
  * Replaces the overlapping 202–213 patch stack with one authoritative rule set.
  * Action-control dimensions and behavior are intentionally not changed.
  */
@@ -3495,7 +3495,7 @@ body.confirmation-mode #postRegistrationActions {
   box-shadow:0 10px 28px rgba(0,0,0,.22) !important;
 }
 
-/* Dinner remains a nested card; the parent grid gap supplies its separation. */
+/* Dinner is an independent sibling card between ticket download and follow-up actions. */
 body.confirmation-mode #dinnerPaypalReservation {
   box-sizing:border-box !important;
   display:none;
@@ -3615,12 +3615,14 @@ body.confirmation-mode #postRegistrationWhatsApp > div:has(#groupInviteLink) {
   margin-bottom:0 !important;
 }
 
-/* The ticket action grid owns the gap between its download content and dinner card. */
-body.confirmation-mode #guestTicketActions {
+/* Keep consistent vertical separation between the three independent confirmation cards. */
+body.confirmation-mode #guestTicketActions,
+body.confirmation-mode #dinnerPaypalReservation,
+body.confirmation-mode #postRegistrationActions {
   margin-top:12px !important;
 }
 body.confirmation-mode #postRegistrationActions {
-  margin-top:0 !important;
+  margin-bottom:0 !important;
 }
 
 @media (max-width:480px) {
@@ -3834,7 +3836,6 @@ body.confirmation-mode #postRegistrationActions {
                             <button type="button" id="downloadGuestTicketImageBtn" class="ticket-download-secondary rounded-lg text-xs uppercase tracking-widest"><i class="fa-regular fa-image mr-2"></i>Save ticket as image</button>
                         </div>
                         <p id="lostTicketCopy" class="mt-3 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Just give your name at the entrance.</p>
-              </section>
                     </div>
                         <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
                             <p id="dinnerReservationKicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
@@ -3843,8 +3844,7 @@ body.confirmation-mode #postRegistrationActions {
                             <p id="dinnerReservationTerms" class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable but transferable. Your seat is confirmed after payment is received and verified.</p>
                             <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a>
                             <p id="dinnerPaypalCommentNote" class="text-[10px] text-gray-400 mt-2">Please include your registered name and “NYE Dinner” in the PayPal comment.</p>
-          
-                </div>
+                        </section>
                 <div class="flex flex-col items-center gap-4 mt-6">
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border border-amber-200/30 bg-black/55 p-5 sm:p-6 text-left shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
                         <div id="postRegistrationWhatsApp" class="text-center">
