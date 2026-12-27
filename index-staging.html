@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.205">
+    <meta name="app-build-version" content="2026.12.27.206">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3743,6 +3743,56 @@ body.confirmation-mode #dinnerPaypalLink:focus-visible {
 }
 </style>
 
+
+<style id="confirmation-final-alignment-build-206">
+/* One exact vertical rhythm for all three confirmation kicker/title pairs. */
+body.confirmation-mode #guestTicketActions > #ticketDownloadKicker,
+body.confirmation-mode #dinnerPaypalReservation > #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child {
+  margin-top: 0 !important;
+  margin-bottom: 7px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 13.5px !important;
+}
+body.confirmation-mode #guestTicketActions > #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalReservation > #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationWhatsApp > #futurePartyHeading {
+  margin-top: 0 !important;
+  margin-bottom: 9px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 20.8px !important;
+}
+/* Explanatory copy uses one shared color and left alignment. */
+body.confirmation-mode #ticketDownloadFallback,
+body.confirmation-mode #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2) {
+  color: #e5e1d8 !important;
+  text-align: left !important;
+  font-family: 'Montserrat',sans-serif !important;
+  font-size: 12.48px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+/* Secondary/supporting notes remain subdued and left aligned. */
+body.confirmation-mode #dinnerReservationTerms,
+body.confirmation-mode #lostTicketCopy,
+body.confirmation-mode #dinnerPaypalCommentNote {
+  color: #aaa6a0 !important;
+  text-align: left !important;
+  font-family: 'Montserrat',sans-serif !important;
+  font-size: 10.88px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+body.confirmation-mode #dinnerPaypalCommentNote {
+  display: block !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+}
+</style>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -3948,7 +3998,7 @@ body.confirmation-mode #dinnerPaypalLink:focus-visible {
                             <p id="dinnerReservationDescription" class="text-sm text-gray-200 leading-relaxed">To reserve your seat, pay your party-ticket price in advance via PayPal below. Dinner and drinks are paid directly at the restaurant.</p>
                             <p id="dinnerReservationTerms" class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable but transferable. Your seat is confirmed after payment is received and verified.</p>
                             <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a>
-                            <p class="text-[10px] text-gray-400 text-center mt-2">Please include your registered name and “NYE Dinner” in the PayPal comment.</p>
+                            <p id="dinnerPaypalCommentNote" class="text-[10px] text-gray-400 mt-2">Please include your registered name and “NYE Dinner” in the PayPal comment.</p>
                         </section>
                     </div>
 
