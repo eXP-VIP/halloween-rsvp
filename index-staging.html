@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.190">
+    <meta name="app-build-version" content="2026.12.27.191">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3372,6 +3372,48 @@ body.confirmation-mode #postRegistrationActions .grid {gap:8px!important}
  }
 }
 </style>
+
+<style id="confirmation-action-hierarchy-build-191">
+/* Build 191: match primary actions to the public RSVP button; demote calendar utilities. */
+body.confirmation-mode #ticketDownloadOptions > button,
+body.confirmation-mode #dinnerPaypalLink,
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn {
+    height:42px!important;min-height:42px!important;padding:0 12px!important;
+    line-height:1.15!important;
+}
+body.confirmation-mode #postRegistrationActions .calendar-option-btn {
+    height:32px!important;min-height:32px!important;padding:0 9px!important;
+    border:1px solid rgba(177,148,94,.32)!important;
+    background:rgba(8,8,7,.38)!important;box-shadow:none!important;
+    color:rgba(235,228,211,.78)!important;
+    font-size:9px!important;letter-spacing:.045em!important;
+}
+body.confirmation-mode #postRegistrationActions .calendar-option-btn:hover {
+    background:rgba(177,148,94,.10)!important;color:#eadbb8!important;
+}
+body.confirmation-mode #registerAnotherBtn {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:min(100%,460px)!important;min-height:42px!important;height:42px!important;
+    margin:10px auto 0!important;padding:0 14px!important;
+    border:0!important;border-radius:8px!important;
+    background:linear-gradient(135deg,#ead080 0%,#d4af37 48%,#aa7c11 100%)!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.2)!important;
+    color:#090909!important;font-family:'Cinzel',Georgia,serif!important;
+    font-size:10px!important;font-weight:700!important;letter-spacing:.12em!important;
+    line-height:1.15!important;text-decoration:none!important;text-underline-offset:0!important;
+}
+body.confirmation-mode #registerAnotherBtn:hover {
+    filter:brightness(1.06)!important;transform:translateY(-1px);
+}
+@media(max-width:640px){
+ body.confirmation-mode #ticketDownloadOptions > button,
+ body.confirmation-mode #dinnerPaypalLink,
+ body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn,
+ body.confirmation-mode #registerAnotherBtn {height:38px!important;min-height:38px!important}
+ body.confirmation-mode #postRegistrationActions .calendar-option-btn {height:30px!important;min-height:30px!important}
+}
+</style>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
