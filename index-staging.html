@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.207">
+    <meta name="app-build-version" content="2026.12.27.208">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3839,6 +3839,22 @@ body.confirmation-mode #guestTicketActions #lostTicketCopy {
   text-align:left !important;
 }
 </style>
+
+<style id="confirmation-heading-rhythm-build-208">
+/* The ticket heading is the reference rhythm: keep kicker and title visually connected. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  margin-bottom: 3px !important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  margin-top: 0 !important;
+  margin-bottom: 9px !important;
+}
+</style>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -4031,7 +4047,7 @@ body.confirmation-mode #guestTicketActions #lostTicketCopy {
                     </section>
                     <div id="guestTicketActions" class="mt-3">
                         <p id="ticketDownloadKicker" class="confirmation-section-kicker">YOUR TICKET</p>
-                        <h3 id="ticketDownloadHeading" class="confirmation-section-heading">Your ticket is ready</h3>
+                        <h3 id="ticketDownloadHeading" class="confirmation-section-heading">You’re registered</h3>
                         <p id="ticketDownloadFallback" class="mb-2 text-center text-sm leading-relaxed text-gray-200">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
                         <div id="ticketDownloadOptions" class="ticket-download-options">
                             <button type="button" id="downloadGuestTicketBtn" class="gold-btn ticket-download-primary rounded-lg text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
@@ -11288,7 +11304,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
       const downloadSectionCopy = {
-        en:["YOUR TICKET","Your ticket is ready"],de:["DEIN TICKET","Dein Ticket ist bereit"],es:["TU ENTRADA","Tu entrada está lista"],it:["IL TUO BIGLIETTO","Il tuo biglietto è pronto"],uk:["ВАШ КВИТОК","Ваш квиток готовий"],ru:["ВАШ БИЛЕТ","Ваш билет готов"],ro:["BILETUL TĂU","Biletul tău este pregătit"],fr:["VOTRE BILLET","Votre billet est prêt"],ar:["تذكرتك","تذكرتك جاهزة"],he:["הכרטיס שלך","הכרטיס שלך מוכן"],pt:["O SEU BILHETE","O seu bilhete está pronto"],tr:["BİLETİNİZ","Biletiniz hazır"],el:["ΤΟ ΕΙΣΙΤΗΡΙΟ ΣΑΣ","Το εισιτήριό σας είναι έτοιμο"]
+        en:["YOUR TICKET","You’re registered"],de:["DEIN TICKET","Du bist registriert"],es:["TU ENTRADA","Ya estás registrado"],it:["IL TUO BIGLIETTO","Sei registrato"],uk:["ВАШ КВИТОК","Ви зареєстровані"],ru:["ВАШ БИЛЕТ","Вы зарегистрированы"],ro:["BILETUL TĂU","Ești înregistrat"],fr:["VOTRE BILLET","Vous êtes inscrit"],ar:["تذكرتك","تم تسجيلك"],he:["הכרטיס שלך","נרשמת בהצלחה"],pt:["O SEU BILHETE","Está registado"],tr:["BİLETİNİZ","Kaydınız tamamlandı"],el:["ΤΟ ΕΙΣΙΤΗΡΙΟ ΣΑΣ","Έχετε εγγραφεί"]
       };
       const downloadCopy = downloadSectionCopy[selectedLanguage] || downloadSectionCopy.en;
       const downloadKicker = document.getElementById("ticketDownloadKicker");
