@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.169">
+    <meta name="app-build-version" content="2026.12.27.170">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2642,7 +2642,6 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
         /* BUILD 165: lock section widths to two explicit tiers; compact party tabs. */
         body:not(.staff-mode) main > #rsvpPricingLayout,
         body:not(.staff-mode) main > #privateDinnerInfo {
-            display:block !important;
             box-sizing:border-box !important;
             width:100% !important;
             max-width:100% !important;
@@ -3186,6 +3185,15 @@ body.staff-mode #hostessPortal textarea:focus {
 }
 </style>
 <style>
+/* STAGING 170: preserve invitation-only visibility for the public dinner panel.
+   Shared layout rules must never override the hidden state. */
+body:not(.staff-mode) #privateDinnerInfo.hidden {
+  display:none!important;
+}
+body:not(.staff-mode) #privateDinnerInfo:not(.hidden) {
+  display:block!important;
+}
+
 /* STAGING 2026.12.27.168: confirmation page hierarchy and module separation. */
 body.confirmation-mode main{max-width:820px!important;min-height:0!important;justify-content:flex-start!important;padding:1rem .75rem 1.5rem!important}
 body.confirmation-mode #rsvp-section{width:100%!important;padding:0!important;margin:0 auto!important}
@@ -7030,26 +7038,22 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
                 guest.pricePhase = livePricing.ticketPricing.phaseName;
                 guest.priceType = isConfiguredVipSelfReferral ? 'complimentary' : referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
+                // Treat the Firestore write as the registration transaction boundary.
+                // Once it succeeds, switch to confirmation mode; later presentation work
+                // must never report a false "registration could not be saved" error.
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 lastSubmittedGuest = guest;
-                await showSubmittedGuest(guest, registrationRef.id);
-                const dinnerReservationPanel = document.getElementById('dinnerPaypalReservation');
-                const dinnerEligible = Boolean(liveVipConfig || liveCodeConfig);
-                const ticketActions = document.getElementById('guestTicketActions');
-                if (dinnerReservationPanel && ticketActions) ticketActions.after(dinnerReservationPanel);
-                await configureDinnerReservationOffer(guest, dinnerEligible);
+                document.body.classList.add('confirmation-mode');
                 statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
-                document.getElementById('postRegistrationActions').classList.remove('hidden');
-                // The WhatsApp community invitation is available to configured VIP and discount-code registrations.
+                document.getElementById('postRegistrationActions')?.classList.remove('hidden');
+                const dinnerEligible = Boolean(liveVipConfig || liveCodeConfig);
                 document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !dinnerEligible);
-                document.body.classList.add('confirmation-mode');
                 const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
                 if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.setProperty('display', 'none', 'important');
-                // DEV 066: explicitly switch the RSVP area to ticket-only mode after saving.
                 const pricePanel = document.getElementById('priceLockup');
                 if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
                 const pricingLayout = document.getElementById('rsvpPricingLayout');
@@ -7066,7 +7070,25 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 }
                 form.reset();
                 form.classList.add('hidden');
-                document.getElementById('registerAnotherBtn').textContent = 'Register another guest';
+                const registerAnotherButton = document.getElementById('registerAnotherBtn');
+                if (registerAnotherButton) registerAnotherButton.textContent = 'Register another guest';
+
+                // Ticket rendering and optional dinner lookup are post-save presentation
+                // tasks. Their failure must not tell the guest to submit a second registration.
+                try {
+                    await showSubmittedGuest(guest, registrationRef.id);
+                } catch (presentationError) {
+                    console.error('Registration saved, but ticket presentation failed:', presentationError);
+                    document.getElementById('guestSummary')?.classList.remove('hidden');
+                }
+                const dinnerReservationPanel = document.getElementById('dinnerPaypalReservation');
+                const ticketActions = document.getElementById('guestTicketActions');
+                if (dinnerReservationPanel && ticketActions) ticketActions.after(dinnerReservationPanel);
+                try {
+                    await configureDinnerReservationOffer(guest, dinnerEligible);
+                } catch (dinnerError) {
+                    console.error('Registration saved; optional dinner offer could not be prepared:', dinnerError);
+                }
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
                 const errorCode = error && error.code ? ' (' + error.code + ')' : '';
