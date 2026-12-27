@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.204">
+    <meta name="app-build-version" content="2026.12.27.205">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3698,6 +3698,48 @@ body.confirmation-mode #registerAnotherBtn {
 }
 @media (max-width: 480px) {
   body.confirmation-mode #ticketDownloadOptions > button { flex-basis: 100%; }
+}
+</style>
+<style id="confirmation-copy-rhythm-build-205">
+/* Build 205: one spacing and hierarchy system for all confirmation-page copy. */
+body.confirmation-mode #ticketDownloadKicker,
+body.confirmation-mode #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child {
+  margin: 0 0 7px !important;
+}
+body.confirmation-mode #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalHeading,
+body.confirmation-mode #futurePartyHeading {
+  margin: 0 0 9px !important;
+  line-height: 1.3 !important;
+}
+/* Primary explanatory paragraphs carry the same size, color and rhythm. */
+body.confirmation-mode #ticketDownloadFallback,
+body.confirmation-mode #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2),
+body.confirmation-mode #postRegistrationActions > .border-t > p:first-child {
+  margin: 0 0 10px !important;
+  color: #e5e1d8 !important;
+  font: 400 12.5px/1.55 'Montserrat',sans-serif !important;
+  text-align: left !important;
+}
+/* Supporting notes are deliberately quieter but consistent with one another. */
+body.confirmation-mode #lostTicketCopy,
+body.confirmation-mode #dinnerReservationTerms,
+body.confirmation-mode #dinnerPaypalReservation > p:last-child,
+body.confirmation-mode #postRegistrationActions > .border-t > p:last-child {
+  margin: 8px 0 0 !important;
+  color: #aaa49a !important;
+  font: 400 10.5px/1.45 'Montserrat',sans-serif !important;
+  text-align: center !important;
+}
+body.confirmation-mode #dinnerPaypalLink {
+  text-decoration: none !important;
+  outline-offset: 3px;
+}
+body.confirmation-mode #dinnerPaypalLink:hover,
+body.confirmation-mode #dinnerPaypalLink:focus-visible {
+  text-decoration: none !important;
 }
 </style>
 
@@ -7434,6 +7476,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 : 'http://reservation-25.partybag.com';
 
             link.href = destination;
+            link.title = 'Pay and reserve your dinner seat via PayPal';
             link.removeAttribute('aria-disabled');
             link.style.removeProperty('pointer-events');
             link.style.removeProperty('opacity');
