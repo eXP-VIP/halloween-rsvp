@@ -1074,7 +1074,7 @@
         body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
             margin-bottom:.35rem !important; font-size:.58rem !important; letter-spacing:.16em !important;
         }
-        body.confirmation-mode #futurePartyHeading {
+        body.confirmation-mode .confirmation-section-heading {
             margin-bottom:.4rem !important; font-size:.9rem !important; line-height:1.25 !important; letter-spacing:.055em !important;
         }
         body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
@@ -1098,7 +1098,7 @@
             gap:.4rem !important; border-radius:.5rem !important; font-size:.58rem !important; letter-spacing:.055em !important;
         }
         body.confirmation-mode #postRegistrationActions .calendar-option-btn i { font-size:.8rem !important; }
-        body.confirmation-mode #registerAnotherBtn { margin-top:.15rem !important; font-size:.65rem !important; }
+        body.confirmation-mode #registerAnotherBtn { margin-top:.15rem !important; font-size:.75rem !important; }
         body.confirmation-mode #statusMessage > .flex { gap:.65rem !important; margin-top:.65rem !important; }
         @media (max-width:640px) {
             body.confirmation-mode #postRegistrationActions { padding:.7rem !important; }
@@ -2809,14 +2809,22 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
         body.confirmation-mode #devWatchStatus { display: none !important; }
         body.confirmation-mode #registerAnotherBtn {
             margin: .15rem auto 0 !important;
-            padding: .45rem .2rem !important;
-            min-height: 34px;
+            padding: .75rem 1.75rem !important;
+            min-height: 0 !important;
+            font-size: .75rem !important;
+            letter-spacing: .14em !important;
         }
         body.confirmation-mode #dinnerPaypalLink {
-            white-space: nowrap;
+            display: flex !important;
+            width: fit-content !important;
+            max-width: 100% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            white-space: normal !important;
+            text-align: center;
             font-size: .64rem !important;
-            padding-left: .55rem !important;
-            padding-right: .55rem !important;
+            padding-left: .75rem !important;
+            padding-right: .75rem !important;
         }
         @media (max-width: 420px) {
             body.confirmation-mode #ticketDownloadOptions {
@@ -2826,7 +2834,9 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
                 white-space: normal;
             }
             body.confirmation-mode #dinnerPaypalLink {
-                white-space: normal;
+                width: fit-content !important;
+                max-width: 100% !important;
+                white-space: normal !important;
             }
         }
 </style>
@@ -3613,10 +3623,10 @@ body.confirmation-mode #registerAnotherBtn:hover {
                         <p id="lostTicketCopy" class="mt-3 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Just give your name at the entrance.</p>
                         <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
                             <p id="dinnerReservationKicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
-                            <h4 id="dinnerPaypalHeading" class="font-serif text-lg text-white mb-2">Reserve your dinner seat</h4>
+                            <h3 id="dinnerPaypalHeading" class="confirmation-section-heading font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Reserve your dinner seat</h3>
                             <p id="dinnerReservationDescription" class="text-sm text-gray-200 leading-relaxed">Pay your party-ticket price via PayPal to secure your dinner seat. Dinner and drinks are paid separately at the restaurant.</p>
                             <p id="dinnerReservationTerms" class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable but transferable. Your seat is confirmed after payment is received and verified.</p>
-                            <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 w-full min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a>
+                            <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a>
                             <p class="text-[10px] text-gray-400 text-center mt-2">Please include your registered name and “NYE Dinner” in the payment reference.</p>
                         </section>
                     </div>
@@ -3626,10 +3636,10 @@ body.confirmation-mode #registerAnotherBtn:hover {
                     <section id="postRegistrationActions" class="hidden w-full max-w-xl rounded-xl border border-amber-200/30 bg-black/55 p-5 sm:p-6 text-left shadow-lg shadow-black/20" aria-labelledby="futurePartyHeading">
                         <div id="postRegistrationWhatsApp" class="text-center">
                             <p class="text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2"><i class="fa-brands fa-whatsapp mr-2"></i>Stay in the loop</p>
-                            <h3 id="futurePartyHeading" class="font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Party reminders &amp; future invitations</h3>
+                            <h3 id="futurePartyHeading" class="confirmation-section-heading font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Party reminders &amp; future invitations</h3>
                             <p class="text-sm text-gray-200 leading-relaxed">Join our WhatsApp group for occasional party invitations, updates and reminders. Admin-only announcements, no chat and very little traffic. Leave anytime.</p>
                             <div class="flex justify-center mt-4">
-                                <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp"></i> Join eXP Exclusive Parties</a>
+                                <a href="#" id="groupInviteLink" target="_blank" rel="noopener noreferrer" class="whatsapp-contact-btn hidden inline-flex w-fit max-w-full whitespace-normal text-center items-center justify-center gap-2 px-5 py-3 rounded-lg uppercase font-serif text-xs tracking-wider"><i class="fa-brands fa-whatsapp shrink-0"></i> Join eXP Exclusive Parties</a>
                             </div>
                         </div>
                         <div class="border-t border-white/15 mt-5 pt-4">
@@ -3641,7 +3651,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
                             <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
                         </div>
                     </section>
-                    <button type="button" id="registerAnotherBtn" class="text-xs uppercase tracking-wider text-gray-200 underline underline-offset-4 hover:text-gold">Register another guest</button>
+                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Register another guest <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
