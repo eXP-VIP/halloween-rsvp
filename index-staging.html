@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.200">
+    <meta name="app-build-version" content="2026.12.27.201">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3424,6 +3424,54 @@ body.confirmation-mode #registerAnotherBtn:hover {
 }
 </style>
 
+
+<style id="confirmation-controls-build-201">
+/* One consistent control height and alignment across the complete confirmation/download view. */
+body.confirmation-mode #ticketDownloadOptions > button,
+body.confirmation-mode #dinnerPaypalLink,
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn,
+body.confirmation-mode #postRegistrationActions .calendar-option-btn,
+body.confirmation-mode #registerAnotherBtn {
+    box-sizing:border-box!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:36px!important;
+    height:36px!important;
+    max-height:36px!important;
+    padding:0 12px!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+    border-radius:8px!important;
+}
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn {
+    width:100%!important;
+    min-width:0!important;
+}
+body.confirmation-mode #postRegistrationActions .calendar-option-btn {
+    min-width:0!important;
+}
+body.confirmation-mode #registerAnotherBtn {
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:10px auto 0!important;
+    border:1px solid rgba(228,193,111,.55)!important;
+    background:rgba(12,10,7,.72)!important;
+    box-shadow:0 4px 13px rgba(0,0,0,.2)!important;
+    color:#e8d19a!important;
+    font-family:'Montserrat',sans-serif!important;
+    font-size:9px!important;
+    font-weight:700!important;
+    letter-spacing:.11em!important;
+}
+body.confirmation-mode #registerAnotherBtn:hover {
+    background:rgba(228,193,111,.12)!important;
+    border-color:rgba(228,193,111,.8)!important;
+    color:#fff0c8!important;
+}
+</style>
+
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -3651,7 +3699,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
                             <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
                         </div>
                     </section>
-                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Register another guest <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
+                    <button type="button" id="registerAnotherBtn" class="inline-flex items-center justify-center gap-2 rounded-lg uppercase"> <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i> Register another guest</button>
                 </div>
             </div>
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
@@ -3661,7 +3709,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
         <section id="privateDinnerInfo" class="hidden glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mt-32 mb-32" aria-labelledby="dinnerPreviewHeading">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <p id="dinnerPreviewKicker" class="public-section-kicker">EXCLUSIVE DINNER</p>
-                    <span class="event-status-indicator"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">FEW SEATS REMAIN</span></span>
+                    <span class="event-status-indicator"><span class="event-status-dot"></span><span id="dinnerPreviewStatus">LIMITED SEATS · ALMOST FULL</span></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
                     <div>
@@ -4998,7 +5046,35 @@ body.confirmation-mode #registerAnotherBtn:hover {
             dot.style.backgroundColor = active;
             dot.style.boxShadow = '0 0 7px ' + active + '80';
             indicator.dataset.availabilityColors = JSON.stringify(selected);
+            const state = ['high','low','none'].includes(status.dataset.availabilityState) ? status.dataset.availabilityState : 'low';
+            const active = selected[state];
+            dot.style.backgroundColor = active;
+            dot.style.boxShadow = '0 0 7px ' + active + '80';
+            window.partybagUpdateDinnerAvailabilityStatus?.(window.partybagCurrentLanguage?.() || 'en');
         }
+
+        window.partybagUpdateDinnerAvailabilityStatus = function(language) {
+            const status = document.getElementById('dinnerPreviewStatus');
+            if (!status) return;
+            const state = ['high','low','none'].includes(status.dataset.availabilityState) ? status.dataset.availabilityState : 'low';
+            const labels = {
+                en:{high:'SEATS AVAILABLE',low:'LIMITED SEATS · ALMOST FULL',none:'SOLD OUT · NO SEATS LEFT'},
+                de:{high:'PLÄTZE VERFÜGBAR',low:'LIMITIERTE PLÄTZE · FAST AUSGEBUCHT',none:'AUSGEBUCHT · KEINE PLÄTZE MEHR'},
+                es:{high:'PLAZAS DISPONIBLES',low:'PLAZAS LIMITADAS · CASI COMPLETO',none:'AGOTADO · NO QUEDAN PLAZAS'},
+                it:{high:'POSTI DISPONIBILI',low:'POSTI LIMITATI · QUASI ESAURITO',none:'ESAURITO · NESSUN POSTO DISPONIBILE'},
+                uk:{high:'МІСЦЯ ДОСТУПНІ',low:'МІСЦЬ ОБМЕЖЕНО · МАЙЖЕ ЗАПОВНЕНО',none:'МІСЦЬ НЕМАЄ · РЕЄСТРАЦІЮ ЗАКРИТО'},
+                ru:{high:'ЕСТЬ СВОБОДНЫЕ МЕСТА',low:'МЕСТА ОГРАНИЧЕНЫ · ПОЧТИ ЗАПОЛНЕНО',none:'МЕСТ НЕТ · ВСЁ ЗАПОЛНЕНО'},
+                ro:{high:'LOCURI DISPONIBILE',low:'LOCURI LIMITATE · APROAPE COMPLET',none:'EPUIZAT · NU MAI SUNT LOCURI'},
+                fr:{high:'PLACES DISPONIBLES',low:'PLACES LIMITÉES · PRESQUE COMPLET',none:'COMPLET · PLUS DE PLACES'},
+                ar:{high:'المقاعد متاحة',low:'مقاعد محدودة · أوشكنا على الامتلاء',none:'اكتملت الحجوزات · لا توجد مقاعد'},
+                he:{high:'יש מקומות פנויים',low:'מספר המקומות מוגבל · כמעט מלא',none:'אזלו המקומות · ההרשמה מלאה'},
+                pt:{high:'LUGARES DISPONÍVEIS',low:'LUGARES LIMITADOS · QUASE ESGOTADO',none:'ESGOTADO · NÃO HÁ MAIS LUGARES'},
+                tr:{high:'YER VAR',low:'SINIRLI KONTENJAN · NEREDEYSE DOLDU',none:'DOLDU · BOŞ YER KALMADI'},
+                el:{high:'ΥΠΑΡΧΟΥΝ ΔΙΑΘΕΣΙΜΕΣ ΘΕΣΕΙΣ',low:'ΠΕΡΙΟΡΙΣΜΕΝΕΣ ΘΕΣΕΙΣ · ΣΧΕΔΟΝ ΠΛΗΡΕΣ',none:'ΕΞΑΝΤΛΗΘΗΚΑΝ · ΔΕΝ ΥΠΑΡΧΟΥΝ ΘΕΣΕΙΣ'}
+            };
+            status.textContent = (labels[language] || labels.en)[state];
+        };
+
 
         /** Identify guests originating from the imported InterNations list rather than a public RSVP. */
         function isImportedMemberRecord(data) {
@@ -7100,26 +7176,33 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         }
 
         async function configureDinnerReservationOffer(guest, eligible) {
-            const panel=document.getElementById('dinnerPaypalReservation'),link=document.getElementById('dinnerPaypalLink');
-            if(!panel||!link)return;
-            const colors=loadedPublicPricingSettings?.dinnerAvailabilityColors||{},none=String(colors.none||'#d9534f').toLowerCase();
-            const statusNode=document.getElementById('dinnerPreviewStatus'),dot=statusNode?.closest('.event-status-indicator')?.querySelector('.event-status-dot');
-            const dotColor=dot?getComputedStyle(dot).backgroundColor:'';
-            const toRgb=h=>{const m=/^#([0-9a-f]{6})$/i.exec(h);if(!m)return '';const n=parseInt(m[1],16);return 'rgb('+((n>>16)&255)+', '+((n>>8)&255)+', '+(n&255)+')';};
-            const sold=/sold\s*out|fully\s*booked|no\s*seats|ausgebucht|keine\s*plätze|agotad[oa]s?|complet[oa]s?|esaurit[oa]/i.test(statusNode?.textContent||'');
-            const red=Boolean(dotColor&&toRgb(none)&&dotColor.replace(/\s+/g,'').toLowerCase()===toRgb(none).replace(/\s+/g,'').toLowerCase());
-            panel.classList.toggle('hidden',!(eligible&&!sold&&!red));if(!eligible||sold||red)return;
-            link.href='#';link.setAttribute('aria-disabled','true');link.style.pointerEvents='none';link.style.opacity='.55';
-            try{
-                const normalized=String(guest?.name||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-                if(!normalized||!db||!window.crypto?.subtle)throw new Error('Lookup unavailable');
-                const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));
-                const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-                const snap=await db.collection('dinner_lookup').doc(hash).get();if(!snap.exists)throw new Error('No price record');
-                const price=Number((snap.data()||{}).reservationPrice),dest={25:'http://reservation-25.partybag.com',30:'http://reservation-30.partybag.com'}[price];
-                if(!Number.isFinite(price)||!dest)throw new Error('Unsupported dinner price');
-                link.href=dest;link.setAttribute('aria-disabled','false');link.style.pointerEvents='';link.style.opacity='';
-            }catch(e){console.error('Dinner price lookup failed:',e);const title=document.getElementById('dinnerPaypalHeading');if(title)title.textContent=dinnerReservationCopy(window.partybagCurrentLanguage?.()||'en')[5];}
+            const panel = document.getElementById('dinnerPaypalReservation');
+            const link = document.getElementById('dinnerPaypalLink');
+            if (!panel || !link) return;
+            const statusNode = document.getElementById('dinnerPreviewStatus');
+            const state = ['high','low','none'].includes(statusNode?.dataset.availabilityState) ? statusNode.dataset.availabilityState : 'low';
+            const sold = state === 'none' || /sold\s*out|fully\s*booked|no\s*seats|ausgebucht|keine\s*plätze|agotad[oa]s?|complet[oa]s?|esaurit[oa]/i.test(statusNode?.textContent || '');
+            const available = Boolean(eligible && !sold);
+            panel.classList.toggle('hidden', !available);
+            if (!available) return;
+
+            // The registration record already contains the authoritative price.
+            // Complimentary invitations retain their original admission price for dinner checkout.
+            const rawPrice = guest?.complimentaryOriginalRegistrationPrice
+                ?? guest?.complimentaryOriginalAmountDue
+                ?? guest?.registrationPrice
+                ?? guest?.amountDue
+                ?? guest?.fullPriceAtRegistration
+                ?? 25;
+            const price = Number(rawPrice);
+            const destination = price === 30
+                ? 'http://reservation-30.partybag.com'
+                : 'http://reservation-25.partybag.com';
+
+            link.href = destination;
+            link.removeAttribute('aria-disabled');
+            link.style.removeProperty('pointer-events');
+            link.style.removeProperty('opacity');
         }
 
         /** Render the in-place RSVP confirmation using the submitted guest details. */
@@ -10378,7 +10461,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Regular hotel prices", pricesDesc:"Food and drinks at normal hotel prices — no New Year’s Eve mark-up.",
         dinnerKicker:"OPTIONAL VIP DINNER", dinnerTitle:"New Year’s Eve Dinner",
         dinnerDesc:"A three-course dinner featuring a starter, your choice of beef fillet, salmon or truffle tagliatelle, and dessert. Each course is also available individually.",
-        dinnerLimit:"FEW SEATS REMAIN", dinnerStatus:"FEW SEATS REMAIN", dinnerPriceLabel:"3 courses", dinnerButton:"VIEW FULL MENU & DETAILS", dinnerEligibility:"Exclusively for invited guests. Dinner reservations are available after party registration.",
+        dinnerLimit:"LIMITED SEATS · ALMOST FULL", dinnerStatus:"LIMITED SEATS · ALMOST FULL", dinnerPriceLabel:"3 courses", dinnerButton:"VIEW FULL MENU & DETAILS", dinnerEligibility:"Exclusively for invited guests. Dinner reservations are available after party registration.",
         vipLabel:"VIP INVITATION · EARLY BIRD", phaseLabel:"PUBLIC RATE",
         priceNote:"This early-bird rate won’t last long. Register now to reserve it; pay cash at the entrance.",
         rsvpTitle:"Join the Guest List", fullName:"Full name", namePlaceholder:"Enter the full check-in name.",
@@ -10409,7 +10492,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Faire Preise", pricesDesc:"Speisen und Getränke zu fairen Preisen",
         dinnerKicker:"OPTIONALES VIP-DINNER", dinnerTitle:"Silvester-Dinner",
         dinnerDesc:"Drei Gänge: Vorspeise, Hauptgang nach Wahl (Rinderfilet, Lachs oder Trüffel-Tagliatelle) und Dessert. Jeder Gang ist auch einzeln erhältlich.",
-        dinnerLimit:"NUR NOCH WENIGE PLÄTZE", dinnerStatus:"NUR NOCH WENIGE PLÄTZE", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für eingeladene Gäste. Dinnerreservierungen sind nach der Party-Anmeldung möglich.",
+        dinnerLimit:"LIMITIERTE PLÄTZE · FAST AUSGEBUCHT", dinnerStatus:"LIMITIERTE PLÄTZE · FAST AUSGEBUCHT", dinnerPriceLabel:"3 Gänge", dinnerButton:"MENÜ & DETAILS ANSEHEN", dinnerEligibility:"Exklusiv für eingeladene Gäste. Dinnerreservierungen sind nach der Party-Anmeldung möglich.",
         vipLabel:"VIP-EINLADUNG", phaseLabel:"PUBLIC RATE",
         priceNote:"Dieser Frühbucherpreis gilt nur für kurze Zeit. Jetzt reservieren und am Eingang bar bezahlen.",
         rsvpTitle:"Auf die Gästeliste", fullName:"Vollständiger Name", namePlaceholder:"Gib den vollständigen Namen für den Check-in ein.",
@@ -10440,7 +10523,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Precios razonables", pricesDesc:"Comida y bebidas a precios razonables",
         dinnerKicker:"CENA VIP OPCIONAL", dinnerTitle:"Cena de Nochevieja",
         dinnerDesc:"Cena de tres platos: entrante, a elegir entre solomillo de ternera, salmón o tagliatelle de trufa, y postre. Cada plato también está disponible por separado.",
-        dinnerLimit:"QUEDAN POCAS PLAZAS", dinnerStatus:"QUEDAN POCAS PLAZAS", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados. Las reservas de cena están disponibles después de registrarse en la fiesta.",
+        dinnerLimit:"PLAZAS LIMITADAS · CASI COMPLETO", dinnerStatus:"PLAZAS LIMITADAS · CASI COMPLETO", dinnerPriceLabel:"3 platos", dinnerButton:"VER MENÚ Y DETALLES", dinnerEligibility:"Exclusivamente para invitados. Las reservas de cena están disponibles después de registrarse en la fiesta.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Este precio anticipado estará disponible por poco tiempo. Reserva ahora y paga en efectivo en la entrada.",
         rsvpTitle:"Unirse a la lista de invitados", fullName:"Nombre completo", namePlaceholder:"Introduce el nombre completo para el check-in.",
@@ -10471,7 +10554,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prezzi ragionevoli", pricesDesc:"Cibo e bevande a prezzi ragionevoli",
         dinnerKicker:"CENA VIP FACOLTATIVA", dinnerTitle:"Cena di Capodanno",
         dinnerDesc:"Cena di tre portate: antipasto, scelta tra filetto di manzo, salmone o tagliatelle al tartufo, e dessert. Ogni portata è disponibile anche singolarmente.",
-        dinnerLimit:"POCHI POSTI DISPONIBILI", dinnerStatus:"POCHI POSTI DISPONIBILI", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Esclusivamente per gli invitati. Le prenotazioni per la cena sono disponibili dopo la registrazione alla festa.",
+        dinnerLimit:"POSTI LIMITATI · QUASI ESAURITO", dinnerStatus:"POSTI LIMITATI · QUASI ESAURITO", dinnerPriceLabel:"3 portate", dinnerButton:"VEDI MENU E DETTAGLI", dinnerEligibility:"Esclusivamente per gli invitati. Le prenotazioni per la cena sono disponibili dopo la registrazione alla festa.",
         vipLabel:"INVITO VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Questa tariffa early bird sarà disponibile ancora per poco. Prenota ora e paga in contanti all’ingresso.",
         rsvpTitle:"Iscriviti alla lista degli ospiti", fullName:"Nome completo", namePlaceholder:"Inserisci il nome completo per il check-in.",
@@ -10502,7 +10585,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Помірні ціни", pricesDesc:"Їжа та напої за помірними цінами",
         dinnerKicker:"ДОДАТКОВА VIP-ВЕЧЕРЯ", dinnerTitle:"Новорічна вечеря",
         dinnerDesc:"Menu de trois services : entrée, au choix filet de bœuf, saumon ou tagliatelles à la truffe, et dessert. Chaque plat est également disponible individuellement.",
-        dinnerLimit:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerStatus:"ЗАЛИШИЛОСЯ МАЛО МІСЦЬ", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Réservé exclusivement aux invités. Les réservations du dîner sont possibles après l’inscription à la soirée.",
+        dinnerLimit:"МІСЦЬ ОБМЕЖЕНО · МАЙЖЕ ЗАПОВНЕНО", dinnerStatus:"МІСЦЬ ОБМЕЖЕНО · МАЙЖЕ ЗАПОВНЕНО", dinnerPriceLabel:"3 страви", dinnerButton:"ПЕРЕГЛЯНУТИ МЕНЮ", dinnerEligibility:"Réservé exclusivement aux invités. Les réservations du dîner sont possibles après l’inscription à la soirée.",
         vipLabel:"VIP-ЗАПРОШЕННЯ", phaseLabel:"СТАНДАРТНИЙ РАННІЙ ТАРИФ",
         priceNote:"Ця рання ціна діятиме недовго. Забронюйте зараз і сплатіть готівкою на вході.",
         rsvpTitle:"До списку гостей", fullName:"Повне ім’я", namePlaceholder:"Введіть повне ім’я для реєстрації на вході.",
@@ -10533,7 +10616,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Разумные цены", pricesDesc:"Еда и напитки по разумным ценам",
         dinnerKicker:"ДОПОЛНИТЕЛЬНЫЙ VIP-УЖИН", dinnerTitle:"Новогодний ужин",
         dinnerDesc:"قائمة من ثلاثة أطباق: مقبلات، واختيار فيليه لحم البقر أو السلمون أو تالياتيلي بالكمأة للطبق الرئيسي، ثم الحلوى. يتوفر كل طبق منفرداً أيضاً.",
-        dinnerLimit:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerStatus:"ОСТАЛОСЬ МАЛО МЕСТ", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"حصريًا للمدعوين. تتوفر حجوزات العشاء بعد التسجيل في الحفلة.",
+        dinnerLimit:"МЕСТА ОГРАНИЧЕНЫ · ПОЧТИ ЗАПОЛНЕНО", dinnerStatus:"МЕСТА ОГРАНИЧЕНЫ · ПОЧТИ ЗАПОЛНЕНО", dinnerPriceLabel:"3 блюда", dinnerButton:"ПОСМОТРЕТЬ МЕНЮ", dinnerEligibility:"حصريًا للمدعوين. تتوفر حجوزات العشاء بعد التسجيل في الحفلة.",
         vipLabel:"ПРИГЛАШЕНИЕ VIP", phaseLabel:"СТАНДАРТНЫЙ РАННИЙ ТАРИФ",
         priceNote:"Эта ранняя цена действует недолго. Забронируйте сейчас и оплатите наличными на входе.",
         rsvpTitle:"В список гостей", fullName:"Полное имя", namePlaceholder:"Введите полное имя для регистрации на входе.",
@@ -10564,7 +10647,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prețuri rezonabile", pricesDesc:"Mâncare și băuturi la prețuri rezonabile",
         dinnerKicker:"CINĂ VIP OPȚIONALĂ", dinnerTitle:"Cină de Revelion",
         dinnerDesc:"תפריט של שלוש מנות: מנה ראשונה, בחירה בין פילה בקר, סלמון או טליאטלה עם כמהין, וקינוח. כל מנה זמינה גם בנפרד.",
-        dinnerLimit:"AU MAI RĂMAS PUȚINE LOCURI", dinnerStatus:"AU MAI RĂMAS PUȚINE LOCURI", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"מיועד למוזמנים בלבד. ניתן להזמין מקום לארוחת הערב לאחר ההרשמה למסיבה.",
+        dinnerLimit:"LOCURI LIMITATE · APROAPE COMPLET", dinnerStatus:"LOCURI LIMITATE · APROAPE COMPLET", dinnerPriceLabel:"3 feluri", dinnerButton:"VEZI MENIUL ȘI DETALIILE", dinnerEligibility:"מיועד למוזמנים בלבד. ניתן להזמין מקום לארוחת הערב לאחר ההרשמה למסיבה.",
         vipLabel:"INVITAȚIE VIP", phaseLabel:"FAZA 1 · EARLY BIRD",
         priceNote:"Acest tarif early bird este disponibil pentru o perioadă scurtă. Rezervă acum și plătește numerar la intrare.",
         rsvpTitle:"Înscriere pe lista invitaților", fullName:"Nume complet", namePlaceholder:"Introdu numele complet pentru check-in.",
@@ -10595,7 +10678,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Prix raisonnables", pricesDesc:"Nourriture et boissons à prix raisonnables",
         dinnerKicker:"DÎNER VIP EN OPTION", dinnerTitle:"Dîner du réveillon",
         dinnerDesc:"Menu de três pratos: entrada, escolha entre filé de novilho, salmão ou tagliatelle de trufa, e sobremesa. Cada prato também está disponível individualmente.",
-        dinnerLimit:"PLUS QUE QUELQUES PLACES", dinnerStatus:"PLUS QUE QUELQUES PLACES", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Exclusivo para convidados. As reservas do jantar estão disponíveis após o registo na festa.",
+        dinnerLimit:"PLACES LIMITÉES · PRESQUE COMPLET", dinnerStatus:"PLACES LIMITÉES · PRESQUE COMPLET", dinnerPriceLabel:"3 plats", dinnerButton:"VOIR LE MENU ET LES DÉTAILS", dinnerEligibility:"Exclusivo para convidados. As reservas do jantar estão disponíveis após o registo na festa.",
         vipLabel:"INVITATION VIP", phaseLabel:"PHASE 1 · TARIF EARLY BIRD",
         priceNote:"Ce tarif préférentiel ne durera pas. Réservez maintenant et payez en espèces à l’entrée.",
         rsvpTitle:"Rejoindre la liste des invités", fullName:"Nom complet", namePlaceholder:"Saisissez le nom complet pour l’enregistrement à l’entrée.",
@@ -10688,7 +10771,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Preços acessíveis", pricesDesc:"Comida e bebidas a preços acessíveis",
         dinnerKicker:"JANTAR VIP OPCIONAL", dinnerTitle:"Jantar de Passagem de Ano",
         dinnerDesc:"Meniu cu trei feluri: aperitiv, la alegere file de vită, somon sau tagliatelle cu trufe, și desert. Fiecare fel poate fi comandat și separat.",
-        dinnerLimit:"RESTAM POUCOS LUGARES", dinnerStatus:"RESTAM POUCOS LUGARES", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusiv pentru invitați. Rezervările pentru cină sunt disponibile după înscrierea la petrecere.",
+        dinnerLimit:"LUGARES LIMITADOS · QUASE ESGOTADO", dinnerStatus:"LUGARES LIMITADOS · QUASE ESGOTADO", dinnerPriceLabel:"3 pratos", dinnerButton:"VER MENU E DETALHES", dinnerEligibility:"Exclusiv pentru invitați. Rezervările pentru cină sunt disponibile după înscrierea la petrecere.",
         vipLabel:"INVITACIÓN VIP", phaseLabel:"TARIFA ESTÁNDAR ANTICIPADA",
         priceNote:"Esta tarifa antecipada estará disponível por pouco tempo. Reserve agora e pague em dinheiro à entrada.",
         rsvpTitle:"Entrar na lista de convidados", fullName:"Nome completo", namePlaceholder:"Introduza o nome completo para o check-in.",
@@ -10750,7 +10833,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         prices:"Λογικές τιμές", pricesDesc:"Φαγητό και ποτά σε λογικές τιμές",
         dinnerKicker:"ΠΡΟΑΙΡΕΤΙΚΟ VIP ΔΕΙΠΝΟ", dinnerTitle:"Πρωτοχρονιάτικο δείπνο",
         dinnerDesc:"Меню з трьох страв: закуска, на вибір яловиче філе, лосось або тальятеле з трюфелем, і десерт. Кожну страву можна замовити окремо.",
-        dinnerLimit:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerStatus:"ΑΠΟΜΕΝΟΥΝ ΛΙΓΕΣ ΘΕΣΕΙΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Виключно для запрошених гостей. Забронювати вечерю можна після реєстрації на вечірку.",
+        dinnerLimit:"ΠΕΡΙΟΡΙΣΜΕΝΕΣ ΘΕΣΕΙΣ · ΣΧΕΔΟΝ ΠΛΗΡΕΣ", dinnerStatus:"ΠΕΡΙΟΡΙΣΜΕΝΕΣ ΘΕΣΕΙΣ · ΣΧΕΔΟΝ ΠΛΗΡΕΣ", dinnerPriceLabel:"3 πιάτα", dinnerButton:"ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ", dinnerEligibility:"Виключно для запрошених гостей. Забронювати вечерю можна після реєстрації на вечірку.",
         vipLabel:"ΠΡΟΣΚΛΗΣΗ VIP", phaseLabel:"ΤΥΠΙΚΗ ΠΡΟΠΩΛΗΣΗ",
         priceNote:"Αυτή η προνομιακή τιμή ισχύει για περιορισμένο διάστημα. Κάντε κράτηση τώρα και πληρώστε με μετρητά στην είσοδο.",
         rsvpTitle:"Εγγραφή στη λίστα καλεσμένων", fullName:"Ονοματεπώνυμο", namePlaceholder:"Εισαγάγετε το ονοματεπώνυμο για το check-in.",
@@ -10865,6 +10948,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       Object.entries(selectors).forEach(([key, selector]) => {
         if (dict[key]) setText(selector, dict[key], key);
       });
+      window.partybagUpdateDinnerAvailabilityStatus?.(selectedLanguage);
       const celebrationTabCopy = {
         en:["The Atmosphere","Included with your admission"],de:["Die Atmosphäre","Im Eintritt enthalten"],es:["El ambiente","Incluido con la entrada"],it:["L’atmosfera","Incluso nel biglietto"],uk:["Атмосфера","Включено у вартість"],ru:["Атмосфера","Включено в стоимость"],ro:["Atmosfera","Inclus în bilet"],fr:["L’ambiance","Inclus dans l’entrée"],ar:["أجواء الحفل","مشمول مع الدخول"],he:["האווירה","כלול במחיר הכניסה"],pt:["O ambiente","Incluído na entrada"],tr:["Atmosfer","Girişe dahil"],el:["Η ατμόσφαιρα","Περιλαμβάνεται στην είσοδο"]
       };
