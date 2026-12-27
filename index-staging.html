@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.223">
+    <meta name="app-build-version" content="2026.12.27.224">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3974,6 +3974,13 @@ body.confirmation-mode #postRegistrationActions > .border-t > p:last-child {
 body.confirmation-mode #postRegistrationWhatsApp > p:first-child i {display:none!important;}
 </style>
 
+<style id="dinner-confirmation-actions-build-224">
+body.confirmation-mode #dinnerConfirmationActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+body.confirmation-mode #dinnerConfirmationActions>a{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:42px!important;height:42px!important;margin:0!important;padding:0 8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;text-align:center!important;white-space:normal!important;font-family:'Montserrat',sans-serif!important;font-size:9px!important;line-height:1.2!important;letter-spacing:.055em!important}
+body.confirmation-mode #dinnerMenuDetailsLink{border:1px solid rgba(177,148,94,.42)!important;background:rgba(8,8,7,.55)!important;color:#d9c9a7!important;box-shadow:none!important;font-weight:600!important}
+body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(220,190,130,.62)!important}
+@media(max-width:420px){body.confirmation-mode #dinnerConfirmationActions{gap:6px!important}body.confirmation-mode #dinnerConfirmationActions>a{padding:0 5px!important;font-size:8px!important}}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -4179,7 +4186,7 @@ body.confirmation-mode #postRegistrationWhatsApp > p:first-child i {display:none
                             <h3 id="dinnerPaypalHeading" class="confirmation-section-heading font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Reserve your dinner seat</h3>
                             <p id="dinnerReservationDescription" class="text-sm text-gray-200 leading-relaxed">To reserve your seat, pay your party-ticket price in advance via PayPal below. Dinner and drinks are paid directly at the restaurant.</p>
                             <p id="dinnerReservationTerms" class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable but transferable. Your seat is confirmed after payment is received and verified.</p>
-                            <a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn mt-4 min-h-11 rounded-lg px-4 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a>
+                            <div id="dinnerConfirmationActions" class="mt-4 grid grid-cols-2 gap-2"><a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-center"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a><a id="dinnerMenuDetailsLink" href="https://sign-up.partybag.com/dinner-staging.html" target="_blank" rel="noopener noreferrer" class="dinner-menu-secondary min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center text-xs uppercase tracking-widest text-center">VIEW FULL MENU &amp; DETAILS</a></div>
                             <p id="dinnerPaypalCommentNote" class="text-[10px] text-gray-400 mt-2">Please include your registered name and “NYE Dinner” in the PayPal comment.</p>
                         </section>
                 <div class="flex flex-col items-center gap-4 mt-6">
@@ -7706,6 +7713,27 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
             link.href = destination;
             link.title = 'Pay and reserve your dinner seat via PayPal';
+            // Keep a short-lived registration context for the same-browser dinner-menu journey.
+            // This is navigation context only; PayPal verification remains authoritative.
+            try {
+                const context = {
+                    version: 1,
+                    guestName: String(guest?.name || '').trim(),
+                    reservationPrice: price,
+                    destination,
+                    createdAt: Date.now()
+                };
+                if (context.guestName && [25, 30].includes(price)) {
+                    sessionStorage.setItem('partybag-dinner-reservation', JSON.stringify(context));
+                }
+            } catch (error) {
+                console.warn('Could not retain the dinner reservation session.', error);
+            }
+            const menuLink = document.getElementById('dinnerMenuDetailsLink');
+            if (menuLink) {
+                const lang = window.partybagCurrentLanguage?.() || document.documentElement.lang || 'en';
+                menuLink.href = 'https://sign-up.partybag.com/dinner-staging.html?lang=' + encodeURIComponent(lang);
+            }
             link.removeAttribute('aria-disabled');
             link.style.removeProperty('pointer-events');
             link.style.removeProperty('opacity');
