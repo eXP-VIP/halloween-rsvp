@@ -5039,15 +5039,10 @@ body.confirmation-mode #registerAnotherBtn:hover {
                 low: valid(colors.low) || '#d9a441',
                 none: valid(colors.none) || '#d9534f'
             };
-            // The currently displayed "few seats" label is the low-availability state.
-            // These are visual controls only; no live capacity calculation is implied.
-            const active = selected.low;
-            // Keep the label champagne like the Dress code label; only the dot carries the traffic-light state.
-            dot.style.backgroundColor = active;
-            dot.style.boxShadow = '0 0 7px ' + active + '80';
-            indicator.dataset.availabilityColors = JSON.stringify(selected);
+            // The configured availability state selects both its traffic-light colour and wording.
             const state = ['high','low','none'].includes(status.dataset.availabilityState) ? status.dataset.availabilityState : 'low';
             const active = selected[state];
+            indicator.dataset.availabilityColors = JSON.stringify(selected);
             dot.style.backgroundColor = active;
             dot.style.boxShadow = '0 0 7px ' + active + '80';
             window.partybagUpdateDinnerAvailabilityStatus?.(window.partybagCurrentLanguage?.() || 'en');
