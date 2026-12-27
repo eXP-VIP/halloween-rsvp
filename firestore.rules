@@ -91,14 +91,21 @@ service cloud.firestore {
         && request.resource.data.fullPriceAtRegistration == 30
         && request.resource.data.discountedPriceAtRegistration == 25
         && request.resource.data.pricePhase == 'Phase 1 Early Bird'
-        && request.resource.data.priceType != 'override'
-        && request.resource.data.earlyArrivalStandardPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30)
-        && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
-          ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
-          : request.resource.data.earlyArrivalStandardPrice);
+        && (
+          request.resource.data.priceType == 'complimentary'
+            ? request.resource.data.earlyArrivalStandardPrice == 0
+              && request.resource.data.registrationPrice == 0
+              && request.resource.data.complimentaryOriginalRegistrationPrice >= 0
+              && request.resource.data.complimentaryOriginalRegistrationPrice == request.resource.data.complimentaryOriginalAmountDue
+            : request.resource.data.priceType != 'override'
+              && request.resource.data.earlyArrivalStandardPrice == (request.resource.data.priceType == 'discounted' ? 25 : 30)
+              && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
+                ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+                : request.resource.data.earlyArrivalStandardPrice)
+        );
     }
 
-    // Validate standard prices or an explicit per-referral override stored in Admin settings.
+    // Validate standard prices, referral overrides and complimentary VIP self-referrals against stored Admin settings.
     function publicRsvpPriceMatchesStoredSettings() {
       let pricingPath = /databases/$(database)/documents/event_settings/pricing;
       let settings = get(pricingPath).data;
@@ -109,10 +116,24 @@ service cloud.firestore {
         && request.resource.data.fullPriceAtRegistration == ticket.get('fullPrice', 30)
         && request.resource.data.discountedPriceAtRegistration == ticket.get('discountedPrice', 25)
         && request.resource.data.pricePhase == ticket.get('phaseName', 'Phase 1 Early Bird')
-        && request.resource.data.earlyArrivalStandardPrice == (request.resource.data.priceType == 'override' ? referralOverride.get('price', -1) : request.resource.data.priceType == 'discounted' ? ticket.get('discountedPrice', 25) : ticket.get('fullPrice', 30))
-        && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
-          ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
-          : request.resource.data.earlyArrivalStandardPrice);
+        && (
+          request.resource.data.priceType == 'complimentary'
+            ? request.resource.data.earlyArrivalStandardPrice == 0
+              && request.resource.data.registrationPrice == 0
+              && request.resource.data.complimentaryOriginalRegistrationPrice is number
+              && request.resource.data.complimentaryOriginalAmountDue is number
+              && request.resource.data.complimentaryOriginalRegistrationPrice == request.resource.data.complimentaryOriginalAmountDue
+            : request.resource.data.earlyArrivalStandardPrice == (
+                request.resource.data.priceType == 'override'
+                  ? referralOverride.get('price', -1)
+                  : request.resource.data.priceType == 'discounted'
+                    ? ticket.get('discountedPrice', 25)
+                    : ticket.get('fullPrice', 30)
+              )
+              && request.resource.data.registrationPrice == (request.resource.data.earlyArrivalDiscountSelected
+                ? (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+                : request.resource.data.earlyArrivalStandardPrice)
+        );
     }
 
     function publicRsvpPriceMatchesSettings() {
@@ -121,12 +142,13 @@ service cloud.firestore {
         || (exists(pricingPath) && publicRsvpPriceMatchesStoredSettings());
     }
 
-    // Validate the current RSVP schema, including the immutable referral and ticket-price snapshot.
+    // Validate Build 193's public RSVP payload, including early-arrival pricing and VIP self-referral tickets.
     function isCurrentPublicRsvpCreate() {
       return request.resource.data.keys().hasAll([
           'name', 'firstName', 'lastName', 'invitedBy', 'referralText',
           'invitationCode', 'registrationChannel', 'officialInterNationsEvent',
-          'registrationPrice', 'amountDue', 'fullPriceAtRegistration', 'earlyArrivalDiscountSelected', 'earlyArrivalStandardPrice', 'earlyArrivalDiscountAmount', 'earlyArrivalDeadline',
+          'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
+          'earlyArrivalDiscountSelected', 'earlyArrivalStandardPrice', 'earlyArrivalDiscountAmount', 'earlyArrivalDeadline',
           'discountedPriceAtRegistration', 'pricePhase', 'priceType',
           'checkedIn', 'checkedInAt', 'paid', 'paidAt',
           'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
@@ -137,6 +159,7 @@ service cloud.firestore {
           'registrationPrice', 'amountDue', 'fullPriceAtRegistration',
           'earlyArrivalDiscountSelected', 'earlyArrivalStandardPrice', 'earlyArrivalDiscountAmount', 'earlyArrivalDeadline',
           'discountedPriceAtRegistration', 'pricePhase', 'priceType',
+          'complimentaryOriginalRegistrationPrice', 'complimentaryOriginalAmountDue', 'complimentaryAt', 'complimentaryBy',
           'checkedIn', 'checkedInAt', 'paid', 'paidAt',
           'welcomeDrinkChipIssued', 'guestType', 'source', 'createdAt'
         ])
@@ -163,30 +186,56 @@ service cloud.firestore {
         && request.resource.data.registrationPrice is number
         && request.resource.data.registrationPrice >= 0
         && request.resource.data.amountDue == request.resource.data.registrationPrice
-        && (request.resource.data.earlyArrivalDiscountSelected
-          ? request.resource.data.registrationPrice == (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
-          : request.resource.data.registrationPrice == request.resource.data.earlyArrivalStandardPrice)
+        && (
+          request.resource.data.priceType == 'complimentary'
+            ? request.resource.data.registrationPrice == 0
+              && request.resource.data.amountDue == 0
+              && request.resource.data.earlyArrivalDiscountSelected == false
+              && request.resource.data.earlyArrivalStandardPrice == 0
+              && request.resource.data.earlyArrivalDiscountAmount == 0
+              && request.resource.data.earlyArrivalDeadline == ''
+              && request.resource.data.complimentaryOriginalRegistrationPrice is number
+              && request.resource.data.complimentaryOriginalRegistrationPrice >= 0
+              && request.resource.data.complimentaryOriginalAmountDue is number
+              && request.resource.data.complimentaryOriginalAmountDue == request.resource.data.complimentaryOriginalRegistrationPrice
+              && request.resource.data.complimentaryAt == request.time
+              && request.resource.data.complimentaryBy == 'self_referral'
+              && request.resource.data.invitedBy == request.resource.data.name
+              && request.resource.data.referralText == 'VIP: ' + request.resource.data.name
+              && request.resource.data.registrationChannel == 'personal_vip_invitation'
+              && request.resource.data.checkedIn == true
+              && request.resource.data.checkedInAt == request.time
+            : request.resource.data.priceType in ['full', 'discounted', 'override']
+              && (request.resource.data.earlyArrivalDiscountSelected
+                ? request.resource.data.registrationPrice == (request.resource.data.earlyArrivalStandardPrice - 5 < 25 ? 25 : request.resource.data.earlyArrivalStandardPrice - 5)
+                : request.resource.data.registrationPrice == request.resource.data.earlyArrivalStandardPrice)
+              && request.resource.data.checkedIn == false
+              && request.resource.data.checkedInAt == null
+        )
         && request.resource.data.fullPriceAtRegistration is number
         && request.resource.data.fullPriceAtRegistration >= 0
         && request.resource.data.discountedPriceAtRegistration is number
         && request.resource.data.discountedPriceAtRegistration >= 0
         && request.resource.data.pricePhase is string
         && request.resource.data.pricePhase.size() <= 60
-        && request.resource.data.priceType in ['full', 'discounted', 'override']
+        && (request.resource.data.priceType == 'complimentary' || request.resource.data.priceType in ['full', 'discounted', 'override'])
         && (request.resource.data.priceType == 'override'
           ? request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code']
           : request.resource.data.priceType == 'discounted'
             ? request.resource.data.registrationChannel in ['personal_vip_invitation', 'internations_code', 'promo_code']
             : request.resource.data.registrationChannel in ['website', 'personal_vip_invitation', 'internations_code', 'promo_code'])
         && publicRsvpPriceMatchesSettings()
-        && request.resource.data.checkedIn == false
-        && request.resource.data.checkedInAt == null
         && request.resource.data.paid == false
         && request.resource.data.paidAt == null
         && request.resource.data.welcomeDrinkChipIssued == false
         && request.resource.data.guestType in ['friend', 'rsvp']
         && request.resource.data.source == 'website'
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.createdAt == request.time
+        && (
+          request.resource.data.priceType == 'complimentary'
+            ? request.resource.data.keys().hasAll(['complimentaryOriginalRegistrationPrice', 'complimentaryOriginalAmountDue', 'complimentaryAt', 'complimentaryBy'])
+            : !request.resource.data.keys().hasAny(['complimentaryOriginalRegistrationPrice', 'complimentaryOriginalAmountDue', 'complimentaryAt', 'complimentaryBy'])
+        );
     }
 
     // Accept explicitly recognized legacy and current public RSVP payload shapes.
