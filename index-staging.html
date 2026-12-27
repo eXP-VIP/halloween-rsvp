@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.181">
+    <meta name="app-build-version" content="2026.12.27.182">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2795,6 +2795,35 @@ body.confirmation-mode #dinnerPaypalLink{margin-left:0!important;margin-right:0!
  body.confirmation-mode #guestTicketActions>p:nth-of-type(2){width:calc(38% - .25rem)!important;margin:0 0 0 .5rem!important}
  body.confirmation-mode #downloadGuestTicketImageBtn{font-size:.58rem!important}
 }
+
+/* Build 182: final confirmation sizing, alignment and section separation. */
+body.confirmation-mode #downloadGuestTicketBtn{
+ width:215px!important;max-width:100%!important;min-width:0!important;
+ height:34px!important;min-height:34px!important;padding:.3rem .8rem!important;
+ font-size:.62rem!important;letter-spacing:.035em!important;white-space:nowrap!important
+}
+body.confirmation-mode #guestTicketActions>p:nth-of-type(2){
+ display:block!important;width:auto!important;margin:.35rem 0 0!important;
+ text-align:left!important;font-size:.66rem!important;line-height:1.35!important
+}
+body.confirmation-mode #downloadGuestTicketImageBtn{font-size:.66rem!important;white-space:nowrap!important}
+body.confirmation-mode #dinnerPaypalLink{
+ width:215px!important;max-width:100%!important;min-width:0!important;
+ height:34px!important;min-height:34px!important;margin:.55rem 0 .15rem!important;
+ padding:.3rem .8rem!important;font-size:.62rem!important
+}
+body.confirmation-mode #dinnerPaypalReservation>p:last-child{text-align:left!important}
+body.confirmation-mode #postRegistrationWhatsApp>p:nth-of-type(2){
+ width:100%!important;max-width:none!important;text-align:left!important
+}
+body.confirmation-mode #postRegistrationActions>.border-t{
+ margin:1.25rem 0 0!important;padding:1rem 0 0!important;
+ border-top:1px solid rgba(220,177,76,.58)!important
+}
+body.confirmation-mode #postRegistrationActions .border-t>p:first-child{padding-top:.1rem!important}
+@media(max-width:390px){
+ body.confirmation-mode #downloadGuestTicketBtn,body.confirmation-mode #dinnerPaypalLink{width:215px!important;max-width:100%!important}
+}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -3458,7 +3487,7 @@ body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-siz
                     <div id="guestTicketActions" class="mt-3">
                         <p id="ticketDownloadFallback" class="mb-2 text-center text-sm leading-relaxed text-gray-200">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
                         <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
-                        <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
+                        <p class="mt-3 text-xs text-gray-400">Image: <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket</button></p>
                         <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
                         <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
                             <p id="dinnerReservationKicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
