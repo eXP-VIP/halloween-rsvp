@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.215">
+    <meta name="app-build-version" content="2026.12.27.216">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3632,6 +3632,73 @@ body.confirmation-mode #postRegistrationActions {
   }
   body.confirmation-mode #postRegistrationWhatsApp {
     padding-bottom:14px !important;
+  }
+}
+</style>
+
+
+<style id="confirmation-download-refinement-build-216">
+/* Build 216: normalize section surfaces and restore compact, content-sized actions. */
+body.confirmation-mode #guestTicketActions,
+body.confirmation-mode #postRegistrationActions {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:36rem!important;
+  border:1px solid rgba(228,193,111,.30)!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,rgba(17,16,19,.88),rgba(7,7,12,.82))!important;
+}
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+  box-sizing:border-box!important;
+  width:calc(100% + 28px)!important;
+  max-width:none!important;
+  margin:12px -14px 0!important;
+  padding:16px 14px!important;
+  border:1px solid rgba(228,193,111,.30)!important;
+  border-radius:0 0 11px 11px!important;
+  background:linear-gradient(145deg,rgba(17,16,19,.88),rgba(7,7,12,.82))!important;
+  box-shadow:none!important;
+}
+body.confirmation-mode #postRegistrationActions {
+  background:linear-gradient(145deg,rgba(17,16,19,.88),rgba(7,7,12,.82))!important;
+}
+/* Compact, consistent height for prominent actions; do not stretch WhatsApp. */
+body.confirmation-mode #ticketDownloadOptions > button,
+body.confirmation-mode #dinnerPaypalLink,
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn,
+body.confirmation-mode #registerAnotherBtn {
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  padding:0 12px!important;
+  line-height:1.15!important;
+}
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn {
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:0 16px!important;
+  white-space:normal!important;
+}
+body.confirmation-mode #ticketDownloadOptions > button {flex:1 1 190px!important}
+body.confirmation-mode #dinnerPaypalLink {width:auto!important;max-width:100%!important}
+body.confirmation-mode #registerAnotherBtn {width:auto!important;max-width:100%!important}
+@media(max-width:480px){
+  body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+    width:calc(100% + 28px)!important;
+    margin-left:-14px!important;
+    margin-right:-14px!important;
+    padding:14px!important;
+  }
+  body.confirmation-mode #ticketDownloadOptions > button,
+  body.confirmation-mode #dinnerPaypalLink,
+  body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn,
+  body.confirmation-mode #registerAnotherBtn {
+    height:36px!important;min-height:36px!important;max-height:36px!important;
   }
 }
 </style>
