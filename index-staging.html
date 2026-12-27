@@ -10892,7 +10892,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (postHeading) { const icon = postHeading.querySelector('i'); postHeading.textContent = postCopy[0] + ' '; if (icon) postHeading.prepend(icon); }
       if (postTitle) postTitle.textContent = postCopy[1];
       if (postDescription) postDescription.textContent = postCopy[2];
-      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.appendChild(icon); }
+      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.prepend(icon); }
       const calendarIntro = document.querySelector('#postRegistrationActions > div.border-t > p:first-child');
       const googleCalendar = document.getElementById('googleCalendarLink');
       const otherCalendars = document.getElementById('calendarDownloadBtn');
