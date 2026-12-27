@@ -220,7 +220,7 @@ const lb=document.getElementById("lightbox"),lbi=document.getElementById("lightb
             cleanUrl();
         }
 
-        const expectedPath = isDev ? /\\/(?:index-dev|dinner-dev)\\.html$/i : /\\/(?:dinner|index\\.html)?$/i;
+        const expectedPath = isDev ? /\/(?:index-dev|dinner-dev)\.html$/i : /\/(?:dinner|index\.html)?$/i;
         if (!['dev', 'live'].includes(pageTarget) || !expectedPath.test(window.location.pathname)) {
             console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
             return;
