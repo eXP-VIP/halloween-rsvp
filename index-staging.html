@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.195">
+    <meta name="app-build-version" content="2026.12.27.196">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -1062,8 +1062,9 @@
         body.confirmation-mode #guestSummary { margin-top:.35rem !important; }
         body.confirmation-mode #guestTicketActions { margin-top:.55rem !important; }
         body.confirmation-mode #downloadGuestTicketBtn {
-            min-height:38px !important; padding:.55rem .9rem !important;
-            border-radius:.55rem !important; font-size:.68rem !important; letter-spacing:.09em !important;
+            min-height:42px !important; height:42px !important; box-sizing:border-box !important;
+            padding:.6rem 1rem !important; border-radius:.55rem !important;
+            font-size:.68rem !important; letter-spacing:.09em !important;
         }
         body.confirmation-mode #guestTicketActions > p { font-size:.68rem !important; line-height:1.4 !important; }
         body.confirmation-mode #guestTicketActions > p:nth-child(1) { margin-top:.45rem !important; }
@@ -2808,23 +2809,28 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
         }
         body.confirmation-mode #devWatchStatus { display: none !important; }
         body.confirmation-mode #registerAnotherBtn {
-            margin: .15rem auto 0 !important;
-            padding: .75rem 1.75rem !important;
-            min-height: 0 !important;
-            font-size: .75rem !important;
-            letter-spacing: .14em !important;
+            display:inline-flex !important; align-items:center !important; justify-content:center !important;
+            gap:.5rem !important; margin:.15rem auto 0 !important;
+            min-height:42px !important; height:42px !important; box-sizing:border-box !important;
+            padding:0 1.75rem !important; border:1px solid rgba(228,193,111,.72) !important;
+            border-radius:.5rem !important; font-family:'Cinzel',serif !important;
+            font-size:.68rem !important; font-weight:700 !important;
+            letter-spacing:.14em !important; text-transform:uppercase !important;
         }
         body.confirmation-mode #dinnerPaypalLink {
-            display: flex !important;
-            width: fit-content !important;
-            max-width: 100% !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-            white-space: normal !important;
-            text-align: center;
-            font-size: .64rem !important;
-            padding-left: .75rem !important;
-            padding-right: .75rem !important;
+            display:inline-flex !important; align-items:center !important; justify-content:center !important;
+            width:fit-content !important; max-width:100% !important; min-height:42px !important;
+            height:42px !important; box-sizing:border-box !important; margin:0 auto !important;
+            white-space:normal !important; text-align:center; font-size:.64rem !important;
+            padding:.6rem .9rem !important;
+        }
+        body.confirmation-mode #groupInviteLink {
+            display:inline-flex !important; align-items:center !important; justify-content:center !important;
+            flex-wrap:wrap !important; width:max-content !important; max-width:100% !important;
+            min-height:42px !important; height:auto !important; box-sizing:border-box !important;
+            margin-left:auto !important; margin-right:auto !important;
+            padding:.6rem 1rem !important; white-space:normal !important;
+            overflow-wrap:anywhere !important; line-height:1.25 !important;
         }
         @media (max-width: 420px) {
             body.confirmation-mode #ticketDownloadOptions {
@@ -3651,7 +3657,7 @@ body.confirmation-mode #registerAnotherBtn:hover {
                             <p class="text-xs text-gray-400 leading-relaxed text-center mt-2">Includes event details and a reminder three days before.</p>
                         </div>
                     </section>
-                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Register another guest <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
+                    <button type="button" id="registerAnotherBtn" class="gold-btn inline-flex items-center justify-center gap-2 px-7 rounded-lg uppercase font-serif text-xs tracking-[0.14em]">Register another guest <i class="fa-solid fa-arrow-up-long" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div id="errorMessage" role="alert" aria-live="assertive" class="hidden mt-6 p-5 rounded-lg bg-red-950/60 border border-red-400/40 text-center text-red-200 text-sm leading-relaxed"></div>
@@ -10892,7 +10898,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
       if (postHeading) { const icon = postHeading.querySelector('i'); postHeading.textContent = postCopy[0] + ' '; if (icon) postHeading.prepend(icon); }
       if (postTitle) postTitle.textContent = postCopy[1];
       if (postDescription) postDescription.textContent = postCopy[2];
-      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.appendChild(icon); }
+      if (postJoin) { const icon = postJoin.querySelector('i'); postJoin.textContent = postCopy[3] + ' '; if (icon) postJoin.prepend(icon); }
       const calendarIntro = document.querySelector('#postRegistrationActions > div.border-t > p:first-child');
       const googleCalendar = document.getElementById('googleCalendarLink');
       const otherCalendars = document.getElementById('calendarDownloadBtn');
