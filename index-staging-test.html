@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.211-test">
+    <meta name="app-build-version" content="2026.12.27.212-test">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4010,6 +4010,57 @@ body.confirmation-mode #postRegistrationActions { margin-top: 0 !important; }
     margin-bottom: 0 !important;
   }
 }
+
+<style id="confirmation-rhythm-build-212">
+/* Match the public THE PARTY section's kicker/title/copy hierarchy exactly. */
+body.confirmation-mode #ticketDownloadKicker,
+body.confirmation-mode #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child {
+  display:block !important;
+  margin:0 0 .55rem !important;
+  padding:0 !important;
+  color:var(--public-champagne,#e8ca83) !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:.62rem !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  letter-spacing:.14em !important;
+  text-transform:uppercase !important;
+  text-shadow:none !important;
+}
+body.confirmation-mode #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalHeading,
+body.confirmation-mode #futurePartyHeading {
+  display:block !important;
+  margin:0 0 .8rem !important;
+  padding:0 !important;
+  color:#f3ead8 !important;
+  background:none !important;
+  -webkit-text-fill-color:#f3ead8 !important;
+  font-family:Georgia,'Times New Roman',serif !important;
+  font-size:1rem !important;
+  font-weight:500 !important;
+  line-height:1.2 !important;
+  letter-spacing:.075em !important;
+  text-transform:uppercase !important;
+  text-shadow:none !important;
+}
+body.confirmation-mode #ticketDownloadFallback,
+body.confirmation-mode #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2) {
+  margin:0 0 .8rem !important;
+  color:#e5e1d8 !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:.76rem !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  text-align:left !important;
+}
+/* The ticket-to-dinner transition was visibly larger than the dinner-to-follow-up gap. */
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+  margin-top:8px !important;
+}
+</style>
 </style>
 
 </head>
