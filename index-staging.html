@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.216">
+    <meta name="app-build-version" content="2026.12.27.217">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3700,6 +3700,40 @@ body.confirmation-mode #registerAnotherBtn {width:auto!important;max-width:100%!
   body.confirmation-mode #registerAnotherBtn {
     height:36px!important;min-height:36px!important;max-height:36px!important;
   }
+}
+</style>
+
+
+<style id="confirmation-download-final-alignment-build-217">
+/* Build 217: make the dinner panel use the same surface and text rhythm as the other sections. */
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+  background:linear-gradient(145deg,rgba(17,16,19,.88),rgba(7,7,12,.82))!important;
+  border:1px solid rgba(228,193,111,.30)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  padding:16px!important;
+}
+/* One explicit vertical rhythm for all three section headers and descriptions. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  margin:0 0 4px!important;
+  padding:0!important;
+  line-height:1.35!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  margin:0 0 8px!important;
+  padding:0!important;
+  line-height:1.2!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+  margin:0 0 10px!important;
+  padding:0!important;
+  line-height:1.5!important;
 }
 </style>
 
