@@ -3983,10 +3983,13 @@ body.confirmation-mode #postRegistrationActions > .border-t > p:last-child {
 }
 
 /* Equal breathing room around the group invitation CTA; no button sizing overrides. */
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child i {
+  display: none !important;
+}
 body.confirmation-mode #postRegistrationWhatsApp > div:has(#groupInviteLink) {
-  justify-content: flex-start !important;
+  justify-content: center !important;
   margin-top: 16px !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 0 !important;
 }
 
 /* Consistent vertical rhythm between the three confirmation sections. */
@@ -4004,7 +4007,7 @@ body.confirmation-mode #postRegistrationActions { margin-top: 0 !important; }
     padding-bottom: 14px !important;
   }
   body.confirmation-mode #postRegistrationWhatsApp > div:has(#groupInviteLink) {
-    margin-bottom: 14px !important;
+    margin-bottom: 0 !important;
   }
 }
 </style>
