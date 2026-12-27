@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.231">
+    <meta name="app-build-version" content="2026.12.27.232">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2839,6 +2839,30 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
                 white-space: normal !important;
             }
         }
+
+/* BUILD 2026.12.27.232: make the crossed-out standard price the clear discount anchor. */
+body:not(.staff-mode) #vipPriceOffer .invitation-standard-rate {
+  margin:.18rem auto .05rem!important;
+  color:rgba(248,235,211,.94)!important;
+  font-size:clamp(12px,1.05vw,14px)!important;
+  font-weight:600!important;
+  letter-spacing:.015em!important;
+  line-height:1.35!important;
+}
+body:not(.staff-mode) #vipPriceOffer .invitation-standard-amount {
+  margin-left:.28rem!important;
+  color:rgba(255,239,205,.96)!important;
+  font-size:1.18em!important;
+  font-weight:800!important;
+}
+body:not(.staff-mode) #vipPriceOffer .invitation-standard-amount::after {
+  height:2px!important;
+  background:rgba(238,183,91,.98)!important;
+}
+body:not(.staff-mode) #vipPriceOffer .invitation-price-footer {
+  display:none!important;
+}
+
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
