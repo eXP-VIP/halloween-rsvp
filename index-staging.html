@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.206">
+    <meta name="app-build-version" content="2026.12.27.207">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3793,6 +3793,52 @@ body.confirmation-mode #dinnerPaypalCommentNote {
 }
 </style>
 
+
+<style id="confirmation-cascade-fix-build-207">
+/* Match kicker/title geometry with selectors that outrank legacy section-specific rules. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  display:block !important;
+  margin:0 0 7px !important;
+  padding:0 !important;
+  line-height:13.5px !important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  display:block !important;
+  margin:0 0 9px !important;
+  padding:0 !important;
+  line-height:20.8px !important;
+}
+/* Primary explanatory text: same color, size, weight, line-height and left alignment. */
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+  margin:0 0 10px !important;
+  color:#e5e1d8 !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  line-height:1.55 !important;
+  text-align:left !important;
+}
+/* Both dinner supporting notes are left aligned; outrank the legacy p:last-child centering rule. */
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationTerms,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalCommentNote,
+body.confirmation-mode #guestTicketActions #lostTicketCopy {
+  display:block !important;
+  margin:8px 0 0 !important;
+  padding:0 !important;
+  color:#aaa49a !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:10.5px !important;
+  font-weight:400 !important;
+  line-height:1.45 !important;
+  text-align:left !important;
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
