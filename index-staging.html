@@ -2743,6 +2743,91 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             border-color:rgba(228,193,111,.8) !important;
             color:#fff0c8 !important;
         }
+
+        /* STAGING download-page refinements: keep the artwork sharp and ticket actions compact. */
+        body.confirmation-mode .glass-panel,
+        body.confirmation-mode #guestTicketActions,
+        body.confirmation-mode #postRegistrationActions,
+        body.confirmation-mode #postRegistrationActions > *,
+        body.confirmation-mode #dinnerPaypalReservation {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            filter: none !important;
+        }
+        body.confirmation-mode #guestTicketActions {
+            width: 100%;
+            max-width: 560px;
+            margin: .35rem auto 0 !important;
+            padding: .65rem !important;
+            gap: .55rem;
+            background: rgba(0,0,0,.30) !important;
+        }
+        body.confirmation-mode #ticketDownloadOptions {
+            display: grid;
+            grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+            gap: .55rem;
+            width: 100%;
+        }
+        body.confirmation-mode #ticketDownloadOptions > button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 38px !important;
+            height: 38px !important;
+            padding: .45rem .65rem !important;
+            border-radius: .55rem !important;
+            font-size: .64rem !important;
+            line-height: 1.15 !important;
+            letter-spacing: .045em !important;
+            white-space: nowrap;
+        }
+        body.confirmation-mode #downloadGuestTicketBtn {
+            width: 100% !important;
+        }
+        body.confirmation-mode #downloadGuestTicketImageBtn {
+            width: 100% !important;
+            color: #f3e5ab;
+            border: 1px solid rgba(212,175,55,.48);
+            background: rgba(212,175,55,.09);
+            font-weight: 600;
+        }
+        body.confirmation-mode #downloadGuestTicketImageBtn:hover:not(:disabled) {
+            background: rgba(212,175,55,.16);
+            border-color: rgba(212,175,55,.72);
+        }
+        body.confirmation-mode #ticketDownloadFallback {
+            margin: 0 0 .45rem !important;
+            font-size: .68rem !important;
+            line-height: 1.35 !important;
+        }
+        body.confirmation-mode #lostTicketCopy {
+            margin: .55rem 0 0 !important;
+            font-size: .66rem !important;
+            line-height: 1.4 !important;
+        }
+        body.confirmation-mode #registerAnotherBtn {
+            margin: .15rem auto 0 !important;
+            padding: .45rem .2rem !important;
+            min-height: 34px;
+        }
+        body.confirmation-mode #dinnerPaypalLink {
+            white-space: nowrap;
+            font-size: .64rem !important;
+            padding-left: .55rem !important;
+            padding-right: .55rem !important;
+        }
+        @media (max-width: 420px) {
+            body.confirmation-mode #ticketDownloadOptions {
+                grid-template-columns: minmax(0,1fr);
+            }
+            body.confirmation-mode #ticketDownloadOptions > button {
+                white-space: normal;
+            }
+            body.confirmation-mode #dinnerPaypalLink {
+                white-space: normal;
+            }
+        }
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -3405,9 +3490,11 @@ body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-siz
                     </section>
                     <div id="guestTicketActions" class="mt-3">
                         <p id="ticketDownloadFallback" class="mb-2 text-center text-sm leading-relaxed text-gray-200">Your ticket should download automatically. If it doesn’t, you can download it here:</p>
-                        <button type="button" id="downloadGuestTicketBtn" class="gold-btn w-full rounded-lg py-4 text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
-                        <p class="mt-3 text-center text-xs text-gray-400">Prefer an image? <button type="button" id="downloadGuestTicketImageBtn" class="text-amber-200 underline underline-offset-2 hover:text-amber-100">Save ticket as image</button></p>
-                        <p class="mt-4 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Your reservation, registered name and price remain on our guest list. Just give your name at the entrance.</p>
+                        <div id="ticketDownloadOptions" class="ticket-download-options">
+                            <button type="button" id="downloadGuestTicketBtn" class="gold-btn ticket-download-primary rounded-lg text-xs uppercase tracking-widest"><i class="fa-solid fa-download mr-2"></i>Download ticket (PDF)</button>
+                            <button type="button" id="downloadGuestTicketImageBtn" class="ticket-download-secondary rounded-lg text-xs uppercase tracking-widest"><i class="fa-regular fa-image mr-2"></i>Save ticket as image</button>
+                        </div>
+                        <p id="lostTicketCopy" class="mt-3 text-center text-xs leading-relaxed text-gray-400">Lost your ticket? Just give your name at the entrance.</p>
                         <section id="dinnerPaypalReservation" class="hidden mt-5 rounded-xl border border-amber-200/35 bg-amber-950/25 p-4 text-left" aria-labelledby="dinnerPaypalHeading">
                             <p id="dinnerReservationKicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-amber-200 mb-1">OPTIONAL VIP DINNER</p>
                             <h4 id="dinnerPaypalHeading" class="font-serif text-lg text-white mb-2">Reserve your dinner seat</h4>
@@ -10618,6 +10705,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
     function applyLanguage(language) {
       selectedLanguage = translations[language] ? language : "en";
       const dict = translations[selectedLanguage];
+      const lostTicketCopy = {
+        en:"Lost your ticket? Just give your name at the entrance.",
+        de:"Ticket verloren? Nenne am Eingang einfach deinen Namen.",
+        es:"¿Has perdido tu entrada? Solo tienes que decir tu nombre en la entrada.",
+        it:"Hai perso il biglietto? Comunica semplicemente il tuo nome all’ingresso.",
+        uk:"Загубили квиток? Просто назвіть своє ім’я на вході.",
+        ru:"Потеряли билет? Просто назовите своё имя на входе.",
+        ro:"Ai pierdut biletul? Spune-ți pur și simplu numele la intrare.",
+        fr:"Vous avez perdu votre billet ? Indiquez simplement votre nom à l’entrée.",
+        ar:"هل فقدت تذكرتك؟ ما عليك سوى ذكر اسمك عند المدخل.",
+        he:"איבדתם את הכרטיס? פשוט מסרו את שמכם בכניסה.",
+        pt:"Perdeu o bilhete? Basta indicar o seu nome à entrada.",
+        tr:"Biletinizi mi kaybettiniz? Girişte adınızı söylemeniz yeterli.",
+        el:"Χάσατε το εισιτήριό σας; Αρκεί να πείτε το όνομά σας στην είσοδο."
+      };
+      const lostNode = document.getElementById("lostTicketCopy");
+      if (lostNode) lostNode.textContent = lostTicketCopy[selectedLanguage] || lostTicketCopy.en;
       const faqCopy = faqTranslations[selectedLanguage] || faqTranslations.en;
       faqNodeIds.forEach((id, index) => {
         const node = document.getElementById(id);
