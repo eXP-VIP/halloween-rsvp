@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.178">
+    <meta name="app-build-version" content="2026.12.27.179">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -2743,6 +2743,39 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             border-color:rgba(228,193,111,.8) !important;
             color:#fff0c8 !important;
         }
+
+/* Build 179: confirmation visuals only; valid head stylesheet insertion. */
+body.confirmation-mode .glass-panel,body.confirmation-mode #rsvp-section,body.confirmation-mode #statusMessage,body.confirmation-mode #guestSummary,body.confirmation-mode #dinnerPaypalReservation,body.confirmation-mode #postRegistrationActions,body.confirmation-mode #postRegistrationWhatsApp,body.confirmation-mode #postRegistrationActions>.border-t{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
+body.confirmation-mode main{max-width:760px!important;padding:1rem 1rem 1.5rem!important}
+body.confirmation-mode #rsvp-section,body.confirmation-mode #statusMessage,body.confirmation-mode #guestSummary,body.confirmation-mode #guestTicketActions,body.confirmation-mode #dinnerPaypalReservation,body.confirmation-mode #postRegistrationActions{width:100%!important;max-width:560px!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+body.confirmation-mode #guestTicketActions{margin-top:.65rem!important}
+body.confirmation-mode #ticketDownloadFallback{display:inline-block!important;width:calc(100% - 220px)!important;vertical-align:middle!important;margin:0 .75rem 0 0!important;text-align:left!important;font-size:.76rem!important;line-height:1.45!important}
+body.confirmation-mode #downloadGuestTicketBtn{display:inline-flex!important;vertical-align:middle!important;width:205px!important;min-width:0!important;min-height:40px!important;height:40px!important;padding:.45rem .7rem!important;border-radius:7px!important;font-size:.63rem!important;letter-spacing:.055em!important;box-shadow:none!important}
+body.confirmation-mode #guestTicketActions>p:nth-of-type(2),body.confirmation-mode #guestTicketActions>p:nth-of-type(3){margin:.45rem 0 0!important;font-size:.68rem!important;line-height:1.4!important}
+body.confirmation-mode #dinnerPaypalReservation{margin-top:.75rem!important;padding:.85rem 1rem!important;border-radius:10px!important;background:rgba(12,10,7,.82)!important;box-shadow:none!important}
+body.confirmation-mode #dinnerReservationKicker,body.confirmation-mode #dinnerPaypalHeading{display:inline-block!important;vertical-align:baseline!important;margin:0 .55rem .35rem 0!important}
+body.confirmation-mode #dinnerReservationKicker{font-size:.62rem!important;letter-spacing:.12em!important}
+body.confirmation-mode #dinnerPaypalHeading{font-size:1.05rem!important}
+body.confirmation-mode #dinnerReservationDescription{margin:.1rem 0!important;font-size:.78rem!important;line-height:1.45!important}
+body.confirmation-mode #dinnerReservationTerms{margin:.3rem 0 0!important;font-size:.68rem!important;line-height:1.4!important}
+body.confirmation-mode #dinnerPaypalLink{display:flex!important;width:fit-content!important;min-width:215px!important;min-height:38px!important;margin:.55rem auto .15rem!important;padding:.45rem .8rem!important;font-size:.62rem!important;box-shadow:none!important}
+body.confirmation-mode #dinnerPaypalReservation>p:last-child{margin:.25rem 0 0!important;font-size:.64rem!important}
+body.confirmation-mode #postRegistrationActions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:.85rem 1rem!important;border:1px solid rgba(220,177,76,.32)!important;border-radius:10px!important;background:rgba(12,10,7,.84)!important;box-shadow:none!important}
+body.confirmation-mode #postRegistrationWhatsApp{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:1rem!important;text-align:left!important;padding:0!important;border:0!important;background:transparent!important}
+body.confirmation-mode #postRegistrationWhatsApp>p:first-child{grid-column:1/-1!important;margin:0 0 .25rem!important;font-size:.59rem!important;letter-spacing:.14em!important}
+body.confirmation-mode #futurePartyHeading{grid-column:1!important;margin:0 0 .2rem!important;font-size:.92rem!important;line-height:1.25!important;letter-spacing:.035em!important}
+body.confirmation-mode #postRegistrationWhatsApp>p:nth-of-type(2){grid-column:1!important;margin:0!important;font-size:.72rem!important;line-height:1.4!important}
+body.confirmation-mode #postRegistrationWhatsApp>div{grid-column:2!important;grid-row:2/4!important;margin:0!important}
+body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn{min-height:38px!important;padding:.5rem .75rem!important;font-size:.6rem!important;white-space:nowrap!important;box-shadow:none!important}
+body.confirmation-mode #postRegistrationActions>.border-t{margin:.7rem 0 0!important;padding:.65rem 0 0!important;border:0!important;border-top:1px solid rgba(220,177,76,.24)!important;background:transparent!important}
+body.confirmation-mode #postRegistrationActions .border-t>p:first-child{margin:0!important;text-align:left!important;font-size:.72rem!important}
+body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important;margin-top:.45rem!important}
+body.confirmation-mode #postRegistrationActions .calendar-option-btn{width:100%!important;min-width:0!important;min-height:38px!important;height:38px!important;padding:.4rem .5rem!important;border-radius:7px!important;font-size:.6rem!important;letter-spacing:.035em!important;background:rgba(0,0,0,.2)!important;color:#f1dfb5!important;box-shadow:none!important}
+body.confirmation-mode #postRegistrationActions .border-t>p:last-child{margin:.35rem 0 0!important;text-align:left!important;font-size:.63rem!important}
+body.confirmation-mode #registerAnotherBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;margin:.65rem auto 0!important;padding:.4rem .8rem!important;border:1px solid rgba(220,177,76,.48)!important;border-radius:7px!important;background:rgba(12,10,7,.55)!important;color:#f2dfb1!important;font-size:.68rem!important;font-weight:600!important;text-decoration:none!important;text-transform:none!important;letter-spacing:.015em!important}
+body.confirmation-mode #registerAnotherBtn:hover{border-color:rgba(220,177,76,.8)!important;background:rgba(220,177,76,.1)!important}
+@media(max-width:640px){body.confirmation-mode main{padding:.7rem .55rem 1.1rem!important}body.confirmation-mode #ticketDownloadFallback{display:block!important;width:100%!important;margin:0 0 .5rem!important;text-align:center!important}body.confirmation-mode #downloadGuestTicketBtn{width:100%!important}body.confirmation-mode #postRegistrationWhatsApp{grid-template-columns:minmax(0,1fr)!important}body.confirmation-mode #postRegistrationWhatsApp>div{grid-column:1!important;grid-row:auto!important;margin:.5rem 0 0!important}body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn{width:auto!important;max-width:100%!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.confirmation-mode #dinnerPaypalLink{width:100%!important}}
+@media(max-width:390px){body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -3337,40 +3370,7 @@ body.confirmation-mode #registerAnotherBtn{margin:14px auto 0!important;font-siz
                 <div id="pricePendingCopy" class="hidden" aria-hidden="true"></div>
                 <div id="vipPriceOffer" class="hidden invitation-price-card min-w-0 w-full flex flex-col items-center justify-center">
                     <p id="vipPriceEntity" class="invitation-price-entity">ARI</p>
-                    <p 
-/* Build 178: restrained confirmation-page layout; Build 175 behavior preserved. */
-body.confirmation-mode .glass-panel,body.confirmation-mode #rsvp-section,body.confirmation-mode #statusMessage,body.confirmation-mode #guestSummary,body.confirmation-mode #dinnerPaypalReservation,body.confirmation-mode #postRegistrationActions,body.confirmation-mode #postRegistrationWhatsApp,body.confirmation-mode #postRegistrationActions>.border-t{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
-body.confirmation-mode main{max-width:760px!important;padding:1rem 1rem 1.5rem!important}
-body.confirmation-mode #rsvp-section,body.confirmation-mode #statusMessage,body.confirmation-mode #guestSummary,body.confirmation-mode #guestTicketActions,body.confirmation-mode #dinnerPaypalReservation,body.confirmation-mode #postRegistrationActions{width:100%!important;max-width:560px!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
-body.confirmation-mode #guestTicketActions{margin-top:.65rem!important}
-body.confirmation-mode #ticketDownloadFallback{display:inline-block!important;width:calc(100% - 220px)!important;vertical-align:middle!important;margin:0 .75rem 0 0!important;text-align:left!important;font-size:.76rem!important;line-height:1.45!important}
-body.confirmation-mode #downloadGuestTicketBtn{display:inline-flex!important;vertical-align:middle!important;width:205px!important;min-width:0!important;min-height:40px!important;height:40px!important;padding:.45rem .7rem!important;border-radius:7px!important;font-size:.63rem!important;letter-spacing:.055em!important;box-shadow:none!important}
-body.confirmation-mode #guestTicketActions>p:nth-of-type(2),body.confirmation-mode #guestTicketActions>p:nth-of-type(3){margin:.45rem 0 0!important;font-size:.68rem!important;line-height:1.4!important}
-body.confirmation-mode #dinnerPaypalReservation{margin-top:.75rem!important;padding:.85rem 1rem!important;border-radius:10px!important;background:rgba(12,10,7,.82)!important;box-shadow:none!important}
-body.confirmation-mode #dinnerReservationKicker,body.confirmation-mode #dinnerPaypalHeading{display:inline-block!important;vertical-align:baseline!important;margin:0 .55rem .35rem 0!important}
-body.confirmation-mode #dinnerReservationKicker{font-size:.62rem!important;letter-spacing:.12em!important}
-body.confirmation-mode #dinnerPaypalHeading{font-size:1.05rem!important}
-body.confirmation-mode #dinnerReservationDescription{margin:.1rem 0!important;font-size:.78rem!important;line-height:1.45!important}
-body.confirmation-mode #dinnerReservationTerms{margin:.3rem 0 0!important;font-size:.68rem!important;line-height:1.4!important}
-body.confirmation-mode #dinnerPaypalLink{display:flex!important;width:fit-content!important;min-width:215px!important;min-height:38px!important;margin:.55rem auto .15rem!important;padding:.45rem .8rem!important;font-size:.62rem!important;box-shadow:none!important}
-body.confirmation-mode #dinnerPaypalReservation>p:last-child{margin:.25rem 0 0!important;font-size:.64rem!important}
-body.confirmation-mode #postRegistrationActions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:.85rem 1rem!important;border:1px solid rgba(220,177,76,.32)!important;border-radius:10px!important;background:rgba(12,10,7,.84)!important;box-shadow:none!important}
-body.confirmation-mode #postRegistrationWhatsApp{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:1rem!important;text-align:left!important;padding:0!important;border:0!important;background:transparent!important}
-body.confirmation-mode #postRegistrationWhatsApp>p:first-child{grid-column:1/-1!important;margin:0 0 .25rem!important;font-size:.59rem!important;letter-spacing:.14em!important}
-body.confirmation-mode #futurePartyHeading{grid-column:1!important;margin:0 0 .2rem!important;font-size:.92rem!important;line-height:1.25!important;letter-spacing:.035em!important}
-body.confirmation-mode #postRegistrationWhatsApp>p:nth-of-type(2){grid-column:1!important;margin:0!important;font-size:.72rem!important;line-height:1.4!important}
-body.confirmation-mode #postRegistrationWhatsApp>div{grid-column:2!important;grid-row:2/4!important;margin:0!important}
-body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn{min-height:38px!important;padding:.5rem .75rem!important;font-size:.6rem!important;white-space:nowrap!important;box-shadow:none!important}
-body.confirmation-mode #postRegistrationActions>.border-t{margin:.7rem 0 0!important;padding:.65rem 0 0!important;border:0!important;border-top:1px solid rgba(220,177,76,.24)!important;background:transparent!important}
-body.confirmation-mode #postRegistrationActions .border-t>p:first-child{margin:0!important;text-align:left!important;font-size:.72rem!important}
-body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important;margin-top:.45rem!important}
-body.confirmation-mode #postRegistrationActions .calendar-option-btn{width:100%!important;min-width:0!important;min-height:38px!important;height:38px!important;padding:.4rem .5rem!important;border-radius:7px!important;font-size:.6rem!important;letter-spacing:.035em!important;background:rgba(0,0,0,.2)!important;color:#f1dfb5!important;box-shadow:none!important}
-body.confirmation-mode #postRegistrationActions .border-t>p:last-child{margin:.35rem 0 0!important;text-align:left!important;font-size:.63rem!important}
-body.confirmation-mode #registerAnotherBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;margin:.65rem auto 0!important;padding:.4rem .8rem!important;border:1px solid rgba(220,177,76,.48)!important;border-radius:7px!important;background:rgba(12,10,7,.55)!important;color:#f2dfb1!important;font-size:.68rem!important;font-weight:600!important;text-decoration:none!important;text-transform:none!important;letter-spacing:.015em!important}
-body.confirmation-mode #registerAnotherBtn:hover{border-color:rgba(220,177,76,.8)!important;background:rgba(220,177,76,.1)!important}
-@media(max-width:640px){body.confirmation-mode main{padding:.7rem .55rem 1.1rem!important}body.confirmation-mode #ticketDownloadFallback{display:block!important;width:100%!important;margin:0 0 .5rem!important;text-align:center!important}body.confirmation-mode #downloadGuestTicketBtn{width:100%!important}body.confirmation-mode #postRegistrationWhatsApp{grid-template-columns:minmax(0,1fr)!important}body.confirmation-mode #postRegistrationWhatsApp>div{grid-column:1!important;grid-row:auto!important;margin:.5rem 0 0!important}body.confirmation-mode #postRegistrationWhatsApp .whatsapp-contact-btn{width:auto!important;max-width:100%!important}body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.confirmation-mode #dinnerPaypalLink{width:100%!important}}
-@media(max-width:390px){body.confirmation-mode #postRegistrationActions .grid{grid-template-columns:minmax(0,1fr)!important}}
-id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
+                    <p id="vipPriceLabel" class="invitation-price-qualifier">· PERSONAL INVITATION ·</p>
                     <p class="price-number invitation-price-number"></p>
                     <p id="vipExclusiveLabel" class="invitation-price-exclusive">EXCLUSIVE RATE</p>
                     <p id="vipPhaseLabel" class="invitation-price-scope"></p>
