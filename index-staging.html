@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.208">
+    <meta name="app-build-version" content="2026.12.27.214">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3852,6 +3852,229 @@ body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalHeading,
 body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
   margin-top: 0 !important;
   margin-bottom: 9px !important;
+}
+</style>
+
+
+<style id="confirmation-layout-test-211">
+/*
+ * TEST 211 — rebuilt from the current STAGING source.
+ * Deliberately do not target buttons or action controls: their existing dimensions,
+ * typography, padding, widths and variants remain exactly as defined by STAGING.
+ */
+
+/* Shared alignment and surface for the three confirmation-level sections. */
+body.confirmation-mode #guestTicketActions,
+body.confirmation-mode #postRegistrationActions {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 36rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border: 1px solid rgba(228,193,111,.30) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,rgba(17,16,19,.88),rgba(7,7,12,.82)) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22) !important;
+}
+
+/* The dinner reservation remains a visibly separate, nested card inside the ticket card. */
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+  box-sizing: border-box !important;
+  display: none;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 16px 0 0 !important;
+  padding: 14px 15px !important;
+  border: 1px solid rgba(220,177,76,.42) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg,rgba(42,31,16,.68),rgba(12,10,9,.78)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,235,177,.06) !important;
+  text-align: left !important;
+}
+/* Preserve the existing hidden state until the reservation logic explicitly reveals it. */
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation:not(.hidden) {
+  display: block !important;
+}
+
+/* Card 3 is one surface. Its two content areas are separated by a divider, not nested cards. */
+body.confirmation-mode #postRegistrationActions {
+  padding: 16px !important;
+  text-align: left !important;
+}
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp {
+  margin: 0 !important;
+  padding: 0 0 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+body.confirmation-mode #postRegistrationActions > .border-t {
+  margin: 0 !important;
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(228,193,111,.24) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* One exact kicker → heading → explanatory-copy rhythm for all three content sections. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #guestTicketActions #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  display: block !important;
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+  color: #e8ca83 !important;
+  font-family: 'Montserrat',sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 13.5px !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #guestTicketActions #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #futurePartyHeading {
+  display: block !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-family: 'Cinzel',Georgia,serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 20.8px !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase !important;
+}
+
+/* Explanatory paragraphs share the same scale, color, line-height and alignment. */
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #guestTicketActions #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2),
+body.confirmation-mode #postRegistrationActions > .border-t > p:first-child {
+  display: block !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  color: #e5e1d8 !important;
+  font-family: 'Montserrat',sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+
+/* Secondary notes share one quieter style and consistent separation. */
+body.confirmation-mode #guestTicketActions #lostTicketCopy,
+body.confirmation-mode #guestTicketActions #dinnerReservationTerms,
+body.confirmation-mode #guestTicketActions #dinnerPaypalCommentNote,
+body.confirmation-mode #postRegistrationActions > .border-t > p:last-child {
+  display: block !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  color: #aaa49a !important;
+  font-family: 'Montserrat',sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+}
+
+/* Equal breathing room around the group invitation CTA; no button sizing overrides. */
+body.confirmation-mode #postRegistrationWhatsApp > p:first-child i {
+  display: none !important;
+}
+body.confirmation-mode #postRegistrationWhatsApp > div:has(#groupInviteLink) {
+  justify-content: center !important;
+  margin-top: 16px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Consistent vertical rhythm between the three confirmation sections. */
+body.confirmation-mode #guestTicketActions { margin-top: 12px !important; }
+body.confirmation-mode #postRegistrationActions { margin-top: 0 !important; }
+@media (max-width: 480px) {
+  body.confirmation-mode #guestTicketActions,
+  body.confirmation-mode #postRegistrationActions {
+    padding: 14px !important;
+  }
+  body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+    padding: 13px !important;
+  }
+  body.confirmation-mode #postRegistrationWhatsApp {
+    padding-bottom: 14px !important;
+  }
+  body.confirmation-mode #postRegistrationWhatsApp > div:has(#groupInviteLink) {
+    margin-bottom: 0 !important;
+  }
+}
+
+</style>
+
+<style id="confirmation-rhythm-build-213">
+/*
+ * Build 213: repair the malformed style boundary first.
+ * Build 211/212 had been nested inside the preceding style element and therefore
+ * parsed as text, not CSS. Use selectors at least as specific as the legacy overrides.
+ */
+
+/* Use the public THE PARTY kicker treatment on all three confirmation sections. */
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  display:block !important;
+  margin:0 0 .55rem !important;
+  padding:0 !important;
+  color:var(--public-champagne,#e8ca83) !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:.62rem !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  letter-spacing:.14em !important;
+  text-transform:uppercase !important;
+  text-shadow:none !important;
+}
+
+/* Match the public section-title typography and its separation from supporting copy. */
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  display:block !important;
+  margin:0 0 .8rem !important;
+  padding:0 !important;
+  color:#f3ead8 !important;
+  background:none !important;
+  -webkit-text-fill-color:#f3ead8 !important;
+  font-family:Georgia,'Times New Roman',serif !important;
+  font-size:1rem !important;
+  font-weight:500 !important;
+  line-height:1.2 !important;
+  letter-spacing:.075em !important;
+  text-transform:uppercase !important;
+  text-shadow:none !important;
+}
+
+/* All three descriptions use one body-copy scale, color and line-height. */
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+  display:block !important;
+  margin:0 0 .8rem !important;
+  padding:0 !important;
+  color:#e5e1d8 !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:.76rem !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  text-align:left !important;
+}
+
+/* The ticket area is a grid: its 9px row-gap already creates the section gap.
+   An additional dinner margin was being added on top of it. */
+body.confirmation-mode #guestTicketActions #dinnerPaypalReservation {
+  margin-top:0 !important;
 }
 </style>
 
