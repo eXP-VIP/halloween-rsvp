@@ -7045,49 +7045,58 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                lastSubmittedGuest = guest;
-                document.body.classList.add('confirmation-mode');
-                statusText.textContent = '';
-                statusMessage.classList.remove('hidden');
-                document.getElementById('postRegistrationActions')?.classList.remove('hidden');
-                const dinnerEligible = Boolean(liveVipConfig || liveCodeConfig);
-                document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !dinnerEligible);
-                const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
-                if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.setProperty('display', 'none', 'important');
-                const pricePanel = document.getElementById('priceLockup');
-                if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
-                const pricingLayout = document.getElementById('rsvpPricingLayout');
-                if (pricingLayout) pricingLayout.style.setProperty('display', 'block', 'important');
-                const rsvpIntro = document.getElementById('rsvpIntro');
-                if (rsvpIntro) rsvpIntro.style.setProperty('display', 'none', 'important');
-                form.style.setProperty('display', 'none', 'important');
-                const rsvpSection = document.getElementById('rsvp-section');
-                if (rsvpSection) {
-                    rsvpSection.style.setProperty('background', 'transparent', 'important');
-                    rsvpSection.style.setProperty('border', '0', 'important');
-                    rsvpSection.style.setProperty('box-shadow', 'none', 'important');
-                    rsvpSection.style.setProperty('padding', '0', 'important');
-                }
-                form.reset();
-                form.classList.add('hidden');
-                const registerAnotherButton = document.getElementById('registerAnotherBtn');
-                if (registerAnotherButton) registerAnotherButton.textContent = 'Register another guest';
-
-                // Ticket rendering and optional dinner lookup are post-save presentation
-                // tasks. Their failure must not tell the guest to submit a second registration.
                 try {
-                    await showSubmittedGuest(guest, registrationRef.id);
+                    lastSubmittedGuest = guest;
+                    document.body.classList.add('confirmation-mode');
+                    statusText.textContent = '';
+                    statusMessage.classList.remove('hidden');
+                    document.getElementById('postRegistrationActions')?.classList.remove('hidden');
+                    const dinnerEligible = Boolean(liveVipConfig || liveCodeConfig);
+                    document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !dinnerEligible);
+                    const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
+                    if (faqBackToGuestListWrap) faqBackToGuestListWrap.style.setProperty('display', 'none', 'important');
+                    const pricePanel = document.getElementById('priceLockup');
+                    if (pricePanel) pricePanel.style.setProperty('display', 'none', 'important');
+                    const pricingLayout = document.getElementById('rsvpPricingLayout');
+                    if (pricingLayout) pricingLayout.style.setProperty('display', 'block', 'important');
+                    const rsvpIntro = document.getElementById('rsvpIntro');
+                    if (rsvpIntro) rsvpIntro.style.setProperty('display', 'none', 'important');
+                    form.style.setProperty('display', 'none', 'important');
+                    const rsvpSection = document.getElementById('rsvp-section');
+                    if (rsvpSection) {
+                        rsvpSection.style.setProperty('background', 'transparent', 'important');
+                        rsvpSection.style.setProperty('border', '0', 'important');
+                        rsvpSection.style.setProperty('box-shadow', 'none', 'important');
+                        rsvpSection.style.setProperty('padding', '0', 'important');
+                    }
+                    form.reset();
+                    form.classList.add('hidden');
+                    const registerAnotherButton = document.getElementById('registerAnotherBtn');
+                    if (registerAnotherButton) registerAnotherButton.textContent = 'Register another guest';
+    
+                    // Ticket rendering and optional dinner lookup are post-save presentation
+                    // tasks. Their failure must not tell the guest to submit a second registration.
+                    try {
+                        await showSubmittedGuest(guest, registrationRef.id);
+                    } catch (presentationError) {
+                        console.error('Registration saved, but ticket presentation failed:', presentationError);
+                        document.getElementById('guestSummary')?.classList.remove('hidden');
+                    }
+                    const dinnerReservationPanel = document.getElementById('dinnerPaypalReservation');
+                    const ticketActions = document.getElementById('guestTicketActions');
+                    if (dinnerReservationPanel && ticketActions) ticketActions.after(dinnerReservationPanel);
+                    try {
+                        await configureDinnerReservationOffer(guest, dinnerEligible);
+                    } catch (dinnerError) {
+                        console.error('Registration saved; optional dinner offer could not be prepared:', dinnerError);
+                    }
                 } catch (presentationError) {
-                    console.error('Registration saved, but ticket presentation failed:', presentationError);
+                    console.error('Registration saved, but confirmation display could not be completed:', presentationError);
+                    document.body.classList.add('confirmation-mode');
+                    form.style.setProperty('display', 'none', 'important');
+                    form.classList.add('hidden');
                     document.getElementById('guestSummary')?.classList.remove('hidden');
-                }
-                const dinnerReservationPanel = document.getElementById('dinnerPaypalReservation');
-                const ticketActions = document.getElementById('guestTicketActions');
-                if (dinnerReservationPanel && ticketActions) ticketActions.after(dinnerReservationPanel);
-                try {
-                    await configureDinnerReservationOffer(guest, dinnerEligible);
-                } catch (dinnerError) {
-                    console.error('Registration saved; optional dinner offer could not be prepared:', dinnerError);
+                    statusMessage.classList.remove('hidden');
                 }
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
