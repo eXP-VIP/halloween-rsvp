@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.27.221">
+    <meta name="app-build-version" content="2026.12.27.222">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -3838,6 +3838,63 @@ body.confirmation-mode #postRegistrationWhatsApp > p:nth-of-type(2) {
   font-weight:400!important;
   line-height:1.5!important;
   color:#e5e1d8!important;
+}
+</style>
+
+
+<style id="confirmation-download-specificity-fix-build-222">
+/* Build 222: override the original, more-specific confirmation rules. */
+body.confirmation-mode #guestTicketActions,
+body.confirmation-mode #dinnerPaypalReservation,
+body.confirmation-mode #postRegistrationActions {
+  box-sizing:border-box!important;
+  text-align:left!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadKicker,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationKicker,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:first-child {
+  display:block!important;
+  margin:0 0 4px!important;
+  padding:0!important;
+  color:#e8ca83!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  letter-spacing:.14em!important;
+  text-align:left!important;
+  text-transform:uppercase!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadHeading,
+body.confirmation-mode #dinnerPaypalReservation #dinnerPaypalHeading,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp #futurePartyHeading {
+  display:block!important;
+  margin:0 0 8px!important;
+  padding:0!important;
+  color:#f3ead8!important;
+  background:none!important;
+  -webkit-text-fill-color:#f3ead8!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:16px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  letter-spacing:.075em!important;
+  text-align:left!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+}
+body.confirmation-mode #guestTicketActions #ticketDownloadFallback,
+body.confirmation-mode #dinnerPaypalReservation #dinnerReservationDescription,
+body.confirmation-mode #postRegistrationActions #postRegistrationWhatsApp > p:nth-of-type(2) {
+  display:block!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  color:#e5e1d8!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.5!important;
+  text-align:left!important;
 }
 </style>
 
