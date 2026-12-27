@@ -3390,6 +3390,35 @@ body.confirmation-mode #downloadGuestTicketImageBtn i{font-size:.8rem!important}
 @media(prefers-reduced-motion:reduce){body.confirmation-mode *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="staging-public-translucent-panels">
+/* STAGING 186: one consistent translucent surface treatment for public content panels. */
+body:not(.staff-mode) main > .glass-panel,
+body:not(.staff-mode) main > #rsvp-section,
+body:not(.staff-mode) main > #rsvpPricingLayout > #rsvp-section,
+body:not(.staff-mode) main > #seo-event-info,
+body:not(.staff-mode) main > section:has(.event-celebration-accordion),
+body:not(.staff-mode) #privateDinnerInfo,
+body:not(.staff-mode) #dinnerPaypalReservation,
+body:not(.staff-mode) #postRegistrationActions,
+body.confirmation-mode:not(.staff-mode) #guestTicketActions {
+  background:linear-gradient(145deg,rgba(37,30,18,.78),rgba(8,8,7,.78)) !important;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+body:not(.staff-mode) .benefit-card,
+body:not(.staff-mode) #seo-event-info article {
+  background:linear-gradient(145deg,rgba(42,34,21,.48),rgba(7,7,6,.48)) !important;
+}
+/* Preserve intentional inner surfaces and controls; do not apply panel opacity to their content. */
+body:not(.staff-mode) .form-field,
+body:not(.staff-mode) .gold-btn,
+body:not(.staff-mode) #priceLockup,
+body:not(.staff-mode) #vipPriceOffer {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+</style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
     <!-- Public RSVP page: staff and confirmation modes are toggled by the script below. -->
@@ -4825,7 +4854,7 @@ body.confirmation-mode #downloadGuestTicketImageBtn i{font-size:.8rem!important}
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
             officialInterNationsEvent: false,
-            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: '' },
+            ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: 'Phase 1 Early Bird' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
             drinkRules: {
@@ -4916,7 +4945,7 @@ body.confirmation-mode #downloadGuestTicketImageBtn i{font-size:.8rem!important}
                 ticketPricing: {
                     discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
                     fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
-                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || '').trim().slice(0, 60) || ''
+                    phaseName: String(raw.ticketPricing && raw.ticketPricing.phaseName || 'Phase 1 Early Bird').trim().slice(0, 60) || 'Phase 1 Early Bird'
                 },
                 extraDrinkMode: Number.isInteger(Number(raw.extraDrinkMode)) && Number(raw.extraDrinkMode) >= 0 && Number(raw.extraDrinkMode) <= 10
                     ? String(raw.extraDrinkMode)
@@ -7161,12 +7190,13 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 return;
             }
 
+            let registrationStage = 'pricing-read';
+            let registrationSaved = false;
             try {
-                // Public RSVP records are written to the shared guest list. Use the server-side
-                // pricing document for the immutable price snapshot so Firestore rules validate
-                // DEV submissions against the same authoritative settings as LIVE.
-                const livePricing = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
-                    normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
+                // Public RSVP records use the server-side pricing document so Firestore rules
+                // validate the immutable price snapshot against the authoritative settings.
+                const pricingSnapshot = await db.collection('event_settings').doc('pricing').get({ source: 'server' });
+                const livePricing = normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING);
                 const liveVipConfig = referralInviter
                     ? livePricing.referralConfig.vipReferrers.find(item => item.name.toLowerCase() === referralInviter.toLowerCase())
                     : null;
@@ -7211,10 +7241,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 guest.discountedPriceAtRegistration = livePricing.ticketPricing.discountedPrice;
                 guest.pricePhase = livePricing.ticketPricing.phaseName;
                 guest.priceType = isConfiguredVipSelfReferral ? 'complimentary' : referralOverride ? 'override' : hasDiscount ? 'discounted' : 'full';
+                registrationStage = 'guest-create';
                 const registrationRef = await db.collection('halloween_guests').add({
                     ...guest,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                registrationSaved = true;
                 lastSubmittedGuest = guest;
                 document.body.classList.add('confirmation-mode');
                 statusText.textContent = '';
@@ -7260,10 +7292,23 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     console.error('Registration saved; optional dinner offer could not be prepared:', dinnerError);
                 }
             } catch (error) {
-                console.error('Guest-list database save failed:', error);
-                const errorCode = error && error.code ? ' (' + error.code + ')' : '';
-                errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
-                errorMessage.classList.remove('hidden');
+                console.error('Guest-list registration flow failed at ' + registrationStage + ':', error);
+                if (registrationSaved) {
+                    // The guest record is already committed. Never invite a second submission
+                    // because a later confirmation-page operation failed.
+                    document.body.classList.add('confirmation-mode');
+                    form.style.setProperty('display', 'none', 'important');
+                    form.classList.add('hidden');
+                    statusMessage.classList.remove('hidden');
+                    document.getElementById('guestSummary')?.classList.remove('hidden');
+                    document.getElementById('guestTicketActions')?.classList.remove('hidden');
+                    console.error('Registration was saved; only a post-save confirmation step failed.');
+                } else {
+                    const errorCode = error && error.code ? ' (' + error.code + ')' : '';
+                    const stageLabel = registrationStage === 'pricing-read' ? 'Ticket pricing could not be loaded' : 'The guest record was rejected';
+                    errorMessage.textContent = stageLabel + errorCode + '. Your entries are still in the form; please retry.';
+                    errorMessage.classList.remove('hidden');
+                }
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Register and get your QR code ticket';
