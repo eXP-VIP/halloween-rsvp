@@ -7044,7 +7044,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 statusText.textContent = '';
                 statusMessage.classList.remove('hidden');
                 document.getElementById('postRegistrationActions').classList.remove('hidden');
-                // The WhatsApp community invitation is a benefit for personal VIP invitees only.
+                // The WhatsApp community invitation is available to configured VIP and discount-code registrations.
                 document.getElementById('postRegistrationWhatsApp')?.classList.toggle('hidden', !dinnerEligible);
                 document.body.classList.add('confirmation-mode');
                 const faqBackToGuestListWrap = document.getElementById('faqBackToGuestListWrap');
