@@ -7218,6 +7218,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const dinnerParams = new URLSearchParams();
                 if (validVip) dinnerParams.set('vip', activeVipConfig.name);
                 else if (validCode) dinnerParams.set('code', activeCodeConfig.code);
+                const dinnerContactPhone = String(activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
+                const dinnerContactName = String(activeVipConfig?.whatsappName || activeCodeConfig?.whatsappName || activeVipConfig?.label || activeCodeConfig?.label || '').trim();
+                if (dinnerContactPhone) dinnerParams.set('contact', dinnerContactPhone);
+                if (dinnerContactName) dinnerParams.set('contactName', dinnerContactName);
                 dinnerMenuLink.href = 'dinner-staging.html' + (dinnerParams.toString() ? '?' + dinnerParams.toString() : '');
             }
             // Invite identity is rendered in the on-page invitation panel only.
