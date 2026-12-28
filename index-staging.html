@@ -4588,7 +4588,18 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                     
 
                     <section id="referralPerformancePanel" class="staff-panel mb-4">
-                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance</h4><span class="staff-panel__meta">Registrations attributed to each inviter</span></div>
+                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance &amp; Payouts</h4><span class="staff-panel__meta">Booked estimate and actual collected payout</span></div>
+                        <div class="flex flex-wrap items-end gap-3 mb-4 rounded-lg border border-gold/20 bg-black/25 p-3">
+                            <label class="block"><span class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Event costs (€)</span><input id="referralEventCosts" type="number" min="0" step="0.01" value="2000" class="form-field w-32 text-sm" /></label>
+                            <p class="text-xs text-gray-400 flex-1 min-w-[220px]">Costs are deducted first. The remaining balance is split: 20% manager fee, 80% referral commissions. Only the collected calculation is used for actual payments.</p>
+                            <span id="referralCostSaveStatus" class="text-[10px] text-gray-400" role="status" aria-live="polite"></span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookedManagerFee" class="text-lg font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Manager fee · booked</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookedCommissionPool" class="text-lg font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Commission pool · booked</p></div>
+                            <div class="rounded-lg border border-emerald-400/20 bg-black/25 p-3"><p id="referralCollectedManagerFee" class="text-lg font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Manager fee · collected</p></div>
+                            <div class="rounded-lg border border-emerald-400/20 bg-black/25 p-3"><p id="referralCollectedCommissionPool" class="text-lg font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Commission pool · payable</p></div>
+                        </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralTotalCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Referred guests</p></div>
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralInviterCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Inviters</p></div>
@@ -4597,8 +4608,8 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
                         <div class="overflow-x-auto"><table class="w-full min-w-[620px] text-xs text-gray-200">
-                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th></tr></thead>
-                            <tbody id="referralPerformanceRows"><tr><td colspan="5" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
+                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th><th class="py-2 pl-2 text-right">Payout · booked</th><th class="py-2 pl-2 text-right">Pay referrer · collected</th></tr></thead>
+                            <tbody id="referralPerformanceRows"><tr><td colspan="7" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
                         </table></div>
                     </section>
                     <p id="guestlistError" class="text-red-300 text-sm hidden mb-3">Could not load the guest list. Check the database connection and access rules.</p>
@@ -5448,6 +5459,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
             officialInterNationsEvent: false,
+            eventCosts: 2000,
             ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: '' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
@@ -5536,6 +5548,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             };
             return {
                 officialInterNationsEvent: raw.officialInterNationsEvent === true,
+                eventCosts: amount(raw.eventCosts, DEFAULT_PRICING.eventCosts),
                 ticketPricing: {
                     discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
                     fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
@@ -6087,6 +6100,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                     try {
                         next = {
                             officialInterNationsEvent: document.getElementById('officialInterNationsEvent').checked,
+                            eventCosts: amount('referralEventCosts', 'Event costs'),
                             ticketPricing: {
                                 discountedPrice: amount('ticketDiscountedPrice', 'Discounted ticket price'),
                                 fullPrice: amount('ticketFullPrice', 'Full ticket price'),
@@ -6198,6 +6212,17 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                 }
             }
         }
+
+        document.getElementById('referralEventCosts')?.addEventListener('change', async event => {
+            const status=document.getElementById('referralCostSaveStatus');
+            const value=Number(event.target.value);
+            if(!Number.isFinite(value)||value<0){if(status)status.textContent='Enter a non-negative cost amount.';event.target.value=Number(pricingSettings.eventCosts??2000).toFixed(2);return;}
+            pricingSettings.eventCosts=Math.round(value*100)/100;
+            if(status)status.textContent='Saving…';
+            await savePricingSettings();
+            if(status)status.textContent='Cost setting saved.';
+            if(Array.isArray(cachedGuestDocs))renderReferralPerformanceReport(cachedGuestDocs);
+        });
 
         // Referral controls must be registered during page initialization, not inside
         // the pricing-save verification error branch.
@@ -8687,13 +8712,27 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             setText('referralInviterCount',rows.length.toLocaleString('de-DE'));
             setText('referralBookingValue',formatEuro(totalBooking));
             setText('referralPaidRevenue',formatEuro(totalPaid));
+            const costs = Math.max(0, Number(pricingSettings.eventCosts ?? 2000) || 0);
+            const bookedNet = Math.max(0, totalBooking - costs), collectedNet = Math.max(0, totalPaid - costs);
+            const bookedManager = bookedNet * 0.20, collectedManager = collectedNet * 0.20;
+            const bookedPool = bookedNet - bookedManager, collectedPool = collectedNet - collectedManager;
+            setText('referralBookedManagerFee',formatEuro(bookedManager));
+            setText('referralBookedCommissionPool',formatEuro(bookedPool));
+            setText('referralCollectedManagerFee',formatEuro(collectedManager));
+            setText('referralCollectedCommissionPool',formatEuro(collectedPool));
+            const costsInput=document.getElementById('referralEventCosts');
+            if(costsInput && document.activeElement!==costsInput) costsInput.value=costs.toFixed(2);
             const body=document.getElementById('referralPerformanceRows'); if(!body) return;
             body.replaceChildren();
-            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=5; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
+            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=7; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
             rows.forEach((item) => {
                 const tr=document.createElement('tr'); tr.className='border-b border-white/5';
-                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue)];
-                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
+                const bookedShare = totalBooking > 0 ? item.bookingValue / totalBooking : 0;
+                const collectedShare = totalPaid > 0 ? item.paidValue / totalPaid : 0;
+                const bookedPayout = bookedPool * bookedShare;
+                const collectedPayout = collectedPool * collectedShare;
+                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue),formatEuro(bookedPayout),formatEuro(collectedPayout)];
+                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4||index===6?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
                 body.appendChild(tr);
             });
         }
