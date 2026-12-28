@@ -4004,6 +4004,11 @@ body.confirmation-mode #dinnerConfirmationActions>a{box-sizing:border-box!import
 body.confirmation-mode #dinnerMenuDetailsLink{border:1px solid rgba(177,148,94,.42)!important;background:rgba(8,8,7,.55)!important;color:#d9c9a7!important;box-shadow:none!important;font-weight:600!important}
 body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(220,190,130,.62)!important}
 @media(max-width:420px){body.confirmation-mode #dinnerConfirmationActions{gap:6px!important}body.confirmation-mode #dinnerConfirmationActions>a{padding:0 5px!important;font-size:8px!important}}
+
+/* BUILD 2026.12.28.002: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
+body:not(.staff-mode) #privateDinnerInfo.hidden {
+    display:none !important;
+}
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
@@ -10831,14 +10836,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '
-        /* BUILD 2026.12.28.001: preserve the hidden state of the invitation-only dinner section.
-           Earlier layout rules set display:block!important and overrode the .hidden utility. */
-        body:not(.staff-mode) #privateDinnerInfo.hidden {
-            display:none !important;
-        }
-
-</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
+                '</style></head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
             printWindow.document.write(printDocument);
