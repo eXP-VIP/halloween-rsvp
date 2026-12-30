@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.010">
+    <meta name="app-build-version" content="2026.12.30.011">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -158,11 +158,12 @@
         /* High-energy countdown treatment */
         .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
         .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
-        /* Sold-out tickets: pricing and invitation controls become visibly and functionally unavailable. */
-        #priceLockup.ticket-sold-out { filter:grayscale(1); opacity:.42; border-color:rgba(160,160,160,.28); box-shadow:none; cursor:not-allowed; }
+        /* Sold-out tickets: retain the premium price-panel surface and dim only its contents. */
+        #priceLockup.ticket-sold-out { cursor:not-allowed; }
+        #priceLockup.ticket-sold-out > #priceOptions,
+        #priceLockup.ticket-sold-out > .price-early-arrival-control,
+        #priceLockup.ticket-sold-out > #guestInviterField { opacity:.4; }
         #priceLockup.ticket-sold-out, #priceLockup.ticket-sold-out * { pointer-events:none !important; }
-        #priceLockup.ticket-sold-out .price-number,
-        #priceLockup.ticket-sold-out .invitation-price-number { color:#a5a5a5 !important; text-shadow:none !important; }
 
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
@@ -5607,8 +5608,8 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             const priceCard=document.getElementById('priceLockup');
             if(priceCard){
                 priceCard.classList.toggle('ticket-sold-out',soldOut);
-                priceCard.style.filter=soldOut?'grayscale(1)':'';
-                priceCard.style.opacity=soldOut?'.38':'';
+                priceCard.style.removeProperty('filter');
+                priceCard.style.removeProperty('opacity');
                 priceCard.style.pointerEvents=soldOut?'none':'';
                 priceCard.setAttribute('aria-disabled',soldOut?'true':'false');
                 priceCard.setAttribute('aria-label',soldOut?'Tickets sold out. Pricing options are unavailable.':'Ticket pricing and invitation options');
