@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.008">
+    <meta name="app-build-version" content="2026.12.30.009">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5607,6 +5607,9 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             const priceCard=document.getElementById('priceLockup');
             if(priceCard){
                 priceCard.classList.toggle('ticket-sold-out',soldOut);
+                priceCard.style.filter=soldOut?'grayscale(1)':'';
+                priceCard.style.opacity=soldOut?'.38':'';
+                priceCard.style.pointerEvents=soldOut?'none':'';
                 priceCard.setAttribute('aria-disabled',soldOut?'true':'false');
                 priceCard.setAttribute('aria-label',soldOut?'Tickets sold out. Pricing options are unavailable.':'Ticket pricing and invitation options');
                 priceCard.inert=soldOut;
@@ -5634,6 +5637,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
             if(form){
                 form.classList.toggle('opacity-50',soldOut);
+                form.style.pointerEvents=soldOut?'none':'';
                 form.setAttribute('aria-disabled',soldOut?'true':'false');
                 form.querySelectorAll('input,select,textarea,button').forEach(control=>{
                     if(soldOut){
@@ -7313,6 +7317,9 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 if (dinnerContactPhone) dinnerParams.set('contact', dinnerContactPhone);
                 if (dinnerContactName) dinnerParams.set('contactName', dinnerContactName);
                 dinnerMenuLink.href = 'dinner-staging.html' + (dinnerParams.toString() ? '?' + dinnerParams.toString() : '');
+                // Invitation rendering can rewrite this URL after the availability listener ran.
+                // Reapply the authoritative sold-out state after every URL update.
+                applyPublicAvailability(pricingSettings);
             }
             // Invite identity is rendered in the on-page invitation panel only.
             // Keep the SEO title and description stable for every query-string variant.
@@ -7876,6 +7883,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const lang = window.partybagCurrentLanguage?.() || document.documentElement.lang || 'en';
                 menuLink.href = 'https://sign-up.partybag.com/dinner-staging.html?lang=' + encodeURIComponent(lang);
             }
+            // The confirmation flow rewrites the menu URL; reapply current availability immediately.
             applyPublicAvailability(pricingSettings);
             link.removeAttribute('aria-disabled');
             link.style.removeProperty('pointer-events');
