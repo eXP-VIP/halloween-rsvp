@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.005">
+    <meta name="app-build-version" content="2026.12.30.006">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5599,8 +5599,33 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             const soldOut = settings?.mainTicketSoldOut === true;
             document.getElementById('mainTicketSoldOutNotice')?.classList.toggle('hidden',!soldOut);
             const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
-            if(form){form.classList.toggle('opacity-50',soldOut);form.setAttribute('aria-disabled',soldOut?'true':'false');form.querySelectorAll('input,select,textarea,button').forEach(control=>{if(control===submit)return;if(control.dataset.soldOutWasDisabled===undefined)control.dataset.soldOutWasDisabled=control.disabled?'1':'0';control.disabled=soldOut?true:control.dataset.soldOutWasDisabled==='1';});}
-            if(submit){submit.disabled=soldOut || (!hasValidInvitationOffer && !manualInviterSubmission);submit.textContent=soldOut?'SOLD OUT':'Register and get your QR code ticket';}
+            if(form){
+                form.classList.toggle('opacity-50',soldOut);
+                form.setAttribute('aria-disabled',soldOut?'true':'false');
+                form.querySelectorAll('input,select,textarea,button').forEach(control=>{
+                    if(control===submit)return;
+                    if(soldOut){
+                        if(control.dataset.soldOutWasDisabled===undefined)control.dataset.soldOutWasDisabled=control.disabled?'1':'0';
+                        control.disabled=true;
+                    } else if(control.dataset.soldOutWasDisabled!==undefined) {
+                        control.disabled=control.dataset.soldOutWasDisabled==='1';
+                        delete control.dataset.soldOutWasDisabled;
+                    }
+                });
+            }
+            if(submit){
+                if(soldOut){
+                    if(submit.dataset.soldOutWasDisabled===undefined)submit.dataset.soldOutWasDisabled=submit.disabled?'1':'0';
+                    if(submit.dataset.soldOutOriginalText===undefined)submit.dataset.soldOutOriginalText=submit.textContent;
+                    submit.disabled=true;
+                    submit.textContent='SOLD OUT';
+                } else if(submit.dataset.soldOutWasDisabled!==undefined) {
+                    submit.disabled=submit.dataset.soldOutWasDisabled==='1';
+                    delete submit.dataset.soldOutWasDisabled;
+                    submit.textContent=submit.dataset.soldOutOriginalText || 'Register and get your QR code ticket';
+                    delete submit.dataset.soldOutOriginalText;
+                }
+            }
             const status=document.getElementById('mainTicketSoldOutStatus');
             if(status)status.textContent=soldOut?'Main ticket sales are closed. No new registrations can be submitted.':'Main ticket sales are open.';
         }
