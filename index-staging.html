@@ -158,11 +158,21 @@
         /* High-energy countdown treatment */
         .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
         .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
-        /* Sold-out tickets: retain the premium price-panel surface and dim only its contents. */
+        /* Sold-out tickets retain the full premium invitation styling; a red slash communicates unavailability. */
         #priceLockup.ticket-sold-out { cursor:not-allowed; }
-        #priceLockup.ticket-sold-out > #priceOptions,
-        #priceLockup.ticket-sold-out > .price-early-arrival-control,
-        #priceLockup.ticket-sold-out > #guestInviterField { opacity:.4; }
+        #priceLockup.ticket-sold-out::after {
+            content:"";
+            position:absolute;
+            z-index:20;
+            left:-12%;
+            top:50%;
+            width:124%;
+            border-top:4px solid #d9534f;
+            box-shadow:0 0 7px rgba(217,83,79,.45);
+            transform:rotate(-17deg);
+            transform-origin:center;
+            pointer-events:none;
+        }
         #priceLockup.ticket-sold-out, #priceLockup.ticket-sold-out * { pointer-events:none !important; }
 
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
@@ -5637,8 +5647,9 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             }
             const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
             if(form){
-                form.classList.toggle('opacity-50',soldOut);
+                form.classList.remove('opacity-50');
                 form.style.pointerEvents=soldOut?'none':'';
+                form.inert=soldOut;
                 form.setAttribute('aria-disabled',soldOut?'true':'false');
                 form.querySelectorAll('input,select,textarea,button').forEach(control=>{
                     if(soldOut){
