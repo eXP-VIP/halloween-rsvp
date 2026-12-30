@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.003">
+    <meta name="app-build-version" content="2026.12.30.004">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5599,7 +5599,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             const soldOut = settings?.mainTicketSoldOut === true;
             document.getElementById('mainTicketSoldOutNotice')?.classList.toggle('hidden',!soldOut);
             const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
-            if(form){form.classList.toggle('opacity-50',soldOut);form.setAttribute('aria-disabled',soldOut?'true':'false');}
+            if(form){form.classList.toggle('opacity-50',soldOut);form.setAttribute('aria-disabled',soldOut?'true':'false');form.querySelectorAll('input,select,textarea,button').forEach(control=>{if(control===submit)return;if(control.dataset.soldOutWasDisabled===undefined)control.dataset.soldOutWasDisabled=control.disabled?'1':'0';control.disabled=soldOut?true:control.dataset.soldOutWasDisabled==='1';});}
             if(submit){submit.disabled=soldOut || (!hasValidInvitationOffer && !manualInviterSubmission);submit.textContent=soldOut?'SOLD OUT':'Register and get your QR code ticket';}
             const status=document.getElementById('mainTicketSoldOutStatus');
             if(status)status.textContent=soldOut?'Main ticket sales are closed. No new registrations can be submitted.':'Main ticket sales are open.';
@@ -7817,6 +7817,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const lang = window.partybagCurrentLanguage?.() || document.documentElement.lang || 'en';
                 menuLink.href = 'https://sign-up.partybag.com/dinner-staging.html?lang=' + encodeURIComponent(lang);
             }
+            applyPublicAvailability(pricingSettings);
             link.removeAttribute('aria-disabled');
             link.style.removeProperty('pointer-events');
             link.style.removeProperty('opacity');
@@ -8002,8 +8003,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
                 errorMessage.classList.remove('hidden');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR code ticket';
+                submitBtn.disabled = pricingSettings.mainTicketSoldOut || (!hasValidInvitationOffer && !manualInviterSubmission);
+                submitBtn.textContent = pricingSettings.mainTicketSoldOut ? 'SOLD OUT' : 'Register and get your QR code ticket';
             }
         });
 
