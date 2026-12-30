@@ -169,7 +169,7 @@
             width:124%;
             border-top:4px solid #d9534f;
             box-shadow:0 0 7px rgba(217,83,79,.45);
-            transform:rotate(-17deg);
+            transform:rotate(-45deg);
             transform-origin:center;
             pointer-events:none;
         }
@@ -1292,7 +1292,7 @@
         }
         body:not(.staff-mode) #guestInviterField #confirmInviterBtn:disabled {
             opacity:.5 !important;
-            cursor:default !important;
+            cursor:not-allowed !important;
             filter:saturate(.6) !important;
         }
         /* Inviter entry remains beneath the price card; registration stays in the right column. */
@@ -1308,7 +1308,7 @@
         body:not(.staff-mode) #guestInviterField .inviter-validated-check { display:inline-flex !important; align-items:center !important; justify-content:center !important; flex:0 0 17px !important; width:17px !important; height:17px !important; border-radius:50% !important; background:rgba(120,170,115,.18) !important; border:1px solid rgba(160,205,145,.7) !important; color:#b9dfa8 !important; font-size:11px !important; font-weight:700 !important; }
         body:not(.staff-mode) #guestInviterField .inviter-validated-prefix { color:rgba(245,231,197,.72) !important; white-space:nowrap !important; }
         body:not(.staff-mode) #guestInviterField .inviter-validated-card strong { min-width:0 !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important; color:#fff4d8 !important; font-weight:600 !important; }
-        body:not(.staff-mode) #rsvpForm > #submitBtn:disabled { opacity:.38 !important; filter:grayscale(.7) !important; cursor:not-allowed !important; box-shadow:none !important; }
+        body:not(.staff-mode) #rsvpForm > #submitBtn:disabled { opacity:.5 !important; filter:saturate(.6) !important; cursor:not-allowed !important; }
         @media (max-width:640px) {
             body:not(.staff-mode) #priceLockup { padding:.4rem .6rem !important; }
             body:not(.staff-mode) #priceOptions { gap:.8rem !important; }
@@ -2880,7 +2880,15 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-footer {
   display:none!important;
 }
 
-</style>
+        /* Consistent disabled treatment: retain the gold button surface and dim it uniformly. */
+        body:not(.staff-mode) .gold-btn:disabled,
+        body:not(.staff-mode) .calendar-option-btn:disabled {
+            opacity:.5 !important;
+            filter:saturate(.6) !important;
+            cursor:not-allowed !important;
+        }
+
+        </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
     (function () {
