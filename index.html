@@ -2840,7 +2840,7 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             }
         }
 
-/* BUILD 2026.12.27.233: make the crossed-out standard price the clear discount anchor. */
+/* BUILD 2026.12.30.001: make the crossed-out standard price the clear discount anchor. */
 body:not(.staff-mode) #vipPriceOffer .invitation-standard-rate {
   margin:.18rem auto .05rem!important;
   color:rgba(248,235,211,.94)!important;
@@ -8011,7 +8011,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Switch the focused section inside the event settings workspace. */
         function selectAdminSettingsTab(tab) {
-            const allowed = ['general', 'pricing', 'referrals', 'admission'];
+            const allowed = ['general', 'pricing', 'referrals', 'admission', 'dinner'];
             const selected = allowed.includes(tab) ? tab : 'general';
             document.querySelectorAll('#eventSettingsPage [data-settings-tab]').forEach(button => {
                 const active = button.dataset.settingsTab === selected;
