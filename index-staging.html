@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.006">
+    <meta name="app-build-version" content="2026.12.30.007">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4172,9 +4172,9 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
         <section class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             
             
-            <div id="mainTicketSoldOutNotice" class="hidden mb-5 rounded-lg border border-red-400/40 bg-red-950/25 px-4 py-3 text-center text-sm font-semibold tracking-wider text-red-100" role="status" aria-live="polite">SOLD OUT · REGISTRATION IS CLOSED</div>
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
+                <span id="mainTicketSoldOutNotice" class="event-status-indicator hidden" role="status" aria-live="polite"><span class="event-status-dot" style="background:#d9534f;box-shadow:0 0 7px #d9534f80"></span><span>SOLD OUT · REGISTRATION CLOSED</span></span>
                 
             </div>
             <form id="rsvpForm" class="space-y-5">
