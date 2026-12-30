@@ -4005,7 +4005,7 @@ body.confirmation-mode #dinnerMenuDetailsLink{border:1px solid rgba(177,148,94,.
 body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(220,190,130,.62)!important}
 @media(max-width:420px){body.confirmation-mode #dinnerConfirmationActions{gap:6px!important}body.confirmation-mode #dinnerConfirmationActions>a{padding:0 5px!important;font-size:8px!important}}
 
-/* BUILD 2026.12.28.002: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
+/* BUILD 2026.12.30.001: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
 body:not(.staff-mode) #privateDinnerInfo.hidden {
     display:none !important;
 }
@@ -4607,6 +4607,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralPaidRevenue" class="text-xl font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Revenue collected</p></div>
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><label for="referralPerformanceFilter" class="text-[10px] uppercase tracking-wider text-gray-400">Filter referrers</label><input id="referralPerformanceFilter" type="search" class="form-field w-full sm:w-64 text-sm" placeholder="Search referrer name..." aria-label="Filter referral commission table by referrer"></div>
                         <div class="overflow-x-auto"><table class="w-full min-w-[900px] text-xs text-gray-200">
                             <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th><th class="py-2 pl-2 text-right">Payout · booked</th><th class="py-2 pl-2 text-right">Pay referrer · collected</th></tr></thead>
                             <tbody id="referralPerformanceRows"><tr><td colspan="7" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
@@ -8041,7 +8042,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Switch the focused section inside the event settings workspace. */
         function selectAdminSettingsTab(tab) {
-            const allowed = ['general', 'pricing', 'referrals', 'admission'];
+            const allowed = ['general', 'pricing', 'referrals', 'admission', 'dinner'];
             const selected = allowed.includes(tab) ? tab : 'general';
             document.querySelectorAll('#eventSettingsPage [data-settings-tab]').forEach(button => {
                 const active = button.dataset.settingsTab === selected;
@@ -8749,7 +8750,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             body.replaceChildren();
             if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=7; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
             rows.forEach((item) => {
-                const tr=document.createElement('tr'); tr.className='border-b border-white/5';
+                const tr=document.createElement('tr'); tr.className='border-b border-white/5'; tr.dataset.referrerName=normalizeGuestName(item.name);
                 const bookedShare = eventBookingTotal > 0 ? item.bookingValue / eventBookingTotal : 0;
                 const collectedShare = eventCollectedTotal > 0 ? item.paidValue / eventCollectedTotal : 0;
                 const bookedPayout = bookedPool * bookedShare;
@@ -8758,7 +8759,27 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4||index===6?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
                 body.appendChild(tr);
             });
+            applyReferralPerformanceFilter();
         }
+
+        function applyReferralPerformanceFilter() {
+            const input = document.getElementById('referralPerformanceFilter');
+            const query = normalizeGuestName(input?.value || '');
+            const body = document.getElementById('referralPerformanceRows');
+            if (!body) return;
+            let visible = 0;
+            Array.from(body.querySelectorAll('tr[data-referrer-name]')).forEach(row => {
+                const match = !query || (row.dataset.referrerName || '').includes(query);
+                row.hidden = !match;
+                if (match) visible++;
+            });
+            const empty = body.querySelector('tr:not([data-referrer-name])');
+            if (empty) empty.hidden = Boolean(query);
+            const status = document.getElementById('referralPerformanceFilterCount');
+            if (status) status.textContent = query ? visible + ' matching referrer' + (visible === 1 ? '' : 's') : '';
+        }
+
+        document.getElementById('referralPerformanceFilter')?.addEventListener('input', applyReferralPerformanceFilter);
 
         // Maintain a staff-only hash index of the immutable ticket price captured at registration.
         // The index contains only the guest exact name and original reservation price.
