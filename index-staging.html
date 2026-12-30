@@ -8000,7 +8000,8 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
                 const errorCode = error && error.code ? ' (' + error.code + ')' : '';
-                errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
+                errorMessage.textContent = error && /sold out/i.test(error.message || '') ? error.message : 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
+                if (error && /sold out/i.test(error.message || '')) { pricingSettings.mainTicketSoldOut = true; applyPublicAvailability(pricingSettings); }
                 errorMessage.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = pricingSettings.mainTicketSoldOut || (!hasValidInvitationOffer && !manualInviterSubmission);
