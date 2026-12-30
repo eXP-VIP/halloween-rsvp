@@ -4607,7 +4607,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralPaidRevenue" class="text-xl font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Revenue collected</p></div>
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><label for="referralPerformanceFilter" class="text-[10px] uppercase tracking-wider text-gray-400">Filter referrers</label><input id="referralPerformanceFilter" type="search" class="form-field w-full sm:w-64 text-sm" placeholder="Search referrer name..." aria-label="Filter referral commission table by referrer"><span id="referralPerformanceFilterCount" class="text-[10px] text-gray-400" aria-live="polite"></span></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><label for="referralPerformanceFilter" class="text-[10px] uppercase tracking-wider text-gray-400">Filter invited-by names</label><input id="referralPerformanceFilter" type="search" class="form-field w-full sm:w-64 text-sm" placeholder="Search invited-by name..." aria-label="Filter referral performance by invited-by name"><span id="referralPerformanceFilterCount" class="text-[10px] text-gray-400" aria-live="polite"></span></div>
                         <div class="overflow-x-auto"><table class="w-full min-w-[900px] text-xs text-gray-200">
                             <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th><th class="py-2 pl-2 text-right">Payout · booked</th><th class="py-2 pl-2 text-right">Pay referrer · collected</th></tr></thead>
                             <tbody id="referralPerformanceRows"><tr><td colspan="7" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
@@ -8767,19 +8767,34 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const query = normalizeGuestName(input?.value || '');
             const body = document.getElementById('referralPerformanceRows');
             if (!body) return;
+            const rows = Array.from(body.querySelectorAll('tr')).filter(row => row.querySelector('th, td'));
             let visible = 0;
-            Array.from(body.querySelectorAll('tr[data-referrer-name]')).forEach(row => {
-                const match = !query || (row.dataset.referrerName || '').includes(query);
+            rows.forEach(row => {
+                const nameCell = row.querySelector('th, td');
+                const referrerName = normalizeGuestName(row.dataset.referrerName || nameCell?.textContent || '');
+                const isDataRow = row.hasAttribute('data-referrer-name');
+                const match = !query || (isDataRow && referrerName.includes(query));
                 row.hidden = !match;
-                if (match) visible++;
+                if (match && isDataRow) visible++;
             });
-            const empty = body.querySelector('tr:not([data-referrer-name])');
-            if (empty) empty.hidden = Boolean(query);
             const status = document.getElementById('referralPerformanceFilterCount');
-            if (status) status.textContent = query ? visible + ' matching referrer' + (visible === 1 ? '' : 's') : '';
+            if (status) status.textContent = query ? visible + ' matching invited-by name' + (visible === 1 ? '' : 's') : '';
         }
 
-        document.getElementById('referralPerformanceFilter')?.addEventListener('input', applyReferralPerformanceFilter);
+        const referralPerformanceFilterInput = document.getElementById('referralPerformanceFilter');
+        if (referralPerformanceFilterInput) {
+            ['input', 'search', 'keyup'].forEach(eventName =>
+                referralPerformanceFilterInput.addEventListener(eventName, applyReferralPerformanceFilter)
+            );
+        }
+
+        // Capture tab clicks at the workspace level so Dinner follows the same activation path as every other tab.
+        document.getElementById('eventSettingsPage')?.addEventListener('click', event => {
+            const button = event.target.closest('[data-settings-tab]');
+            if (!button) return;
+            event.preventDefault();
+            selectAdminSettingsTab(button.dataset.settingsTab);
+        }, true);
 
         // Maintain a staff-only hash index of the immutable ticket price captured at registration.
         // The index contains only the guest exact name and original reservation price.
