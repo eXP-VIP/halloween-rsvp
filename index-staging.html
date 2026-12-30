@@ -4172,6 +4172,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
         <section class="glass-panel rounded-2xl p-5 sm:p-8 gold-border-glow mb-7 sm:mb-9" id="rsvp-section">
             
             
+            <div id="mainTicketSoldOutNotice" class="hidden mb-5 rounded-lg border border-red-400/40 bg-red-950/25 px-4 py-3 text-center text-sm font-semibold tracking-wider text-red-100" role="status" aria-live="polite">SOLD OUT · REGISTRATION IS CLOSED</div>
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
                 
@@ -4906,7 +4907,8 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                             </div>
 
                             <div class="settings-panel" data-settings-panel="dinner" hidden>
-                                <div class="settings-section-heading"><div><p class="settings-eyebrow">05 / DINNER DISPLAY</p><h3>Dinner availability colours</h3><p>Choose the traffic-light colours used by the dinner availability indicator on the public page.</p></div></div>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">05 / DINNER DISPLAY</p><h3>Dinner availability</h3><p>Manage dinner capacity and public menu access independently of party admission.</p></div></div>
+                                <article class="settings-card settings-feature-card"><div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-utensils"></i></span><div><h4>Dinner sold out</h4><p>Disable dinner menu links while keeping party registration open.</p></div></div><label class="settings-switch" aria-label="Dinner sold out"><input id="dinnerAvailabilitySoldOut" type="checkbox"><span></span></label></article>
                                 <article class="settings-card">
                                     <div class="settings-field-grid">
                                         <div><label for="dinnerAvailabilityState" class="form-label">Current dinner availability</label><select id="dinnerAvailabilityState" class="form-field"><option value="high">Green · Seats available</option><option value="low">Amber · Limited seats · Almost full</option><option value="none">Red · Sold out · No seats left</option></select></div>
@@ -4921,7 +4923,9 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                             </div>
 
                             <div class="settings-panel" data-settings-panel="admission" hidden>
-                                <div class="settings-section-heading"><div><p class="settings-eyebrow">04 / OPERATIONS</p><h3>Admission workflow</h3><p>Control when operational actions become permanent and how staff share admission responsibilities.</p></div></div>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">04 / OPERATIONS</p><h3>Admission workflow</h3><p>Control ticket availability and operational actions.</p></div></div>
+                                <article class="settings-card settings-feature-card"><div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-ticket"></i></span><div><h4>Main ticket sold out</h4><p>Close registration for everyone, including VIP invitations and discount codes. Existing tickets remain valid.</p></div></div><label class="settings-switch" aria-label="Main ticket sold out"><input id="mainTicketSoldOut" type="checkbox"><span></span></label></article>
+                                <p id="mainTicketSoldOutStatus" role="status" aria-live="polite" class="settings-status-text">Main ticket sales are open.</p>
                                 <article class="settings-card settings-feature-card">
                                     <div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-door-open"></i></span><div><h4>Event check-in active</h4><p>Enable live operational updates. When inactive, check-in, payment, drink-upgrade and chip actions are temporary in this browser session.</p></div></div>
                                     <label class="settings-switch" aria-label="Event check-in active"><input id="eventCheckInActive" type="checkbox"><span></span></label>
@@ -5575,12 +5579,30 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                 },
                 referralConfig: normalizeReferralConfig(raw.referralConfig),
                 dinnerAvailabilityState: ['high','low','none'].includes(raw.dinnerAvailabilityState) ? raw.dinnerAvailabilityState : 'low',
+                dinnerAvailabilitySoldOut: raw.dinnerAvailabilitySoldOut === true,
+                mainTicketSoldOut: raw.mainTicketSoldOut === true,
                 dinnerAvailabilityColors: {
                     high: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.high || '') ? raw.dinnerAvailabilityColors.high : '#36b37e',
                     low: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.low || '') ? raw.dinnerAvailabilityColors.low : '#d9a441',
                     none: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.none || '') ? raw.dinnerAvailabilityColors.none : '#d9534f'
                 }
             };
+        }
+
+        function applyPublicAvailability(settings) {
+            const dinnerSoldOut = settings?.dinnerAvailabilitySoldOut === true || settings?.dinnerAvailabilityState === 'none';
+            [document.getElementById('dinnerMenuLink'), document.getElementById('dinnerMenuDetailsLink')].forEach(link => {
+                if (!link) return;
+                if (dinnerSoldOut) { link.dataset.originalHref ||= link.getAttribute('href') || ''; link.removeAttribute('href'); link.setAttribute('aria-disabled','true'); link.tabIndex=-1; link.style.pointerEvents='none'; link.style.opacity='.4'; }
+                else { if (link.dataset.originalHref) { link.setAttribute('href',link.dataset.originalHref); delete link.dataset.originalHref; } link.removeAttribute('aria-disabled'); link.tabIndex=0; link.style.removeProperty('pointer-events'); link.style.removeProperty('opacity'); }
+            });
+            const soldOut = settings?.mainTicketSoldOut === true;
+            document.getElementById('mainTicketSoldOutNotice')?.classList.toggle('hidden',!soldOut);
+            const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
+            if(form){form.classList.toggle('opacity-50',soldOut);form.setAttribute('aria-disabled',soldOut?'true':'false');}
+            if(submit){submit.disabled=soldOut || (!hasValidInvitationOffer && !manualInviterSubmission);submit.textContent=soldOut?'SOLD OUT':'Register and get your QR code ticket';}
+            const status=document.getElementById('mainTicketSoldOutStatus');
+            if(status)status.textContent=soldOut?'Main ticket sales are closed. No new registrations can be submitted.':'Main ticket sales are open.';
         }
 
         function applyDinnerAvailabilityColors(settings) {
@@ -6052,6 +6074,11 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                 }
             });
             renderReferralManagement();
+            const dinnerSoldOut = document.getElementById('dinnerAvailabilitySoldOut');
+            if (dinnerSoldOut) dinnerSoldOut.checked = pricingSettings.dinnerAvailabilitySoldOut === true;
+            const mainSoldOut = document.getElementById('mainTicketSoldOut');
+            if (mainSoldOut) mainSoldOut.checked = pricingSettings.mainTicketSoldOut === true;
+            applyPublicAvailability(pricingSettings);
             const dinnerState = document.getElementById('dinnerAvailabilityState');
             if (dinnerState) dinnerState.value = pricingSettings.dinnerAvailabilityState || 'low';
             const dinnerColors = pricingSettings.dinnerAvailabilityColors || { high:'#36b37e', low:'#d9a441', none:'#d9534f' };
@@ -6060,6 +6087,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                 if (input) input.value = value;
             });
             applyDinnerAvailabilityColors(pricingSettings);
+            applyPublicAvailability(pricingSettings);
             const legacyPricingGrid = document.getElementById('adminPricingGrid');
             if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
@@ -6125,6 +6153,8 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                             },
                             referralConfig: normalizeReferralConfig({ ...collectReferralManagement() }),
                             dinnerAvailabilityState: document.getElementById('dinnerAvailabilityState').value,
+                            dinnerAvailabilitySoldOut: document.getElementById('dinnerAvailabilitySoldOut').checked,
+                            mainTicketSoldOut: document.getElementById('mainTicketSoldOut').checked,
                             dinnerAvailabilityColors: {
                                 high: document.getElementById('dinnerAvailabilityHighColor').value,
                                 low: document.getElementById('dinnerAvailabilityLowColor').value,
@@ -6261,7 +6291,7 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
          'drinkPriceBasics','drinkPricePaidMembers','drinkPriceFriends',
          'referralEligibleBasics','referralEligiblePaidMembers','referralEligibleFriends',
          'referralThresholdBasics','referralThresholdPaidMembers','referralThresholdFriends',
-         'dinnerAvailabilityState','dinnerAvailabilityHighColor','dinnerAvailabilityLowColor','dinnerAvailabilityNoneColor'
+         'dinnerAvailabilityState','dinnerAvailabilitySoldOut','mainTicketSoldOut','dinnerAvailabilityHighColor','dinnerAvailabilityLowColor','dinnerAvailabilityNoneColor'
         ].forEach(id => {
             const input = document.getElementById(id);
             if (!input) return;
@@ -7820,6 +7850,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            if (loadedPublicPricingSettings?.mainTicketSoldOut) {
+                errorMessage.textContent='Tickets are sold out. Registration is closed.';
+                errorMessage.classList.remove('hidden'); submitBtn.disabled=true; submitBtn.textContent='SOLD OUT'; return;
+            }
             if (!loadedPublicPricingSettings) {
                 errorMessage.textContent = 'Ticket pricing is still loading. Please wait a moment and try again.';
                 errorMessage.classList.remove('hidden');
@@ -7869,6 +7903,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 // DEV submissions against the same authoritative settings as LIVE.
                 const livePricing = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
                     normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
+                if (livePricing.mainTicketSoldOut) throw new Error('Tickets are sold out. Registration is closed.');
                 const liveVipConfig = referralInviter
                     ? livePricing.referralConfig.vipReferrers.find(item => item.name.toLowerCase() === referralInviter.toLowerCase())
                     : null;
@@ -8908,6 +8943,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         pricingSettings = nextPricingSettings;
                         renderPricingForm();
                         applyDinnerAvailabilityColors(nextPricingSettings);
+                        applyPublicAvailability(nextPricingSettings);
                         updateExtraDrinkForecastDisplay();
                         if (chargeRulesChanged && document.getElementById('guestlistSection') && !document.getElementById('guestlistSection').classList.contains('hidden')) loadLiveGuestlist();
                     }
