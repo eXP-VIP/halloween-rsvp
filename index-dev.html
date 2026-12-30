@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-build-target" content="dev">
-    <meta name="app-build-version" content="2026.12.28.002">
+    <meta name="app-build-target" content="staging">
+    <meta name="app-build-version" content="2026.12.30.011">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -158,6 +158,13 @@
         /* High-energy countdown treatment */
         .party-pulse { color:#fff; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 0 18px rgba(0,207,255,.65),0 0 30px rgba(255,0,128,.45); }
         .price-lockup { position:relative; overflow:hidden; border:1px solid rgba(255,213,112,.7); background:linear-gradient(120deg,rgba(8,10,26,.97),rgba(30,12,43,.96) 58%,rgba(8,24,39,.97)); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 35px rgba(0,190,255,.12); }
+        /* Sold-out tickets: retain the premium price-panel surface and dim only its contents. */
+        #priceLockup.ticket-sold-out { cursor:not-allowed; }
+        #priceLockup.ticket-sold-out > #priceOptions,
+        #priceLockup.ticket-sold-out > .price-early-arrival-control,
+        #priceLockup.ticket-sold-out > #guestInviterField { opacity:.4; }
+        #priceLockup.ticket-sold-out, #priceLockup.ticket-sold-out * { pointer-events:none !important; }
+
         .price-number { display:inline-block; max-width:100%; white-space:nowrap; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; color:#ffe4a0; text-shadow:0 0 18px rgba(255,196,76,.18); }
         .price-note { color:#f3e8d2; font-size:.82rem; line-height:1.55; }
         .price-option-muted { opacity:.48; filter:grayscale(.85); }
@@ -2840,7 +2847,7 @@ body:not(.staff-mode) #ticketArrivalCondition:not(.hidden){display:block;margin:
             }
         }
 
-/* BUILD 2026.12.27.233: make the crossed-out standard price the clear discount anchor. */
+/* BUILD 2026.12.27.232: make the crossed-out standard price the clear discount anchor. */
 body:not(.staff-mode) #vipPriceOffer .invitation-standard-rate {
   margin:.18rem auto .05rem!important;
   color:rgba(248,235,211,.94)!important;
@@ -2863,10 +2870,6 @@ body:not(.staff-mode) #vipPriceOffer .invitation-price-footer {
   display:none!important;
 }
 
-/* BUILD 2026.12.28.002: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
-body:not(.staff-mode) #privateDinnerInfo.hidden {
-    display:none !important;
-}
 </style>
     <script>
     /* Developer-only deployment watcher. Enable from the Admin Console or with ?devwatch=1. */
@@ -2897,10 +2900,10 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
             console.warn('Partybag watcher stopped: page target does not match the current URL.', pageTarget, window.location.pathname);
             return;
         }
-        const fileName = isStaging ? 'index-dev.html' : (isDev ? 'index-dev.html' : 'index.html');
+        const fileName = isStaging ? 'index-staging.html' : (isDev ? 'index-dev.html' : 'index.html');
         // GitHub Raw is authoritative. Do not wait for jsDelivr cache invalidation.
         const sourceUrl = 'https://raw.githubusercontent.com/eXP-VIP/halloween-rsvp/main/' + fileName;
-        const publishedUrl = new URL(isStaging ? '/index-dev.html' : (isDev ? '/index-dev.html' : '/'), window.location.origin).href;
+        const publishedUrl = new URL(isStaging ? '/index-staging.html' : (isDev ? '/index-dev.html' : '/'), window.location.origin).href;
         let status = null;
         let pollTimer = null;
         let checking = false;
@@ -4008,6 +4011,11 @@ body.confirmation-mode #dinnerConfirmationActions>a{box-sizing:border-box!import
 body.confirmation-mode #dinnerMenuDetailsLink{border:1px solid rgba(177,148,94,.42)!important;background:rgba(8,8,7,.55)!important;color:#d9c9a7!important;box-shadow:none!important;font-weight:600!important}
 body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(220,190,130,.62)!important}
 @media(max-width:420px){body.confirmation-mode #dinnerConfirmationActions{gap:6px!important}body.confirmation-mode #dinnerConfirmationActions>a{padding:0 5px!important;font-size:8px!important}}
+
+/* BUILD 2026.12.30.003: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
+body:not(.staff-mode) #privateDinnerInfo.hidden {
+    display:none !important;
+}
 </style>
 </head>
 <body class="halloween-bg min-h-screen relative flex flex-col selection:bg-gold selection:text-black admin-stats-compact">
@@ -4173,6 +4181,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
             
             <div id="rsvpIntro" class="rsvp-heading-row mb-7">
                 <h2 class="public-section-title">Join the Guest List</h2>
+                <span id="mainTicketSoldOutNotice" class="event-status-indicator hidden" role="status" aria-live="polite"><span class="event-status-dot" style="background:#d9534f;box-shadow:0 0 7px #d9534f80"></span><span>SOLD OUT · REGISTRATION CLOSED</span></span>
                 
             </div>
             <form id="rsvpForm" class="space-y-5">
@@ -4214,7 +4223,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             <h3 id="dinnerPaypalHeading" class="confirmation-section-heading font-serif text-base sm:text-lg uppercase tracking-wider text-white mb-2">Reserve your dinner seat</h3>
                             <p id="dinnerReservationDescription" class="text-sm text-gray-200 leading-relaxed">To reserve your seat, pay your party-ticket price in advance via PayPal below. Dinner and drinks are paid directly at the restaurant.</p>
                             <p id="dinnerReservationTerms" class="text-xs text-gray-400 leading-relaxed mt-2">Non-refundable but transferable. Your seat is confirmed after payment is received and verified.</p>
-                            <div id="dinnerConfirmationActions" class="mt-4 grid grid-cols-2 gap-2"><a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-center"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a><a id="dinnerMenuDetailsLink" href="https://sign-up.partybag.com/dinner-dev.html" class="dinner-menu-secondary min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center text-xs uppercase tracking-widest text-center">VIEW FULL MENU &amp; DETAILS</a></div>
+                            <div id="dinnerConfirmationActions" class="mt-4 grid grid-cols-2 gap-2"><a id="dinnerPaypalLink" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-center"><i class="fa-brands fa-paypal shrink-0" aria-hidden="true"></i> <span id="dinnerPaypalButtonLabel">PAY &amp; RESERVE VIA PAYPAL</span></a><a id="dinnerMenuDetailsLink" href="https://sign-up.partybag.com/dinner-staging.html" class="dinner-menu-secondary min-h-11 rounded-lg px-3 py-3 inline-flex items-center justify-center text-xs uppercase tracking-widest text-center">VIEW FULL MENU &amp; DETAILS</a></div>
                             <p id="dinnerPaypalCommentNote" class="text-[10px] text-gray-400 mt-2">Please include your registered name and “NYE Dinner” in the PayPal comment.</p>
                         </section>
                 <div class="flex flex-col items-center gap-4 mt-6">
@@ -4260,7 +4269,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                     </div>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <a id="dinnerMenuLink" href="dinner-dev.html" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-amber-100 hover:bg-amber-200/10"><span id="dinnerPreviewButton">VIEW FULL MENU & DETAILS</span> <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
+                    <a id="dinnerMenuLink" href="dinner-staging.html" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-amber-100 hover:bg-amber-200/10"><span id="dinnerPreviewButton">VIEW FULL MENU & DETAILS</span> <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
                     <span id="dinnerPreviewEligibility" class="text-[10px] text-gray-400">Exclusively for invited guests. Dinner reservations are available after party registration.</span>
                 </div>
             </section>
@@ -4587,7 +4596,18 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                     
 
                     <section id="referralPerformancePanel" class="staff-panel mb-4">
-                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance</h4><span class="staff-panel__meta">Registrations attributed to each inviter</span></div>
+                        <div class="staff-panel__header"><h4 class="staff-panel__title">Referral Performance &amp; Payouts</h4><span class="staff-panel__meta">Booked estimate and actual collected payout</span></div>
+                        <div class="flex flex-wrap items-end gap-3 mb-4 rounded-lg border border-gold/20 bg-black/25 p-3">
+                            <label class="block"><span class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Event costs (€)</span><input id="referralEventCosts" type="number" min="0" step="0.01" value="2000" class="form-field w-32 text-sm" /></label>
+                            <p class="text-xs text-gray-400 flex-1 min-w-[220px]">Costs are deducted first. The remaining balance is split: 20% manager fee, 80% referral commissions. Only the collected calculation is used for actual payments.</p>
+                            <span id="referralCostSaveStatus" class="text-[10px] text-gray-400" role="status" aria-live="polite"></span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookedManagerFee" class="text-lg font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Manager fee · booked</p></div>
+                            <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralBookedCommissionPool" class="text-lg font-semibold text-gold tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Commission pool · booked</p></div>
+                            <div class="rounded-lg border border-emerald-400/20 bg-black/25 p-3"><p id="referralCollectedManagerFee" class="text-lg font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Manager fee · collected</p></div>
+                            <div class="rounded-lg border border-emerald-400/20 bg-black/25 p-3"><p id="referralCollectedCommissionPool" class="text-lg font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Commission pool · payable</p></div>
+                        </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralTotalCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Referred guests</p></div>
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralInviterCount" class="text-xl font-semibold text-gold tabular-nums">0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Inviters</p></div>
@@ -4595,9 +4615,10 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             <div class="rounded-lg border border-gold/20 bg-black/25 p-3"><p id="referralPaidRevenue" class="text-xl font-semibold text-emerald-200 tabular-nums">€0</p><p class="text-[10px] uppercase tracking-wider text-gray-400">Revenue collected</p></div>
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Booking value uses each referred guest’s saved registration price. Collected revenue includes only guests marked as paid. Each referred guest is counted once.</p>
-                        <div class="overflow-x-auto"><table class="w-full min-w-[620px] text-xs text-gray-200">
-                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th></tr></thead>
-                            <tbody id="referralPerformanceRows"><tr><td colspan="5" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><label for="referralPerformanceFilter" class="text-[10px] uppercase tracking-wider text-gray-400">Filter invited-by names</label><input id="referralPerformanceFilter" type="search" class="form-field w-full sm:w-64 text-sm" placeholder="Search invited-by name..." aria-label="Filter referral performance by invited-by name"><span id="referralPerformanceFilterCount" class="text-[10px] text-gray-400" aria-live="polite"></span></div>
+                        <div class="overflow-x-auto"><table class="w-full min-w-[900px] text-xs text-gray-200">
+                            <thead><tr class="border-b border-gold/20 text-[10px] uppercase tracking-wider text-gray-400"><th class="py-2 pr-3 text-left">Invited by</th><th class="py-2 px-2 text-right">Referrals</th><th class="py-2 px-2 text-right">Paid</th><th class="py-2 px-2 text-right">Booking value</th><th class="py-2 pl-2 text-right">Collected</th><th class="py-2 pl-2 text-right">Payout · booked</th><th class="py-2 pl-2 text-right">Pay referrer · collected</th></tr></thead>
+                            <tbody id="referralPerformanceRows"><tr><td colspan="7" class="py-3 text-center text-gray-500">No referrals recorded yet.</td></tr></tbody>
                         </table></div>
                     </section>
                     <p id="guestlistError" class="text-red-300 text-sm hidden mb-3">Could not load the guest list. Check the database connection and access rules.</p>
@@ -4893,7 +4914,8 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             </div>
 
                             <div class="settings-panel" data-settings-panel="dinner" hidden>
-                                <div class="settings-section-heading"><div><p class="settings-eyebrow">05 / DINNER DISPLAY</p><h3>Dinner availability colours</h3><p>Choose the traffic-light colours used by the dinner availability indicator on the public page.</p></div></div>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">05 / DINNER DISPLAY</p><h3>Dinner availability</h3><p>Manage dinner capacity and public menu access independently of party admission.</p></div></div>
+                                <article class="settings-card settings-feature-card"><div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-utensils"></i></span><div><h4>Dinner sold out</h4><p>Disable dinner menu links while keeping party registration open.</p></div></div><label class="settings-switch" aria-label="Dinner sold out"><input id="dinnerAvailabilitySoldOut" type="checkbox"><span></span></label></article>
                                 <article class="settings-card">
                                     <div class="settings-field-grid">
                                         <div><label for="dinnerAvailabilityState" class="form-label">Current dinner availability</label><select id="dinnerAvailabilityState" class="form-field"><option value="high">Green · Seats available</option><option value="low">Amber · Limited seats · Almost full</option><option value="none">Red · Sold out · No seats left</option></select></div>
@@ -4908,7 +4930,9 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             </div>
 
                             <div class="settings-panel" data-settings-panel="admission" hidden>
-                                <div class="settings-section-heading"><div><p class="settings-eyebrow">04 / OPERATIONS</p><h3>Admission workflow</h3><p>Control when operational actions become permanent and how staff share admission responsibilities.</p></div></div>
+                                <div class="settings-section-heading"><div><p class="settings-eyebrow">04 / OPERATIONS</p><h3>Admission workflow</h3><p>Control ticket availability and operational actions.</p></div></div>
+                                <article class="settings-card settings-feature-card"><div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-ticket"></i></span><div><h4>Main ticket sold out</h4><p>Close registration for everyone, including VIP invitations and discount codes. Existing tickets remain valid.</p></div></div><label class="settings-switch" aria-label="Main ticket sold out"><input id="mainTicketSoldOut" type="checkbox"><span></span></label></article>
+                                <p id="mainTicketSoldOutStatus" role="status" aria-live="polite" class="settings-status-text">Main ticket sales are open.</p>
                                 <article class="settings-card settings-feature-card">
                                     <div class="settings-card-copy"><span class="settings-icon"><i class="fa-solid fa-door-open"></i></span><div><h4>Event check-in active</h4><p>Enable live operational updates. When inactive, check-in, payment, drink-upgrade and chip actions are temporary in this browser session.</p></div></div>
                                     <label class="settings-switch" aria-label="Event check-in active"><input id="eventCheckInActive" type="checkbox"><span></span></label>
@@ -4934,7 +4958,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             <div class="rounded-lg border border-gold/25 bg-black/25 p-3 mb-4"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h5 class="text-xs uppercase tracking-wider text-amber-100">Gallery order</h5><span id="eventImageGalleryCount" class="text-[10px] text-gray-400">0 selected</span></div><p class="text-xs text-gray-400 mb-3">Drag images or use the arrows to change their display order.</p><div id="eventImageGalleryOrder" class="space-y-2"></div></div>
                             <div class="rounded-lg border border-gold/25 bg-black/25 p-3 mb-4"><h5 class="text-xs uppercase tracking-wider text-amber-100 mb-3">Image library · Assign roles</h5><div id="eventImageLibrary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div></div>
                             <div class="flex flex-wrap items-center gap-3"><button type="button" id="eventImagesSaveBtn" class="gold-btn rounded-lg px-5 py-3 text-xs uppercase tracking-wider">Save image settings</button><button type="button" id="eventImagesReloadBtn" class="sort-option">Reload library</button><span id="eventImagesSaveStatus" class="text-xs text-gray-300" role="status" aria-live="polite"></span></div>
-                            <p class="text-[10px] text-gray-500 mt-3">Saved to the shared LIVE and DEV image configuration.</p>
+                            <p class="text-[10px] text-gray-500 mt-3">Saved to the STAGING image configuration only. LIVE and DEV keep their own image selections.</p>
                         </section>
                     </div>
 
@@ -5447,6 +5471,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
         // Defaults for admission tiers, drink treatment and referral rewards; event_settings/pricing can override them.
         const DEFAULT_PRICING = {
             officialInterNationsEvent: false,
+            eventCosts: 2000,
             ticketPricing: { discountedPrice: 25, fullPrice: 30, phaseName: '' },
             basePrices: { basics: 15, paidMembers: 5, friends: 20 },
             extraDrinkMode: '1',
@@ -5535,6 +5560,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
             };
             return {
                 officialInterNationsEvent: raw.officialInterNationsEvent === true,
+                eventCosts: amount(raw.eventCosts, DEFAULT_PRICING.eventCosts),
                 ticketPricing: {
                     discountedPrice: amount(raw.ticketPricing && raw.ticketPricing.discountedPrice, 25),
                     fullPrice: amount(raw.ticketPricing && raw.ticketPricing.fullPrice, 30),
@@ -5560,12 +5586,85 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                 },
                 referralConfig: normalizeReferralConfig(raw.referralConfig),
                 dinnerAvailabilityState: ['high','low','none'].includes(raw.dinnerAvailabilityState) ? raw.dinnerAvailabilityState : 'low',
+                dinnerAvailabilitySoldOut: raw.dinnerAvailabilitySoldOut === true,
+                mainTicketSoldOut: raw.mainTicketSoldOut === true,
                 dinnerAvailabilityColors: {
                     high: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.high || '') ? raw.dinnerAvailabilityColors.high : '#36b37e',
                     low: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.low || '') ? raw.dinnerAvailabilityColors.low : '#d9a441',
                     none: /^#[0-9a-f]{6}$/i.test(raw.dinnerAvailabilityColors?.none || '') ? raw.dinnerAvailabilityColors.none : '#d9534f'
                 }
             };
+        }
+
+        function applyPublicAvailability(settings) {
+            const dinnerSoldOut = settings?.dinnerAvailabilitySoldOut === true || settings?.dinnerAvailabilityState === 'none';
+            [document.getElementById('dinnerMenuLink'), document.getElementById('dinnerMenuDetailsLink')].forEach(link => {
+                if (!link) return;
+                if (dinnerSoldOut) { link.dataset.originalHref ||= link.getAttribute('href') || ''; link.removeAttribute('href'); link.setAttribute('aria-disabled','true'); link.tabIndex=-1; link.style.pointerEvents='none'; link.style.opacity='.4'; }
+                else { if (link.dataset.originalHref) { link.setAttribute('href',link.dataset.originalHref); delete link.dataset.originalHref; } link.removeAttribute('aria-disabled'); link.tabIndex=0; link.style.removeProperty('pointer-events'); link.style.removeProperty('opacity'); }
+            });
+            const soldOut = settings?.mainTicketSoldOut === true;
+            document.getElementById('mainTicketSoldOutNotice')?.classList.toggle('hidden',!soldOut);
+            const priceCard=document.getElementById('priceLockup');
+            if(priceCard){
+                priceCard.classList.toggle('ticket-sold-out',soldOut);
+                priceCard.style.removeProperty('filter');
+                priceCard.style.removeProperty('opacity');
+                priceCard.style.pointerEvents=soldOut?'none':'';
+                priceCard.setAttribute('aria-disabled',soldOut?'true':'false');
+                priceCard.setAttribute('aria-label',soldOut?'Tickets sold out. Pricing options are unavailable.':'Ticket pricing and invitation options');
+                priceCard.inert=soldOut;
+                priceCard.querySelectorAll('input,select,textarea,button,a,[tabindex]').forEach(control=>{
+                    if(soldOut){
+                        if(control.dataset.soldOutWasTabIndex===undefined)control.dataset.soldOutWasTabIndex=control.getAttribute('tabindex')??'__none__';
+                        if('disabled' in control){
+                            if(control.dataset.soldOutWasDisabled===undefined)control.dataset.soldOutWasDisabled=control.disabled?'1':'0';
+                            control.disabled=true;
+                        }
+                        control.setAttribute('tabindex','-1');
+                    } else {
+                        if(control.dataset.soldOutWasDisabled!==undefined){
+                            control.disabled=control.dataset.soldOutWasDisabled==='1';
+                            delete control.dataset.soldOutWasDisabled;
+                        }
+                        if(control.dataset.soldOutWasTabIndex!==undefined){
+                            if(control.dataset.soldOutWasTabIndex==='__none__')control.removeAttribute('tabindex');
+                            else control.setAttribute('tabindex',control.dataset.soldOutWasTabIndex);
+                            delete control.dataset.soldOutWasTabIndex;
+                        }
+                    }
+                });
+            }
+            const form=document.getElementById('rsvpForm'), submit=document.getElementById('submitBtn');
+            if(form){
+                form.classList.toggle('opacity-50',soldOut);
+                form.style.pointerEvents=soldOut?'none':'';
+                form.setAttribute('aria-disabled',soldOut?'true':'false');
+                form.querySelectorAll('input,select,textarea,button').forEach(control=>{
+                    if(soldOut){
+                        if(control.dataset.soldOutWasDisabled===undefined)control.dataset.soldOutWasDisabled=control.disabled?'1':'0';
+                        control.disabled=true;
+                    } else if(control.dataset.soldOutWasDisabled!==undefined) {
+                        control.disabled=control.dataset.soldOutWasDisabled==='1';
+                        delete control.dataset.soldOutWasDisabled;
+                    }
+                });
+            }
+            if(submit){
+                if(soldOut){
+                    if(submit.dataset.soldOutWasDisabled===undefined)submit.dataset.soldOutWasDisabled=submit.disabled?'1':'0';
+                    if(submit.dataset.soldOutOriginalText===undefined)submit.dataset.soldOutOriginalText=submit.textContent;
+                    submit.disabled=true;
+                    submit.textContent='SOLD OUT';
+                } else if(submit.dataset.soldOutWasDisabled!==undefined) {
+                    submit.disabled=submit.dataset.soldOutWasDisabled==='1';
+                    delete submit.dataset.soldOutWasDisabled;
+                    submit.textContent=submit.dataset.soldOutOriginalText || 'Register and get your QR code ticket';
+                    delete submit.dataset.soldOutOriginalText;
+                }
+            }
+            const status=document.getElementById('mainTicketSoldOutStatus');
+            if(status)status.textContent=soldOut?'Main ticket sales are closed. No new registrations can be submitted.':'Main ticket sales are open.';
         }
 
         function applyDinnerAvailabilityColors(settings) {
@@ -6037,6 +6136,11 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                 }
             });
             renderReferralManagement();
+            const dinnerSoldOut = document.getElementById('dinnerAvailabilitySoldOut');
+            if (dinnerSoldOut) dinnerSoldOut.checked = pricingSettings.dinnerAvailabilitySoldOut === true;
+            const mainSoldOut = document.getElementById('mainTicketSoldOut');
+            if (mainSoldOut) mainSoldOut.checked = pricingSettings.mainTicketSoldOut === true;
+            applyPublicAvailability(pricingSettings);
             const dinnerState = document.getElementById('dinnerAvailabilityState');
             if (dinnerState) dinnerState.value = pricingSettings.dinnerAvailabilityState || 'low';
             const dinnerColors = pricingSettings.dinnerAvailabilityColors || { high:'#36b37e', low:'#d9a441', none:'#d9534f' };
@@ -6045,6 +6149,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                 if (input) input.value = value;
             });
             applyDinnerAvailabilityColors(pricingSettings);
+            applyPublicAvailability(pricingSettings);
             const legacyPricingGrid = document.getElementById('adminPricingGrid');
             if (legacyPricingGrid) legacyPricingGrid.classList.toggle('hidden', !pricingSettings.officialInterNationsEvent);
             ['Basics', 'PaidMembers', 'Friends'].forEach((tier) => {
@@ -6086,6 +6191,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                     try {
                         next = {
                             officialInterNationsEvent: document.getElementById('officialInterNationsEvent').checked,
+                            eventCosts: amount('referralEventCosts', 'Event costs'),
                             ticketPricing: {
                                 discountedPrice: amount('ticketDiscountedPrice', 'Discounted ticket price'),
                                 fullPrice: amount('ticketFullPrice', 'Full ticket price'),
@@ -6109,6 +6215,8 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                             },
                             referralConfig: normalizeReferralConfig({ ...collectReferralManagement() }),
                             dinnerAvailabilityState: document.getElementById('dinnerAvailabilityState').value,
+                            dinnerAvailabilitySoldOut: document.getElementById('dinnerAvailabilitySoldOut').checked,
+                            mainTicketSoldOut: document.getElementById('mainTicketSoldOut').checked,
                             dinnerAvailabilityColors: {
                                 high: document.getElementById('dinnerAvailabilityHighColor').value,
                                 low: document.getElementById('dinnerAvailabilityLowColor').value,
@@ -6156,6 +6264,8 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
                         // Preserve the live form values: another field may have been edited
                         // while this write was in flight and must be picked up by the queued save.
                         pricingSettings = verifiedSettings;
+                        applyDinnerAvailabilityColors(verifiedSettings);
+                        applyPublicAvailability(verifiedSettings);
                         updateExtraDrinkForecastDisplay();
                         if (status) status.textContent = 'Pricing saved and verified on the server.';
                     } catch (error) {
@@ -6198,6 +6308,17 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
             }
         }
 
+        document.getElementById('referralEventCosts')?.addEventListener('change', async event => {
+            const status=document.getElementById('referralCostSaveStatus');
+            const value=Number(event.target.value);
+            if(!Number.isFinite(value)||value<0){if(status)status.textContent='Enter a non-negative cost amount.';event.target.value=Number(pricingSettings.eventCosts??2000).toFixed(2);return;}
+            pricingSettings.eventCosts=Math.round(value*100)/100;
+            if(status)status.textContent='Saving…';
+            await savePricingSettings();
+            if(status)status.textContent='Cost setting saved.';
+            if(Array.isArray(cachedGuestDocs))renderReferralPerformanceReport(cachedGuestDocs);
+        });
+
         // Referral controls must be registered during page initialization, not inside
         // the pricing-save verification error branch.
         document.getElementById('addVipReferrerBtn')?.addEventListener('click', () => openReferralEditor('vip'));
@@ -6234,7 +6355,7 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
          'drinkPriceBasics','drinkPricePaidMembers','drinkPriceFriends',
          'referralEligibleBasics','referralEligiblePaidMembers','referralEligibleFriends',
          'referralThresholdBasics','referralThresholdPaidMembers','referralThresholdFriends',
-         'dinnerAvailabilityState','dinnerAvailabilityHighColor','dinnerAvailabilityLowColor','dinnerAvailabilityNoneColor'
+         'dinnerAvailabilityState','dinnerAvailabilitySoldOut','mainTicketSoldOut','dinnerAvailabilityHighColor','dinnerAvailabilityLowColor','dinnerAvailabilityNoneColor'
         ].forEach(id => {
             const input = document.getElementById(id);
             if (!input) return;
@@ -7192,7 +7313,14 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 const dinnerParams = new URLSearchParams();
                 if (validVip) dinnerParams.set('vip', activeVipConfig.name);
                 else if (validCode) dinnerParams.set('code', activeCodeConfig.code);
-                dinnerMenuLink.href = 'dinner-dev.html' + (dinnerParams.toString() ? '?' + dinnerParams.toString() : '');
+                const dinnerContactPhone = String(activeVipConfig?.whatsapp || activeCodeConfig?.whatsapp || '').replace(/[^0-9]/g, '');
+                const dinnerContactName = String(activeVipConfig?.whatsappName || activeCodeConfig?.whatsappName || activeVipConfig?.label || activeCodeConfig?.label || '').trim();
+                if (dinnerContactPhone) dinnerParams.set('contact', dinnerContactPhone);
+                if (dinnerContactName) dinnerParams.set('contactName', dinnerContactName);
+                dinnerMenuLink.href = 'dinner-staging.html' + (dinnerParams.toString() ? '?' + dinnerParams.toString() : '');
+                // Invitation rendering can rewrite this URL after the availability listener ran.
+                // Reapply the authoritative sold-out state after every URL update.
+                applyPublicAvailability(pricingSettings);
             }
             // Invite identity is rendered in the on-page invitation panel only.
             // Keep the SEO title and description stable for every query-string variant.
@@ -7318,9 +7446,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     refreshDisplayedReferralPricing(settings);
                     const pendingCopy = document.getElementById('pricePendingCopy');
                     if (pendingCopy) pendingCopy.classList.add('hidden');
-                    // Only a server-confirmed snapshot may reveal the current price.
+                    // Apply both sold-out switches from the same server-confirmed public pricing snapshot.
+                    // This must run after invitation/pricing rendering, which can re-enable controls or rewrite menu links.
+                    applyPublicAvailability(settings);
+                    // Only a server-confirmed snapshot may reveal the current price, and never when tickets are sold out.
                     const submit = document.getElementById('submitBtn');
-                    if (submit && (hasValidInvitationOffer || manualInviterSubmission)) submit.disabled = false;
+                    if (submit && (hasValidInvitationOffer || manualInviterSubmission) && !settings.mainTicketSoldOut) submit.disabled = false;
                 },
                 handlePublicPricingError
             );
@@ -7754,8 +7885,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const menuLink = document.getElementById('dinnerMenuDetailsLink');
             if (menuLink) {
                 const lang = window.partybagCurrentLanguage?.() || document.documentElement.lang || 'en';
-                menuLink.href = 'https://sign-up.partybag.com/dinner-dev.html?lang=' + encodeURIComponent(lang);
+                menuLink.href = 'https://sign-up.partybag.com/dinner-staging.html?lang=' + encodeURIComponent(lang);
             }
+            // The confirmation flow rewrites the menu URL; reapply current availability immediately.
+            applyPublicAvailability(pricingSettings);
             link.removeAttribute('aria-disabled');
             link.style.removeProperty('pointer-events');
             link.style.removeProperty('opacity');
@@ -7789,6 +7922,10 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
         // Public RSVP write path. Do not expose guest-list reads or staff-only fields in this anonymous submission flow.
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            if (loadedPublicPricingSettings?.mainTicketSoldOut === true || document.getElementById('priceLockup')?.classList.contains('ticket-sold-out')) {
+                errorMessage.textContent='Tickets are sold out. Registration is closed.';
+                errorMessage.classList.remove('hidden'); submitBtn.disabled=true; submitBtn.textContent='SOLD OUT'; return;
+            }
             if (!loadedPublicPricingSettings) {
                 errorMessage.textContent = 'Ticket pricing is still loading. Please wait a moment and try again.';
                 errorMessage.classList.remove('hidden');
@@ -7838,6 +7975,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 // DEV submissions against the same authoritative settings as LIVE.
                 const livePricing = await db.collection('event_settings').doc('pricing').get({ source: 'server' }).then(pricingSnapshot =>
                     normalizePricingSettings(pricingSnapshot.exists ? pricingSnapshot.data() : DEFAULT_PRICING));
+                if (livePricing.mainTicketSoldOut) throw new Error('Tickets are sold out. Registration is closed.');
                 const liveVipConfig = referralInviter
                     ? livePricing.referralConfig.vipReferrers.find(item => item.name.toLowerCase() === referralInviter.toLowerCase())
                     : null;
@@ -7933,11 +8071,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             } catch (error) {
                 console.error('Guest-list database save failed:', error);
                 const errorCode = error && error.code ? ' (' + error.code + ')' : '';
-                errorMessage.textContent = 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
+                errorMessage.textContent = error && /sold out/i.test(error.message || '') ? error.message : 'Registration could not be saved' + errorCode + '. Your entries are still in the form; please retry.';
+                if (error && /sold out/i.test(error.message || '')) { pricingSettings.mainTicketSoldOut = true; applyPublicAvailability(pricingSettings); }
                 errorMessage.classList.remove('hidden');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Register and get your QR code ticket';
+                submitBtn.disabled = pricingSettings.mainTicketSoldOut || (!hasValidInvitationOffer && !manualInviterSubmission);
+                submitBtn.textContent = pricingSettings.mainTicketSoldOut ? 'SOLD OUT' : 'Register and get your QR code ticket';
             }
         });
 
@@ -8011,7 +8150,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 
         /** Switch the focused section inside the event settings workspace. */
         function selectAdminSettingsTab(tab) {
-            const allowed = ['general', 'pricing', 'referrals', 'admission'];
+            const allowed = ['general', 'pricing', 'referrals', 'admission', 'dinner'];
             const selected = allowed.includes(tab) ? tab : 'general';
             document.querySelectorAll('#eventSettingsPage [data-settings-tab]').forEach(button => {
                 const active = button.dataset.settingsTab === selected;
@@ -8681,21 +8820,89 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
             const rows = Array.from(inviters.values()).sort((a,b) => b.bookingValue-a.bookingValue || b.referrals-a.referrals || a.name.localeCompare(b.name));
             const totalBooking = rows.reduce((sum,item) => sum+item.bookingValue,0);
             const totalPaid = rows.reduce((sum,item) => sum+item.paidValue,0);
+            // The commission pool is based on the whole event, not only referred tickets.
+            // Referral shares are then applied against each referrer's proportion of all event value.
+            const allEventGuests = new Map();
+            guestDocs.forEach(doc => {
+                const data=doc.data()||{};
+                if(isImportedMemberRecord(data)) return;
+                const key=normalizeGuestName(data.name)||doc.id;
+                const fields=[data.amountDue,data.registrationPrice,data.fullPriceAtRegistration,data.discountedPriceAtRegistration];
+                const raw=fields.find(value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value)));
+                const booking=data.isComplimentary===true?0:(raw!==undefined?Number(raw):Number(pricingSettings.basePrices[getGuestTier(data)]||0));
+                const paid=data.paid===true;
+                const parsed=Number(data.amountPaid);
+                const collected=paid?(data.amountPaid!=null&&data.amountPaid!==''&&Number.isFinite(parsed)?parsed:booking):0;
+                const existing=allEventGuests.get(key);
+                if(!existing) allEventGuests.set(key,{booking,collected});
+                else {existing.booking=Math.max(existing.booking,booking);existing.collected=Math.max(existing.collected,collected);}
+            });
+            const eventBookingTotal=[...allEventGuests.values()].reduce((sum,item)=>sum+item.booking,0);
+            const eventCollectedTotal=[...allEventGuests.values()].reduce((sum,item)=>sum+item.collected,0);
             const setText = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
             setText('referralTotalCount',referredGuests.size.toLocaleString('de-DE'));
             setText('referralInviterCount',rows.length.toLocaleString('de-DE'));
             setText('referralBookingValue',formatEuro(totalBooking));
             setText('referralPaidRevenue',formatEuro(totalPaid));
+            const costs = Math.max(0, Number(pricingSettings.eventCosts ?? 2000) || 0);
+            const bookedNet = Math.max(0, eventBookingTotal - costs), collectedNet = Math.max(0, eventCollectedTotal - costs);
+            const bookedManager = bookedNet * 0.20, collectedManager = collectedNet * 0.20;
+            const bookedPool = bookedNet - bookedManager, collectedPool = collectedNet - collectedManager;
+            setText('referralBookedManagerFee',formatEuro(bookedManager));
+            setText('referralBookedCommissionPool',formatEuro(bookedPool));
+            setText('referralCollectedManagerFee',formatEuro(collectedManager));
+            setText('referralCollectedCommissionPool',formatEuro(collectedPool));
+            const costsInput=document.getElementById('referralEventCosts');
+            if(costsInput && document.activeElement!==costsInput) costsInput.value=costs.toFixed(2);
             const body=document.getElementById('referralPerformanceRows'); if(!body) return;
             body.replaceChildren();
-            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=5; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
+            if(!rows.length) { const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=7; td.className='py-3 text-center text-gray-500'; td.textContent='No referrals recorded yet.'; tr.appendChild(td); body.appendChild(tr); return; }
             rows.forEach((item) => {
-                const tr=document.createElement('tr'); tr.className='border-b border-white/5';
-                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue)];
-                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
+                const tr=document.createElement('tr'); tr.className='border-b border-white/5'; tr.dataset.referrerName=normalizeGuestName(item.name);
+                const bookedShare = eventBookingTotal > 0 ? item.bookingValue / eventBookingTotal : 0;
+                const collectedShare = eventCollectedTotal > 0 ? item.paidValue / eventCollectedTotal : 0;
+                const bookedPayout = bookedPool * bookedShare;
+                const collectedPayout = collectedPool * collectedShare;
+                const values=[item.name,item.referrals.toLocaleString('de-DE'),item.paid.toLocaleString('de-DE'),formatEuro(item.bookingValue),formatEuro(item.paidValue),formatEuro(bookedPayout),formatEuro(collectedPayout)];
+                values.forEach((value,index) => { const cell=document.createElement(index===0?'th':'td'); cell.textContent=value; cell.className=index===0?'py-2 pr-3 text-left font-medium text-amber-100':(index===4||index===6?'py-2 pl-2 text-right tabular-nums text-emerald-200':'py-2 px-2 text-right tabular-nums'); if(index===0) cell.scope='row'; tr.appendChild(cell); });
                 body.appendChild(tr);
             });
+            applyReferralPerformanceFilter();
         }
+
+        function applyReferralPerformanceFilter() {
+            const input = document.getElementById('referralPerformanceFilter');
+            const query = normalizeGuestName(input?.value || '');
+            const body = document.getElementById('referralPerformanceRows');
+            if (!body) return;
+            const rows = Array.from(body.querySelectorAll('tr')).filter(row => row.querySelector('th, td'));
+            let visible = 0;
+            rows.forEach(row => {
+                const nameCell = row.querySelector('th, td');
+                const referrerName = normalizeGuestName(row.dataset.referrerName || nameCell?.textContent || '');
+                const isDataRow = row.hasAttribute('data-referrer-name');
+                const match = !query || (isDataRow && referrerName.includes(query));
+                row.hidden = !match;
+                if (match && isDataRow) visible++;
+            });
+            const status = document.getElementById('referralPerformanceFilterCount');
+            if (status) status.textContent = query ? visible + ' matching invited-by name' + (visible === 1 ? '' : 's') : '';
+        }
+
+        const referralPerformanceFilterInput = document.getElementById('referralPerformanceFilter');
+        if (referralPerformanceFilterInput) {
+            ['input', 'search', 'keyup'].forEach(eventName =>
+                referralPerformanceFilterInput.addEventListener(eventName, applyReferralPerformanceFilter)
+            );
+        }
+
+        // Capture tab clicks at the workspace level so Dinner follows the same activation path as every other tab.
+        document.getElementById('eventSettingsPage')?.addEventListener('click', event => {
+            const button = event.target.closest('[data-settings-tab]');
+            if (!button) return;
+            event.preventDefault();
+            selectAdminSettingsTab(button.dataset.settingsTab);
+        }, true);
 
         // Maintain a staff-only hash index of the immutable ticket price captured at registration.
         // The index contains only the guest exact name and original reservation price.
@@ -8809,6 +9016,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                         pricingSettings = nextPricingSettings;
                         renderPricingForm();
                         applyDinnerAvailabilityColors(nextPricingSettings);
+                        applyPublicAvailability(nextPricingSettings);
                         updateExtraDrinkForecastDisplay();
                         if (chargeRulesChanged && document.getElementById('guestlistSection') && !document.getElementById('guestlistSection').classList.contains('hidden')) loadLiveGuestlist();
                     }
@@ -10965,7 +11173,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
 <script>
 
 (() => {
- const FIELD='eventImagesDev',TREE='https://api.github.com/repos/eXP-VIP/halloween-rsvp/git/trees/main?recursive=1';
+ const FIELD='eventImagesStaging',TREE='https://api.github.com/repos/eXP-VIP/halloween-rsvp/git/trees/main?recursive=1';
  const valid=new RegExp('^pics/[A-Za-z0-9._/-]+\\.(?:jpe?g|png|webp|gif|avif)$','i');
  let library=[],libraryReady=false,config={background:'',gallery:[],restaurant:''},dragged='';
  const safe=p=>typeof p==='string'&&valid.test(p)&&!p.includes('..');
