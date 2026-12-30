@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.004">
+    <meta name="app-build-version" content="2026.12.30.005">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -6202,6 +6202,8 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                         // Preserve the live form values: another field may have been edited
                         // while this write was in flight and must be picked up by the queued save.
                         pricingSettings = verifiedSettings;
+                        applyDinnerAvailabilityColors(verifiedSettings);
+                        applyPublicAvailability(verifiedSettings);
                         updateExtraDrinkForecastDisplay();
                         if (status) status.textContent = 'Pricing saved and verified on the server.';
                     } catch (error) {
