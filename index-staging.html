@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.009">
+    <meta name="app-build-version" content="2026.12.30.010">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -7445,9 +7445,12 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                     refreshDisplayedReferralPricing(settings);
                     const pendingCopy = document.getElementById('pricePendingCopy');
                     if (pendingCopy) pendingCopy.classList.add('hidden');
-                    // Only a server-confirmed snapshot may reveal the current price.
+                    // Apply both sold-out switches from the same server-confirmed public pricing snapshot.
+                    // This must run after invitation/pricing rendering, which can re-enable controls or rewrite menu links.
+                    applyPublicAvailability(settings);
+                    // Only a server-confirmed snapshot may reveal the current price, and never when tickets are sold out.
                     const submit = document.getElementById('submitBtn');
-                    if (submit && (hasValidInvitationOffer || manualInviterSubmission)) submit.disabled = false;
+                    if (submit && (hasValidInvitationOffer || manualInviterSubmission) && !settings.mainTicketSoldOut) submit.disabled = false;
                 },
                 handlePublicPricingError
             );
