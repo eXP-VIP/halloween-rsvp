@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.013">
+    <meta name="app-build-version" content="2026.12.30.014">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -4033,6 +4033,37 @@ body.confirmation-mode #dinnerMenuDetailsLink:hover{background:rgba(255,255,255,
 /* BUILD 2026.12.30.003: keep invitation-only dinner hidden unless VIP/code validation reveals it. */
 body:not(.staff-mode) #privateDinnerInfo.hidden {
     display:none !important;
+}
+</style>
+<style id="unified-public-pill-badges">
+/* One shared pill-badge system. The 18:30 dinner-time pill is the reference. */
+body:not(.staff-mode) .event-status-indicator,
+body:not(.staff-mode) #eventDressCode,
+body:not(.staff-mode) #dinnerPreviewTime {
+    box-sizing:border-box !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:23px !important;
+    padding:3px 9px !important;
+    border:1px solid rgba(245,190,75,.48) !important;
+    border-radius:999px !important;
+    background:rgba(8,8,10,.72) !important;
+    color:#ffe7ad !important;
+    font-family:'Montserrat',sans-serif !important;
+    font-size:1rem !important;
+    font-weight:500 !important;
+    letter-spacing:.075em !important;
+    line-height:1.2 !important;
+    text-transform:uppercase !important;
+    white-space:nowrap !important;
+    box-shadow:none !important;
+}
+body:not(.staff-mode) .event-status-indicator { gap:8px !important; }
+body:not(.staff-mode) .event-status-indicator .event-status-dot {
+    width:7px !important;
+    height:7px !important;
+    flex:0 0 7px !important;
 }
 </style>
 </head>
@@ -11062,37 +11093,7 @@ Afghanistan:AF|Albania:AL|Algeria:DZ|American Samoa:AS|Andorra:AD|Angola:AO|Angu
                 '@media print{html,body{margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-page{width:100%;height:' + printableHeightMm + 'mm;padding:0}}' +
                 '@media screen{body{background:#eee;padding:10px}.print-page{background:#fff;box-shadow:0 1px 8px #bbb;margin:0 auto 14px;padding:' +
                     pageMarginTopMm + 'mm ' + pageMarginRightMm + 'mm ' + pageMarginBottomMm + 'mm ' + pageMarginLeftMm + 'mm;width:' + physicalPageWidthMm + 'mm;height:' + physicalPageHeightMm + 'mm}}' +
-                '</style><style id="unified-public-pill-badges">
-/* One shared pill-badge system. The 18:30 dinner-time pill is the reference. */
-body:not(.staff-mode) .event-status-indicator,
-body:not(.staff-mode) #eventDressCode,
-body:not(.staff-mode) #dinnerPreviewTime {
-    box-sizing:border-box !important;
-    display:inline-flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    min-height:23px !important;
-    padding:3px 9px !important;
-    border:1px solid rgba(245,190,75,.48) !important;
-    border-radius:999px !important;
-    background:rgba(8,8,10,.72) !important;
-    color:#ffe7ad !important;
-    font-family:'Montserrat',sans-serif !important;
-    font-size:1rem !important;
-    font-weight:500 !important;
-    letter-spacing:.075em !important;
-    line-height:1.2 !important;
-    text-transform:uppercase !important;
-    white-space:nowrap !important;
-    box-shadow:none !important;
-}
-body:not(.staff-mode) .event-status-indicator { gap:8px !important; }
-body:not(.staff-mode) .event-status-indicator .event-status-dot {
-    width:7px !important;
-    height:7px !important;
-    flex:0 0 7px !important;
-}
-</style>
+                '</style>
 </head><body>' + compactPage + readablePages.join('') + '</body></html>';
 
             printWindow.document.open();
