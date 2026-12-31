@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-build-target" content="staging">
-    <meta name="app-build-version" content="2026.12.30.012">
+    <meta name="app-build-version" content="2026.12.31.016">
     <meta name="theme-color" content="#08080a">
     <meta name="description" content="Celebrate Silvester 2026 at The Grand Countdown 2027 in Munich. A stylish New Year's Eve party at Steigenberger Hotel München with DJ music, a midnight countdown and guest-list registration. Reserve your place.">
     <meta name="robots" content="index, follow">
@@ -5622,7 +5622,13 @@ body:not(.staff-mode) #privateDinnerInfo.hidden {
                 else { if (link.dataset.originalHref) { link.setAttribute('href',link.dataset.originalHref); delete link.dataset.originalHref; } link.removeAttribute('aria-disabled'); link.tabIndex=0; link.style.removeProperty('pointer-events'); link.style.removeProperty('opacity'); }
             });
             const soldOut = settings?.mainTicketSoldOut === true;
-            document.getElementById('mainTicketSoldOutNotice')?.classList.toggle('hidden',!soldOut);
+            const soldOutNotice = document.getElementById('mainTicketSoldOutNotice');
+            if (soldOutNotice) {
+                soldOutNotice.classList.toggle('hidden', !soldOut);
+                // The event-status display rule can outrank the utility .hidden class.
+                // Use the native hidden state as the authoritative visibility switch.
+                soldOutNotice.hidden = !soldOut;
+            }
             const priceCard=document.getElementById('priceLockup');
             if(priceCard){
                 priceCard.classList.toggle('ticket-sold-out',soldOut);
